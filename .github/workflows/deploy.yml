@@ -1,0 +1,23 @@
+# main'e her merge test environment'a deploy edilir: hub ve servis repolarının main'i.
+name: deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  deployments: write
+concurrency:
+  group: deploy-test
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/sources
+      - uses: tezgah-ai/factory-policy/.github/actions/deploy@b9432ba310f9fedd180dfd23a2259bcedac6a97e  # factory-policy main
+        with:
+          environment: test
+          kill_switch: ${{ vars.FACTORY_KILL_SWITCH }}
