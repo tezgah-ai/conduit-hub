@@ -1,0 +1,51 @@
+# Required check: `ci`. Birleşik preview'ı kurar ve smoke ile acceptance test'leri ona karşı çalıştırır.
+# Faz 2 planı E3 tamamlanınca bu adımları factory-policy'nin action'ı devralır. Bu dosya insan yoludur.
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PREVIEW: preview-ci
+      SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/sources
+        with:
+          branch: ${{ github.head_ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          python -m pip install -q --disable-pip-version-check -r requirements-dev.txt
+          python -m playwright install --with-deps chromium
+      - name: Birleşik preview
+        run: |
+          for step in build deploy seed health url; do
+            python deploy/adapter.py "$step" --env "$PREVIEW" --commit "$SHA" --out "reports/deploy-$step.json"
+          done
+          echo "PREVIEW_URL=$(python -c "import json; print(json.load(open('reports/deploy-url.json'))['url'])")" >> "$GITHUB_ENV"
+      - run: python -m pytest smoke -o junit_family=xunit1 --junitxml=reports/smoke.xml
+      - name: Acceptance test'ler
+        if: hashFiles('acceptance/**/test_*.py') != ''
+        run: python -m pytest acceptance --continue-on-collection-errors -o junit_family=xunit1 --junitxml=reports/acceptance.xml
+      - if: always()
+        run: |
+          mkdir -p reports; cp .factory-deploy/*.log reports/ 2>/dev/null || true
+          python deploy/adapter.py destroy --env "$PREVIEW"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: factory-reports
+          path: reports/
+          if-no-files-found: warn
+          retention-days: 14

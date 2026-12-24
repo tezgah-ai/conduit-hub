@@ -1,0 +1,39 @@
+# Servis repolarını .sources/ altına checkout eder ve adapter'ın okuduğu FACTORY_SOURCES'ı yazar.
+# Aynı adlı branch varsa o branch'i, yoksa main'i alır: PR set'in PR'ları aynı branch adını taşır.
+name: sources
+description: conduit-api ve conduit-web'i checkout eder
+inputs:
+  branch:
+    description: Aranacak branch adı; boşsa main
+    required: false
+    default: ""
+runs:
+  using: composite
+  steps:
+    - id: ref
+      shell: bash
+      env:
+        BRANCH: ${{ inputs.branch }}
+      run: |
+        for name in api web; do
+          ref=main
+          if [ -n "$BRANCH" ] && git ls-remote --exit-code "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY_OWNER/conduit-$name" "refs/heads/$BRANCH" >/dev/null; then ref="$BRANCH"; fi
+          echo "$name=$ref" >> "$GITHUB_OUTPUT"
+          echo "conduit-$name: $ref"
+        done
+        echo "FACTORY_SOURCES={\"api\":\"$GITHUB_WORKSPACE/.sources/api\",\"web\":\"$GITHUB_WORKSPACE/.sources/web\"}" >> "$GITHUB_ENV"
+    - uses: actions/checkout@v4
+      with:
+        repository: ${{ github.repository_owner }}/conduit-api
+        ref: ${{ steps.ref.outputs.api }}
+        path: .sources/api
+        persist-credentials: false
+    - uses: actions/checkout@v4
+      with:
+        repository: ${{ github.repository_owner }}/conduit-web
+        ref: ${{ steps.ref.outputs.web }}
+        path: .sources/web
+        persist-credentials: false
+    - uses: actions/setup-node@v4
+      with:
+        node-version: "22"
