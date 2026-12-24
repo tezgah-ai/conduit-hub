@@ -43,7 +43,7 @@ jobs:
       - run: |
           python -m pip install -q --disable-pip-version-check -r requirements-dev.txt
           python -m playwright install --with-deps chromium
-      - uses: tezgah-ai/factory-policy/.github/actions/ci@d2356a2181889483ffeab5e71b88063e77bb9624  # factory-policy PR 13
+      - uses: tezgah-ai/factory-policy/.github/actions/ci@b3bebe4cd8eaa8b9c76986b81d81b3f7bbc86760  # factory-policy main
         with:
           work_item: ${{ inputs.work_item }}
           commit: ${{ github.sha }}
