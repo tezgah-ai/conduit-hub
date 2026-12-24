@@ -1,0 +1,45 @@
+# Birleşik preview'da acceptance (PR set). Orchestrator workflow_dispatch ile ister; workflow main'den okunur.
+# Hub verilen commit'ten, `refs`'teki service repo'ları verilen commit'lerden, ötekiler main'den checkout edilir.
+# Sonucu orchestrator okur ve PR set'in her PR'ına `acceptance` status'ü olarak yazar. Bu dosya insan yoludur.
+name: acceptance
+run-name: acceptance ${{ inputs.work_item }} ${{ inputs.run_key }}
+on:
+  workflow_dispatch:
+    inputs:
+      work_item:
+        description: Work item ID'si
+        required: true
+      run_key:
+        description: Koşunun anahtarı (orchestrator üretir)
+        required: true
+      sha:
+        description: Hub'ın commit'i
+        required: true
+      refs:
+        description: 'Service repo''larının commit''leri, JSON: {"conduit-api": "<sha>"}'
+        required: false
+        default: "{}"
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.sha }}
+          persist-credentials: false
+      - uses: ./.github/actions/sources
+        with:
+          refs: ${{ inputs.refs }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          python -m pip install -q --disable-pip-version-check -r requirements-dev.txt
+          python -m playwright install --with-deps chromium
+      - uses: tezgah-ai/factory-policy/.github/actions/ci@14cb9121ba98201b5e8819ba19b1c28f2f9b7739  # factory-policy PR 13
+        with:
+          work_item: ${{ inputs.work_item }}
+          commit: ${{ inputs.sha }}

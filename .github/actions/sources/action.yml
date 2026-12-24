@@ -1,5 +1,5 @@
 # Servis repolarını .sources/ altına checkout eder ve adapter'ın okuduğu FACTORY_SOURCES'ı yazar.
-# Aynı adlı branch varsa o branch'i, yoksa main'i alır: PR set'in PR'ları aynı branch adını taşır.
+# Sıra: `refs`'te verilen commit → `branch` ile aynı adlı branch → main.
 name: sources
 description: conduit-api ve conduit-web'i checkout eder
 inputs:
@@ -7,6 +7,10 @@ inputs:
     description: Aranacak branch adı; boşsa main
     required: false
     default: ""
+  refs:
+    description: 'Repo başına commit, JSON: {"conduit-api": "<sha>"}'
+    required: false
+    default: "{}"
 runs:
   using: composite
   steps:
@@ -14,9 +18,12 @@ runs:
       shell: bash
       env:
         BRANCH: ${{ inputs.branch }}
+        REFS: ${{ inputs.refs }}
       run: |
         for name in api web; do
-          ref=main
+          ref=$(jq -r --arg repo "conduit-$name" '.[$repo] // empty' <<< "$REFS")
+          if [ -n "$ref" ] && ! [[ "$ref" =~ ^[0-9a-f]{40}$ ]]; then echo "geçersiz commit: conduit-$name"; exit 1; fi
+          if [ -z "$ref" ]; then ref=main; else echo "$name=$ref" >> "$GITHUB_OUTPUT"; echo "conduit-$name: $ref"; continue; fi
           if [ -n "$BRANCH" ] && git ls-remote --exit-code "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY_OWNER/conduit-$name" "refs/heads/$BRANCH" >/dev/null; then ref="$BRANCH"; fi
           echo "$name=$ref" >> "$GITHUB_OUTPUT"
           echo "conduit-$name: $ref"
