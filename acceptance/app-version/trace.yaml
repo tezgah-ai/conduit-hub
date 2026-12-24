@@ -1,0 +1,49 @@
+schema: factory/trace@1
+scenarios:
+  AC-app-version-001:
+    level: api
+    then:
+      - line: 1
+        kind: positive
+        test: test_version_is_returned
+        file: acceptance/app-version/test_app_version.py
+      - line: 2
+        kind: positive
+        test: test_version_is_returned
+        file: acceptance/app-version/test_app_version.py
+  AC-app-version-002:
+    level: api
+    then:
+      - line: 1
+        kind: positive
+        test: test_health_unchanged
+        file: acceptance/app-version/test_app_version.py
+      - line: 2
+        kind: positive
+        test: test_health_unchanged
+        file: acceptance/app-version/test_app_version.py
+  AC-app-version-003:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_footer_shows_version_on_home
+        file: acceptance/app-version/test_app_version.py
+  AC-app-version-004:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_footer_shows_version_on_login
+        file: acceptance/app-version/test_app_version.py
+  AC-app-version-005:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_footer_shows_error_when_version_fails
+        file: acceptance/app-version/test_app_version.py
+      - line: 2
+        kind: positive
+        test: test_footer_shows_error_when_version_fails
+        file: acceptance/app-version/test_app_version.py
