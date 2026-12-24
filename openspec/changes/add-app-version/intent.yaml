@@ -1,0 +1,18 @@
+schema: factory/intent@1
+work_item: WI-01MAMXKYVF6VSQGXXHHCB6Q17J
+issue: 4
+change_id: add-app-version
+repos: [conduit-api, conduit-web]
+constraints: []
+criteria:
+  - id: CR-001
+    method: metric
+    description: "GET /api/version isteği 200 döner ve gövdesi API paketinin sürümünü içerir"
+    threshold: "version == 0.1.0"
+  - id: CR-002
+    method: metric
+    description: "Her sayfanın footer'ı sürümü gösterir; sürüm isteği başarısız olursa hata metnini gösterir"
+    threshold: "footer metni 'API 0.1.0' ya da 'API sürümü alınamadı'"
+behavior_changes: []
+nondeterministic: []
+open_questions: []
