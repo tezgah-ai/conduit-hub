@@ -1,0 +1,31 @@
+name: Intent
+description: Fabrikaya yeni bir iş ver
+title: ""
+labels: ["intent"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: Ne isteniyor
+      description: Kullanıcının gözünden, istenen davranış.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Neden
+    validations:
+      required: true
+  - type: textarea
+    id: done_when
+    attributes:
+      label: Bitti sayılır
+      description: Gözlenebilir sonuçlar; her madde bir acceptance example'e dönüşür.
+    validations:
+      required: true
+  - type: textarea
+    id: known
+    attributes:
+      label: Bilinenler ve kısıtlar
+    validations:
+      required: false

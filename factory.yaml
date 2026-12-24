@@ -1,0 +1,36 @@
+# Proje manifest'i (factory/project@1). Yalnızca insanlar değiştirir.
+schema: factory/project@1
+project: conduit
+spec_home: conduit-hub
+repos: [conduit-hub, conduit-api, conduit-web]
+holdout_repo: conduit-hub-holdout   # private; holdout senaryoları (observe)
+services:
+  api:
+    repo: conduit-api
+    path: "."
+    test:
+      tool: pytest
+      command: "python -m pytest tests --continue-on-collection-errors -o junit_family=xunit1 --junitxml=reports/unit-api.xml"
+      report: reports/unit-api.xml
+  web:
+    repo: conduit-web
+    path: "."
+    depends_on: [api]
+    test:
+      tool: vitest
+      command: "npm test"
+      report: reports/unit-web.xml
+acceptance:
+  tool: pytest
+  command: "python -m pytest acceptance --continue-on-collection-errors -o junit_family=xunit1 --junitxml=reports/acceptance.xml"
+  report: reports/acceptance.xml
+deploy:
+  adapter: deploy/adapter.py
+  environments: [preview, test]
+budgets:
+  work_item_usd: 10
+paths:
+  human: []
+protected_rules: []
+quarantine: []
+nondeterministic_repeat: 3
