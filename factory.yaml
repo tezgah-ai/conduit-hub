@@ -29,7 +29,6 @@ deploy:
   environments: [preview, test]
 budgets:
   work_item_usd: 10
-  project_usd: 100   # orchestrator'ın işlerinin toplamı; dolunca yeni iş başlamaz (Faz 2 planı, FZ2-S1)
 paths:
   human: []
 protected_rules: []
