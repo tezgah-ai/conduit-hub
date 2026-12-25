@@ -186,13 +186,16 @@ Sistem, `PUT` ve `DELETE /api/articles/:slug` isteklerinde token yoksa ya da ge�
 - **AND** gövde `{"errors": {"article": ["not found"]}}` olur
 
 ### Requirement: Editor ile makale yayımlama
-Web uygulaması, oturumlu kullanıcıya `/editor` sayfasında `input[name="title"]`, `input[name="description"]`, `textarea[name="body"]`, `input[placeholder="Enter tags"]` alanlarını ve `Publish Article` butonunu sunmalı, başarılı kayıttan sonra `/article/<slug>` sayfasını açmalıdır (SHALL). Etiket alanında Enter'a basmak formu göndermeden etiketi `.tag-list` içine eklemeli, etiketteki `.ion-close-round` ikonuna tıklamak etiketi çıkarmalıdır (MUST). API hataları `.error-messages` listesinde `<alan> <mesaj>` biçiminde görünmelidir (MUST).
+Web uygulaması, oturumlu kullanıcıya `/editor` sayfasında `input[name="title"]`, `input[name="description"]`, `textarea[name="body"]`, `input[placeholder="Enter tags"]` alanlarını ve `Publish Article` butonunu sunmalı, başarılı kayıttan sonra `/article/<slug>` sayfasını açmalıdır (SHALL).
 
 #### Scenario: AC-articles-025 Formdan yayımlama
 - **GIVEN** `jake` kullanıcısı `/editor` sayfasındadır
 - **WHEN** başlık, açıklama ve gövdeyi doldurup `Publish Article` butonuna basar
 - **THEN** adres oluşturulan makalenin `/article/<slug>` adresi olur
 - **AND** sayfada makalenin başlığı görünür
+
+### Requirement: Editor'de etiket ekleme ve çıkarma
+Web uygulaması, editor'ün etiket alanında Enter'a basıldığında formu göndermeden etiketi `.tag-list` içine eklemeli, etiketteki `.ion-close-round` ikonuna tıklandığında etiketi çıkarmalıdır (SHALL).
 
 #### Scenario: AC-articles-026 Etiket ekleme ve çıkarma
 - **GIVEN** kullanıcı `/editor` sayfasında zorunlu alanları doldurmuştur
@@ -205,6 +208,9 @@ Web uygulaması, oturumlu kullanıcıya `/editor` sayfasında `input[name="title
 - **THEN** `.tag-list` içinde `a` etiketi görünür
 - **AND** etiket alanı boşalır
 - **AND** adres `/editor` olarak kalır
+
+### Requirement: Editor'de API hataları
+Web uygulaması, editor'den gönderilen kaydı API reddettiğinde hataları `.error-messages` listesinde `<alan> <mesaj>` biçiminde göstermeli ve editor sayfasında kalmalıdır (SHALL).
 
 #### Scenario: AC-articles-028 Boş form
 - **GIVEN** kullanıcı `/editor` sayfasındadır
