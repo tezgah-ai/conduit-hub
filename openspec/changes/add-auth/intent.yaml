@@ -1,0 +1,26 @@
+schema: factory/intent@1
+work_item: WI-01MAPDJKS5YEVH98GQAH4F4YZK
+issue: 8
+change_id: add-auth
+repos: [conduit-api, conduit-web]
+constraints: []
+criteria:
+  - id: CR-001
+    method: metric
+    description: "Kayıt, giriş ve geçerli token ile kullanıcı sorgusu beklenen status'leri ve User gövdesini döner"
+    threshold: "POST /api/users == 201, POST /api/users/login == 200, GET /api/user == 200"
+  - id: CR-002
+    method: metric
+    description: "Hatalı istekler beklenen status'ü ve alan bazlı errors gövdesini döner"
+    threshold: "eksik/hatalı alan == 422, kullanılmış username/email == 409, yanlış şifre ya da geçersiz token == 401"
+  - id: CR-003
+    method: metric
+    description: "Web'de kayıt ve giriş formları çalışır, oturum sayfa yenilenince korunur"
+    threshold: "başarılı işlemden ve yenilemeden sonra navbar'da username görünür"
+  - id: CR-004
+    method: manual
+    description: "Şifre veritabanında düz metin saklanmaz"
+    threshold: "users tablosunda şifre yalnızca salt'lı password hash olarak bulunur"
+behavior_changes: []
+nondeterministic: []
+open_questions: []

@@ -1,0 +1,231 @@
+## Purpose
+
+Ziyaretçinin hesap açmasını, giriş yapmasını ve JWT ile taşınan oturumunun API'de ve web uygulamasında nasıl davrandığını tanımlar.
+
+## ADDED Requirements
+
+### Requirement: Kullanıcı kaydı
+Sistem, geçerli `username`, `email` ve `password` taşıyan `POST /api/users` isteğiyle hesap oluşturmalı ve User biçiminde, JWT taşıyan bir cevap döndürmelidir (SHALL). Cevap şifreyi içermemelidir (MUST NOT).
+
+#### Scenario: AC-auth-001 Geçerli bilgilerle kayıt
+- **GIVEN** `jake` username'i ve `jake@jake.jake` e-postası kullanılmamıştır
+- **WHEN** istemci `POST /api/users` isteğini `{"user": {"username": "jake", "email": "jake@jake.jake", "password": "jakejake"}}` gövdesiyle gönderir
+- **THEN** HTTP status 201 döner
+- **AND** `Content-Type` header'ı `application/json` ile başlar
+- **AND** `user.username` alanı `jake` olur
+- **AND** `user.email` alanı `jake@jake.jake` olur
+- **AND** `user.bio` alanı `null` olur
+- **AND** `user.image` alanı `null` olur
+- **AND** `user.token` alanı nokta ile ayrılmış üç parçalı bir JWT'dir
+- **AND** `user` nesnesinde `password` alanı bulunmaz
+
+### Requirement: Alan doğrulaması
+Sistem, kayıt ve giriş isteklerinde eksik, `null` ya da boş string olan zorunlu alan için `can't be blank`, string olmayan ya da biçimi hatalı alan için `is invalid` mesajını alan adıyla `errors` nesnesinde toplayıp 422 döndürmelidir (SHALL). `user` nesnesi yoksa bütün zorunlu alanlar eksik sayılmalıdır (MUST). Doğrulama, teklik ve kimlik kontrolünden önce yapılmalıdır (MUST).
+
+#### Scenario: AC-auth-002 Kayıtta bütün alanlar eksik
+- **GIVEN** API çalışıyor
+- **WHEN** istemci `POST /api/users` isteğini `{"user": {}}` gövdesiyle gönderir
+- **THEN** HTTP status 422 döner
+- **AND** gövde `{"errors": {"username": ["can't be blank"], "email": ["can't be blank"], "password": ["can't be blank"]}}` olur
+
+#### Scenario: AC-auth-003 Boş string ve null alan
+- **GIVEN** API çalışıyor
+- **WHEN** istemci `POST /api/users` isteğini `username` değeri `""`, `password` değeri `null` ve geçerli bir `email` ile gönderir
+- **THEN** HTTP status 422 döner
+- **AND** gövde `{"errors": {"username": ["can't be blank"], "password": ["can't be blank"]}}` olur
+
+#### Scenario: AC-auth-004 Kayıtta geçersiz e-posta
+- **GIVEN** API çalışıyor
+- **WHEN** istemci `POST /api/users` isteğini `email` değeri `not-an-email` ve öteki alanları geçerli olacak şekilde gönderir
+- **THEN** HTTP status 422 döner
+- **AND** gövde `{"errors": {"email": ["is invalid"]}}` olur
+
+#### Scenario: AC-auth-005 String olmayan alan
+- **GIVEN** API çalışıyor
+- **WHEN** istemci `POST /api/users` isteğini `username` değeri `5` sayısı ve öteki alanları geçerli olacak şekilde gönderir
+- **THEN** HTTP status 422 döner
+- **AND** gövde `{"errors": {"username": ["is invalid"]}}` olur
+
+#### Scenario: AC-auth-006 Doğrulama teklik kontrolünden önce gelir
+- **GIVEN** `jake` username'li bir kullanıcı kayıtlıdır
+- **WHEN** istemci `POST /api/users` isteğini `username` değeri `jake`, `email` değeri `not-an-email` ve geçerli bir `password` ile gönderir
+- **THEN** HTTP status 422 döner
+- **AND** gövde `{"errors": {"email": ["is invalid"]}}` olur
+
+### Requirement: Username ve e-posta tekliği
+Sistem, kullanılmış bir `username` ya da `email` ile yapılan kayıt isteğine 409 döndürmeli ve kullanılmış her alan için `has already been taken` mesajını vermelidir (SHALL).
+
+#### Scenario: AC-auth-007 Kullanılmış username
+- **GIVEN** `jake` username'li bir kullanıcı kayıtlıdır
+- **WHEN** istemci aynı username ve kullanılmamış bir e-posta ile `POST /api/users` çağırır
+- **THEN** HTTP status 409 döner
+- **AND** gövde `{"errors": {"username": ["has already been taken"]}}` olur
+
+#### Scenario: AC-auth-008 Kullanılmış e-posta
+- **GIVEN** `jake@jake.jake` e-postalı bir kullanıcı kayıtlıdır
+- **WHEN** istemci aynı e-posta ve kullanılmamış bir username ile `POST /api/users` çağırır
+- **THEN** HTTP status 409 döner
+- **AND** gövde `{"errors": {"email": ["has already been taken"]}}` olur
+
+#### Scenario: AC-auth-009 Username ve e-posta birlikte kullanılmış
+- **GIVEN** `jake` username'li ve `jake@jake.jake` e-postalı bir kullanıcı kayıtlıdır
+- **WHEN** istemci aynı username ve aynı e-posta ile `POST /api/users` çağırır
+- **THEN** HTTP status 409 döner
+- **AND** gövde `{"errors": {"username": ["has already been taken"], "email": ["has already been taken"]}}` olur
+
+### Requirement: Giriş
+Sistem, doğru `email` ve `password` ile yapılan `POST /api/users/login` isteğine 200 ve User döndürmelidir (SHALL). Yanlış şifre ve kayıtlı olmayan e-posta aynı 401 cevabını almalıdır (MUST).
+
+#### Scenario: AC-auth-010 Doğru bilgilerle giriş
+- **GIVEN** `jake@jake.jake` e-postası ve `jakejake` şifresiyle kayıtlı `jake` kullanıcısı vardır
+- **WHEN** istemci bu bilgilerle `POST /api/users/login` çağırır
+- **THEN** HTTP status 200 döner
+- **AND** `user.username` alanı `jake` olur
+- **AND** `user.email` alanı `jake@jake.jake` olur
+- **AND** `user.token` alanı `GET /api/user` isteğinde 200 aldıran bir JWT'dir
+
+#### Scenario: AC-auth-011 Yanlış şifre
+- **GIVEN** `jake@jake.jake` e-postalı bir kullanıcı kayıtlıdır
+- **WHEN** istemci bu e-posta ve yanlış bir şifre ile `POST /api/users/login` çağırır
+- **THEN** HTTP status 401 döner
+- **AND** gövde `{"errors": {"credentials": ["invalid"]}}` olur
+
+#### Scenario: AC-auth-012 Kayıtlı olmayan e-posta
+- **GIVEN** `nobody@jake.jake` e-postalı bir kullanıcı yoktur
+- **WHEN** istemci bu e-posta ile `POST /api/users/login` çağırır
+- **THEN** HTTP status 401 döner
+- **AND** gövde `{"errors": {"credentials": ["invalid"]}}` olur
+
+#### Scenario: AC-auth-013 Girişte eksik alanlar
+- **GIVEN** API çalışıyor
+- **WHEN** istemci `POST /api/users/login` isteğini `{"user": {}}` gövdesiyle gönderir
+- **THEN** HTTP status 422 döner
+- **AND** gövde `{"errors": {"email": ["can't be blank"], "password": ["can't be blank"]}}` olur
+
+#### Scenario: AC-auth-014 Girişte geçersiz e-posta
+- **GIVEN** API çalışıyor
+- **WHEN** istemci `POST /api/users/login` isteğini `email` değeri `not-an-email` ve dolu bir `password` ile gönderir
+- **THEN** HTTP status 422 döner
+- **AND** gövde `{"errors": {"email": ["is invalid"]}}` olur
+
+### Requirement: Mevcut kullanıcı
+Sistem, `Authorization: Token <jwt>` header'ı geçerli bir token taşıyan `GET /api/user` isteğine o kullanıcıyı döndürmeli, token yoksa ya da geçersizse 401 döndürmelidir (SHALL).
+
+#### Scenario: AC-auth-015 Geçerli token
+- **GIVEN** `jake` kullanıcısı kayıt cevabından bir token almıştır
+- **WHEN** istemci `GET /api/user` isteğini `Authorization: Token <jwt>` header'ı ile gönderir
+- **THEN** HTTP status 200 döner
+- **AND** `user.username` alanı `jake` olur
+- **AND** `user.email` alanı kullanıcının e-postası olur
+- **AND** `user.token` alanı boş olmayan bir JWT'dir
+
+#### Scenario: AC-auth-016 Token yok
+- **GIVEN** API çalışıyor
+- **WHEN** istemci `GET /api/user` isteğini `Authorization` header'ı olmadan gönderir
+- **THEN** HTTP status 401 döner
+- **AND** gövde `{"errors": {"token": ["is missing"]}}` olur
+
+#### Scenario: AC-auth-017 Geçersiz token
+- **GIVEN** API çalışıyor
+- **WHEN** istemci `GET /api/user` isteğini `Authorization: Token abc.def.ghi` header'ı ile gönderir
+- **THEN** HTTP status 401 döner
+- **AND** gövde `{"errors": {"token": ["is invalid"]}}` olur
+
+#### Scenario: AC-auth-018 Farklı authorization şeması
+- **GIVEN** `jake` kullanıcısının geçerli bir token'ı vardır
+- **WHEN** istemci `GET /api/user` isteğini `Authorization: Bearer <jwt>` header'ı ile gönderir
+- **THEN** HTTP status 401 döner
+- **AND** gövde `{"errors": {"token": ["is missing"]}}` olur
+
+### Requirement: Kayıt ve giriş formları
+Web uygulaması, `/register` sayfasında `Sign up` başlıklı ve `/login` sayfasında `Sign in` başlıklı formlar sunmalı, başarılı işlemden sonra token'ı `localStorage`'da `jwtToken` anahtarıyla saklayıp ana sayfayı açmalıdır (SHALL). API hataları `.error-messages` listesinde `<alan> <mesaj>` biçiminde, her mesaj ayrı bir `li` olarak görünmelidir (MUST). Doğrulama API'ye bırakılmalı, tarayıcının kendi form doğrulaması gönderimi engellememelidir (MUST NOT).
+
+#### Scenario: AC-auth-019 Formdan kayıt
+- **GIVEN** ziyaretçi `/register` sayfasındadır
+- **WHEN** `input[name="username"]`, `input[name="email"]` ve `input[name="password"]` alanlarını kullanılmamış geçerli bilgilerle doldurup `Sign up` butonuna basar
+- **THEN** adres `/` olur
+- **AND** navbar'da kullanıcının username'i görünür
+- **AND** `localStorage`'daki `jwtToken` değeri boş değildir
+
+#### Scenario: AC-auth-020 Formdan giriş
+- **GIVEN** kayıtlı bir kullanıcının ziyaretçisi `/login` sayfasındadır
+- **WHEN** `input[name="email"]` ve `input[name="password"]` alanlarını doğru bilgilerle doldurup `Sign in` butonuna basar
+- **THEN** adres `/` olur
+- **AND** navbar'da kullanıcının username'i görünür
+- **AND** `localStorage`'daki `jwtToken` değeri boş değildir
+
+#### Scenario: AC-auth-021 Kullanılmış e-posta ile formdan kayıt
+- **GIVEN** `jake@jake.jake` e-postalı bir kullanıcı kayıtlıdır ve ziyaretçi `/register` sayfasındadır
+- **WHEN** kullanılmamış bir username, bu e-posta ve bir şifre ile formu gönderir
+- **THEN** `.error-messages` listesinde `email has already been taken` görünür
+- **AND** adres `/register` olarak kalır
+
+#### Scenario: AC-auth-022 Boş kayıt formu
+- **GIVEN** ziyaretçi `/register` sayfasındadır
+- **WHEN** hiçbir alanı doldurmadan `Sign up` butonuna basar
+- **THEN** `.error-messages` listesinde `username can't be blank` görünür
+- **AND** `.error-messages` listesinde `email can't be blank` görünür
+- **AND** `.error-messages` listesinde `password can't be blank` görünür
+
+#### Scenario: AC-auth-023 Formdan yanlış şifre
+- **GIVEN** kayıtlı bir kullanıcının ziyaretçisi `/login` sayfasındadır
+- **WHEN** doğru e-posta ve yanlış şifre ile formu gönderir
+- **THEN** `.error-messages` listesinde `credentials invalid` görünür
+- **AND** adres `/login` olarak kalır
+- **AND** `localStorage`'da `jwtToken` anahtarı bulunmaz
+
+### Requirement: Navbar oturum durumunu gösterir
+Web uygulaması, oturumsuz kullanıcıya navbar'da `Home`, `Sign in` (`/login`) ve `Sign up` (`/register`) linklerini, oturumlu kullanıcıya `Home` linki ile `/profile/<username>` adresine giden username linkini göstermelidir (SHALL).
+
+#### Scenario: AC-auth-024 Oturumsuz navbar
+- **GIVEN** `localStorage`'da `jwtToken` yoktur
+- **WHEN** ziyaretçi ana sayfayı açar
+- **THEN** navbar'da `/login` adresine giden `Sign in` linki görünür
+- **AND** navbar'da `/register` adresine giden `Sign up` linki görünür
+- **AND** navbar'da `Home` linki görünür
+
+#### Scenario: AC-auth-025 Oturumlu navbar
+- **GIVEN** `jake` kullanıcısı giriş yapmıştır
+- **WHEN** ana sayfa açılır
+- **THEN** navbar'da `/profile/jake` adresine giden `jake` linki görünür
+- **AND** navbar'da `Sign in` linki bulunmaz
+- **AND** navbar'da `Sign up` linki bulunmaz
+
+### Requirement: Kalıcı oturum
+Web uygulaması, sayfa yüklenirken `localStorage`'daki `jwtToken` ile oturumu geri yüklemelidir (SHALL). `GET /api/user` 401 dönerse token silinmeli ve kullanıcı oturumsuz sayılmalıdır (MUST). İstek 5xx ya da ağ hatasıyla sonuçlanırsa token korunmalıdır (MUST).
+
+#### Scenario: AC-auth-026 Yenilemede oturum korunur
+- **GIVEN** `jake` kullanıcısı giriş yapmıştır
+- **WHEN** sayfa yenilenir
+- **THEN** navbar'da `jake` linki görünür
+- **AND** `window.__conduit_debug__.getAuthState()` `authenticated` döner
+
+#### Scenario: AC-auth-027 Geçersiz token ile açılış
+- **GIVEN** `localStorage`'da `jwtToken` değeri `abc.def.ghi` olarak durmaktadır
+- **WHEN** ana sayfa açılır
+- **THEN** navbar'da `Sign in` linki görünür
+- **AND** `localStorage`'da `jwtToken` anahtarı bulunmaz
+- **AND** `window.__conduit_debug__.getAuthState()` `unauthenticated` döner
+
+#### Scenario: AC-auth-028 Kullanıcı sorgusu sunucu hatası alır
+- **GIVEN** `localStorage`'da bir `jwtToken` vardır ve `GET /api/user` HTTP 500 döner
+- **WHEN** ana sayfa açılır
+- **THEN** `window.__conduit_debug__.getAuthState()` `unavailable` döner
+- **AND** `localStorage`'daki `jwtToken` değeri değişmez
+
+### Requirement: Debug interface
+Web uygulaması, `window.__conduit_debug__` üzerinde `getToken`, `getAuthState` ve `getCurrentUser` fonksiyonlarını `docs/product/SELECTORS.md`'deki biçimde sunmalıdır (SHALL).
+
+#### Scenario: AC-auth-029 Oturumlu kullanıcıda debug interface
+- **GIVEN** `jake` kullanıcısı giriş yapmıştır
+- **WHEN** test `window.__conduit_debug__` fonksiyonlarını çağırır
+- **THEN** `getToken()` `localStorage`'daki `jwtToken` değerini döner
+- **AND** `getAuthState()` `authenticated` döner
+- **AND** `getCurrentUser()` `username`, `email`, `bio`, `image` ve `token` alanlarını taşıyan, `username` değeri `jake` olan bir nesne döner
+
+#### Scenario: AC-auth-030 Oturumsuz kullanıcıda debug interface
+- **GIVEN** `localStorage`'da `jwtToken` yoktur
+- **WHEN** ana sayfa açılıp `window.__conduit_debug__` fonksiyonları çağrılır
+- **THEN** `getToken()` `null` döner
+- **AND** `getAuthState()` `unauthenticated` döner
+- **AND** `getCurrentUser()` `null` döner
