@@ -1,0 +1,194 @@
+schema: factory/trace@1
+scenarios:
+  AC-favorites-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_favorite_article, file: acceptance/favorites/test_favorites.py}
+      - {line: 2, kind: positive, test: test_favorite_article, file: acceptance/favorites/test_favorites.py}
+      - {line: 3, kind: positive, test: test_favorite_article, file: acceptance/favorites/test_favorites.py}
+      - {line: 4, kind: positive, test: test_favorite_article, file: acceptance/favorites/test_favorites.py}
+      - {line: 5, kind: positive, test: test_favorite_article, file: acceptance/favorites/test_favorites.py}
+      - {line: 6, kind: negative, test: test_favorite_article, file: acceptance/favorites/test_favorites.py}
+  AC-favorites-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_favorite_twice, file: acceptance/favorites/test_favorites.py}
+      - {line: 2, kind: positive, test: test_favorite_twice, file: acceptance/favorites/test_favorites.py}
+      - {line: 3, kind: negative, test: test_favorite_twice, file: acceptance/favorites/test_favorites.py}
+  AC-favorites-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_unfavorite_article, file: acceptance/favorites/test_favorites.py}
+      - {line: 2, kind: negative, test: test_unfavorite_article, file: acceptance/favorites/test_favorites.py}
+      - {line: 3, kind: negative, test: test_unfavorite_article, file: acceptance/favorites/test_favorites.py}
+  AC-favorites-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_unfavorite_article_favorited_only_by_other, file: acceptance/favorites/test_favorites.py}
+      - {line: 2, kind: negative, test: test_unfavorite_article_favorited_only_by_other, file: acceptance/favorites/test_favorites.py}
+      - {line: 3, kind: negative, test: test_unfavorite_article_favorited_only_by_other, file: acceptance/favorites/test_favorites.py}
+  AC-favorites-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_author_favorites_own_article, file: acceptance/favorites/test_favorites.py}
+      - {line: 2, kind: positive, test: test_author_favorites_own_article, file: acceptance/favorites/test_favorites.py}
+      - {line: 3, kind: positive, test: test_author_favorites_own_article, file: acceptance/favorites/test_favorites.py}
+  AC-favorites-006:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_favorite_without_token, file: acceptance/favorites/test_favorites.py}
+      - {line: 2, kind: positive, test: test_favorite_without_token, file: acceptance/favorites/test_favorites.py}
+      - {line: 3, kind: negative, test: test_favorite_without_token, file: acceptance/favorites/test_favorites.py}
+  AC-favorites-007:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_unfavorite_without_token, file: acceptance/favorites/test_favorites.py}
+      - {line: 2, kind: positive, test: test_unfavorite_without_token, file: acceptance/favorites/test_favorites.py}
+      - {line: 3, kind: negative, test: test_unfavorite_without_token, file: acceptance/favorites/test_favorites.py}
+  AC-favorites-008:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_favorite_with_invalid_token, file: acceptance/favorites/test_favorites.py}
+      - {line: 2, kind: positive, test: test_favorite_with_invalid_token, file: acceptance/favorites/test_favorites.py}
+  AC-favorites-009:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_favorite_missing_article, file: acceptance/favorites/test_favorites.py}
+      - {line: 2, kind: positive, test: test_favorite_missing_article, file: acceptance/favorites/test_favorites.py}
+  AC-favorites-010:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_unfavorite_missing_article, file: acceptance/favorites/test_favorites.py}
+      - {line: 2, kind: positive, test: test_unfavorite_missing_article, file: acceptance/favorites/test_favorites.py}
+  AC-favorites-011:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_token_is_checked_before_article, file: acceptance/favorites/test_favorites.py}
+  AC-favorites-012:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_count_includes_all_users, file: acceptance/favorites/test_favorites.py}
+      - {line: 2, kind: positive, test: test_count_includes_all_users, file: acceptance/favorites/test_favorites.py}
+  AC-favorites-013:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_favorited_depends_on_requesting_user, file: acceptance/favorites/test_favorites.py}
+      - {line: 2, kind: positive, test: test_favorited_depends_on_requesting_user, file: acceptance/favorites/test_favorites.py}
+  AC-favorites-014:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_single_and_list_responses_agree, file: acceptance/favorites/test_favorites.py}
+      - {line: 2, kind: positive, test: test_single_and_list_responses_agree, file: acceptance/favorites/test_favorites.py}
+      - {line: 3, kind: negative, test: test_single_and_list_responses_agree, file: acceptance/favorites/test_favorites.py}
+      - {line: 4, kind: negative, test: test_single_and_list_responses_agree, file: acceptance/favorites/test_favorites.py}
+  AC-favorites-015:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_read_without_valid_token, file: acceptance/favorites/test_favorites.py}
+      - {line: 2, kind: negative, test: test_read_without_valid_token, file: acceptance/favorites/test_favorites.py}
+      - {line: 3, kind: positive, test: test_read_without_valid_token, file: acceptance/favorites/test_favorites.py}
+  AC-favorites-016:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_update_response_has_favorite_fields, file: acceptance/favorites/test_favorites.py}
+      - {line: 2, kind: positive, test: test_update_response_has_favorite_fields, file: acceptance/favorites/test_favorites.py}
+  AC-favorites-017:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_delete_favorited_article, file: acceptance/favorites/test_favorites.py}
+      - {line: 2, kind: negative, test: test_delete_favorited_article, file: acceptance/favorites/test_favorites.py}
+  AC-favorites-018:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_favorite_list_is_newest_article_first, file: acceptance/favorites/test_favorites.py}
+      - {line: 2, kind: positive, test: test_favorite_list_is_newest_article_first, file: acceptance/favorites/test_favorites.py}
+      - {line: 3, kind: positive, test: test_favorite_list_is_newest_article_first, file: acceptance/favorites/test_favorites.py}
+      - {line: 4, kind: negative, test: test_favorite_list_is_newest_article_first, file: acceptance/favorites/test_favorites.py}
+      - {line: 5, kind: positive, test: test_favorite_list_is_newest_article_first, file: acceptance/favorites/test_favorites.py}
+  AC-favorites-019:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_favorited_in_list_depends_on_requesting_user, file: acceptance/favorites/test_favorites.py}
+      - {line: 2, kind: negative, test: test_favorited_in_list_depends_on_requesting_user, file: acceptance/favorites/test_favorites.py}
+  AC-favorites-020:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_favorite_list_of_user_without_favorites_or_missing_user, file: acceptance/favorites/test_favorites.py}
+      - {line: 2, kind: negative, test: test_favorite_list_of_user_without_favorites_or_missing_user, file: acceptance/favorites/test_favorites.py}
+  AC-favorites-021:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_favorited_and_author_filters, file: acceptance/favorites/test_favorites.py}
+      - {line: 2, kind: positive, test: test_favorited_and_author_filters, file: acceptance/favorites/test_favorites.py}
+  AC-favorites-022:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_favorite_list_is_paginated, file: acceptance/favorites/test_favorites.py}
+      - {line: 2, kind: positive, test: test_favorite_list_is_paginated, file: acceptance/favorites/test_favorites.py}
+  AC-favorites-023:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_favorite_from_card, file: acceptance/favorites/test_favorites.py}
+      - {line: 2, kind: positive, test: test_favorite_from_card, file: acceptance/favorites/test_favorites.py}
+      - {line: 3, kind: positive, test: test_favorite_from_card, file: acceptance/favorites/test_favorites.py}
+  AC-favorites-024:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_unfavorite_from_card, file: acceptance/favorites/test_favorites.py}
+      - {line: 2, kind: negative, test: test_unfavorite_from_card, file: acceptance/favorites/test_favorites.py}
+      - {line: 3, kind: negative, test: test_unfavorite_from_card, file: acceptance/favorites/test_favorites.py}
+  AC-favorites-025:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_visitor_favorite_on_card_goes_to_login, file: acceptance/favorites/test_favorites.py}
+  AC-favorites-026:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_favorite_request_fails_on_card, file: acceptance/favorites/test_favorites.py}
+      - {line: 2, kind: negative, test: test_favorite_request_fails_on_card, file: acceptance/favorites/test_favorites.py}
+      - {line: 3, kind: negative, test: test_favorite_request_fails_on_card, file: acceptance/favorites/test_favorites.py}
+  AC-favorites-027:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_favorite_from_article_page, file: acceptance/favorites/test_favorites.py}
+      - {line: 2, kind: positive, test: test_favorite_from_article_page, file: acceptance/favorites/test_favorites.py}
+      - {line: 3, kind: positive, test: test_favorite_from_article_page, file: acceptance/favorites/test_favorites.py}
+      - {line: 4, kind: positive, test: test_favorite_from_article_page, file: acceptance/favorites/test_favorites.py}
+  AC-favorites-028:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_unfavorite_from_article_page, file: acceptance/favorites/test_favorites.py}
+      - {line: 2, kind: positive, test: test_unfavorite_from_article_page, file: acceptance/favorites/test_favorites.py}
+      - {line: 3, kind: negative, test: test_unfavorite_from_article_page, file: acceptance/favorites/test_favorites.py}
+  AC-favorites-029:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_visitor_favorite_on_article_page_goes_to_login, file: acceptance/favorites/test_favorites.py}
+  AC-favorites-030:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_author_sees_no_favorite_button, file: acceptance/favorites/test_favorites.py}
+      - {line: 2, kind: negative, test: test_author_sees_no_favorite_button, file: acceptance/favorites/test_favorites.py}
+  AC-favorites-031:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_favorites_tab_on_profile, file: acceptance/favorites/test_favorites.py}
+      - {line: 2, kind: positive, test: test_favorites_tab_on_profile, file: acceptance/favorites/test_favorites.py}
+      - {line: 3, kind: negative, test: test_favorites_tab_on_profile, file: acceptance/favorites/test_favorites.py}
+      - {line: 4, kind: positive, test: test_favorites_tab_on_profile, file: acceptance/favorites/test_favorites.py}
+      - {line: 5, kind: positive, test: test_favorites_tab_on_profile, file: acceptance/favorites/test_favorites.py}
+  AC-favorites-032:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_favorites_page_without_favorites, file: acceptance/favorites/test_favorites.py}
+      - {line: 2, kind: negative, test: test_favorites_page_without_favorites, file: acceptance/favorites/test_favorites.py}
+  AC-favorites-033:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_favorites_page_of_missing_user, file: acceptance/favorites/test_favorites.py}
+  AC-favorites-034:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_favorites_second_page, file: acceptance/favorites/test_favorites.py}
+      - {line: 2, kind: positive, test: test_favorites_second_page, file: acceptance/favorites/test_favorites.py}
+      - {line: 3, kind: positive, test: test_favorites_second_page, file: acceptance/favorites/test_favorites.py}
