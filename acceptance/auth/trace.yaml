@@ -1,0 +1,171 @@
+schema: factory/trace@1
+scenarios:
+  AC-auth-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_register_with_valid_data, file: acceptance/auth/test_auth.py}
+      - {line: 2, kind: positive, test: test_register_with_valid_data, file: acceptance/auth/test_auth.py}
+      - {line: 3, kind: positive, test: test_register_with_valid_data, file: acceptance/auth/test_auth.py}
+      - {line: 4, kind: positive, test: test_register_with_valid_data, file: acceptance/auth/test_auth.py}
+      - {line: 5, kind: positive, test: test_register_with_valid_data, file: acceptance/auth/test_auth.py}
+      - {line: 6, kind: positive, test: test_register_with_valid_data, file: acceptance/auth/test_auth.py}
+      - {line: 7, kind: positive, test: test_register_with_valid_data, file: acceptance/auth/test_auth.py}
+      - {line: 8, kind: negative, test: test_register_with_valid_data, file: acceptance/auth/test_auth.py}
+  AC-auth-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_register_with_all_fields_missing, file: acceptance/auth/test_auth.py}
+      - {line: 2, kind: positive, test: test_register_with_all_fields_missing, file: acceptance/auth/test_auth.py}
+  AC-auth-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_register_with_empty_and_null_fields, file: acceptance/auth/test_auth.py}
+      - {line: 2, kind: positive, test: test_register_with_empty_and_null_fields, file: acceptance/auth/test_auth.py}
+  AC-auth-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_register_with_invalid_email, file: acceptance/auth/test_auth.py}
+      - {line: 2, kind: positive, test: test_register_with_invalid_email, file: acceptance/auth/test_auth.py}
+  AC-auth-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_register_with_non_string_field, file: acceptance/auth/test_auth.py}
+      - {line: 2, kind: positive, test: test_register_with_non_string_field, file: acceptance/auth/test_auth.py}
+  AC-auth-006:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_validation_precedes_uniqueness, file: acceptance/auth/test_auth.py}
+      - {line: 2, kind: positive, test: test_validation_precedes_uniqueness, file: acceptance/auth/test_auth.py}
+  AC-auth-007:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_register_with_taken_username, file: acceptance/auth/test_auth.py}
+      - {line: 2, kind: positive, test: test_register_with_taken_username, file: acceptance/auth/test_auth.py}
+  AC-auth-008:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_register_with_taken_email, file: acceptance/auth/test_auth.py}
+      - {line: 2, kind: positive, test: test_register_with_taken_email, file: acceptance/auth/test_auth.py}
+  AC-auth-009:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_register_with_taken_username_and_email, file: acceptance/auth/test_auth.py}
+      - {line: 2, kind: positive, test: test_register_with_taken_username_and_email, file: acceptance/auth/test_auth.py}
+  AC-auth-010:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_login_with_valid_credentials, file: acceptance/auth/test_auth.py}
+      - {line: 2, kind: positive, test: test_login_with_valid_credentials, file: acceptance/auth/test_auth.py}
+      - {line: 3, kind: positive, test: test_login_with_valid_credentials, file: acceptance/auth/test_auth.py}
+      - {line: 4, kind: positive, test: test_login_with_valid_credentials, file: acceptance/auth/test_auth.py}
+  AC-auth-011:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_login_with_wrong_password, file: acceptance/auth/test_auth.py}
+      - {line: 2, kind: positive, test: test_login_with_wrong_password, file: acceptance/auth/test_auth.py}
+  AC-auth-012:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_login_with_unknown_email, file: acceptance/auth/test_auth.py}
+      - {line: 2, kind: positive, test: test_login_with_unknown_email, file: acceptance/auth/test_auth.py}
+  AC-auth-013:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_login_with_missing_fields, file: acceptance/auth/test_auth.py}
+      - {line: 2, kind: positive, test: test_login_with_missing_fields, file: acceptance/auth/test_auth.py}
+  AC-auth-014:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_login_with_invalid_email, file: acceptance/auth/test_auth.py}
+      - {line: 2, kind: positive, test: test_login_with_invalid_email, file: acceptance/auth/test_auth.py}
+  AC-auth-015:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_current_user_with_valid_token, file: acceptance/auth/test_auth.py}
+      - {line: 2, kind: positive, test: test_current_user_with_valid_token, file: acceptance/auth/test_auth.py}
+      - {line: 3, kind: positive, test: test_current_user_with_valid_token, file: acceptance/auth/test_auth.py}
+      - {line: 4, kind: positive, test: test_current_user_with_valid_token, file: acceptance/auth/test_auth.py}
+  AC-auth-016:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_current_user_without_token, file: acceptance/auth/test_auth.py}
+      - {line: 2, kind: positive, test: test_current_user_without_token, file: acceptance/auth/test_auth.py}
+  AC-auth-017:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_current_user_with_invalid_token, file: acceptance/auth/test_auth.py}
+      - {line: 2, kind: positive, test: test_current_user_with_invalid_token, file: acceptance/auth/test_auth.py}
+  AC-auth-018:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_current_user_with_other_scheme, file: acceptance/auth/test_auth.py}
+      - {line: 2, kind: positive, test: test_current_user_with_other_scheme, file: acceptance/auth/test_auth.py}
+  AC-auth-019:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_register_through_form, file: acceptance/auth/test_auth.py}
+      - {line: 2, kind: positive, test: test_register_through_form, file: acceptance/auth/test_auth.py}
+      - {line: 3, kind: positive, test: test_register_through_form, file: acceptance/auth/test_auth.py}
+  AC-auth-020:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_login_through_form, file: acceptance/auth/test_auth.py}
+      - {line: 2, kind: positive, test: test_login_through_form, file: acceptance/auth/test_auth.py}
+      - {line: 3, kind: positive, test: test_login_through_form, file: acceptance/auth/test_auth.py}
+  AC-auth-021:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_register_form_shows_taken_email, file: acceptance/auth/test_auth.py}
+      - {line: 2, kind: positive, test: test_register_form_shows_taken_email, file: acceptance/auth/test_auth.py}
+  AC-auth-022:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_empty_register_form_shows_errors, file: acceptance/auth/test_auth.py}
+      - {line: 2, kind: positive, test: test_empty_register_form_shows_errors, file: acceptance/auth/test_auth.py}
+      - {line: 3, kind: positive, test: test_empty_register_form_shows_errors, file: acceptance/auth/test_auth.py}
+  AC-auth-023:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_login_form_shows_wrong_password, file: acceptance/auth/test_auth.py}
+      - {line: 2, kind: positive, test: test_login_form_shows_wrong_password, file: acceptance/auth/test_auth.py}
+      - {line: 3, kind: negative, test: test_login_form_shows_wrong_password, file: acceptance/auth/test_auth.py}
+  AC-auth-024:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_navbar_without_session, file: acceptance/auth/test_auth.py}
+      - {line: 2, kind: positive, test: test_navbar_without_session, file: acceptance/auth/test_auth.py}
+      - {line: 3, kind: positive, test: test_navbar_without_session, file: acceptance/auth/test_auth.py}
+  AC-auth-025:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_navbar_with_session, file: acceptance/auth/test_auth.py}
+      - {line: 2, kind: negative, test: test_navbar_with_session, file: acceptance/auth/test_auth.py}
+      - {line: 3, kind: negative, test: test_navbar_with_session, file: acceptance/auth/test_auth.py}
+  AC-auth-026:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_session_survives_reload, file: acceptance/auth/test_auth.py}
+      - {line: 2, kind: positive, test: test_session_survives_reload, file: acceptance/auth/test_auth.py}
+  AC-auth-027:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_invalid_token_is_removed_on_load, file: acceptance/auth/test_auth.py}
+      - {line: 2, kind: negative, test: test_invalid_token_is_removed_on_load, file: acceptance/auth/test_auth.py}
+      - {line: 3, kind: positive, test: test_invalid_token_is_removed_on_load, file: acceptance/auth/test_auth.py}
+  AC-auth-028:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_server_error_keeps_token, file: acceptance/auth/test_auth.py}
+      - {line: 2, kind: positive, test: test_server_error_keeps_token, file: acceptance/auth/test_auth.py}
+  AC-auth-029:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_debug_interface_with_session, file: acceptance/auth/test_auth.py}
+      - {line: 2, kind: positive, test: test_debug_interface_with_session, file: acceptance/auth/test_auth.py}
+      - {line: 3, kind: positive, test: test_debug_interface_with_session, file: acceptance/auth/test_auth.py}
+  AC-auth-030:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_debug_interface_without_session, file: acceptance/auth/test_auth.py}
+      - {line: 2, kind: positive, test: test_debug_interface_without_session, file: acceptance/auth/test_auth.py}
+      - {line: 3, kind: positive, test: test_debug_interface_without_session, file: acceptance/auth/test_auth.py}
