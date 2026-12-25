@@ -1,0 +1,10 @@
+schema: factory/intent@1
+work_item: WI-01MAPJGG1BHKHCDAM056A0BFQG
+issue: 12
+change_id: add-profile-settings
+repos: [conduit-api, conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
