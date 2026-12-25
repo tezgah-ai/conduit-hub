@@ -193,7 +193,7 @@ Web uygulaması, her `.article-preview` kartında favori sayısını gösteren b
 - **AND** düğmede `0` sayısı görünür
 
 ### Requirement: Makale sayfasında favori düğmesi
-Web uygulaması, `/article/:slug` sayfasında yazar olmayan ziyaretçi ve kullanıcıya favori sayısını gösteren `Favorite Article` ya da `Unfavorite Article` düğmesini sunmalıdır (SHALL). Düğme favorilenmemişken `.btn-outline-primary`, favorilenmişken `.btn-primary` class'ını taşımalı ve basıldığında sayfayı yenilemeden metni, class'ı ve sayıyı değiştirmelidir (MUST). Oturumsuz ziyaretçi düğmeye basınca `/login` sayfasına gitmelidir (MUST). Makalenin yazarına favori düğmesi gösterilmemelidir (MUST NOT).
+Web uygulaması, `/article/:slug` sayfasında yazar olmayan ziyaretçi ve kullanıcıya favori sayısını gösteren `Favorite Article` ya da `Unfavorite Article` düğmesini sunmalıdır (SHALL). Düğme favorilenmemişken `.btn-outline-primary`, favorilenmişken `.btn-primary` class'ını taşımalı ve basıldığında sayfayı yenilemeden metni, class'ı ve sayıyı değiştirmelidir (MUST). Oturumsuz ziyaretçi düğmeye basınca `/login` sayfasına gitmelidir (MUST).
 
 #### Scenario: AC-favorites-027 Makale sayfasından favoriye ekleme
 - **GIVEN** oturumlu kullanıcı hiç favorilenmemiş bir makalenin sayfasındadır
@@ -214,6 +214,9 @@ Web uygulaması, `/article/:slug` sayfasında yazar olmayan ziyaretçi ve kullan
 - **GIVEN** oturumsuz ziyaretçi bir makale sayfasındadır
 - **WHEN** `Favorite Article` düğmesine basar
 - **THEN** adres `/login` olur
+
+### Requirement: Yazara favori düğmesi gösterilmemesi
+Web uygulaması, `/article/:slug` sayfasında makalenin yazarına favori düğmesi göstermemelidir (MUST NOT).
 
 #### Scenario: AC-favorites-030 Yazar kendi makalesinde favori düğmesi görmez
 - **GIVEN** yazar giriş yapmıştır
