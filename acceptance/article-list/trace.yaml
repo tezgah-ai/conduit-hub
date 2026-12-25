@@ -1,0 +1,138 @@
+schema: factory/trace@1
+scenarios:
+  AC-article-list-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_list_is_newest_first, file: acceptance/article-list/test_article_list.py}
+      - {line: 2, kind: positive, test: test_list_is_newest_first, file: acceptance/article-list/test_article_list.py}
+      - {line: 3, kind: positive, test: test_list_is_newest_first, file: acceptance/article-list/test_article_list.py}
+  AC-article-list-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_list_item_fields, file: acceptance/article-list/test_article_list.py}
+      - {line: 2, kind: negative, test: test_list_item_fields, file: acceptance/article-list/test_article_list.py}
+  AC-article-list-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_update_does_not_change_order, file: acceptance/article-list/test_article_list.py}
+  AC-article-list-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_list_with_invalid_token, file: acceptance/article-list/test_article_list.py}
+  AC-article-list-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_default_limit_and_offset, file: acceptance/article-list/test_article_list.py}
+      - {line: 2, kind: positive, test: test_default_limit_and_offset, file: acceptance/article-list/test_article_list.py}
+  AC-article-list-006:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_limit_and_offset, file: acceptance/article-list/test_article_list.py}
+      - {line: 2, kind: positive, test: test_limit_and_offset, file: acceptance/article-list/test_article_list.py}
+  AC-article-list-007:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_offset_past_total_and_zero_limit, file: acceptance/article-list/test_article_list.py}
+      - {line: 2, kind: positive, test: test_offset_past_total_and_zero_limit, file: acceptance/article-list/test_article_list.py}
+  AC-article-list-008:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_invalid_limit_and_offset, file: acceptance/article-list/test_article_list.py}
+      - {line: 2, kind: positive, test: test_invalid_limit_and_offset, file: acceptance/article-list/test_article_list.py}
+  AC-article-list-009:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_filter_by_tag, file: acceptance/article-list/test_article_list.py}
+      - {line: 2, kind: positive, test: test_filter_by_tag, file: acceptance/article-list/test_article_list.py}
+  AC-article-list-010:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_filter_by_author, file: acceptance/article-list/test_article_list.py}
+      - {line: 2, kind: positive, test: test_filter_by_author, file: acceptance/article-list/test_article_list.py}
+  AC-article-list-011:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_filter_by_tag_and_author, file: acceptance/article-list/test_article_list.py}
+      - {line: 2, kind: positive, test: test_filter_by_tag_and_author, file: acceptance/article-list/test_article_list.py}
+  AC-article-list-012:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_filter_without_match, file: acceptance/article-list/test_article_list.py}
+      - {line: 2, kind: positive, test: test_filter_without_match, file: acceptance/article-list/test_article_list.py}
+  AC-article-list-013:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_tag_match_is_case_sensitive, file: acceptance/article-list/test_article_list.py}
+  AC-article-list-014:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_used_tag_is_listed_once, file: acceptance/article-list/test_article_list.py}
+      - {line: 2, kind: positive, test: test_used_tag_is_listed_once, file: acceptance/article-list/test_article_list.py}
+  AC-article-list-015:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_unused_tag_is_not_listed, file: acceptance/article-list/test_article_list.py}
+  AC-article-list-016:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_tag_order, file: acceptance/article-list/test_article_list.py}
+  AC-article-list-017:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_home_shows_articles_and_tags, file: acceptance/article-list/test_article_list.py}
+      - {line: 2, kind: positive, test: test_home_shows_articles_and_tags, file: acceptance/article-list/test_article_list.py}
+      - {line: 3, kind: positive, test: test_home_shows_articles_and_tags, file: acceptance/article-list/test_article_list.py}
+  AC-article-list-018:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_card_opens_article_page, file: acceptance/article-list/test_article_list.py}
+      - {line: 2, kind: positive, test: test_card_opens_article_page, file: acceptance/article-list/test_article_list.py}
+  AC-article-list-019:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_default_avatar_on_card, file: acceptance/article-list/test_article_list.py}
+  AC-article-list-020:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_page_address_opens_that_page, file: acceptance/article-list/test_article_list.py}
+      - {line: 2, kind: positive, test: test_page_address_opens_that_page, file: acceptance/article-list/test_article_list.py}
+      - {line: 3, kind: negative, test: test_page_address_opens_that_page, file: acceptance/article-list/test_article_list.py}
+  AC-article-list-021:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_click_page_button, file: acceptance/article-list/test_article_list.py}
+      - {line: 2, kind: positive, test: test_click_page_button, file: acceptance/article-list/test_article_list.py}
+  AC-article-list-022:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_invalid_page_parameter, file: acceptance/article-list/test_article_list.py}
+  AC-article-list-023:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_single_page_has_no_pagination, file: acceptance/article-list/test_article_list.py}
+  AC-article-list-024:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_tag_page_shows_only_that_tag, file: acceptance/article-list/test_article_list.py}
+      - {line: 2, kind: positive, test: test_tag_page_shows_only_that_tag, file: acceptance/article-list/test_article_list.py}
+  AC-article-list-025:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_select_tag_from_sidebar, file: acceptance/article-list/test_article_list.py}
+      - {line: 2, kind: positive, test: test_select_tag_from_sidebar, file: acceptance/article-list/test_article_list.py}
+  AC-article-list-026:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_tag_page_is_paginated, file: acceptance/article-list/test_article_list.py}
+      - {line: 2, kind: positive, test: test_tag_page_is_paginated, file: acceptance/article-list/test_article_list.py}
+      - {line: 3, kind: positive, test: test_tag_page_is_paginated, file: acceptance/article-list/test_article_list.py}
+  AC-article-list-027:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_empty_list, file: acceptance/article-list/test_article_list.py}
+      - {line: 2, kind: negative, test: test_empty_list, file: acceptance/article-list/test_article_list.py}
+  AC-article-list-028:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_list_request_fails, file: acceptance/article-list/test_article_list.py}
+      - {line: 2, kind: negative, test: test_list_request_fails, file: acceptance/article-list/test_article_list.py}
