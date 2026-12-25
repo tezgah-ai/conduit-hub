@@ -102,8 +102,8 @@ Sistem, token'sız ya da geçersiz token'lı `PUT /api/user` isteğine 401 dönd
 - **THEN** HTTP status 401 döner
 - **AND** gövde `{"errors": {"token": ["is invalid"]}}` olur
 
-### Requirement: Ayarlar sayfası
-Web uygulaması, oturumlu kullanıcıya `/settings` sayfasında `input[name="image"]`, `input[name="username"]`, `textarea[name="bio"]`, `input[name="email"]` ve `input[name="password"]` alanlarını ve `Update Settings` butonunu sunmalıdır (SHALL). Şifre alanı boş açılmalı ve boş bırakılırsa şifre gönderilmemelidir (MUST). Başarılı kayıttan sonra sayfa `/settings` adresinde kalmalı, form ve navbar güncel bilgileri göstermelidir (MUST). API hataları `.error-messages` listesinde `<alan> <mesaj>` biçiminde görünmelidir (MUST). Navbar oturumlu kullanıcıya `/settings` adresine giden `Settings` linkini göstermelidir (MUST).
+### Requirement: Ayarlar sayfası formu
+Web uygulaması, oturumlu kullanıcıya `/settings` sayfasında `input[name="image"]`, `input[name="username"]`, `textarea[name="bio"]`, `input[name="email"]` ve `input[name="password"]` alanlarını ve `Update Settings` butonunu sunmalıdır (SHALL). Şifre alanı boş, öteki alanlar kullanıcının mevcut bilgileriyle dolu açılmalıdır (MUST).
 
 #### Scenario: AC-settings-014 Form mevcut bilgilerle dolu açılır
 - **GIVEN** `bio` ve `image` değerleri dolu olan `jake` kullanıcısı giriş yapmıştır
@@ -113,6 +113,9 @@ Web uygulaması, oturumlu kullanıcıya `/settings` sayfasında `input[name="ima
 - **AND** `textarea[name="bio"]` değeri kullanıcının `bio` değeridir
 - **AND** `input[name="image"]` değeri kullanıcının `image` değeridir
 - **AND** `input[name="password"]` değeri boştur
+
+### Requirement: Ayarların formdan kaydedilmesi
+Web uygulaması, `Update Settings` butonuna basılınca form değerlerini kaydetmeli, boş bırakılan şifreyi göndermemelidir (SHALL). Başarılı kayıttan sonra sayfa `/settings` adresinde kalmalı, form ve navbar güncel bilgileri göstermelidir (MUST). API hataları `.error-messages` listesinde `<alan> <mesaj>` biçiminde görünmelidir (MUST).
 
 #### Scenario: AC-settings-015 Formdan kaydetme
 - **GIVEN** `jake` kullanıcısı `/settings` sayfasındadır
@@ -146,6 +149,9 @@ Web uygulaması, oturumlu kullanıcıya `/settings` sayfasında `input[name="ima
 - **GIVEN** `image` değeri dolu olan kullanıcı `/settings` sayfasındadır
 - **WHEN** `input[name="image"]` alanını boşaltıp `Update Settings` butonuna basar
 - **THEN** navbar'daki `.user-pic` resminin `src` değeri `default-avatar.svg` içerir
+
+### Requirement: Navbar'da ayarlar linki
+Web uygulaması, oturumlu kullanıcının navbar'ında `/settings` adresine giden `Settings` linkini göstermelidir (SHALL).
 
 #### Scenario: AC-settings-020 Navbar'da Settings linki
 - **GIVEN** `jake` kullanıcısı giriş yapmıştır
