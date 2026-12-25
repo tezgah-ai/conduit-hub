@@ -1,0 +1,172 @@
+schema: factory/trace@1
+scenarios:
+  AC-profiles-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_read_profile_without_session, file: acceptance/profiles/test_profiles.py}
+      - {line: 2, kind: positive, test: test_read_profile_without_session, file: acceptance/profiles/test_profiles.py}
+      - {line: 3, kind: positive, test: test_read_profile_without_session, file: acceptance/profiles/test_profiles.py}
+      - {line: 4, kind: positive, test: test_read_profile_without_session, file: acceptance/profiles/test_profiles.py}
+      - {line: 5, kind: negative, test: test_read_profile_without_session, file: acceptance/profiles/test_profiles.py}
+  AC-profiles-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_read_missing_profile, file: acceptance/profiles/test_profiles.py}
+      - {line: 2, kind: positive, test: test_read_missing_profile, file: acceptance/profiles/test_profiles.py}
+  AC-profiles-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_read_profile_with_invalid_token, file: acceptance/profiles/test_profiles.py}
+      - {line: 2, kind: negative, test: test_read_profile_with_invalid_token, file: acceptance/profiles/test_profiles.py}
+  AC-profiles-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_follow_author, file: acceptance/profiles/test_profiles.py}
+      - {line: 2, kind: positive, test: test_follow_author, file: acceptance/profiles/test_profiles.py}
+      - {line: 3, kind: positive, test: test_follow_author, file: acceptance/profiles/test_profiles.py}
+      - {line: 4, kind: positive, test: test_follow_author, file: acceptance/profiles/test_profiles.py}
+  AC-profiles-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_unfollow_author, file: acceptance/profiles/test_profiles.py}
+      - {line: 2, kind: negative, test: test_unfollow_author, file: acceptance/profiles/test_profiles.py}
+      - {line: 3, kind: negative, test: test_unfollow_author, file: acceptance/profiles/test_profiles.py}
+  AC-profiles-006:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_follow_again, file: acceptance/profiles/test_profiles.py}
+      - {line: 2, kind: positive, test: test_follow_again, file: acceptance/profiles/test_profiles.py}
+  AC-profiles-007:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_unfollow_not_followed_author, file: acceptance/profiles/test_profiles.py}
+      - {line: 2, kind: negative, test: test_unfollow_not_followed_author, file: acceptance/profiles/test_profiles.py}
+  AC-profiles-008:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_follow_belongs_to_one_user, file: acceptance/profiles/test_profiles.py}
+  AC-profiles-009:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_follow_self, file: acceptance/profiles/test_profiles.py}
+      - {line: 2, kind: negative, test: test_follow_self, file: acceptance/profiles/test_profiles.py}
+      - {line: 3, kind: negative, test: test_follow_self, file: acceptance/profiles/test_profiles.py}
+  AC-profiles-010:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_follow_without_token, file: acceptance/profiles/test_profiles.py}
+      - {line: 2, kind: positive, test: test_follow_without_token, file: acceptance/profiles/test_profiles.py}
+  AC-profiles-011:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_unfollow_without_token, file: acceptance/profiles/test_profiles.py}
+      - {line: 2, kind: positive, test: test_unfollow_without_token, file: acceptance/profiles/test_profiles.py}
+  AC-profiles-012:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_follow_with_invalid_token, file: acceptance/profiles/test_profiles.py}
+      - {line: 2, kind: positive, test: test_follow_with_invalid_token, file: acceptance/profiles/test_profiles.py}
+  AC-profiles-013:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_follow_missing_user, file: acceptance/profiles/test_profiles.py}
+      - {line: 2, kind: positive, test: test_follow_missing_user, file: acceptance/profiles/test_profiles.py}
+  AC-profiles-014:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_unfollow_missing_user, file: acceptance/profiles/test_profiles.py}
+      - {line: 2, kind: positive, test: test_unfollow_missing_user, file: acceptance/profiles/test_profiles.py}
+  AC-profiles-015:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_article_shows_following, file: acceptance/profiles/test_profiles.py}
+  AC-profiles-016:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_list_shows_following_per_author, file: acceptance/profiles/test_profiles.py}
+      - {line: 2, kind: negative, test: test_list_shows_following_per_author, file: acceptance/profiles/test_profiles.py}
+  AC-profiles-017:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_comment_shows_following, file: acceptance/profiles/test_profiles.py}
+  AC-profiles-018:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_article_without_token_shows_not_following, file: acceptance/profiles/test_profiles.py}
+      - {line: 2, kind: negative, test: test_article_without_token_shows_not_following, file: acceptance/profiles/test_profiles.py}
+  AC-profiles-019:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_visitor_sees_profile_and_articles, file: acceptance/profiles/test_profiles.py}
+      - {line: 2, kind: positive, test: test_visitor_sees_profile_and_articles, file: acceptance/profiles/test_profiles.py}
+      - {line: 3, kind: positive, test: test_visitor_sees_profile_and_articles, file: acceptance/profiles/test_profiles.py}
+      - {line: 4, kind: negative, test: test_visitor_sees_profile_and_articles, file: acceptance/profiles/test_profiles.py}
+  AC-profiles-020:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_profile_without_image_shows_default_avatar, file: acceptance/profiles/test_profiles.py}
+  AC-profiles-021:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_author_without_articles, file: acceptance/profiles/test_profiles.py}
+  AC-profiles-022:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_missing_profile_page, file: acceptance/profiles/test_profiles.py}
+  AC-profiles-023:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_profile_request_fails, file: acceptance/profiles/test_profiles.py}
+  AC-profiles-024:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_author_link_opens_profile, file: acceptance/profiles/test_profiles.py}
+      - {line: 2, kind: positive, test: test_author_link_opens_profile, file: acceptance/profiles/test_profiles.py}
+  AC-profiles-025:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_profile_second_page, file: acceptance/profiles/test_profiles.py}
+      - {line: 2, kind: positive, test: test_profile_second_page, file: acceptance/profiles/test_profiles.py}
+      - {line: 3, kind: positive, test: test_profile_second_page, file: acceptance/profiles/test_profiles.py}
+  AC-profiles-026:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_follow_from_profile, file: acceptance/profiles/test_profiles.py}
+      - {line: 2, kind: positive, test: test_follow_from_profile, file: acceptance/profiles/test_profiles.py}
+  AC-profiles-027:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_unfollow_from_profile, file: acceptance/profiles/test_profiles.py}
+      - {line: 2, kind: negative, test: test_unfollow_from_profile, file: acceptance/profiles/test_profiles.py}
+  AC-profiles-028:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_visitor_follow_on_profile_goes_to_login, file: acceptance/profiles/test_profiles.py}
+  AC-profiles-029:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_own_profile, file: acceptance/profiles/test_profiles.py}
+      - {line: 2, kind: negative, test: test_own_profile, file: acceptance/profiles/test_profiles.py}
+  AC-profiles-030:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_follow_request_fails_on_profile, file: acceptance/profiles/test_profiles.py}
+      - {line: 2, kind: positive, test: test_follow_request_fails_on_profile, file: acceptance/profiles/test_profiles.py}
+  AC-profiles-031:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_follow_from_article_page, file: acceptance/profiles/test_profiles.py}
+      - {line: 2, kind: positive, test: test_follow_from_article_page, file: acceptance/profiles/test_profiles.py}
+  AC-profiles-032:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_unfollow_from_article_page, file: acceptance/profiles/test_profiles.py}
+      - {line: 2, kind: negative, test: test_unfollow_from_article_page, file: acceptance/profiles/test_profiles.py}
+  AC-profiles-033:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_visitor_follow_on_article_page_goes_to_login, file: acceptance/profiles/test_profiles.py}
+  AC-profiles-034:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_author_sees_no_follow_button, file: acceptance/profiles/test_profiles.py}
