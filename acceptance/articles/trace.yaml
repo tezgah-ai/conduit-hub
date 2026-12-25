@@ -1,0 +1,243 @@
+schema: factory/trace@1
+scenarios:
+  AC-articles-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_create_article, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_create_article, file: acceptance/articles/test_articles.py}
+      - {line: 3, kind: positive, test: test_create_article, file: acceptance/articles/test_articles.py}
+      - {line: 4, kind: positive, test: test_create_article, file: acceptance/articles/test_articles.py}
+      - {line: 5, kind: positive, test: test_create_article, file: acceptance/articles/test_articles.py}
+      - {line: 6, kind: positive, test: test_create_article, file: acceptance/articles/test_articles.py}
+      - {line: 7, kind: positive, test: test_create_article, file: acceptance/articles/test_articles.py}
+      - {line: 8, kind: positive, test: test_create_article, file: acceptance/articles/test_articles.py}
+      - {line: 9, kind: positive, test: test_create_article, file: acceptance/articles/test_articles.py}
+      - {line: 10, kind: positive, test: test_create_article, file: acceptance/articles/test_articles.py}
+      - {line: 11, kind: positive, test: test_create_article, file: acceptance/articles/test_articles.py}
+      - {line: 12, kind: positive, test: test_create_article, file: acceptance/articles/test_articles.py}
+      - {line: 13, kind: positive, test: test_create_article, file: acceptance/articles/test_articles.py}
+      - {line: 14, kind: positive, test: test_create_article, file: acceptance/articles/test_articles.py}
+  AC-articles-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_create_without_tags, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_create_without_tags, file: acceptance/articles/test_articles.py}
+  AC-articles-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_create_with_repeated_tag, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_create_with_repeated_tag, file: acceptance/articles/test_articles.py}
+  AC-articles-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_same_title_gets_different_slug, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: negative, test: test_same_title_gets_different_slug, file: acceptance/articles/test_articles.py}
+  AC-articles-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_unsluggable_title, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_unsluggable_title, file: acceptance/articles/test_articles.py}
+  AC-articles-006:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_reserved_slug_is_not_used, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: negative, test: test_reserved_slug_is_not_used, file: acceptance/articles/test_articles.py}
+  AC-articles-007:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_create_without_token, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_create_without_token, file: acceptance/articles/test_articles.py}
+  AC-articles-008:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_create_with_missing_fields, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_create_with_missing_fields, file: acceptance/articles/test_articles.py}
+  AC-articles-009:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_create_with_blank_null_and_non_string_fields, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_create_with_blank_null_and_non_string_fields, file: acceptance/articles/test_articles.py}
+  AC-articles-010:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_create_with_invalid_tag_list, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_create_with_invalid_tag_list, file: acceptance/articles/test_articles.py}
+  AC-articles-011:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_read_without_session, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_read_without_session, file: acceptance/articles/test_articles.py}
+  AC-articles-012:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_read_with_invalid_token, file: acceptance/articles/test_articles.py}
+  AC-articles-013:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_read_missing_article, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_read_missing_article, file: acceptance/articles/test_articles.py}
+  AC-articles-014:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_update_only_sent_field, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_update_only_sent_field, file: acceptance/articles/test_articles.py}
+      - {line: 3, kind: negative, test: test_update_only_sent_field, file: acceptance/articles/test_articles.py}
+      - {line: 4, kind: negative, test: test_update_only_sent_field, file: acceptance/articles/test_articles.py}
+      - {line: 5, kind: positive, test: test_update_only_sent_field, file: acceptance/articles/test_articles.py}
+  AC-articles-015:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_update_title_keeps_slug, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: negative, test: test_update_title_keeps_slug, file: acceptance/articles/test_articles.py}
+      - {line: 3, kind: positive, test: test_update_title_keeps_slug, file: acceptance/articles/test_articles.py}
+  AC-articles-016:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_update_replaces_tags, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_update_replaces_tags, file: acceptance/articles/test_articles.py}
+  AC-articles-017:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_rejected_update_is_not_partially_applied, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_rejected_update_is_not_partially_applied, file: acceptance/articles/test_articles.py}
+      - {line: 3, kind: negative, test: test_rejected_update_is_not_partially_applied, file: acceptance/articles/test_articles.py}
+  AC-articles-018:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_author_deletes_article, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: negative, test: test_author_deletes_article, file: acceptance/articles/test_articles.py}
+      - {line: 3, kind: positive, test: test_author_deletes_article, file: acceptance/articles/test_articles.py}
+  AC-articles-019:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_update_by_other_user, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_update_by_other_user, file: acceptance/articles/test_articles.py}
+      - {line: 3, kind: negative, test: test_update_by_other_user, file: acceptance/articles/test_articles.py}
+  AC-articles-020:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_delete_by_other_user, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_delete_by_other_user, file: acceptance/articles/test_articles.py}
+      - {line: 3, kind: negative, test: test_delete_by_other_user, file: acceptance/articles/test_articles.py}
+  AC-articles-021:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_update_without_token, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_update_without_token, file: acceptance/articles/test_articles.py}
+  AC-articles-022:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_delete_without_token, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: negative, test: test_delete_without_token, file: acceptance/articles/test_articles.py}
+  AC-articles-023:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_update_missing_article, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_update_missing_article, file: acceptance/articles/test_articles.py}
+  AC-articles-024:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_delete_missing_article, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_delete_missing_article, file: acceptance/articles/test_articles.py}
+  AC-articles-025:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_publish_through_form, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_publish_through_form, file: acceptance/articles/test_articles.py}
+  AC-articles-026:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_add_and_remove_tag, file: acceptance/articles/test_articles.py}
+  AC-articles-027:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_enter_does_not_submit_form, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_enter_does_not_submit_form, file: acceptance/articles/test_articles.py}
+      - {line: 3, kind: negative, test: test_enter_does_not_submit_form, file: acceptance/articles/test_articles.py}
+  AC-articles-028:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_empty_form_shows_api_errors, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_empty_form_shows_api_errors, file: acceptance/articles/test_articles.py}
+      - {line: 3, kind: positive, test: test_empty_form_shows_api_errors, file: acceptance/articles/test_articles.py}
+      - {line: 4, kind: negative, test: test_empty_form_shows_api_errors, file: acceptance/articles/test_articles.py}
+  AC-articles-029:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_edit_form_is_prefilled, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_edit_form_is_prefilled, file: acceptance/articles/test_articles.py}
+      - {line: 3, kind: positive, test: test_edit_form_is_prefilled, file: acceptance/articles/test_articles.py}
+      - {line: 4, kind: positive, test: test_edit_form_is_prefilled, file: acceptance/articles/test_articles.py}
+  AC-articles-030:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_save_edit, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_save_edit, file: acceptance/articles/test_articles.py}
+      - {line: 3, kind: positive, test: test_save_edit, file: acceptance/articles/test_articles.py}
+  AC-articles-031:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_non_author_is_redirected_from_editor, file: acceptance/articles/test_articles.py}
+  AC-articles-032:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_editor_for_missing_article, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: negative, test: test_editor_for_missing_article, file: acceptance/articles/test_articles.py}
+  AC-articles-033:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_visitor_new_editor_redirects_to_login, file: acceptance/articles/test_articles.py}
+  AC-articles-034:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_visitor_edit_editor_redirects_to_login, file: acceptance/articles/test_articles.py}
+  AC-articles-035:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_reload_keeps_editor, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_reload_keeps_editor, file: acceptance/articles/test_articles.py}
+  AC-articles-036:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_navbar_new_article_link, file: acceptance/articles/test_articles.py}
+  AC-articles-037:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_markdown_body, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_markdown_body, file: acceptance/articles/test_articles.py}
+      - {line: 3, kind: positive, test: test_markdown_body, file: acceptance/articles/test_articles.py}
+      - {line: 4, kind: positive, test: test_markdown_body, file: acceptance/articles/test_articles.py}
+      - {line: 5, kind: positive, test: test_markdown_body, file: acceptance/articles/test_articles.py}
+  AC-articles-038:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_html_and_script_in_body_do_not_run, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: negative, test: test_html_and_script_in_body_do_not_run, file: acceptance/articles/test_articles.py}
+      - {line: 3, kind: negative, test: test_html_and_script_in_body_do_not_run, file: acceptance/articles/test_articles.py}
+  AC-articles-039:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_javascript_link_is_inert, file: acceptance/articles/test_articles.py}
+  AC-articles-040:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_missing_article_page, file: acceptance/articles/test_articles.py}
+  AC-articles-041:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_author_opens_editor_from_article, file: acceptance/articles/test_articles.py}
+  AC-articles-042:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_author_deletes_from_article_page, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_author_deletes_from_article_page, file: acceptance/articles/test_articles.py}
+  AC-articles-043:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_other_user_sees_no_author_actions, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: negative, test: test_other_user_sees_no_author_actions, file: acceptance/articles/test_articles.py}
+  AC-articles-044:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_visitor_sees_no_author_actions, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: negative, test: test_visitor_sees_no_author_actions, file: acceptance/articles/test_articles.py}
