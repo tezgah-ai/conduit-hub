@@ -1,0 +1,123 @@
+schema: factory/trace@1
+scenarios:
+  AC-feed-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_feed_is_newest_first, file: acceptance/feed/test_feed.py}
+      - {line: 2, kind: positive, test: test_feed_is_newest_first, file: acceptance/feed/test_feed.py}
+      - {line: 3, kind: positive, test: test_feed_is_newest_first, file: acceptance/feed/test_feed.py}
+  AC-feed-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_feed_item_fields, file: acceptance/feed/test_feed.py}
+      - {line: 2, kind: positive, test: test_feed_item_fields, file: acceptance/feed/test_feed.py}
+      - {line: 3, kind: positive, test: test_feed_item_fields, file: acceptance/feed/test_feed.py}
+      - {line: 4, kind: negative, test: test_feed_item_fields, file: acceptance/feed/test_feed.py}
+  AC-feed-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_own_article_is_not_in_feed, file: acceptance/feed/test_feed.py}
+      - {line: 2, kind: positive, test: test_own_article_is_not_in_feed, file: acceptance/feed/test_feed.py}
+  AC-feed-004:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_unfollowed_author_leaves_feed, file: acceptance/feed/test_feed.py}
+      - {line: 2, kind: negative, test: test_unfollowed_author_leaves_feed, file: acceptance/feed/test_feed.py}
+  AC-feed-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_feed_of_user_following_nobody, file: acceptance/feed/test_feed.py}
+      - {line: 2, kind: negative, test: test_feed_of_user_following_nobody, file: acceptance/feed/test_feed.py}
+  AC-feed-006:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_default_limit_and_offset, file: acceptance/feed/test_feed.py}
+      - {line: 2, kind: positive, test: test_default_limit_and_offset, file: acceptance/feed/test_feed.py}
+  AC-feed-007:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_limit_and_offset, file: acceptance/feed/test_feed.py}
+      - {line: 2, kind: positive, test: test_limit_and_offset, file: acceptance/feed/test_feed.py}
+  AC-feed-008:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_offset_past_total_and_zero_limit, file: acceptance/feed/test_feed.py}
+      - {line: 2, kind: positive, test: test_offset_past_total_and_zero_limit, file: acceptance/feed/test_feed.py}
+  AC-feed-009:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_invalid_limit_and_offset, file: acceptance/feed/test_feed.py}
+      - {line: 2, kind: positive, test: test_invalid_limit_and_offset, file: acceptance/feed/test_feed.py}
+  AC-feed-010:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_feed_without_token, file: acceptance/feed/test_feed.py}
+      - {line: 2, kind: positive, test: test_feed_without_token, file: acceptance/feed/test_feed.py}
+  AC-feed-011:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_feed_with_invalid_token, file: acceptance/feed/test_feed.py}
+      - {line: 2, kind: positive, test: test_feed_with_invalid_token, file: acceptance/feed/test_feed.py}
+  AC-feed-012:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_token_is_checked_before_parameters, file: acceptance/feed/test_feed.py}
+  AC-feed-013:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_signed_in_user_sees_both_tabs, file: acceptance/feed/test_feed.py}
+      - {line: 2, kind: positive, test: test_signed_in_user_sees_both_tabs, file: acceptance/feed/test_feed.py}
+      - {line: 3, kind: negative, test: test_signed_in_user_sees_both_tabs, file: acceptance/feed/test_feed.py}
+  AC-feed-014:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_visitor_does_not_see_your_feed, file: acceptance/feed/test_feed.py}
+  AC-feed-015:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_click_your_feed, file: acceptance/feed/test_feed.py}
+      - {line: 2, kind: positive, test: test_click_your_feed, file: acceptance/feed/test_feed.py}
+      - {line: 3, kind: negative, test: test_click_your_feed, file: acceptance/feed/test_feed.py}
+      - {line: 4, kind: positive, test: test_click_your_feed, file: acceptance/feed/test_feed.py}
+  AC-feed-016:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_return_to_global_feed, file: acceptance/feed/test_feed.py}
+      - {line: 2, kind: positive, test: test_return_to_global_feed, file: acceptance/feed/test_feed.py}
+  AC-feed-017:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_your_feed_from_tag_page, file: acceptance/feed/test_feed.py}
+      - {line: 2, kind: positive, test: test_your_feed_from_tag_page, file: acceptance/feed/test_feed.py}
+  AC-feed-018:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_address_opens_personal_feed, file: acceptance/feed/test_feed.py}
+      - {line: 2, kind: positive, test: test_address_opens_personal_feed, file: acceptance/feed/test_feed.py}
+  AC-feed-019:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_click_page_button_in_feed, file: acceptance/feed/test_feed.py}
+      - {line: 2, kind: positive, test: test_click_page_button_in_feed, file: acceptance/feed/test_feed.py}
+      - {line: 3, kind: positive, test: test_click_page_button_in_feed, file: acceptance/feed/test_feed.py}
+  AC-feed-020:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_second_page_address_opens_directly, file: acceptance/feed/test_feed.py}
+      - {line: 2, kind: positive, test: test_second_page_address_opens_directly, file: acceptance/feed/test_feed.py}
+  AC-feed-021:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_empty_feed, file: acceptance/feed/test_feed.py}
+      - {line: 2, kind: negative, test: test_empty_feed, file: acceptance/feed/test_feed.py}
+  AC-feed-022:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_feed_request_fails, file: acceptance/feed/test_feed.py}
+      - {line: 2, kind: negative, test: test_feed_request_fails, file: acceptance/feed/test_feed.py}
+  AC-feed-023:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_visitor_opens_personal_feed_address, file: acceptance/feed/test_feed.py}
+      - {line: 2, kind: negative, test: test_visitor_opens_personal_feed_address, file: acceptance/feed/test_feed.py}
+      - {line: 3, kind: positive, test: test_visitor_opens_personal_feed_address, file: acceptance/feed/test_feed.py}
