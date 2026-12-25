@@ -1,0 +1,142 @@
+schema: factory/trace@1
+scenarios:
+  AC-settings-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_update_sent_fields, file: acceptance/settings/test_settings.py}
+      - {line: 2, kind: positive, test: test_update_sent_fields, file: acceptance/settings/test_settings.py}
+      - {line: 3, kind: positive, test: test_update_sent_fields, file: acceptance/settings/test_settings.py}
+      - {line: 4, kind: negative, test: test_update_sent_fields, file: acceptance/settings/test_settings.py}
+      - {line: 5, kind: negative, test: test_update_sent_fields, file: acceptance/settings/test_settings.py}
+      - {line: 6, kind: positive, test: test_update_sent_fields, file: acceptance/settings/test_settings.py}
+      - {line: 7, kind: negative, test: test_update_sent_fields, file: acceptance/settings/test_settings.py}
+  AC-settings-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_update_username_and_email, file: acceptance/settings/test_settings.py}
+      - {line: 2, kind: positive, test: test_update_username_and_email, file: acceptance/settings/test_settings.py}
+      - {line: 3, kind: positive, test: test_update_username_and_email, file: acceptance/settings/test_settings.py}
+  AC-settings-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_empty_string_and_null_clear_bio_and_image, file: acceptance/settings/test_settings.py}
+      - {line: 2, kind: positive, test: test_empty_string_and_null_clear_bio_and_image, file: acceptance/settings/test_settings.py}
+      - {line: 3, kind: positive, test: test_empty_string_and_null_clear_bio_and_image, file: acceptance/settings/test_settings.py}
+  AC-settings-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_empty_update_changes_nothing, file: acceptance/settings/test_settings.py}
+      - {line: 2, kind: negative, test: test_empty_update_changes_nothing, file: acceptance/settings/test_settings.py}
+  AC-settings-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_change_password, file: acceptance/settings/test_settings.py}
+      - {line: 2, kind: positive, test: test_change_password, file: acceptance/settings/test_settings.py}
+      - {line: 3, kind: negative, test: test_change_password, file: acceptance/settings/test_settings.py}
+  AC-settings-006:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_update_with_blank_required_fields, file: acceptance/settings/test_settings.py}
+      - {line: 2, kind: positive, test: test_update_with_blank_required_fields, file: acceptance/settings/test_settings.py}
+  AC-settings-007:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_update_with_invalid_fields, file: acceptance/settings/test_settings.py}
+      - {line: 2, kind: positive, test: test_update_with_invalid_fields, file: acceptance/settings/test_settings.py}
+  AC-settings-008:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_rejected_update_is_not_partially_applied, file: acceptance/settings/test_settings.py}
+      - {line: 2, kind: negative, test: test_rejected_update_is_not_partially_applied, file: acceptance/settings/test_settings.py}
+  AC-settings-009:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_update_with_taken_username, file: acceptance/settings/test_settings.py}
+      - {line: 2, kind: positive, test: test_update_with_taken_username, file: acceptance/settings/test_settings.py}
+      - {line: 3, kind: positive, test: test_update_with_taken_username, file: acceptance/settings/test_settings.py}
+  AC-settings-010:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_update_with_taken_email, file: acceptance/settings/test_settings.py}
+      - {line: 2, kind: positive, test: test_update_with_taken_email, file: acceptance/settings/test_settings.py}
+  AC-settings-011:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_update_with_own_username_and_email, file: acceptance/settings/test_settings.py}
+  AC-settings-012:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_update_without_token, file: acceptance/settings/test_settings.py}
+      - {line: 2, kind: positive, test: test_update_without_token, file: acceptance/settings/test_settings.py}
+  AC-settings-013:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_update_with_invalid_token, file: acceptance/settings/test_settings.py}
+      - {line: 2, kind: positive, test: test_update_with_invalid_token, file: acceptance/settings/test_settings.py}
+  AC-settings-014:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_settings_form_is_prefilled, file: acceptance/settings/test_settings.py}
+      - {line: 2, kind: positive, test: test_settings_form_is_prefilled, file: acceptance/settings/test_settings.py}
+      - {line: 3, kind: positive, test: test_settings_form_is_prefilled, file: acceptance/settings/test_settings.py}
+      - {line: 4, kind: positive, test: test_settings_form_is_prefilled, file: acceptance/settings/test_settings.py}
+      - {line: 5, kind: positive, test: test_settings_form_is_prefilled, file: acceptance/settings/test_settings.py}
+  AC-settings-015:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_save_through_form, file: acceptance/settings/test_settings.py}
+      - {line: 2, kind: positive, test: test_save_through_form, file: acceptance/settings/test_settings.py}
+      - {line: 3, kind: positive, test: test_save_through_form, file: acceptance/settings/test_settings.py}
+      - {line: 4, kind: positive, test: test_save_through_form, file: acceptance/settings/test_settings.py}
+  AC-settings-016:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_save_with_blank_password, file: acceptance/settings/test_settings.py}
+      - {line: 2, kind: positive, test: test_save_with_blank_password, file: acceptance/settings/test_settings.py}
+  AC-settings-017:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_change_password_through_form, file: acceptance/settings/test_settings.py}
+      - {line: 2, kind: positive, test: test_change_password_through_form, file: acceptance/settings/test_settings.py}
+      - {line: 3, kind: negative, test: test_change_password_through_form, file: acceptance/settings/test_settings.py}
+  AC-settings-018:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_form_shows_api_error, file: acceptance/settings/test_settings.py}
+      - {line: 2, kind: positive, test: test_form_shows_api_error, file: acceptance/settings/test_settings.py}
+      - {line: 3, kind: positive, test: test_form_shows_api_error, file: acceptance/settings/test_settings.py}
+  AC-settings-019:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_removed_image_shows_default_avatar, file: acceptance/settings/test_settings.py}
+  AC-settings-020:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_navbar_settings_link, file: acceptance/settings/test_settings.py}
+  AC-settings-021:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_logout, file: acceptance/settings/test_settings.py}
+      - {line: 2, kind: negative, test: test_logout, file: acceptance/settings/test_settings.py}
+      - {line: 3, kind: positive, test: test_logout, file: acceptance/settings/test_settings.py}
+      - {line: 4, kind: positive, test: test_logout, file: acceptance/settings/test_settings.py}
+      - {line: 5, kind: negative, test: test_logout, file: acceptance/settings/test_settings.py}
+  AC-settings-022:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_visitor_is_redirected_to_login, file: acceptance/settings/test_settings.py}
+  AC-settings-023:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_invalid_token_is_redirected_to_login, file: acceptance/settings/test_settings.py}
+  AC-settings-024:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_reload_keeps_session, file: acceptance/settings/test_settings.py}
+      - {line: 2, kind: positive, test: test_reload_keeps_session, file: acceptance/settings/test_settings.py}
+  AC-settings-025:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_unverifiable_session_stays_on_settings, file: acceptance/settings/test_settings.py}
+      - {line: 2, kind: negative, test: test_unverifiable_session_stays_on_settings, file: acceptance/settings/test_settings.py}
+      - {line: 3, kind: negative, test: test_unverifiable_session_stays_on_settings, file: acceptance/settings/test_settings.py}
