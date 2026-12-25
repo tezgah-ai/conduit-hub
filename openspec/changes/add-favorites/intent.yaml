@@ -1,0 +1,10 @@
+schema: factory/intent@1
+work_item: WI-01MAQDAASV6CCZGMMW0C905GG8
+issue: 32
+change_id: add-favorites
+repos: [conduit-api, conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
