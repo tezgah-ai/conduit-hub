@@ -1,0 +1,197 @@
+## Purpose
+
+Giriş yapmış kullanıcının kendi bilgilerini API ve `/settings` sayfası üzerinden değiştirmesini ve oturumunu kapatmasını tanımlar.
+
+## ADDED Requirements
+
+### Requirement: Kullanıcı bilgilerini güncelleme
+Sistem, geçerli token taşıyan `PUT /api/user` isteğinde yalnızca `user` nesnesinde gönderilen `email`, `username`, `password`, `image` ve `bio` alanlarını değiştirmeli ve güncel User döndürmelidir (SHALL). `bio` ve `image` için `null` ya da boş string değeri `null` olarak saklanmalıdır (MUST). Gönderilmeyen alanlar değişmemelidir (MUST NOT).
+
+#### Scenario: AC-settings-001 Gönderilen alanlar değişir
+- **GIVEN** `jake` kullanıcısı giriş yapmıştır
+- **WHEN** istemci `PUT /api/user` isteğini `{"user": {"bio": "I like to skateboard", "image": "https://example.com/jake.png"}}` gövdesiyle gönderir
+- **THEN** HTTP status 200 döner
+- **AND** `user.bio` alanı `I like to skateboard` olur
+- **AND** `user.image` alanı `https://example.com/jake.png` olur
+- **AND** `user.username` alanı değişmez
+- **AND** `user.email` alanı değişmez
+- **AND** `user.token` alanı `GET /api/user` isteğinde 200 aldıran bir JWT'dir
+- **AND** `user` nesnesinde `password` alanı bulunmaz
+
+#### Scenario: AC-settings-002 Username ve e-posta değişir
+- **GIVEN** `jake` kullanıcısı giriş yapmıştır ve yeni username ile e-posta kullanılmamıştır
+- **WHEN** istemci `PUT /api/user` isteğini yeni `username` ve `email` ile gönderir
+- **THEN** HTTP status 200 döner
+- **AND** aynı token ile `GET /api/user` yeni `username` değerini döner
+- **AND** aynı token ile `GET /api/user` yeni `email` değerini döner
+
+#### Scenario: AC-settings-003 Boş string ve null bio ile image'ı temizler
+- **GIVEN** kullanıcının `bio` ve `image` değerleri doludur
+- **WHEN** istemci `PUT /api/user` isteğini `{"user": {"bio": "", "image": null}}` gövdesiyle gönderir
+- **THEN** HTTP status 200 döner
+- **AND** `user.bio` alanı `null` olur
+- **AND** `user.image` alanı `null` olur
+
+#### Scenario: AC-settings-004 Boş güncelleme hiçbir şeyi değiştirmez
+- **GIVEN** `jake` kullanıcısı giriş yapmıştır
+- **WHEN** istemci `PUT /api/user` isteğini `{"user": {}}` gövdesiyle gönderir
+- **THEN** HTTP status 200 döner
+- **AND** `user.username`, `user.email`, `user.bio` ve `user.image` alanları önceki değerleridir
+
+#### Scenario: AC-settings-005 Şifre değişikliği
+- **GIVEN** kullanıcı `jakejake` şifresiyle kayıtlıdır ve giriş yapmıştır
+- **WHEN** istemci `PUT /api/user` isteğini `{"user": {"password": "newpassword"}}` gövdesiyle gönderir
+- **THEN** HTTP status 200 döner
+- **AND** `newpassword` ile `POST /api/users/login` 200 döner
+- **AND** `jakejake` ile `POST /api/users/login` 401 döner
+
+### Requirement: Güncellemede alan doğrulaması
+Sistem, `PUT /api/user` isteğinde gönderilen `email`, `username` ya da `password` değeri `null` veya boş string ise `can't be blank`, gönderilen bir alan string değilse (`bio` ve `image` için `null` hariç) ya da `email` biçimi hatalıysa `is invalid` mesajıyla 422 döndürmelidir (SHALL). Reddedilen istek hiçbir alanı değiştirmemelidir (MUST NOT).
+
+#### Scenario: AC-settings-006 Boş ve null zorunlu alanlar
+- **GIVEN** `jake` kullanıcısı giriş yapmıştır
+- **WHEN** istemci `PUT /api/user` isteğini `{"user": {"email": "", "username": null, "password": ""}}` gövdesiyle gönderir
+- **THEN** HTTP status 422 döner
+- **AND** gövde `{"errors": {"email": ["can't be blank"], "username": ["can't be blank"], "password": ["can't be blank"]}}` olur
+
+#### Scenario: AC-settings-007 Geçersiz alanlar
+- **GIVEN** `jake` kullanıcısı giriş yapmıştır
+- **WHEN** istemci `PUT /api/user` isteğini `{"user": {"email": "not-an-email", "bio": 5}}` gövdesiyle gönderir
+- **THEN** HTTP status 422 döner
+- **AND** gövde `{"errors": {"email": ["is invalid"], "bio": ["is invalid"]}}` olur
+
+#### Scenario: AC-settings-008 Reddedilen istek kısmen uygulanmaz
+- **GIVEN** `jake` kullanıcısının `bio` değeri `null` olarak durmaktadır
+- **WHEN** istemci `PUT /api/user` isteğini `{"user": {"bio": "yeni", "email": "not-an-email"}}` gövdesiyle gönderir
+- **THEN** HTTP status 422 döner
+- **AND** `GET /api/user` cevabında `user.bio` alanı `null` kalır
+
+### Requirement: Güncellemede username ve e-posta tekliği
+Sistem, başka bir kullanıcının `username` ya da `email` değerini isteyen güncellemeye `has already been taken` mesajıyla 409 döndürmeli ve hiçbir alanı değiştirmemelidir (SHALL). Kullanıcının kendi mevcut `username` ve `email` değeri kullanılmış sayılmamalıdır (MUST NOT).
+
+#### Scenario: AC-settings-009 Başkasının username'i
+- **GIVEN** iki kullanıcı kayıtlıdır
+- **WHEN** biri `PUT /api/user` isteğini ötekinin `username` değeriyle gönderir
+- **THEN** HTTP status 409 döner
+- **AND** gövde `{"errors": {"username": ["has already been taken"]}}` olur
+- **AND** `GET /api/user` isteği yapan kullanıcının eski username'ini döner
+
+#### Scenario: AC-settings-010 Başkasının e-postası
+- **GIVEN** iki kullanıcı kayıtlıdır
+- **WHEN** biri `PUT /api/user` isteğini ötekinin `email` değeriyle gönderir
+- **THEN** HTTP status 409 döner
+- **AND** gövde `{"errors": {"email": ["has already been taken"]}}` olur
+
+#### Scenario: AC-settings-011 Kendi username ve e-postası
+- **GIVEN** `jake` kullanıcısı giriş yapmıştır
+- **WHEN** istemci `PUT /api/user` isteğini kendi mevcut `username` ve `email` değerleriyle gönderir
+- **THEN** HTTP status 200 döner
+
+### Requirement: Güncelleme kimlik doğrulaması ister
+Sistem, token'sız ya da geçersiz token'lı `PUT /api/user` isteğine 401 döndürmelidir (SHALL). Kimlik kontrolü alan doğrulamasından önce yapılmalıdır (MUST).
+
+#### Scenario: AC-settings-012 Token'sız güncelleme
+- **GIVEN** API çalışıyor
+- **WHEN** istemci `PUT /api/user` isteğini `Authorization` header'ı olmadan `{"user": {"email": "not-an-email"}}` gövdesiyle gönderir
+- **THEN** HTTP status 401 döner
+- **AND** gövde `{"errors": {"token": ["is missing"]}}` olur
+
+#### Scenario: AC-settings-013 Geçersiz token ile güncelleme
+- **GIVEN** API çalışıyor
+- **WHEN** istemci `PUT /api/user` isteğini `Authorization: Token abc.def.ghi` header'ı ile gönderir
+- **THEN** HTTP status 401 döner
+- **AND** gövde `{"errors": {"token": ["is invalid"]}}` olur
+
+### Requirement: Ayarlar sayfası formu
+Web uygulaması, oturumlu kullanıcıya `/settings` sayfasında `input[name="image"]`, `input[name="username"]`, `textarea[name="bio"]`, `input[name="email"]` ve `input[name="password"]` alanlarını ve `Update Settings` butonunu sunmalıdır (SHALL). Şifre alanı boş, öteki alanlar kullanıcının mevcut bilgileriyle dolu açılmalıdır (MUST).
+
+#### Scenario: AC-settings-014 Form mevcut bilgilerle dolu açılır
+- **GIVEN** `bio` ve `image` değerleri dolu olan `jake` kullanıcısı giriş yapmıştır
+- **WHEN** `/settings` sayfasını açar
+- **THEN** `input[name="username"]` değeri kullanıcının username'idir
+- **AND** `input[name="email"]` değeri kullanıcının e-postasıdır
+- **AND** `textarea[name="bio"]` değeri kullanıcının `bio` değeridir
+- **AND** `input[name="image"]` değeri kullanıcının `image` değeridir
+- **AND** `input[name="password"]` değeri boştur
+
+### Requirement: Ayarların formdan kaydedilmesi
+Web uygulaması, `Update Settings` butonuna basılınca form değerlerini kaydetmeli, boş bırakılan şifreyi göndermemelidir (SHALL). Başarılı kayıttan sonra sayfa `/settings` adresinde kalmalı, form ve navbar güncel bilgileri göstermelidir (MUST). API hataları `.error-messages` listesinde `<alan> <mesaj>` biçiminde görünmelidir (MUST).
+
+#### Scenario: AC-settings-015 Formdan kaydetme
+- **GIVEN** `jake` kullanıcısı `/settings` sayfasındadır
+- **WHEN** `input[name="username"]`, `textarea[name="bio"]` ve `input[name="image"]` alanlarını yeni değerlerle doldurup `Update Settings` butonuna basar
+- **THEN** adres `/settings` olarak kalır
+- **AND** navbar'da yeni username görünür
+- **AND** navbar'daki `.user-pic` resminin `src` değeri yeni `image` değeridir
+- **AND** `GET /api/user` yeni `bio` değerini döner
+
+#### Scenario: AC-settings-016 Şifre alanı boşken kaydetme
+- **GIVEN** `bio` değeri `null` olan bir kullanıcı `/settings` sayfasındadır
+- **WHEN** yalnızca `textarea[name="bio"]` alanını doldurup `Update Settings` butonuna basar
+- **THEN** sayfa yenilendiğinde `textarea[name="bio"]` yeni değeri gösterir
+- **AND** kullanıcının eski şifresiyle `POST /api/users/login` 200 döner
+
+#### Scenario: AC-settings-017 Formdan şifre değiştirme
+- **GIVEN** kullanıcı `/settings` sayfasındadır
+- **WHEN** `input[name="password"]` alanına yeni bir şifre yazıp `Update Settings` butonuna basar
+- **THEN** `input[name="password"]` alanı boşalır
+- **AND** yeni şifreyle `POST /api/users/login` 200 döner
+- **AND** eski şifreyle `POST /api/users/login` 401 döner
+
+#### Scenario: AC-settings-018 Formda API hatası
+- **GIVEN** iki kullanıcı kayıtlıdır ve biri `/settings` sayfasındadır
+- **WHEN** `input[name="username"]` alanına ötekinin username'ini yazıp `Update Settings` butonuna basar
+- **THEN** `.error-messages` listesinde `username has already been taken` görünür
+- **AND** adres `/settings` olarak kalır
+- **AND** navbar'da eski username görünür
+
+#### Scenario: AC-settings-019 Resmi silinen kullanıcı varsayılan avatar görür
+- **GIVEN** `image` değeri dolu olan kullanıcı `/settings` sayfasındadır
+- **WHEN** `input[name="image"]` alanını boşaltıp `Update Settings` butonuna basar
+- **THEN** navbar'daki `.user-pic` resminin `src` değeri `default-avatar.svg` içerir
+
+### Requirement: Navbar'da ayarlar linki
+Web uygulaması, oturumlu kullanıcının navbar'ında `/settings` adresine giden `Settings` linkini göstermelidir (SHALL).
+
+#### Scenario: AC-settings-020 Navbar'da Settings linki
+- **GIVEN** `jake` kullanıcısı giriş yapmıştır
+- **WHEN** navbar'daki `Settings` linkine tıklar
+- **THEN** adres `/settings` olur
+
+### Requirement: Oturumu kapatma
+Web uygulaması, `/settings` sayfasındaki `Or click here to logout` butonuna basılınca `localStorage`'daki `jwtToken` değerini silmeli, kullanıcıyı oturumsuz saymalı ve ana sayfayı açmalıdır (SHALL).
+
+#### Scenario: AC-settings-021 Logout
+- **GIVEN** `jake` kullanıcısı `/settings` sayfasındadır
+- **WHEN** `Or click here to logout` butonuna basar
+- **THEN** adres `/` olur
+- **AND** `localStorage`'da `jwtToken` anahtarı bulunmaz
+- **AND** `window.__conduit_debug__.getAuthState()` `unauthenticated` döner
+- **AND** navbar'da `Sign in` linki görünür
+- **AND** navbar'da `Settings` linki bulunmaz
+
+### Requirement: Ayarlar sayfasına erişim
+Web uygulaması, `/settings` adresini açan oturumsuz ziyaretçiyi `/login` sayfasına yönlendirmelidir (SHALL). Kayıtlı token ile oturum geri yüklenirken yönlendirme yapmamalıdır (MUST NOT). Oturum 5xx ya da ağ hatası yüzünden doğrulanamıyorsa adres `/settings` kalmalı ve form gösterilmemelidir (MUST).
+
+#### Scenario: AC-settings-022 Oturumsuz ziyaretçi
+- **GIVEN** `localStorage`'da `jwtToken` yoktur
+- **WHEN** ziyaretçi `/settings` adresini açar
+- **THEN** adres `/login` olur
+
+#### Scenario: AC-settings-023 Geçersiz token
+- **GIVEN** `localStorage`'da `jwtToken` değeri `abc.def.ghi` olarak durmaktadır
+- **WHEN** ziyaretçi `/settings` adresini açar
+- **THEN** adres `/login` olur
+
+#### Scenario: AC-settings-024 Sayfa yenilemede oturum korunur
+- **GIVEN** `jake` kullanıcısı `/settings` sayfasındadır
+- **WHEN** sayfayı yeniler
+- **THEN** adres `/settings` olarak kalır
+- **AND** `input[name="username"]` değeri `jake` olur
+
+#### Scenario: AC-settings-025 Oturum doğrulanamıyor
+- **GIVEN** `localStorage`'da bir `jwtToken` vardır ve `GET /api/user` HTTP 500 döner
+- **WHEN** `/settings` adresi açılır
+- **THEN** adres `/settings` olarak kalır
+- **AND** sayfada `input[name="email"]` alanı bulunmaz
+- **AND** `localStorage`'daki `jwtToken` değeri değişmez
