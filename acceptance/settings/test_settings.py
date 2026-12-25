@@ -1,0 +1,366 @@
+"""settings capability acceptance test'leri (black-box).
+
+Senaryolardaki `jake` kullanıcısı her testte benzersiz bir son ekle üretilir; testler birbirinin verisine dayanmaz.
+"""
+import re
+import uuid
+
+from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
+from playwright.sync_api import expect
+
+PASSWORD = "jakejake"
+NEW_PASSWORD = "newpassword"
+JWT = re.compile(r"^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$")
+
+
+def _new_user():
+    username = f"jake-{uuid.uuid4().hex[:10]}"
+    return {"username": username, "email": f"{username}@jake.jake", "password": PASSWORD}
+
+
+def _register(api):
+    """Yeni bir kullanıcı kaydeder -> (gönderilen bilgiler, token)."""
+    user = _new_user()
+    status, body = api.post("/api/users", {"user": user})
+    assert status == 201, f"ön koşul: kayıt başarısız ({status}, {body})"
+    return user, body["user"]["token"]
+
+
+def _update(api, token, fields):
+    return api.put("/api/user", {"user": fields}, token=token)
+
+
+def _register_with_profile(api):
+    """`bio` ve `image` değerleri dolu bir kullanıcı -> (bilgiler, token)."""
+    user, token = _register(api)
+    profile = {"bio": "I work at statefarm", "image": f"https://example.com/{user['username']}.png"}
+    status, body = _update(api, token, profile)
+    assert status == 200, f"ön koşul: bio ve image yazılamadı ({status}, {body})"
+    return {**user, **profile}, token
+
+
+def _current_user(api, token):
+    status, body = api.get("/api/user", token=token)
+    assert status == 200, f"GET /api/user başarısız ({status}, {body})"
+    return body["user"]
+
+
+def _login_status(api, email, password):
+    return api.post("/api/users/login", {"user": {"email": email, "password": password}})[0]
+
+
+def _url(base_url, path):
+    return base_url.rstrip("/") + path
+
+
+def _open_with_token(page, token, path):
+    """Token'ı localStorage'a bir kez yazıp verilen adresi açar."""
+    page.goto("/")
+    page.evaluate("token => localStorage.setItem('jwtToken', token)", token)
+    page.goto(path)
+
+
+def _open_settings(page, token, user):
+    """`/settings` sayfasını açar ve form kullanıcının bilgileriyle dolana kadar bekler."""
+    _open_with_token(page, token, "/settings")
+    expect(page.locator('input[name="username"]')).to_have_value(user["username"])
+
+
+def _save(page):
+    """`Update Settings` butonuna basar ve `PUT /api/user` cevabını bekler."""
+    with page.expect_response(lambda r: r.url.endswith("/api/user") and r.request.method == "PUT"):
+        page.get_by_role("button", name="Update Settings").click()
+
+
+def _navbar_link(page, name):
+    return page.locator(".navbar").get_by_role("link", name=name)
+
+
+def _stored_token(page):
+    return page.evaluate("() => localStorage.getItem('jwtToken')")
+
+
+def _auth_state(page, expected):
+    """Oturum durumu `expected` olana kadar bekler ve son durumu döner."""
+    try:
+        page.wait_for_function(
+            "state => window.__conduit_debug__?.getAuthState() === state", arg=expected, timeout=5000
+        )
+    except PlaywrightTimeoutError:
+        pass  # sonucu çağıran assertion değerlendirir
+    return page.evaluate(
+        "() => window.__conduit_debug__ ? window.__conduit_debug__.getAuthState() : 'debug interface yok'"
+    )
+
+
+# Kullanıcı bilgilerini güncelleme
+
+
+def test_update_sent_fields(api, record_property):
+    record_property("wi", "AC-settings-001")
+    existing, token = _register(api)
+    status, body = _update(api, token, {"bio": "I like to skateboard", "image": "https://example.com/jake.png"})
+    assert status == 200  # AC-settings-001/1
+    user = body["user"]
+    assert user["bio"] == "I like to skateboard"  # AC-settings-001/2
+    assert user["image"] == "https://example.com/jake.png"  # AC-settings-001/3
+    assert user["username"] == existing["username"]  # AC-settings-001/4
+    assert user["email"] == existing["email"]  # AC-settings-001/5
+    assert JWT.match(user["token"]) and api.get("/api/user", token=user["token"])[0] == 200  # AC-settings-001/6
+    assert "password" not in user  # AC-settings-001/7
+
+
+def test_update_username_and_email(api, record_property):
+    record_property("wi", "AC-settings-002")
+    _, token = _register(api)
+    new = _new_user()
+    status, _body = _update(api, token, {"username": new["username"], "email": new["email"]})
+    assert status == 200  # AC-settings-002/1
+    current = _current_user(api, token)
+    assert current["username"] == new["username"]  # AC-settings-002/2
+    assert current["email"] == new["email"]  # AC-settings-002/3
+
+
+def test_empty_string_and_null_clear_bio_and_image(api, record_property):
+    record_property("wi", "AC-settings-003")
+    _, token = _register_with_profile(api)
+    status, body = _update(api, token, {"bio": "", "image": None})
+    assert status == 200  # AC-settings-003/1
+    assert body["user"]["bio"] is None  # AC-settings-003/2
+    assert body["user"]["image"] is None  # AC-settings-003/3
+
+
+def test_empty_update_changes_nothing(api, record_property):
+    record_property("wi", "AC-settings-004")
+    _, token = _register(api)
+    before = _current_user(api, token)
+    status, body = _update(api, token, {})
+    assert status == 200  # AC-settings-004/1
+    fields = ("username", "email", "bio", "image")
+    assert {f: body["user"][f] for f in fields} == {f: before[f] for f in fields}  # AC-settings-004/2
+
+
+def test_change_password(api, record_property):
+    record_property("wi", "AC-settings-005")
+    existing, token = _register(api)
+    status, _body = _update(api, token, {"password": NEW_PASSWORD})
+    assert status == 200  # AC-settings-005/1
+    assert _login_status(api, existing["email"], NEW_PASSWORD) == 200  # AC-settings-005/2
+    assert _login_status(api, existing["email"], PASSWORD) == 401  # AC-settings-005/3
+
+
+# Güncellemede alan doğrulaması
+
+
+def test_update_with_blank_required_fields(api, record_property):
+    record_property("wi", "AC-settings-006")
+    _, token = _register(api)
+    status, body = _update(api, token, {"email": "", "username": None, "password": ""})
+    assert status == 422  # AC-settings-006/1
+    assert body == {"errors": {"email": ["can't be blank"], "username": ["can't be blank"], "password": ["can't be blank"]}}  # AC-settings-006/2
+
+
+def test_update_with_invalid_fields(api, record_property):
+    record_property("wi", "AC-settings-007")
+    _, token = _register(api)
+    status, body = _update(api, token, {"email": "not-an-email", "bio": 5})
+    assert status == 422  # AC-settings-007/1
+    assert body == {"errors": {"email": ["is invalid"], "bio": ["is invalid"]}}  # AC-settings-007/2
+
+
+def test_rejected_update_is_not_partially_applied(api, record_property):
+    record_property("wi", "AC-settings-008")
+    _, token = _register(api)
+    status, _body = _update(api, token, {"bio": "yeni", "email": "not-an-email"})
+    assert status == 422  # AC-settings-008/1
+    assert _current_user(api, token)["bio"] is None  # AC-settings-008/2
+
+
+# Güncellemede username ve e-posta tekliği
+
+
+def test_update_with_taken_username(api, record_property):
+    record_property("wi", "AC-settings-009")
+    other, _ = _register(api)
+    existing, token = _register(api)
+    status, body = _update(api, token, {"username": other["username"]})
+    assert status == 409  # AC-settings-009/1
+    assert body == {"errors": {"username": ["has already been taken"]}}  # AC-settings-009/2
+    assert _current_user(api, token)["username"] == existing["username"]  # AC-settings-009/3
+
+
+def test_update_with_taken_email(api, record_property):
+    record_property("wi", "AC-settings-010")
+    other, _ = _register(api)
+    _, token = _register(api)
+    status, body = _update(api, token, {"email": other["email"]})
+    assert status == 409  # AC-settings-010/1
+    assert body == {"errors": {"email": ["has already been taken"]}}  # AC-settings-010/2
+
+
+def test_update_with_own_username_and_email(api, record_property):
+    record_property("wi", "AC-settings-011")
+    existing, token = _register(api)
+    status, _body = _update(api, token, {"username": existing["username"], "email": existing["email"]})
+    assert status == 200  # AC-settings-011/1
+
+
+# Güncelleme kimlik doğrulaması ister
+
+
+def test_update_without_token(api, record_property):
+    record_property("wi", "AC-settings-012")
+    status, body = api.put("/api/user", {"user": {"email": "not-an-email"}})
+    assert status == 401  # AC-settings-012/1
+    assert body == {"errors": {"token": ["is missing"]}}  # AC-settings-012/2
+
+
+def test_update_with_invalid_token(api, record_property):
+    record_property("wi", "AC-settings-013")
+    status, body = api.put("/api/user", {"user": {}}, token="abc.def.ghi")
+    assert status == 401  # AC-settings-013/1
+    assert body == {"errors": {"token": ["is invalid"]}}  # AC-settings-013/2
+
+
+# Ayarlar sayfası formu
+
+
+def test_settings_form_is_prefilled(page, api, record_property):
+    record_property("wi", "AC-settings-014")
+    user, token = _register_with_profile(api)
+    _open_with_token(page, token, "/settings")
+    expect(page.locator('input[name="username"]')).to_have_value(user["username"])  # AC-settings-014/1
+    expect(page.locator('input[name="email"]')).to_have_value(user["email"])  # AC-settings-014/2
+    expect(page.locator('textarea[name="bio"]')).to_have_value(user["bio"])  # AC-settings-014/3
+    expect(page.locator('input[name="image"]')).to_have_value(user["image"])  # AC-settings-014/4
+    expect(page.locator('input[name="password"]')).to_have_value("")  # AC-settings-014/5
+
+
+# Ayarların formdan kaydedilmesi
+
+
+def test_save_through_form(page, api, base_url, record_property):
+    record_property("wi", "AC-settings-015")
+    user, token = _register(api)
+    _open_settings(page, token, user)
+    username = _new_user()["username"]
+    image = f"https://example.com/{username}.png"
+    page.fill('input[name="username"]', username)
+    page.fill('textarea[name="bio"]', "I like to skateboard")
+    page.fill('input[name="image"]', image)
+    _save(page)
+    expect(page.locator(".navbar")).to_contain_text(username)  # AC-settings-015/2
+    expect(page).to_have_url(_url(base_url, "/settings"))  # AC-settings-015/1
+    expect(page.locator(".navbar .user-pic")).to_have_attribute("src", image)  # AC-settings-015/3
+    assert _current_user(api, token)["bio"] == "I like to skateboard"  # AC-settings-015/4
+
+
+def test_save_with_blank_password(page, api, record_property):
+    record_property("wi", "AC-settings-016")
+    user, token = _register(api)
+    _open_settings(page, token, user)
+    page.fill('textarea[name="bio"]', "I like to skateboard")
+    _save(page)
+    page.reload()
+    expect(page.locator('textarea[name="bio"]')).to_have_value("I like to skateboard")  # AC-settings-016/1
+    assert _login_status(api, user["email"], PASSWORD) == 200  # AC-settings-016/2
+
+
+def test_change_password_through_form(page, api, record_property):
+    record_property("wi", "AC-settings-017")
+    user, token = _register(api)
+    _open_settings(page, token, user)
+    page.fill('input[name="password"]', NEW_PASSWORD)
+    _save(page)
+    expect(page.locator('input[name="password"]')).to_have_value("")  # AC-settings-017/1
+    assert _login_status(api, user["email"], NEW_PASSWORD) == 200  # AC-settings-017/2
+    assert _login_status(api, user["email"], PASSWORD) == 401  # AC-settings-017/3
+
+
+def test_form_shows_api_error(page, api, base_url, record_property):
+    record_property("wi", "AC-settings-018")
+    other, _ = _register(api)
+    user, token = _register(api)
+    _open_settings(page, token, user)
+    page.fill('input[name="username"]', other["username"])
+    _save(page)
+    error = page.locator(".error-messages li").filter(
+        has_text=re.compile(r"^\s*username has already been taken\s*$")
+    )
+    expect(error).to_be_visible()  # AC-settings-018/1
+    expect(page).to_have_url(_url(base_url, "/settings"))  # AC-settings-018/2
+    expect(page.locator(".navbar")).to_contain_text(user["username"])  # AC-settings-018/3
+
+
+def test_removed_image_shows_default_avatar(page, api, record_property):
+    record_property("wi", "AC-settings-019")
+    user, token = _register_with_profile(api)
+    _open_settings(page, token, user)
+    page.fill('input[name="image"]', "")
+    _save(page)
+    expect(page.locator(".navbar .user-pic")).to_have_attribute("src", re.compile(r"default-avatar\.svg"))  # AC-settings-019/1
+
+
+# Navbar'da ayarlar linki
+
+
+def test_navbar_settings_link(page, api, base_url, record_property):
+    record_property("wi", "AC-settings-020")
+    _, token = _register(api)
+    _open_with_token(page, token, "/")
+    _navbar_link(page, "Settings").click()
+    expect(page).to_have_url(_url(base_url, "/settings"))  # AC-settings-020/1
+
+
+# Oturumu kapatma
+
+
+def test_logout(page, api, base_url, record_property):
+    record_property("wi", "AC-settings-021")
+    user, token = _register(api)
+    _open_settings(page, token, user)
+    page.get_by_role("button", name="Or click here to logout").click()
+    expect(page).to_have_url(_url(base_url, "/"))  # AC-settings-021/1
+    state = _auth_state(page, "unauthenticated")
+    assert _stored_token(page) is None  # AC-settings-021/2
+    assert state == "unauthenticated"  # AC-settings-021/3
+    expect(_navbar_link(page, "Sign in")).to_be_visible()  # AC-settings-021/4
+    expect(_navbar_link(page, "Settings")).to_have_count(0)  # AC-settings-021/5
+
+
+# Ayarlar sayfasına erişim
+
+
+def test_visitor_is_redirected_to_login(page, base_url, record_property):
+    record_property("wi", "AC-settings-022")
+    page.goto("/settings")
+    expect(page).to_have_url(_url(base_url, "/login"))  # AC-settings-022/1
+
+
+def test_invalid_token_is_redirected_to_login(page, base_url, record_property):
+    record_property("wi", "AC-settings-023")
+    _open_with_token(page, "abc.def.ghi", "/settings")
+    expect(page).to_have_url(_url(base_url, "/login"))  # AC-settings-023/1
+
+
+def test_reload_keeps_session(page, api, base_url, record_property):
+    record_property("wi", "AC-settings-024")
+    user, token = _register(api)
+    _open_settings(page, token, user)
+    page.reload()
+    expect(page.locator('input[name="username"]')).to_have_value(user["username"])  # AC-settings-024/2
+    expect(page).to_have_url(_url(base_url, "/settings"))  # AC-settings-024/1
+
+
+def test_unverifiable_session_stays_on_settings(page, api, base_url, record_property):
+    record_property("wi", "AC-settings-025")
+    user, token = _register(api)
+    # Kontrol adımı: API çalışırken form bu adreste görünür; yoksa "input bulunmaz" satırı boş yere geçerdi.
+    _open_settings(page, token, user)
+    page.route("**/api/user", lambda route: route.fulfill(status=500, body="error"))
+    page.reload()
+    state = _auth_state(page, "unavailable")
+    assert state == "unavailable", "ön koşul: oturum doğrulanamıyor durumu oluşmadı"
+    expect(page).to_have_url(_url(base_url, "/settings"))  # AC-settings-025/1
+    expect(page.locator('input[name="email"]')).to_have_count(0)  # AC-settings-025/2
+    assert _stored_token(page) == token  # AC-settings-025/3
