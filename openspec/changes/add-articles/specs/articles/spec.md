@@ -1,0 +1,323 @@
+## Purpose
+
+Kullanıcının makale yayımlamasını, düzenlemesini ve silmesini, herkesin makaleyi API ve web uygulaması üzerinden okumasını tanımlar.
+
+## ADDED Requirements
+
+### Requirement: Makale oluşturma
+Sistem, geçerli token taşıyan ve `article` nesnesinde `title`, `description` ve `body` bulunan `POST /api/articles` isteğiyle makale oluşturmalı ve 201 ile Article döndürmelidir (SHALL). `tagList` isteğe bağlıdır; gönderilmezse boş dizi olmalı, gönderilirse sırası korunmalı ve tekrar eden etiket bir kez saklanmalıdır (MUST).
+
+#### Scenario: AC-articles-001 Geçerli bilgilerle makale oluşturma
+- **GIVEN** `jake` kullanıcısı giriş yapmıştır
+- **WHEN** istemci `POST /api/articles` isteğini `{"article": {"title": "How to train your dragon", "description": "Ever wonder how?", "body": "It takes a Jacobian", "tagList": ["dragons", "training"]}}` gövdesiyle gönderir
+- **THEN** HTTP status 201 döner
+- **AND** `article.title` alanı `How to train your dragon` olur
+- **AND** `article.description` alanı `Ever wonder how?` olur
+- **AND** `article.body` alanı `It takes a Jacobian` olur
+- **AND** `article.tagList` alanı `["dragons", "training"]` olur
+- **AND** `article.slug` alanı `^[a-z0-9]+(-[a-z0-9]+)*$` desenine uyar
+- **AND** `article.createdAt` alanı ISO 8601 biçiminde bir tarih-saattir
+- **AND** `article.updatedAt` alanı ISO 8601 biçiminde bir tarih-saattir
+- **AND** `article.favorited` alanı `false` olur
+- **AND** `article.favoritesCount` alanı `0` olur
+- **AND** `article.author.username` alanı `jake` olur
+- **AND** `article.author.bio` alanı yazarın `bio` değeridir
+- **AND** `article.author.image` alanı yazarın `image` değeridir
+- **AND** `article.author.following` alanı `false` olur
+
+#### Scenario: AC-articles-002 Etiketsiz makale
+- **GIVEN** kullanıcı giriş yapmıştır
+- **WHEN** istemci `tagList` alanı olmayan geçerli bir `POST /api/articles` isteği gönderir
+- **THEN** HTTP status 201 döner
+- **AND** `article.tagList` alanı `[]` olur
+
+#### Scenario: AC-articles-003 Tekrar eden etiket
+- **GIVEN** kullanıcı giriş yapmıştır
+- **WHEN** istemci `tagList` değeri `["b", "a", "b"]` olan geçerli bir `POST /api/articles` isteği gönderir
+- **THEN** HTTP status 201 döner
+- **AND** `article.tagList` alanı `["b", "a"]` olur
+
+#### Scenario: AC-articles-004 Aynı başlıklı iki makale
+- **GIVEN** `Dragons` başlıklı bir makale vardır
+- **WHEN** giriş yapmış bir kullanıcı aynı `title` ile `POST /api/articles` çağırır
+- **THEN** HTTP status 201 döner
+- **AND** yeni makalenin `slug` değeri ilk makalenin `slug` değerinden farklıdır
+
+#### Scenario: AC-articles-005 Başlıktan okunabilir slug üretilemeyen makale
+- **GIVEN** kullanıcı giriş yapmıştır
+- **WHEN** istemci `title` değeri `!!!` olan geçerli bir `POST /api/articles` isteği gönderir
+- **THEN** HTTP status 201 döner
+- **AND** `article.slug` alanı `^[a-z0-9]+(-[a-z0-9]+)*$` desenine uyar
+
+#### Scenario: AC-articles-006 Ayrılmış slug kullanılmaz
+- **GIVEN** kullanıcı giriş yapmıştır
+- **WHEN** istemci `title` değeri `Feed` olan geçerli bir `POST /api/articles` isteği gönderir
+- **THEN** HTTP status 201 döner
+- **AND** `article.slug` alanı `feed` değerinden farklıdır
+
+#### Scenario: AC-articles-007 Token'sız oluşturma
+- **GIVEN** API çalışıyor
+- **WHEN** istemci `POST /api/articles` isteğini `Authorization` header'ı olmadan `{"article": {}}` gövdesiyle gönderir
+- **THEN** HTTP status 401 döner
+- **AND** gövde `{"errors": {"token": ["is missing"]}}` olur
+
+### Requirement: Makale alan doğrulaması
+Sistem, `POST /api/articles` isteğinde eksik, `null` ya da boş string olan `title`, `description` ve `body` için `can't be blank`, string olmayan alan için `is invalid` mesajıyla 422 döndürmelidir (SHALL). Gönderilen `tagList` boş olmayan string'lerden oluşan bir dizi değilse (`null` dahil) `tagList` için `is invalid` dönmelidir (MUST). `article` nesnesi yoksa bütün zorunlu alanlar eksik sayılmalıdır (MUST).
+
+#### Scenario: AC-articles-008 Zorunlu alanlar eksik
+- **GIVEN** kullanıcı giriş yapmıştır
+- **WHEN** istemci `POST /api/articles` isteğini `{"article": {}}` gövdesiyle gönderir
+- **THEN** HTTP status 422 döner
+- **AND** gövde `{"errors": {"title": ["can't be blank"], "description": ["can't be blank"], "body": ["can't be blank"]}}` olur
+
+#### Scenario: AC-articles-009 Boş, null ve string olmayan alan
+- **GIVEN** kullanıcı giriş yapmıştır
+- **WHEN** istemci `POST /api/articles` isteğini `{"article": {"title": "", "description": null, "body": 5}}` gövdesiyle gönderir
+- **THEN** HTTP status 422 döner
+- **AND** gövde `{"errors": {"title": ["can't be blank"], "description": ["can't be blank"], "body": ["is invalid"]}}` olur
+
+#### Scenario: AC-articles-010 Geçersiz tagList
+- **GIVEN** kullanıcı giriş yapmıştır
+- **WHEN** istemci öteki alanları geçerli, `tagList` değeri `["a", ""]` olan bir `POST /api/articles` isteği gönderir
+- **THEN** HTTP status 422 döner
+- **AND** gövde `{"errors": {"tagList": ["is invalid"]}}` olur
+
+### Requirement: Makale okuma
+Sistem, `GET /api/articles/:slug` isteğine oturum istemeden 200 ve Article döndürmeli, `Authorization` header'ı cevabı hataya çevirmemeli, olmayan `slug` için 404 döndürmelidir (SHALL).
+
+#### Scenario: AC-articles-011 Oturumsuz okuma
+- **GIVEN** `jake` kullanıcısının bir makalesi vardır
+- **WHEN** istemci `GET /api/articles/:slug` isteğini `Authorization` header'ı olmadan gönderir
+- **THEN** HTTP status 200 döner
+- **AND** `article` nesnesi oluşturma cevabındaki `article` nesnesine eşittir
+
+#### Scenario: AC-articles-012 Geçersiz token ile okuma
+- **GIVEN** bir makale vardır
+- **WHEN** istemci `GET /api/articles/:slug` isteğini `Authorization: Token abc.def.ghi` header'ı ile gönderir
+- **THEN** HTTP status 200 döner
+
+#### Scenario: AC-articles-013 Olmayan makale
+- **GIVEN** `no-such-article` slug'lı bir makale yoktur
+- **WHEN** istemci `GET /api/articles/no-such-article` çağırır
+- **THEN** HTTP status 404 döner
+- **AND** gövde `{"errors": {"article": ["not found"]}}` olur
+
+### Requirement: Makale güncelleme
+Sistem, yazarın `PUT /api/articles/:slug` isteğinde yalnızca `article` nesnesinde gönderilen `title`, `description`, `body` ve `tagList` alanlarını değiştirmeli ve 200 ile güncel Article döndürmelidir (SHALL). `slug`, başlık değişse de değişmemelidir (MUST NOT). Gönderilen `tagList` eskisinin yerine geçmelidir (MUST). Alan doğrulaması oluşturmadaki kurallarla yapılmalı ve reddedilen istek hiçbir alanı değiştirmemelidir (MUST).
+
+#### Scenario: AC-articles-014 Yalnızca gönderilen alan değişir
+- **GIVEN** `jake` kullanıcısının etiketli bir makalesi vardır
+- **WHEN** yazar `PUT /api/articles/:slug` isteğini `{"article": {"body": "yeni gövde"}}` gövdesiyle gönderir
+- **THEN** HTTP status 200 döner
+- **AND** `article.body` alanı `yeni gövde` olur
+- **AND** `article.title`, `article.description` ve `article.tagList` alanları önceki değerleridir
+- **AND** `article.createdAt` alanı değişmez
+- **AND** `article.updatedAt` alanı önceki `updatedAt` değerinden sonraki bir zamandır
+
+#### Scenario: AC-articles-015 Başlık değişince slug korunur
+- **GIVEN** yazarın bir makalesi vardır
+- **WHEN** yazar yalnızca yeni bir `title` ile `PUT /api/articles/:slug` çağırır
+- **THEN** `article.title` alanı yeni başlık olur
+- **AND** `article.slug` alanı değişmez
+- **AND** eski `slug` ile `GET /api/articles/:slug` yeni başlığı döner
+
+#### Scenario: AC-articles-016 Etiketleri değiştirme
+- **GIVEN** yazarın `["a", "b"]` etiketli bir makalesi vardır
+- **WHEN** yazar `PUT /api/articles/:slug` isteğini `{"article": {"tagList": []}}` gövdesiyle gönderir
+- **THEN** HTTP status 200 döner
+- **AND** `GET /api/articles/:slug` cevabında `article.tagList` alanı `[]` olur
+
+#### Scenario: AC-articles-017 Geçersiz güncelleme kısmen uygulanmaz
+- **GIVEN** yazarın bir makalesi vardır
+- **WHEN** yazar `PUT /api/articles/:slug` isteğini `{"article": {"body": "yeni", "title": "", "tagList": null}}` gövdesiyle gönderir
+- **THEN** HTTP status 422 döner
+- **AND** gövde `{"errors": {"title": ["can't be blank"], "tagList": ["is invalid"]}}` olur
+- **AND** `GET /api/articles/:slug` cevabında `article.body` alanı önceki değeridir
+
+### Requirement: Makale silme
+Sistem, yazarın `DELETE /api/articles/:slug` isteğiyle makaleyi silmeli ve gövdesiz 204 döndürmelidir (SHALL).
+
+#### Scenario: AC-articles-018 Yazar makaleyi siler
+- **GIVEN** yazarın etiketli bir makalesi vardır
+- **WHEN** yazar `DELETE /api/articles/:slug` çağırır
+- **THEN** HTTP status 204 döner
+- **AND** cevap gövdesi boştur
+- **AND** aynı `slug` ile `GET /api/articles/:slug` 404 döner
+
+### Requirement: Makaleyi yalnızca yazarı değiştirir
+Sistem, `PUT` ve `DELETE /api/articles/:slug` isteklerinde token yoksa ya da geçersizse 401, makale yoksa 404, istek yapan yazar değilse 403 döndürmeli ve makaleyi değiştirmemelidir (SHALL). Kontroller bu sırayla ve alan doğrulamasından önce yapılmalıdır (MUST).
+
+#### Scenario: AC-articles-019 Başkasının güncellemesi
+- **GIVEN** `jake` kullanıcısının bir makalesi vardır ve başka bir kullanıcı giriş yapmıştır
+- **WHEN** öteki kullanıcı `PUT /api/articles/:slug` isteğini `{"article": {"title": ""}}` gövdesiyle gönderir
+- **THEN** HTTP status 403 döner
+- **AND** gövde `{"errors": {"article": ["forbidden"]}}` olur
+- **AND** `GET /api/articles/:slug` eski başlığı döner
+
+#### Scenario: AC-articles-020 Başkasının silmesi
+- **GIVEN** `jake` kullanıcısının bir makalesi vardır ve başka bir kullanıcı giriş yapmıştır
+- **WHEN** öteki kullanıcı `DELETE /api/articles/:slug` çağırır
+- **THEN** HTTP status 403 döner
+- **AND** gövde `{"errors": {"article": ["forbidden"]}}` olur
+- **AND** `GET /api/articles/:slug` 200 döner
+
+#### Scenario: AC-articles-021 Oturumsuz güncelleme
+- **GIVEN** bir makale vardır
+- **WHEN** istemci `PUT /api/articles/:slug` isteğini `Authorization` header'ı olmadan gönderir
+- **THEN** HTTP status 401 döner
+- **AND** gövde `{"errors": {"token": ["is missing"]}}` olur
+
+#### Scenario: AC-articles-022 Oturumsuz silme
+- **GIVEN** bir makale vardır
+- **WHEN** istemci `DELETE /api/articles/:slug` isteğini `Authorization` header'ı olmadan gönderir
+- **THEN** HTTP status 401 döner
+- **AND** `GET /api/articles/:slug` 200 döner
+
+#### Scenario: AC-articles-023 Olmayan makaleyi güncelleme
+- **GIVEN** kullanıcı giriş yapmıştır
+- **WHEN** `PUT /api/articles/no-such-article` çağırır
+- **THEN** HTTP status 404 döner
+- **AND** gövde `{"errors": {"article": ["not found"]}}` olur
+
+#### Scenario: AC-articles-024 Olmayan makaleyi silme
+- **GIVEN** kullanıcı giriş yapmıştır
+- **WHEN** `DELETE /api/articles/no-such-article` çağırır
+- **THEN** HTTP status 404 döner
+- **AND** gövde `{"errors": {"article": ["not found"]}}` olur
+
+### Requirement: Editor ile makale yayımlama
+Web uygulaması, oturumlu kullanıcıya `/editor` sayfasında `input[name="title"]`, `input[name="description"]`, `textarea[name="body"]`, `input[placeholder="Enter tags"]` alanlarını ve `Publish Article` butonunu sunmalı, başarılı kayıttan sonra `/article/<slug>` sayfasını açmalıdır (SHALL). Etiket alanında Enter'a basmak formu göndermeden etiketi `.tag-list` içine eklemeli, etiketteki `.ion-close-round` ikonuna tıklamak etiketi çıkarmalıdır (MUST). API hataları `.error-messages` listesinde `<alan> <mesaj>` biçiminde görünmelidir (MUST).
+
+#### Scenario: AC-articles-025 Formdan yayımlama
+- **GIVEN** `jake` kullanıcısı `/editor` sayfasındadır
+- **WHEN** başlık, açıklama ve gövdeyi doldurup `Publish Article` butonuna basar
+- **THEN** adres oluşturulan makalenin `/article/<slug>` adresi olur
+- **AND** sayfada makalenin başlığı görünür
+
+#### Scenario: AC-articles-026 Etiket ekleme ve çıkarma
+- **GIVEN** kullanıcı `/editor` sayfasında zorunlu alanları doldurmuştur
+- **WHEN** etiket alanına sırayla `a` ve `b` yazıp her birinden sonra Enter'a basar, `a` etiketini çıkarır ve `Publish Article` butonuna basar
+- **THEN** oluşan makalenin `GET /api/articles/:slug` cevabında `article.tagList` alanı `["b"]` olur
+
+#### Scenario: AC-articles-027 Enter formu göndermez
+- **GIVEN** kullanıcı `/editor` sayfasındadır
+- **WHEN** etiket alanına `a` yazıp Enter'a basar
+- **THEN** `.tag-list` içinde `a` etiketi görünür
+- **AND** etiket alanı boşalır
+- **AND** adres `/editor` olarak kalır
+
+#### Scenario: AC-articles-028 Boş form
+- **GIVEN** kullanıcı `/editor` sayfasındadır
+- **WHEN** hiçbir alanı doldurmadan `Publish Article` butonuna basar
+- **THEN** `.error-messages` listesinde `title can't be blank` görünür
+- **AND** `.error-messages` listesinde `description can't be blank` görünür
+- **AND** `.error-messages` listesinde `body can't be blank` görünür
+- **AND** adres `/editor` olarak kalır
+
+### Requirement: Editor ile makale düzenleme
+Web uygulaması, `/editor/:slug` sayfasını yazara makalenin mevcut değerleriyle dolu açmalı, `Publish Article` ile değişiklikleri kaydedip `/article/<slug>` sayfasını açmalıdır (SHALL). Yazar olmayan oturumlu kullanıcı `/article/<slug>` sayfasına yönlendirilmelidir (MUST). Olmayan `slug` için form yerine `Article not found` metni gösterilmelidir (MUST).
+
+#### Scenario: AC-articles-029 Düzenleme formu dolu açılır
+- **GIVEN** yazarın etiketli bir makalesi vardır
+- **WHEN** yazar `/editor/<slug>` adresini açar
+- **THEN** `input[name="title"]` değeri makalenin başlığıdır
+- **AND** `input[name="description"]` değeri makalenin açıklamasıdır
+- **AND** `textarea[name="body"]` değeri makalenin gövdesidir
+- **AND** `.tag-list` makalenin etiketlerini gösterir
+
+#### Scenario: AC-articles-030 Düzenlemeyi kaydetme
+- **GIVEN** yazar `/editor/<slug>` sayfasındadır
+- **WHEN** gövdeyi değiştirip bütün etiketleri çıkarır ve `Publish Article` butonuna basar
+- **THEN** adres `/article/<slug>` olur
+- **AND** `.article-content` yeni gövdeyi gösterir
+- **AND** `GET /api/articles/:slug` cevabında `article.tagList` alanı `[]` olur
+
+#### Scenario: AC-articles-031 Yazar olmayan kullanıcı düzenleme sayfasını açar
+- **GIVEN** yazar olmayan bir kullanıcı giriş yapmıştır
+- **WHEN** makalenin `/editor/<slug>` adresini açar
+- **THEN** adres `/article/<slug>` olur
+
+#### Scenario: AC-articles-032 Olmayan makalenin düzenleme sayfası
+- **GIVEN** kullanıcı giriş yapmıştır
+- **WHEN** `/editor/no-such-article` adresini açar
+- **THEN** sayfada `Article not found` metni görünür
+- **AND** sayfada `input[name="title"]` alanı bulunmaz
+
+### Requirement: Editor sayfasına erişim
+Web uygulaması, `/editor` ve `/editor/:slug` adreslerini açan oturumsuz ziyaretçiyi `/login` sayfasına yönlendirmelidir (SHALL). Kayıtlı token ile oturum geri yüklenirken yönlendirme yapmamalıdır (MUST NOT). Oturumlu kullanıcının navbar'ında `/editor` adresine giden `New Article` linki görünmelidir (MUST).
+
+#### Scenario: AC-articles-033 Oturumsuz ziyaretçi yeni makale sayfasını açar
+- **GIVEN** `localStorage`'da `jwtToken` yoktur
+- **WHEN** ziyaretçi `/editor` adresini açar
+- **THEN** adres `/login` olur
+
+#### Scenario: AC-articles-034 Oturumsuz ziyaretçi düzenleme sayfasını açar
+- **GIVEN** `localStorage`'da `jwtToken` yoktur ve bir makale vardır
+- **WHEN** ziyaretçi `/editor/<slug>` adresini açar
+- **THEN** adres `/login` olur
+
+#### Scenario: AC-articles-035 Sayfa yenilemede editor korunur
+- **GIVEN** `jake` kullanıcısı `/editor` sayfasındadır
+- **WHEN** sayfayı yeniler
+- **THEN** adres `/editor` olarak kalır
+- **AND** `input[name="title"]` alanı görünür
+
+#### Scenario: AC-articles-036 Navbar'da New Article linki
+- **GIVEN** kullanıcı giriş yapmıştır
+- **WHEN** navbar'daki `New Article` linkine tıklar
+- **THEN** adres `/editor` olur
+
+### Requirement: Makale sayfası
+Web uygulaması, `/article/:slug` adresinde oturum istemeden `.article-page` içinde makalenin başlığını, yazarını, etiketlerini ve `.article-content` içinde Markdown'dan üretilmiş HTML gövdesini göstermelidir (SHALL). Gövdedeki HTML ve script çalıştırılmamalıdır (MUST NOT). Olmayan `slug` için `Article not found` metni gösterilmelidir (MUST).
+
+#### Scenario: AC-articles-037 Markdown gövde
+- **GIVEN** gövdesi `## Başlık` satırı ve `**kalın**` metni içeren, `dragons` etiketli bir makale vardır
+- **WHEN** oturumsuz ziyaretçi `/article/<slug>` adresini açar
+- **THEN** `.article-content` içinde `Başlık` metinli bir `h2` öğesi vardır
+- **AND** `.article-content` içinde `kalın` metinli bir `strong` öğesi vardır
+- **AND** sayfada makalenin başlığı görünür
+- **AND** sayfada yazarın username'i görünür
+- **AND** sayfada `dragons` etiketi görünür
+
+#### Scenario: AC-articles-038 Gövdedeki HTML ve script çalışmaz
+- **GIVEN** gövdesi `<script>window.__xss = 1</script>` ve `<img src="x" onerror="window.__xss = 2">` içeren bir makale vardır
+- **WHEN** `/article/<slug>` adresi açılır
+- **THEN** `window.__xss` tanımsız kalır
+- **AND** `.article-content` içinde `script` öğesi bulunmaz
+- **AND** `.article-content` içinde `onerror` attribute'u taşıyan öğe bulunmaz
+
+#### Scenario: AC-articles-039 javascript linki etkisizdir
+- **GIVEN** gövdesi `[tıkla](javascript:window.__xss=3)` olan bir makale vardır
+- **WHEN** `/article/<slug>` adresi açılır
+- **THEN** `.article-content` içinde `href` değeri `javascript:` ile başlayan link bulunmaz
+
+#### Scenario: AC-articles-040 Olmayan makalenin sayfası
+- **GIVEN** `no-such-article` slug'lı bir makale yoktur
+- **WHEN** ziyaretçi `/article/no-such-article` adresini açar
+- **THEN** sayfada `Article not found` metni görünür
+
+### Requirement: Makale sayfasında yazar işlemleri
+Web uygulaması, makale sayfasında `Edit Article` linkini ve `Delete Article` butonunu yalnızca makalenin yazarına göstermelidir (SHALL). `Delete Article` makaleyi silip ana sayfayı açmalıdır (MUST).
+
+#### Scenario: AC-articles-041 Yazar düzenleme sayfasına gider
+- **GIVEN** yazar kendi makalesinin sayfasındadır
+- **WHEN** `Edit Article` linkine tıklar
+- **THEN** adres `/editor/<slug>` olur
+
+#### Scenario: AC-articles-042 Yazar makaleyi sayfadan siler
+- **GIVEN** yazar kendi makalesinin sayfasındadır
+- **WHEN** `Delete Article` butonuna basar
+- **THEN** adres `/` olur
+- **AND** `GET /api/articles/:slug` 404 döner
+
+#### Scenario: AC-articles-043 Başka kullanıcı yazar işlemlerini görmez
+- **GIVEN** yazar olmayan bir kullanıcı giriş yapmıştır
+- **WHEN** makalenin `/article/<slug>` sayfasını açar
+- **THEN** sayfada `Edit Article` linki bulunmaz
+- **AND** sayfada `Delete Article` butonu bulunmaz
+
+#### Scenario: AC-articles-044 Oturumsuz ziyaretçi yazar işlemlerini görmez
+- **GIVEN** `localStorage`'da `jwtToken` yoktur
+- **WHEN** ziyaretçi bir makalenin `/article/<slug>` sayfasını açar
+- **THEN** sayfada `Edit Article` linki bulunmaz
+- **AND** sayfada `Delete Article` butonu bulunmaz
