@@ -210,12 +210,17 @@ def test_owner_deletes_comment(api, record_property):
     assert comment["id"] not in _ids(_comments(api, article["slug"]))  # AC-comments-011/3
 
 
-def test_article_author_cannot_delete_others_comment(api, record_property):
+def test_third_user_cannot_delete_others_comment(api, record_property):
     record_property("wi", "AC-comments-012")
     _, author_token, article = _author_with_article(api)
+    _, owner_token = _register(api)
+    comment = _create_comment(api, owner_token, article["slug"])
+    # Kontrol adımı: 403 satırı, makale yazarının silme yetkisi varken de üçüncü kullanıcıyı sınamalı.
+    other = _create_comment(api, owner_token, article["slug"], "yazarın sileceği yorum")
+    status, body = api.delete(_comment_path(article["slug"], other["id"]), token=author_token)
+    assert status == 204, f"kontrol: makale yazarı yorumu silemedi ({status}, {body})"
     _, token = _register(api)
-    comment = _create_comment(api, token, article["slug"])
-    status, body = api.delete(f"{_path(article['slug'])}/{comment['id']}", token=author_token)
+    status, body = api.delete(f"{_path(article['slug'])}/{comment['id']}", token=token)
     assert status == 403  # AC-comments-012/1
     assert body == {"errors": {"comment": ["forbidden"]}}  # AC-comments-012/2
     assert comment["id"] in _ids(_comments(api, article["slug"]))  # AC-comments-012/3
@@ -263,6 +268,44 @@ def test_delete_on_missing_article(api, record_property):
     status, body = api.delete(f"{_path('no-such-article')}/1", token=token)
     assert status == 404  # AC-comments-017/1
     assert body == {"errors": {"article": ["not found"]}}  # AC-comments-017/2
+
+
+# Makale yazarının yorum silmesi
+
+
+def test_article_author_deletes_others_comment(api, record_property):
+    record_property("wi", "AC-comments-044")
+    _, author_token, article = _author_with_article(api)
+    _, owner_token = _register(api)
+    comment = _create_comment(api, owner_token, article["slug"])
+    status, before = api.get("/api/notifications", token=author_token)
+    assert status == 200 and before["notificationsCount"] == 1, f"ön koşul: yorum bildirimi yok ({status}, {before})"
+    status, body = api.delete(_comment_path(article["slug"], comment["id"]), token=author_token)
+    assert status == 204  # AC-comments-044/1
+    assert body is None  # AC-comments-044/2
+    status, listed = api.get(_path(article["slug"]), token=owner_token)
+    assert status == 200, f"GET {_path(article['slug'])} başarısız ({status}, {listed})"
+    assert comment["id"] not in _ids(listed["comments"])  # AC-comments-044/3
+    status, after = api.get("/api/notifications", token=author_token)
+    assert status == 200, f"bildirimler okunamadı ({status}, {after})"
+    assert after["notificationsCount"] == 0  # AC-comments-044/4
+
+
+def test_author_cannot_delete_comment_on_others_article(api, record_property):
+    record_property("wi", "AC-comments-045")
+    _, ali_token, article_a = _author_with_article(api)
+    _, _, article_b = _author_with_article(api)
+    _, owner_token = _register(api)
+    comment = _create_comment(api, owner_token, article_b["slug"])
+    # Kontrol adımı: `ali` kendi makalesinde başkasının yorumunu silebiliyor; aşağıdaki ret bu yetkinin sınırıdır.
+    own = _create_comment(api, owner_token, article_a["slug"])
+    status, body = api.delete(_comment_path(article_a["slug"], own["id"]), token=ali_token)
+    assert status == 204, f"kontrol: makale yazarı yorumu silemedi ({status}, {body})"
+    status_a, _body = api.delete(_comment_path(article_a["slug"], comment["id"]), token=ali_token)
+    status_b, _body = api.delete(_comment_path(article_b["slug"], comment["id"]), token=ali_token)
+    assert status_a == 404  # AC-comments-045/1
+    assert status_b == 403  # AC-comments-045/2
+    assert comment["id"] in _ids(_comments(api, article_b["slug"]))  # AC-comments-045/3
 
 
 # Makale silinince yorumların silinmesi
@@ -357,16 +400,39 @@ def test_owner_deletes_comment_from_page(page, api, record_property):
     assert comment["id"] not in _ids(_comments(api, article["slug"]))  # AC-comments-023/2
 
 
-def test_article_author_sees_no_trash_icon(page, api, record_property):
+def test_third_user_sees_no_trash_icon(page, api, record_property):
     record_property("wi", "AC-comments-024")
-    author, author_token, article = _author_with_article(api)
-    _, token = _register(api)
-    comment = _create_comment(api, token, article["slug"])
-    _open_with_token(page, author_token, f"/article/{article['slug']}")
+    _, author_token, article = _author_with_article(api)
+    _, owner_token = _register(api)
+    comment = _create_comment(api, owner_token, article["slug"])
+    username, token = _register(api)
+    path = f"/article/{article['slug']}"
+    trash = page.locator(f"{COMMENT_CARDS} .ion-trash-a")
+    # Kontrol adımı: aynı yorumda makale yazarı simgeyi görür; "bulunmaz" satırı boş yere geçmez.
+    _open_with_token(page, author_token, path)
+    expect(trash).to_be_visible()
+    _open_with_token(page, token, path)
     # Kontrol adımı: yorum ve oturum yüklenmeden "bulunmaz" satırı boş yere geçerdi.
     expect(page.locator(COMMENT_BODIES)).to_contain_text(comment["body"])
-    expect(page.locator(".navbar")).to_contain_text(author)
-    expect(page.locator(f"{COMMENT_CARDS} .ion-trash-a")).to_have_count(0)  # AC-comments-024/1
+    expect(page.locator(".navbar")).to_contain_text(username)
+    expect(trash).to_have_count(0)  # AC-comments-024/1
+
+
+def test_article_author_deletes_comment_from_page(page, api, record_property):
+    record_property("wi", "AC-comments-046")
+    _, author_token, article = _author_with_article(api)
+    _, owner_token = _register(api)
+    comment = _create_comment(api, owner_token, article["slug"])
+    _open_with_token(page, author_token, f"/article/{article['slug']}")
+    expect(page.locator(COMMENT_BODIES)).to_contain_text(comment["body"])
+    trash = page.locator(f"{COMMENT_CARDS} .mod-options .ion-trash-a")
+    expect(trash).to_be_visible()
+    _mark_page(page)
+    with page.expect_response(lambda r: r.url.endswith(f"/comments/{comment['id']}") and r.request.method == "DELETE"):
+        trash.click()
+    expect(page.locator(COMMENT_CARDS)).to_have_count(0)  # AC-comments-046/1
+    assert _page_mark(page) == 1, "sayfa yenilendi"
+    assert comment["id"] not in _ids(_comments(api, article["slug"]))  # AC-comments-046/2
 
 
 # Oturumsuz ziyaretçiye yorum formu yerine linkler

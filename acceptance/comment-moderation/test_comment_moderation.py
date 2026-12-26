@@ -247,7 +247,7 @@ def test_new_comment_is_not_hidden(api, record_property):
     assert listed.get("hidden") is False  # AC-comment-moderation-011/2
 
 
-# Gizli yorumun görünürlüğü
+# Gizli yorumu görme ve silme
 
 
 def test_visitor_does_not_get_hidden_comment(api, record_property):
@@ -298,14 +298,14 @@ def test_owner_deletes_hidden_comment(api, record_property):
     assert comment_id not in _ids(comments)  # AC-comment-moderation-016/2
 
 
-def test_article_author_cannot_delete_hidden_comment(api, record_property):
+def test_article_author_deletes_hidden_comment(api, record_property):
     record_property("wi", "AC-comment-moderation-017")
     scene = _hidden_scene(api)
     comment_id = scene["comment"]["id"]
     status, _body = api.delete(f"{_path(scene['slug'])}/{comment_id}", token=scene["author_token"])
-    assert status == 403  # AC-comment-moderation-017/1
-    comments = _comments(api, scene["slug"], token=scene["author_token"])
-    assert comment_id in _ids(comments)  # AC-comment-moderation-017/2
+    assert status == 204  # AC-comment-moderation-017/1
+    comments = _comments(api, scene["slug"], token=scene["owner_token"])
+    assert comment_id not in _ids(comments)  # AC-comment-moderation-017/2
 
 
 # Makale sayfasında yorum moderasyonu
