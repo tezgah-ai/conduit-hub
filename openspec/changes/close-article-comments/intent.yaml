@@ -1,0 +1,10 @@
+schema: factory/intent@1
+work_item: WI-01MAT2XE2A2WX66TME9T4BHYWP
+issue: 99
+change_id: close-article-comments
+repos: [conduit-api, conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
