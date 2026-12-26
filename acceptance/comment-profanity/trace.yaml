@@ -1,0 +1,35 @@
+schema: factory/trace@1
+scenarios:
+  AC-comment-profanity-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_profane_comment_is_not_added, file: acceptance/comment-profanity/test_comment_profanity.py}
+      - {line: 2, kind: positive, test: test_profane_comment_is_not_added, file: acceptance/comment-profanity/test_comment_profanity.py}
+      - {line: 3, kind: negative, test: test_profane_comment_is_not_added, file: acceptance/comment-profanity/test_comment_profanity.py}
+  AC-comment-profanity-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_profanity_cannot_be_added_by_edit, file: acceptance/comment-profanity/test_comment_profanity.py}
+      - {line: 2, kind: positive, test: test_profanity_cannot_be_added_by_edit, file: acceptance/comment-profanity/test_comment_profanity.py}
+      - {line: 3, kind: negative, test: test_profanity_cannot_be_added_by_edit, file: acceptance/comment-profanity/test_comment_profanity.py}
+  AC-comment-profanity-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_every_listed_word_is_rejected, file: acceptance/comment-profanity/test_comment_profanity.py}
+      - {line: 2, kind: negative, test: test_every_listed_word_is_rejected, file: acceptance/comment-profanity/test_comment_profanity.py}
+  AC-comment-profanity-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_case_and_punctuation_do_not_hide_profanity, file: acceptance/comment-profanity/test_comment_profanity.py}
+      - {line: 2, kind: positive, test: test_case_and_punctuation_do_not_hide_profanity, file: acceptance/comment-profanity/test_comment_profanity.py}
+  AC-comment-profanity-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_similar_clean_words_are_not_blocked, file: acceptance/comment-profanity/test_comment_profanity.py}
+      - {line: 2, kind: positive, test: test_similar_clean_words_are_not_blocked, file: acceptance/comment-profanity/test_comment_profanity.py}
+  AC-comment-profanity-006:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_page_shows_profanity_error, file: acceptance/comment-profanity/test_comment_profanity.py}
+      - {line: 2, kind: positive, test: test_page_shows_profanity_error, file: acceptance/comment-profanity/test_comment_profanity.py}
+      - {line: 3, kind: negative, test: test_page_shows_profanity_error, file: acceptance/comment-profanity/test_comment_profanity.py}
