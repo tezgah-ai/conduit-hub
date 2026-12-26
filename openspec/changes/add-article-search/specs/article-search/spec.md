@@ -114,13 +114,13 @@ Web uygulaması, `/` adresinde oturum istemeden `.search-form` içinde `input[na
 Web uygulaması, arama sonuçlarını ana sayfadaki sayfalama kurallarıyla göstermeli ve sayfa değiştirirken arama metnini korumalıdır (SHALL). Arama metni değiştiğinde ilk sayfa gösterilmelidir (MUST).
 
 #### Scenario: AC-article-search-017 Sayfa değiştirince arama korunur
-- **GIVEN** benzersiz `u` kelimesini içeren 11 makale vardır ve ziyaretçi `/?q=<u>` sayfasındadır
+- **GIVEN** benzersiz `u` kelimesini içeren 51 makale vardır ve ziyaretçi `/?q=<u>` sayfasındadır
 - **WHEN** `.pagination` içinde `2` düğmesine tıklar
 - **THEN** adres `/?q=<u>&page=2` olur
 - **AND** sayfada yalnızca en eski eşleşen makalenin kartı görünür
 
 #### Scenario: AC-article-search-018 Arama değişince ilk sayfaya dönülür
-- **GIVEN** benzersiz `u` kelimesini içeren 11 makale vardır, en yenisinin başlığında benzersiz `v` kelimesi de vardır ve ziyaretçi `/?q=<u>&page=2` sayfasındadır
+- **GIVEN** benzersiz `u` kelimesini içeren 51 makale vardır, en yenisinin başlığında benzersiz `v` kelimesi de vardır ve ziyaretçi `/?q=<u>&page=2` sayfasındadır
 - **WHEN** arama kutusundaki metni `v` ile değiştirir
 - **THEN** adres `/?q=<v>` olur
 - **AND** sayfada `v` içeren makalenin kartı görünür
