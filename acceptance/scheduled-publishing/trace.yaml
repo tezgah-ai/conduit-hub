@@ -1,0 +1,152 @@
+schema: factory/trace@1
+scenarios:
+  AC-scheduled-publishing-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_create_scheduled_article, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+      - {line: 2, kind: positive, test: test_create_scheduled_article, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+      - {line: 3, kind: positive, test: test_create_scheduled_article, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+  AC-scheduled-publishing-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_schedule_with_draft_true, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+      - {line: 2, kind: positive, test: test_schedule_with_draft_true, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+      - {line: 3, kind: positive, test: test_schedule_with_draft_true, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+  AC-scheduled-publishing-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_schedule_existing_draft, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+      - {line: 2, kind: positive, test: test_schedule_existing_draft, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+      - {line: 3, kind: positive, test: test_schedule_existing_draft, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+  AC-scheduled-publishing-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_publish_at_is_null_when_not_scheduled, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+      - {line: 2, kind: positive, test: test_publish_at_is_null_when_not_scheduled, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+      - {line: 3, kind: positive, test: test_publish_at_is_null_when_not_scheduled, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+  AC-scheduled-publishing-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_invalid_publish_at_values, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+      - {line: 2, kind: positive, test: test_invalid_publish_at_values, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+      - {line: 3, kind: negative, test: test_invalid_publish_at_values, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+  AC-scheduled-publishing-006:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_publish_at_with_draft_false, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+      - {line: 2, kind: positive, test: test_publish_at_with_draft_false, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+      - {line: 3, kind: negative, test: test_publish_at_with_draft_false, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+      - {line: 4, kind: negative, test: test_publish_at_with_draft_false, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+  AC-scheduled-publishing-007:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_publish_at_on_published_article, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+      - {line: 2, kind: positive, test: test_publish_at_on_published_article, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+      - {line: 3, kind: negative, test: test_publish_at_on_published_article, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+  AC-scheduled-publishing-008:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_publish_at_null_on_published_article, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+      - {line: 2, kind: positive, test: test_publish_at_null_on_published_article, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+      - {line: 3, kind: negative, test: test_publish_at_null_on_published_article, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+  AC-scheduled-publishing-009:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_scheduled_article_is_hidden_from_others, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+      - {line: 2, kind: negative, test: test_scheduled_article_is_hidden_from_others, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+      - {line: 3, kind: negative, test: test_scheduled_article_is_hidden_from_others, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+      - {line: 4, kind: negative, test: test_scheduled_article_is_hidden_from_others, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+  AC-scheduled-publishing-010:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_author_sees_scheduled_article_in_drafts, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+      - {line: 2, kind: positive, test: test_author_sees_scheduled_article_in_drafts, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+  AC-scheduled-publishing-011:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_due_article_is_visible_to_everyone, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+      - {line: 2, kind: positive, test: test_due_article_is_visible_to_everyone, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+      - {line: 3, kind: positive, test: test_due_article_is_visible_to_everyone, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+      - {line: 4, kind: positive, test: test_due_article_is_visible_to_everyone, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+      - {line: 5, kind: positive, test: test_due_article_is_visible_to_everyone, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+  AC-scheduled-publishing-012:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_due_article_is_ordered_by_publish_time, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+      - {line: 2, kind: positive, test: test_due_article_is_ordered_by_publish_time, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+  AC-scheduled-publishing-013:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_due_article_behaves_as_published, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+      - {line: 2, kind: negative, test: test_due_article_behaves_as_published, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+      - {line: 3, kind: positive, test: test_due_article_behaves_as_published, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+  AC-scheduled-publishing-014:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_change_publish_time, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+      - {line: 2, kind: positive, test: test_change_publish_time, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+      - {line: 3, kind: positive, test: test_change_publish_time, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+  AC-scheduled-publishing-015:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_cancel_schedule, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+      - {line: 2, kind: positive, test: test_cancel_schedule, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+      - {line: 3, kind: negative, test: test_cancel_schedule, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+  AC-scheduled-publishing-016:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_publish_scheduled_article_now, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+      - {line: 2, kind: positive, test: test_publish_scheduled_article_now, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+      - {line: 3, kind: positive, test: test_publish_scheduled_article_now, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+      - {line: 4, kind: positive, test: test_publish_scheduled_article_now, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+  AC-scheduled-publishing-017:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_updating_other_field_keeps_schedule, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+      - {line: 2, kind: positive, test: test_updating_other_field_keeps_schedule, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+  AC-scheduled-publishing-018:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_schedule_from_editor, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+      - {line: 2, kind: positive, test: test_schedule_from_editor, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+      - {line: 3, kind: negative, test: test_schedule_from_editor, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+  AC-scheduled-publishing-019:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_schedule_with_empty_time, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+      - {line: 2, kind: negative, test: test_schedule_with_empty_time, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+  AC-scheduled-publishing-020:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_schedule_with_past_time, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+      - {line: 2, kind: negative, test: test_schedule_with_past_time, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+  AC-scheduled-publishing-021:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_edit_scheduled_article, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+      - {line: 2, kind: positive, test: test_edit_scheduled_article, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+  AC-scheduled-publishing-022:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_cancel_schedule_from_editor, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+      - {line: 2, kind: positive, test: test_cancel_schedule_from_editor, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+  AC-scheduled-publishing-023:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_publish_scheduled_article_from_editor, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+      - {line: 2, kind: positive, test: test_publish_scheduled_article_from_editor, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+  AC-scheduled-publishing-024:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_published_article_editor_has_no_scheduling, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+      - {line: 2, kind: negative, test: test_published_article_editor_has_no_scheduling, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+      - {line: 3, kind: negative, test: test_published_article_editor_has_no_scheduling, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+  AC-scheduled-publishing-025:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_drafts_tab_shows_publish_time, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+      - {line: 2, kind: negative, test: test_drafts_tab_shows_publish_time, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
+  AC-scheduled-publishing-026:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_article_page_shows_publish_time, file: acceptance/scheduled-publishing/test_scheduled_publishing.py}
