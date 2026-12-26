@@ -1,0 +1,253 @@
+schema: factory/trace@1
+scenarios:
+  AC-drafts-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_create_draft, file: acceptance/drafts/test_drafts.py}
+      - {line: 2, kind: positive, test: test_create_draft, file: acceptance/drafts/test_drafts.py}
+  AC-drafts-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_create_without_draft_field_publishes, file: acceptance/drafts/test_drafts.py}
+      - {line: 2, kind: positive, test: test_create_without_draft_field_publishes, file: acceptance/drafts/test_drafts.py}
+      - {line: 3, kind: positive, test: test_create_without_draft_field_publishes, file: acceptance/drafts/test_drafts.py}
+  AC-drafts-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_create_with_draft_false, file: acceptance/drafts/test_drafts.py}
+      - {line: 2, kind: positive, test: test_create_with_draft_false, file: acceptance/drafts/test_drafts.py}
+  AC-drafts-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_create_with_invalid_draft_value, file: acceptance/drafts/test_drafts.py}
+      - {line: 2, kind: positive, test: test_create_with_invalid_draft_value, file: acceptance/drafts/test_drafts.py}
+  AC-drafts-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_create_blank_draft_is_rejected, file: acceptance/drafts/test_drafts.py}
+      - {line: 2, kind: positive, test: test_create_blank_draft_is_rejected, file: acceptance/drafts/test_drafts.py}
+  AC-drafts-006:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_list_and_feed_items_have_draft_field, file: acceptance/drafts/test_drafts.py}
+  AC-drafts-007:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_drafts_slug_is_reserved, file: acceptance/drafts/test_drafts.py}
+      - {line: 2, kind: negative, test: test_drafts_slug_is_reserved, file: acceptance/drafts/test_drafts.py}
+  AC-drafts-008:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_draft_is_hidden_from_list_for_author, file: acceptance/drafts/test_drafts.py}
+      - {line: 2, kind: positive, test: test_draft_is_hidden_from_list_for_author, file: acceptance/drafts/test_drafts.py}
+  AC-drafts-009:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_draft_tag_is_hidden, file: acceptance/drafts/test_drafts.py}
+      - {line: 2, kind: negative, test: test_draft_tag_is_hidden, file: acceptance/drafts/test_drafts.py}
+  AC-drafts-010:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_draft_is_hidden_from_feed, file: acceptance/drafts/test_drafts.py}
+  AC-drafts-011:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_author_reads_draft, file: acceptance/drafts/test_drafts.py}
+      - {line: 2, kind: positive, test: test_author_reads_draft, file: acceptance/drafts/test_drafts.py}
+  AC-drafts-012:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_others_cannot_read_draft, file: acceptance/drafts/test_drafts.py}
+      - {line: 2, kind: positive, test: test_others_cannot_read_draft, file: acceptance/drafts/test_drafts.py}
+  AC-drafts-013:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_other_user_cannot_update_draft, file: acceptance/drafts/test_drafts.py}
+      - {line: 2, kind: positive, test: test_other_user_cannot_update_draft, file: acceptance/drafts/test_drafts.py}
+      - {line: 3, kind: negative, test: test_other_user_cannot_update_draft, file: acceptance/drafts/test_drafts.py}
+  AC-drafts-014:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_other_user_cannot_delete_draft, file: acceptance/drafts/test_drafts.py}
+      - {line: 2, kind: negative, test: test_other_user_cannot_delete_draft, file: acceptance/drafts/test_drafts.py}
+  AC-drafts-015:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_change_draft_without_token, file: acceptance/drafts/test_drafts.py}
+      - {line: 2, kind: positive, test: test_change_draft_without_token, file: acceptance/drafts/test_drafts.py}
+  AC-drafts-016:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_author_edits_draft, file: acceptance/drafts/test_drafts.py}
+      - {line: 2, kind: positive, test: test_author_edits_draft, file: acceptance/drafts/test_drafts.py}
+      - {line: 3, kind: positive, test: test_author_edits_draft, file: acceptance/drafts/test_drafts.py}
+  AC-drafts-017:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_author_deletes_draft, file: acceptance/drafts/test_drafts.py}
+      - {line: 2, kind: positive, test: test_author_deletes_draft, file: acceptance/drafts/test_drafts.py}
+  AC-drafts-018:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_draft_cannot_be_favorited, file: acceptance/drafts/test_drafts.py}
+      - {line: 2, kind: positive, test: test_draft_cannot_be_favorited, file: acceptance/drafts/test_drafts.py}
+  AC-drafts-019:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_draft_cannot_be_unfavorited, file: acceptance/drafts/test_drafts.py}
+      - {line: 2, kind: positive, test: test_draft_cannot_be_unfavorited, file: acceptance/drafts/test_drafts.py}
+  AC-drafts-020:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_draft_takes_no_comment, file: acceptance/drafts/test_drafts.py}
+      - {line: 2, kind: positive, test: test_draft_takes_no_comment, file: acceptance/drafts/test_drafts.py}
+  AC-drafts-021:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_draft_comments_cannot_be_read, file: acceptance/drafts/test_drafts.py}
+      - {line: 2, kind: positive, test: test_draft_comments_cannot_be_read, file: acceptance/drafts/test_drafts.py}
+  AC-drafts-022:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_draft_list_has_own_drafts_last_updated_first, file: acceptance/drafts/test_drafts.py}
+      - {line: 2, kind: positive, test: test_draft_list_has_own_drafts_last_updated_first, file: acceptance/drafts/test_drafts.py}
+      - {line: 3, kind: positive, test: test_draft_list_has_own_drafts_last_updated_first, file: acceptance/drafts/test_drafts.py}
+      - {line: 4, kind: positive, test: test_draft_list_has_own_drafts_last_updated_first, file: acceptance/drafts/test_drafts.py}
+      - {line: 5, kind: negative, test: test_draft_list_has_own_drafts_last_updated_first, file: acceptance/drafts/test_drafts.py}
+  AC-drafts-023:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_draft_list_limit_and_offset, file: acceptance/drafts/test_drafts.py}
+      - {line: 2, kind: positive, test: test_draft_list_limit_and_offset, file: acceptance/drafts/test_drafts.py}
+  AC-drafts-024:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_draft_list_default_limit, file: acceptance/drafts/test_drafts.py}
+      - {line: 2, kind: positive, test: test_draft_list_default_limit, file: acceptance/drafts/test_drafts.py}
+  AC-drafts-025:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_draft_list_invalid_parameters, file: acceptance/drafts/test_drafts.py}
+      - {line: 2, kind: positive, test: test_draft_list_invalid_parameters, file: acceptance/drafts/test_drafts.py}
+  AC-drafts-026:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_draft_list_without_token, file: acceptance/drafts/test_drafts.py}
+      - {line: 2, kind: positive, test: test_draft_list_without_token, file: acceptance/drafts/test_drafts.py}
+  AC-drafts-027:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_draft_list_with_invalid_token, file: acceptance/drafts/test_drafts.py}
+      - {line: 2, kind: positive, test: test_draft_list_with_invalid_token, file: acceptance/drafts/test_drafts.py}
+  AC-drafts-028:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_draft_list_of_user_without_drafts, file: acceptance/drafts/test_drafts.py}
+      - {line: 2, kind: positive, test: test_draft_list_of_user_without_drafts, file: acceptance/drafts/test_drafts.py}
+  AC-drafts-029:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_publish_draft, file: acceptance/drafts/test_drafts.py}
+      - {line: 2, kind: positive, test: test_publish_draft, file: acceptance/drafts/test_drafts.py}
+      - {line: 3, kind: positive, test: test_publish_draft, file: acceptance/drafts/test_drafts.py}
+      - {line: 4, kind: negative, test: test_publish_draft, file: acceptance/drafts/test_drafts.py}
+      - {line: 5, kind: positive, test: test_publish_draft, file: acceptance/drafts/test_drafts.py}
+  AC-drafts-030:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_published_draft_is_first_in_list, file: acceptance/drafts/test_drafts.py}
+  AC-drafts-031:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_published_article_cannot_become_draft, file: acceptance/drafts/test_drafts.py}
+      - {line: 2, kind: positive, test: test_published_article_cannot_become_draft, file: acceptance/drafts/test_drafts.py}
+      - {line: 3, kind: negative, test: test_published_article_cannot_become_draft, file: acceptance/drafts/test_drafts.py}
+      - {line: 4, kind: negative, test: test_published_article_cannot_become_draft, file: acceptance/drafts/test_drafts.py}
+  AC-drafts-032:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_draft_false_on_published_article, file: acceptance/drafts/test_drafts.py}
+      - {line: 2, kind: negative, test: test_draft_false_on_published_article, file: acceptance/drafts/test_drafts.py}
+  AC-drafts-033:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_update_with_invalid_draft_value, file: acceptance/drafts/test_drafts.py}
+      - {line: 2, kind: positive, test: test_update_with_invalid_draft_value, file: acceptance/drafts/test_drafts.py}
+  AC-drafts-034:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_publish_with_invalid_field, file: acceptance/drafts/test_drafts.py}
+      - {line: 2, kind: negative, test: test_publish_with_invalid_field, file: acceptance/drafts/test_drafts.py}
+  AC-drafts-035:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_save_new_article_as_draft, file: acceptance/drafts/test_drafts.py}
+      - {line: 2, kind: positive, test: test_save_new_article_as_draft, file: acceptance/drafts/test_drafts.py}
+      - {line: 3, kind: negative, test: test_save_new_article_as_draft, file: acceptance/drafts/test_drafts.py}
+  AC-drafts-036:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_save_draft_again, file: acceptance/drafts/test_drafts.py}
+      - {line: 2, kind: positive, test: test_save_draft_again, file: acceptance/drafts/test_drafts.py}
+      - {line: 3, kind: positive, test: test_save_draft_again, file: acceptance/drafts/test_drafts.py}
+  AC-drafts-037:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_publish_draft_from_editor, file: acceptance/drafts/test_drafts.py}
+      - {line: 2, kind: positive, test: test_publish_draft_from_editor, file: acceptance/drafts/test_drafts.py}
+  AC-drafts-038:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_published_article_editor_has_no_save_draft, file: acceptance/drafts/test_drafts.py}
+      - {line: 2, kind: negative, test: test_published_article_editor_has_no_save_draft, file: acceptance/drafts/test_drafts.py}
+  AC-drafts-039:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_save_empty_form_as_draft, file: acceptance/drafts/test_drafts.py}
+      - {line: 2, kind: negative, test: test_save_empty_form_as_draft, file: acceptance/drafts/test_drafts.py}
+  AC-drafts-040:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_author_sees_draft_page, file: acceptance/drafts/test_drafts.py}
+      - {line: 2, kind: negative, test: test_author_sees_draft_page, file: acceptance/drafts/test_drafts.py}
+      - {line: 3, kind: negative, test: test_author_sees_draft_page, file: acceptance/drafts/test_drafts.py}
+      - {line: 4, kind: negative, test: test_author_sees_draft_page, file: acceptance/drafts/test_drafts.py}
+      - {line: 5, kind: negative, test: test_author_sees_draft_page, file: acceptance/drafts/test_drafts.py}
+  AC-drafts-041:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_others_cannot_open_draft_page, file: acceptance/drafts/test_drafts.py}
+  AC-drafts-042:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_published_article_page_has_no_draft_mark, file: acceptance/drafts/test_drafts.py}
+  AC-drafts-043:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_drafts_tab_shows_drafts, file: acceptance/drafts/test_drafts.py}
+      - {line: 2, kind: positive, test: test_drafts_tab_shows_drafts, file: acceptance/drafts/test_drafts.py}
+      - {line: 3, kind: positive, test: test_drafts_tab_shows_drafts, file: acceptance/drafts/test_drafts.py}
+      - {line: 4, kind: negative, test: test_drafts_tab_shows_drafts, file: acceptance/drafts/test_drafts.py}
+  AC-drafts-044:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_others_do_not_see_drafts_tab, file: acceptance/drafts/test_drafts.py}
+  AC-drafts-045:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_others_are_redirected_from_drafts_page, file: acceptance/drafts/test_drafts.py}
+      - {line: 2, kind: negative, test: test_others_are_redirected_from_drafts_page, file: acceptance/drafts/test_drafts.py}
+  AC-drafts-046:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_reload_keeps_drafts_page, file: acceptance/drafts/test_drafts.py}
+      - {line: 2, kind: positive, test: test_reload_keeps_drafts_page, file: acceptance/drafts/test_drafts.py}
+  AC-drafts-047:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_empty_drafts_page, file: acceptance/drafts/test_drafts.py}
+  AC-drafts-048:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_drafts_second_page, file: acceptance/drafts/test_drafts.py}
+      - {line: 2, kind: positive, test: test_drafts_second_page, file: acceptance/drafts/test_drafts.py}
