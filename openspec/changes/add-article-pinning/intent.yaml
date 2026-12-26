@@ -1,0 +1,10 @@
+schema: factory/intent@1
+work_item: WI-01MATA18RJN18H0K5GQQ16S115
+issue: 132
+change_id: add-article-pinning
+repos: [conduit-api, conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
