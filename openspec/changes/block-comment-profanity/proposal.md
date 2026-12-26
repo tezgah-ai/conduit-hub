@@ -58,5 +58,4 @@ Yok
 
 ## Davranış değişiklikleri
 
-- Yorum ekleme: bugün küfür içeren `body` `201` ile kaydediliyor → bu işten sonra `422` döner ve yorum oluşmaz.
-- Yorum düzenleme: bugün küfür içeren `body` `200` ile kaydediliyor (eski küfürlü yorumu aynı metinle kaydetmek dahil) → bu işten sonra `422` döner ve yorum değişmez.
+Yok
