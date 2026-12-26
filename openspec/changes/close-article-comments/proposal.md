@@ -40,6 +40,7 @@ Yok
 ### Mevcut durum
 
 - Yorum ekleme kimlik, makale ve alan kontrolünden geçen her isteği kabul eder, 201 döner: `conduit-api:src/conduit/api/comments.py:33`
+- Yorum düzenleme, gizleme ve silme ayrı endpoint'lerdir; yorum eklemeden bağımsız çalışır: `conduit-api:src/conduit/api/comments.py:53`
 - Yorum ve favori, yalnızca yayımlanmış makalede çalışır; taslak 404 döner: `conduit-api:src/conduit/services/articles.py:74`
 - Makalede yorumların durumunu tutan bir alan yoktur: `conduit-api:src/conduit/models/article.py:20`
 - Makale cevabının alanları tek yerde üretilir: `conduit-api:src/conduit/api/articles.py:15`
@@ -66,5 +67,6 @@ Yok
 ## Davranış değişiklikleri
 
 - Yorum ekleme: bugün geçerli her istek yorum oluşturur → bu işten sonra yazarın kapattığı makale bunun dışındadır.
+- Yorum ekleme kontrolleri: bugün kimlik ve makale kontrolünden sonra `body` doğrulanır → bu işten sonra arada kapalı makale kontrolü vardır; kapalı makalede hatalı `body` 422 yerine 403 alır.
 - Makale sayfasından yorum ekleme: bugün her oturumlu kullanıcı formu görür → bu işten sonra kapalı makalede form yoktur.
 - Oturumsuz ziyaretçiye yorum formu yerine linkler: bugün ziyaretçi her makalede giriş linklerini görür → bu işten sonra kapalı makalede linkler yoktur.

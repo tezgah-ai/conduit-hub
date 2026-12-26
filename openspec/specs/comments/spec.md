@@ -85,7 +85,7 @@ Sistem, `GET /api/articles/:slug/comments` isteğine oturum istemeden 200 ile ya
 - **AND** gövde `{"errors": {"article": ["not found"]}}` olur
 
 ### Requirement: Yorum silme
-Sistem, yorum sahibinin `DELETE /api/articles/:slug/comments/:id` isteğiyle yorumu silmeli ve gövdesiz 204 döndürmelidir (SHALL). Token yoksa ya da geçersizse 401, makale yoksa 404, o makalede bu `id` ile yorum yoksa 404, istek yapan yorumun sahibi değilse 403 dönmeli ve hiçbir yorum silinmemelidir (MUST). Kontroller bu sırayla yapılmalıdır (MUST). Makalenin yazarı da başkasının yorumunu silememelidir (MUST NOT).
+Sistem, yorum sahibinin ya da makale yazarının `DELETE /api/articles/:slug/comments/:id` isteğiyle yorumu silmeli ve gövdesiz 204 döndürmelidir (SHALL). Token yoksa ya da geçersizse 401, makale yoksa 404, o makalede bu `id` ile yorum yoksa 404, istek yapan bu ikisinden biri değilse 403 dönmeli ve hiçbir yorum silinmemelidir (MUST). Kontroller bu sırayla yapılmalıdır (MUST).
 
 #### Scenario: AC-comments-011 Sahibi yorumu siler
 - **GIVEN** kullanıcının bir makalede yorumu vardır
@@ -95,8 +95,8 @@ Sistem, yorum sahibinin `DELETE /api/articles/:slug/comments/:id` isteğiyle yor
 - **AND** `GET /api/articles/:slug/comments` cevabında bu `id` bulunmaz
 
 #### Scenario: AC-comments-012 Başkasının yorumunu silme
-- **GIVEN** bir kullanıcının yorumu vardır ve makalenin yazarı olan başka bir kullanıcı giriş yapmıştır
-- **WHEN** makalenin yazarı bu yorum için `DELETE /api/articles/:slug/comments/:id` çağırır
+- **GIVEN** bir kullanıcının yorumu vardır ve ne makalenin yazarı ne de yorumun sahibi olan bir kullanıcı giriş yapmıştır
+- **WHEN** bu kullanıcı yorum için `DELETE /api/articles/:slug/comments/:id` çağırır
 - **THEN** HTTP status 403 döner
 - **AND** gövde `{"errors": {"comment": ["forbidden"]}}` olur
 - **AND** `GET /api/articles/:slug/comments` cevabında yorum durur
@@ -174,7 +174,7 @@ Web uygulaması, oturumlu kullanıcıya `textarea[placeholder="Write a comment..
 - **AND** sayfada `.card:not(.comment-form)` öğesi bulunmaz
 
 ### Requirement: Makale sayfasından yorum silme
-Web uygulaması, `.mod-options .ion-trash-a` silme simgesini yalnızca yorum sahibine göstermeli, simgeye tıklandığında yorumu silip sayfayı yenilemeden listeden çıkarmalıdır (SHALL).
+Web uygulaması, `.mod-options .ion-trash-a` silme simgesini yorum sahibine kendi yorumunda, makale yazarına makalesindeki her yorumda göstermeli, başkasına göstermemelidir (SHALL). Simgeye tıklandığında yorum silinmeli ve sayfa yenilenmeden listeden çıkmalıdır (MUST).
 
 #### Scenario: AC-comments-023 Sahibi yorumu sayfadan siler
 - **GIVEN** yorum sahibi makale sayfasındadır
@@ -183,9 +183,15 @@ Web uygulaması, `.mod-options .ion-trash-a` silme simgesini yalnızca yorum sah
 - **AND** `GET /api/articles/:slug/comments` cevabında yorum bulunmaz
 
 #### Scenario: AC-comments-024 Başkasının yorumunda silme simgesi yoktur
-- **GIVEN** yorumun sahibi olmayan makale yazarı giriş yapmıştır
+- **GIVEN** ne makalenin yazarı ne de yorumun sahibi olan bir kullanıcı giriş yapmıştır
 - **WHEN** makale sayfasını açar
 - **THEN** yorum kartında `.ion-trash-a` simgesi bulunmaz
+
+#### Scenario: AC-comments-046 Makale yazarı yorumu sayfadan siler
+- **GIVEN** makale yazarı, başka bir kullanıcının yorumu olan makale sayfasındadır
+- **WHEN** yorum kartındaki `.ion-trash-a` simgesine tıklar
+- **THEN** yorum sayfa yenilenmeden listeden kalkar
+- **AND** `GET /api/articles/:slug/comments` cevabında yorum bulunmaz
 
 ### Requirement: Oturumsuz ziyaretçiye yorum formu yerine linkler
 Web uygulaması, oturumsuz ziyaretçiye yorum formu yerine `/login` ve `/register` adreslerine giden linkleri göstermelidir (SHALL).
@@ -333,3 +339,21 @@ Web uygulaması, `editedAt` değeri `null` olmayan yorumun kartında herkese `Ed
 - **WHEN** oturumsuz ziyaretçi makale sayfasını açar
 - **THEN** düzenlenmiş yorumun kartında `Edited` yazısı görünür
 - **AND** öteki yorumun kartında `Edited` yazısı bulunmaz
+
+### Requirement: Makale yazarının yorum silmesi
+Sistem, makalenin yazarının o makaledeki başka bir kullanıcının yorumu için gönderdiği `DELETE /api/articles/:slug/comments/:id` isteğiyle yorumu silmeli ve gövdesiz 204 döndürmelidir (SHALL). Bu yetki başka yazarların makalelerindeki yorumları kapsamamalıdır (MUST NOT).
+
+#### Scenario: AC-comments-044 Makale yazarı başkasının yorumunu siler
+- **GIVEN** yeni bir yazarın makalesinde başka bir kullanıcının yorumu vardır
+- **WHEN** makalenin yazarı bu yorum için `DELETE /api/articles/:slug/comments/:id` çağırır
+- **THEN** HTTP status 204 döner
+- **AND** cevap gövdesi boştur
+- **AND** yorum sahibinin `GET /api/articles/:slug/comments` cevabında bu `id` bulunmaz
+- **AND** yazarın `GET /api/notifications` cevabında `notificationsCount` alanı `0` olur
+
+#### Scenario: AC-comments-045 Yazar başkasının makalesindeki yorumu silemez
+- **GIVEN** `ali` kullanıcısının A makalesi ve `ayse` kullanıcısının, üçüncü bir kullanıcının yorum yaptığı B makalesi vardır
+- **WHEN** `ali` bu yorumun `id` değeriyle önce A makalesi, sonra B makalesi için `DELETE /api/articles/:slug/comments/:id` çağırır
+- **THEN** A makalesi için HTTP status 404 döner
+- **AND** B makalesi için HTTP status 403 döner
+- **AND** B makalesinin yorum listesinde yorum durur

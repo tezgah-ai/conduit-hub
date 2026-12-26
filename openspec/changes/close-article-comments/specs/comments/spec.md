@@ -149,6 +149,41 @@ Sistem, geçerli token taşıyan ve `comment` nesnesinde `body` bulunan `POST /a
 - **AND** `comment.author.image` alanı yorum sahibinin `image` değeridir
 - **AND** `comment.author.following` alanı `false` olur
 
+### Requirement: Yorum ekleme kontrolleri
+Sistem, `POST /api/articles/:slug/comments` isteğinde token yoksa ya da geçersizse 401, makale yoksa 404, makale yorumlara kapalıysa 403, `body` hatalıysa 422 döndürmeli ve yorum oluşturmamalıdır (SHALL). Kontroller bu sırayla yapılmalıdır (MUST). Eksik, `null` ya da boş string olan `body` için `can't be blank`, string olmayan `body` için `is invalid` dönmelidir (MUST).
+
+#### Scenario: AC-comments-002 Boş body
+- **GIVEN** bir makale vardır ve kullanıcı giriş yapmıştır
+- **WHEN** istemci `{"comment": {"body": ""}}` gövdesiyle yorum gönderir
+- **THEN** HTTP status 422 döner
+- **AND** gövde `{"errors": {"body": ["can't be blank"]}}` olur
+- **AND** `GET /api/articles/:slug/comments` cevabında `comments` alanı `[]` olur
+
+#### Scenario: AC-comments-003 Eksik body
+- **GIVEN** bir makale vardır ve kullanıcı giriş yapmıştır
+- **WHEN** istemci `{"comment": {}}` gövdesiyle yorum gönderir
+- **THEN** HTTP status 422 döner
+- **AND** gövde `{"errors": {"body": ["can't be blank"]}}` olur
+
+#### Scenario: AC-comments-004 String olmayan body
+- **GIVEN** bir makale vardır ve kullanıcı giriş yapmıştır
+- **WHEN** istemci `{"comment": {"body": 5}}` gövdesiyle yorum gönderir
+- **THEN** HTTP status 422 döner
+- **AND** gövde `{"errors": {"body": ["is invalid"]}}` olur
+
+#### Scenario: AC-comments-005 Oturumsuz yorum ekleme
+- **GIVEN** bir makale vardır
+- **WHEN** istemci `Authorization` header'ı olmadan yorum gönderir
+- **THEN** HTTP status 401 döner
+- **AND** gövde `{"errors": {"token": ["is missing"]}}` olur
+- **AND** `GET /api/articles/:slug/comments` cevabında `comments` alanı `[]` olur
+
+#### Scenario: AC-comments-006 Olmayan makaleye yorum
+- **GIVEN** kullanıcı giriş yapmıştır
+- **WHEN** istemci `POST /api/articles/no-such-article/comments` isteğini `{"comment": {"body": "x"}}` gövdesiyle gönderir
+- **THEN** HTTP status 404 döner
+- **AND** gövde `{"errors": {"article": ["not found"]}}` olur
+
 ### Requirement: Makale sayfasından yorum ekleme
 Web uygulaması, oturumlu kullanıcıya `textarea[placeholder="Write a comment..."]` alanı ve `Post Comment` butonu içeren `.comment-form` formunu sunmalı, eklenen yorumu sayfayı yenilemeden göstermeli ve alanı boşaltmalıdır (SHALL). API yorumu reddederse hata `.error-messages` listesinde `<alan> <mesaj>` biçiminde gösterilmelidir (MUST). Yorumları kapalı makalede form sunulmaz.
 
