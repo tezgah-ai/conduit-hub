@@ -56,13 +56,16 @@ Sistem, bir kullanıcı başka bir kullanıcıyı takip ettiğinde takip edilene
 - **THEN** `notificationsCount` alanı `0` olur
 
 ### Requirement: Bildirimleri okuma
-Sistem, geçerli token taşıyan `GET /api/notifications` isteğine 200 ile yalnızca token sahibinin bildirimlerini en yeniden eskiye `notifications` alanında, toplam sayıyı `notificationsCount`, okunmamış sayıyı `unreadCount` alanında döndürmelidir (SHALL). `limit` (varsayılan 20) ve `offset` (varsayılan 0) yalnızca `notifications` dizisine uygulanmalı, iki sayı bunlardan bağımsız olmalıdır (MUST). Negatif ya da tam sayı olmayan değer 422 almalıdır (MUST). Token yoksa ya da geçersizse parametre doğrulamasından önce 401 dönmelidir (MUST). Okuma isteği bildirimleri okunmuş yapmamalıdır (MUST NOT).
+Sistem, geçerli token taşıyan `GET /api/notifications` isteğine 200 ile yalnızca token sahibinin bildirimlerini en yeniden eskiye `notifications` alanında, toplam sayıyı `notificationsCount`, okunmamış sayıyı `unreadCount` alanında döndürmelidir (SHALL). Okuma isteği bildirimleri okunmuş yapmamalıdır (MUST NOT).
 
 #### Scenario: AC-notifications-008 Sıra ve okumanın etkisizliği
 - **GIVEN** yeni bir kullanıcıyı sırayla `ali`, sonra `ayse` takip etmiştir
 - **WHEN** kullanıcı `GET /api/notifications` isteğini iki kez gönderir
 - **THEN** iki cevapta da `actor.username` değerleri sırasıyla `ayse`, `ali` olur
 - **AND** ikinci cevapta `unreadCount` alanı `2` olur
+
+### Requirement: Bildirim listesini sayfalama
+Sistem, `limit` (varsayılan 20) ve `offset` (varsayılan 0) parametrelerini yalnızca `notifications` dizisine uygulamalıdır (SHALL). `notificationsCount` ve `unreadCount` bu parametrelerden bağımsız olmalıdır (MUST). Negatif ya da tam sayı olmayan parametre değeri 422 almalıdır (MUST).
 
 #### Scenario: AC-notifications-009 limit ve offset
 - **GIVEN** yeni bir kullanıcıyı sırayla `A`, `B`, `C` kullanıcıları takip etmiştir
@@ -83,6 +86,9 @@ Sistem, geçerli token taşıyan `GET /api/notifications` isteğine 200 ile yaln
 - **WHEN** istemci `GET /api/notifications?limit=-1&offset=abc` çağırır
 - **THEN** HTTP status 422 döner
 - **AND** gövde `{"errors": {"limit": ["is invalid"], "offset": ["is invalid"]}}` olur
+
+### Requirement: Bildirim listesine erişim
+Sistem, token taşımayan ya da geçersiz token taşıyan `GET /api/notifications` isteğine parametre doğrulamasından önce 401 döndürmelidir (SHALL).
 
 #### Scenario: AC-notifications-012 Oturumsuz okuma
 - **GIVEN** API çalışıyor
@@ -188,7 +194,7 @@ Web uygulaması, oturumlu kullanıcının navbar'ında `/notifications` adresine
 - **THEN** navbar'da `Notifications` linki bulunmaz
 
 ### Requirement: Bildirimler sayfası
-Web uygulaması, `/notifications` adresinde bildirimleri en yeniden eskiye, her biri bir link içeren `.notification-item` öğeleriyle, sayfa başına 20 olacak şekilde listelemeli ve sayı 20'den büyükse `.pagination` sunmalıdır (SHALL). Sayfa açılınca bütün bildirimler okunmuş yapılmalı ve navbar'daki sayı kaybolmalıdır (MUST). Öğe metni takipte `<username> started following you`, yorumda `<username> commented on <title>`, favoride `<username> favorited <title>` olmalıdır (MUST). Link takipte `/profile/<username>`, ötekilerde `/article/<slug>` adresine gitmelidir (MUST). Bildirim yoksa `.empty-notifications-message` görünmeli, liste alınamazsa `İstek tamamlanamadı` metni görünmelidir (MUST). Oturumsuz ziyaretçi `/login` sayfasına yönlendirilmeli, kayıtlı token ile oturum geri yüklenirken yönlendirme yapılmamalıdır (MUST).
+Web uygulaması, `/notifications` adresinde bildirimleri en yeniden eskiye `.notification-item` öğeleriyle listelemelidir (SHALL). Öğe metni takipte `<username> started following you`, yorumda `<username> commented on <title>`, favoride `<username> favorited <title>` olmalıdır (MUST).
 
 #### Scenario: AC-notifications-028 Bildirimlerin listelenmesi
 - **GIVEN** yazarı `ali` takip etmiş, sonra makalesine yorum yazmış, sonra makalesini favorilemiştir
@@ -197,11 +203,17 @@ Web uygulaması, `/notifications` adresinde bildirimleri en yeniden eskiye, her 
 - **AND** ikinci `.notification-item` metni `<ali> commented on <title>` olur
 - **AND** üçüncü `.notification-item` metni `<ali> started following you` olur
 
+### Requirement: Bildirimler sayfasında okunmuş yapma
+Web uygulaması, `/notifications` sayfası açılınca bütün bildirimleri okunmuş yapmalı ve navbar'daki okunmamış sayısını kaldırmalıdır (SHALL).
+
 #### Scenario: AC-notifications-029 Açılınca okunmuş olur
 - **GIVEN** yeni bir kullanıcının 21 okunmamış bildirimi vardır
 - **WHEN** kullanıcı `/notifications` adresini açar
 - **THEN** sayfada `.notification-count` öğesi bulunmaz
 - **AND** kullanıcının token'ı ile `GET /api/notifications` cevabında `unreadCount` alanı `0` olur
+
+### Requirement: Bildirim öğesinin linki
+Web uygulaması, her `.notification-item` öğesinde bir link göstermelidir (SHALL). Link takipte `/profile/<username>`, yorum ve favoride `/article/<slug>` adresine gitmelidir (MUST).
 
 #### Scenario: AC-notifications-030 Takip bildirimi profile gider
 - **GIVEN** kullanıcı bir takip bildirimi olan `/notifications` sayfasındadır
@@ -212,6 +224,9 @@ Web uygulaması, `/notifications` adresinde bildirimleri en yeniden eskiye, her 
 - **GIVEN** yazar bir yorum ya da favori bildirimi olan `/notifications` sayfasındadır
 - **WHEN** `.notification-item` içindeki linke tıklar
 - **THEN** adres `/article/<slug>` olur
+
+### Requirement: Bildirimler sayfasında sayfalama ve boş liste
+Web uygulaması, bildirimleri sayfa başına 20 olacak şekilde listelemeli ve sayı 20'den büyükse `.pagination` sunmalıdır (SHALL). Bildirim yoksa `.empty-notifications-message` görünmelidir (MUST).
 
 #### Scenario: AC-notifications-032 Bildirimlerde ikinci sayfa
 - **GIVEN** kullanıcıyı 21 kullanıcı sırayla takip etmiştir ve kullanıcı `/notifications` sayfasındadır
@@ -226,6 +241,9 @@ Web uygulaması, `/notifications` adresinde bildirimleri en yeniden eskiye, her 
 - **THEN** `.empty-notifications-message` görünür
 - **AND** sayfada `.notification-item` öğesi bulunmaz
 
+### Requirement: Bildirimler sayfasına erişim
+Web uygulaması, `/notifications` adresini açan oturumsuz ziyaretçiyi `/login` sayfasına yönlendirmelidir (SHALL). Kayıtlı token ile oturum geri yüklenirken yönlendirme yapılmamalıdır (MUST NOT).
+
 #### Scenario: AC-notifications-034 Oturumsuz ziyaretçi
 - **GIVEN** `localStorage`'da `jwtToken` yoktur
 - **WHEN** ziyaretçi `/notifications` adresini açar
@@ -235,6 +253,9 @@ Web uygulaması, `/notifications` adresinde bildirimleri en yeniden eskiye, her 
 - **GIVEN** oturumlu kullanıcı `/notifications` sayfasındadır
 - **WHEN** sayfayı yeniler
 - **THEN** adres `/notifications` olarak kalır
+
+### Requirement: Bildirim listesi alınamadığında hata
+Web uygulaması, bildirim listesi alınamazsa `/notifications` sayfasında `İstek tamamlanamadı` metnini göstermelidir (SHALL).
 
 #### Scenario: AC-notifications-036 Bildirimler alınamaz
 - **GIVEN** `GET /api/notifications` isteği 500 döner
