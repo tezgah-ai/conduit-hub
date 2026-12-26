@@ -205,6 +205,62 @@ def test_update_with_own_username_and_email(api, record_property):
     assert status == 200  # AC-settings-011/1
 
 
+def test_update_with_taken_values_in_other_case(api, record_property):
+    record_property("wi", "AC-settings-029")
+    other, _ = _register(api)
+    existing, token = _register(api)
+    status, body = _update(api, token, {"username": other["username"].upper(), "email": other["email"].upper()})
+    assert status == 409  # AC-settings-029/1
+    assert body == {"errors": {"username": ["has already been taken"], "email": ["has already been taken"]}}  # AC-settings-029/2
+    assert _current_user(api, token)["username"] == existing["username"]  # AC-settings-029/3
+
+
+def test_change_case_of_own_username(api, record_property):
+    record_property("wi", "AC-settings-030")
+    existing, token = _register(api)
+    username = existing["username"].capitalize()
+    status, body = _update(api, token, {"username": username})
+    assert status == 200  # AC-settings-030/1
+    assert body["user"]["username"] == username  # AC-settings-030/2
+
+
+# Güncellemede kenar boşluğu ve uzunluk sınırı
+
+
+def test_update_trims_edges(api, record_property):
+    record_property("wi", "AC-settings-026")
+    _, token = _register(api)
+    suffix = uuid.uuid4().hex[:10]
+    username = f"JakeNew{suffix}"
+    email = f"Jake.New.{suffix}@jake.jake"
+    status, body = _update(api, token, {"username": f"  {username}  ", "email": f"  {email}  "})
+    assert status == 200  # AC-settings-026/1
+    assert body["user"]["username"] == username  # AC-settings-026/2
+    assert body["user"]["email"] == email  # AC-settings-026/3
+
+
+def test_update_with_whitespace_only_fields(api, record_property):
+    record_property("wi", "AC-settings-027")
+    existing, token = _register(api)
+    status, body = _update(api, token, {"username": "   ", "email": "   "})
+    assert status == 422  # AC-settings-027/1
+    assert body == {"errors": {"username": ["can't be blank"], "email": ["can't be blank"]}}  # AC-settings-027/2
+    assert _current_user(api, token)["username"] == existing["username"]  # AC-settings-027/3
+
+
+def test_update_with_values_over_length_limit(api, record_property):
+    record_property("wi", "AC-settings-028")
+    _, token = _register(api)
+    before = _current_user(api, token)
+    username = uuid.uuid4().hex.ljust(101, "a")
+    # 255 karakter: 64 karakterlik local part ve en çok 63 karakterlik domain label'ları
+    email = f"{uuid.uuid4().hex.ljust(64, 'a')}@{'b' * 63}.{'c' * 63}.{'d' * 58}.com"
+    status, body = _update(api, token, {"username": username, "email": email, "bio": "yeni"})
+    assert status == 422  # AC-settings-028/1
+    assert body == {"errors": {"username": ["is too long (maximum is 100 characters)"], "email": ["is too long (maximum is 254 characters)"]}}  # AC-settings-028/2
+    assert _current_user(api, token)["bio"] == before["bio"]  # AC-settings-028/3
+
+
 # Güncelleme kimlik doğrulaması ister
 
 

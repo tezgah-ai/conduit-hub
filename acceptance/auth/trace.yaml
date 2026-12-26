@@ -169,3 +169,59 @@ scenarios:
       - {line: 1, kind: positive, test: test_debug_interface_without_session, file: acceptance/auth/test_auth.py}
       - {line: 2, kind: positive, test: test_debug_interface_without_session, file: acceptance/auth/test_auth.py}
       - {line: 3, kind: positive, test: test_debug_interface_without_session, file: acceptance/auth/test_auth.py}
+  AC-auth-031:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_register_with_username_in_other_case, file: acceptance/auth/test_auth.py}
+      - {line: 2, kind: positive, test: test_register_with_username_in_other_case, file: acceptance/auth/test_auth.py}
+  AC-auth-032:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_register_with_email_in_other_case, file: acceptance/auth/test_auth.py}
+      - {line: 2, kind: positive, test: test_register_with_email_in_other_case, file: acceptance/auth/test_auth.py}
+  AC-auth-033:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_concurrent_registrations_with_same_email, file: acceptance/auth/test_auth.py}
+      - {line: 2, kind: positive, test: test_concurrent_registrations_with_same_email, file: acceptance/auth/test_auth.py}
+  AC-auth-034:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_login_with_email_in_other_case, file: acceptance/auth/test_auth.py}
+      - {line: 2, kind: positive, test: test_login_with_email_in_other_case, file: acceptance/auth/test_auth.py}
+  AC-auth-035:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_login_with_surrounding_spaces_in_email, file: acceptance/auth/test_auth.py}
+  AC-auth-036:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_register_trims_edges_and_keeps_case, file: acceptance/auth/test_auth.py}
+      - {line: 2, kind: positive, test: test_register_trims_edges_and_keeps_case, file: acceptance/auth/test_auth.py}
+      - {line: 3, kind: positive, test: test_register_trims_edges_and_keeps_case, file: acceptance/auth/test_auth.py}
+  AC-auth-037:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_register_with_whitespace_only_fields, file: acceptance/auth/test_auth.py}
+      - {line: 2, kind: positive, test: test_register_with_whitespace_only_fields, file: acceptance/auth/test_auth.py}
+  AC-auth-038:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_register_taken_values_with_surrounding_spaces, file: acceptance/auth/test_auth.py}
+      - {line: 2, kind: positive, test: test_register_taken_values_with_surrounding_spaces, file: acceptance/auth/test_auth.py}
+  AC-auth-039:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_register_with_values_at_length_limit, file: acceptance/auth/test_auth.py}
+      - {line: 2, kind: positive, test: test_register_with_values_at_length_limit, file: acceptance/auth/test_auth.py}
+      - {line: 3, kind: positive, test: test_register_with_values_at_length_limit, file: acceptance/auth/test_auth.py}
+  AC-auth-040:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_register_with_values_over_length_limit, file: acceptance/auth/test_auth.py}
+      - {line: 2, kind: positive, test: test_register_with_values_over_length_limit, file: acceptance/auth/test_auth.py}
+  AC-auth-041:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_register_with_huge_username, file: acceptance/auth/test_auth.py}
+      - {line: 2, kind: positive, test: test_register_with_huge_username, file: acceptance/auth/test_auth.py}

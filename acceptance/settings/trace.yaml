@@ -140,3 +140,32 @@ scenarios:
       - {line: 1, kind: positive, test: test_unverifiable_session_stays_on_settings, file: acceptance/settings/test_settings.py}
       - {line: 2, kind: negative, test: test_unverifiable_session_stays_on_settings, file: acceptance/settings/test_settings.py}
       - {line: 3, kind: negative, test: test_unverifiable_session_stays_on_settings, file: acceptance/settings/test_settings.py}
+  AC-settings-026:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_update_trims_edges, file: acceptance/settings/test_settings.py}
+      - {line: 2, kind: positive, test: test_update_trims_edges, file: acceptance/settings/test_settings.py}
+      - {line: 3, kind: positive, test: test_update_trims_edges, file: acceptance/settings/test_settings.py}
+  AC-settings-027:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_update_with_whitespace_only_fields, file: acceptance/settings/test_settings.py}
+      - {line: 2, kind: positive, test: test_update_with_whitespace_only_fields, file: acceptance/settings/test_settings.py}
+      - {line: 3, kind: positive, test: test_update_with_whitespace_only_fields, file: acceptance/settings/test_settings.py}
+  AC-settings-028:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_update_with_values_over_length_limit, file: acceptance/settings/test_settings.py}
+      - {line: 2, kind: positive, test: test_update_with_values_over_length_limit, file: acceptance/settings/test_settings.py}
+      - {line: 3, kind: negative, test: test_update_with_values_over_length_limit, file: acceptance/settings/test_settings.py}
+  AC-settings-029:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_update_with_taken_values_in_other_case, file: acceptance/settings/test_settings.py}
+      - {line: 2, kind: positive, test: test_update_with_taken_values_in_other_case, file: acceptance/settings/test_settings.py}
+      - {line: 3, kind: positive, test: test_update_with_taken_values_in_other_case, file: acceptance/settings/test_settings.py}
+  AC-settings-030:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_change_case_of_own_username, file: acceptance/settings/test_settings.py}
+      - {line: 2, kind: positive, test: test_change_case_of_own_username, file: acceptance/settings/test_settings.py}
