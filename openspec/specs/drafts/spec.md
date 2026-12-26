@@ -7,7 +7,7 @@ Yazarın makalesini yayımlamadan taslak olarak saklamasını, yalnızca kendisi
 ## Requirements
 
 ### Requirement: Taslak oluşturma ve draft alanı
-Sistem, `POST /api/articles` isteğinde isteğe bağlı boolean `draft` alanını kabul etmeli, alan gönderilmezse makaleyi yayımlamalı ve Article döndüren bütün cevaplarda (liste öğeleri dahil) `draft` alanını taşımalıdır (SHALL). Boolean olmayan `draft` (`null` dahil) 422 `is invalid` almalıdır (MUST). Taslak, yayımlanan makaleyle aynı alan doğrulamasından geçmelidir (MUST). `drafts` değeri makale `slug`'ı olarak kullanılmamalıdır (MUST NOT).
+Sistem, `POST /api/articles` isteğinde isteğe bağlı boolean `draft` alanını kabul etmeli, alan gönderilmezse ve makale `publishAt` ile zamanlanmıyorsa makaleyi yayımlamalı ve Article döndüren bütün cevaplarda (liste öğeleri dahil) `draft` alanını taşımalıdır (SHALL). Boolean olmayan `draft` (`null` dahil) 422 `is invalid` almalıdır (MUST). Taslak, yayımlanan makaleyle aynı alan doğrulamasından geçmelidir (MUST). `drafts` değeri makale `slug`'ı olarak kullanılmamalıdır (MUST NOT).
 
 #### Scenario: AC-drafts-001 Taslak oluşturma
 - **GIVEN** kullanıcı giriş yapmıştır
