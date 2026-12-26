@@ -651,6 +651,8 @@ def test_cancel_edit(page, api, record_property):
     expect(textarea).to_have_value("ilk metin")
     textarea.fill("vazgeçilen değişiklik")
     _button(card, "Cancel").click()
+    # Önce editörün kapanması beklenir: açıkken `textarea` içeriği de kartın metnine karışabilir.
+    expect(textarea).to_have_count(0)
     expect(page.locator(COMMENT_BODIES)).to_contain_text("ilk metin")  # AC-comments-041/1
     expect(card.get_by_text(EDITED_LABEL)).to_have_count(0)  # AC-comments-041/2
     assert _listed_body(api, scene["slug"], scene["comment"]["id"]) == "ilk metin"  # AC-comments-041/3
