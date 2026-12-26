@@ -71,6 +71,6 @@ Yok
 
 ## Davranış değişiklikleri
 
-- Username ve e-posta tekliği: bugün harfi ya da kenar boşluğu farklı değer ayrı sayılır → bu işten sonra aynı sayılır ve 409 döner.
-- Güncellemede username ve e-posta tekliği: bugün başkasının değerinin farklı harfli hali 200 alır → bu işten sonra 409 döner.
-- Giriş: bugün e-posta birebir eşleşmelidir → bu işten sonra harf büyüklüğüne ve kenar boşluğuna bakılmaz.
+- `Username ve e-posta tekliği`: bugün harfi ya da kenar boşluğu farklı değer ayrı sayılır → bu işten sonra aynı sayılır ve 409 döner.
+- `Güncellemede username ve e-posta tekliği`: bugün başkasının değerinin farklı harfli hali 200 alır → bu işten sonra 409 döner.
+- `Giriş`: bugün e-posta birebir eşleşmelidir → bu işten sonra harf büyüklüğüne ve kenar boşluğuna bakılmaz.
