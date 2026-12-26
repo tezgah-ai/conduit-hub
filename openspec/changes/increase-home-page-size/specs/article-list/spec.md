@@ -1,20 +1,3 @@
-## ADDED Requirements
-
-### Requirement: Ana sayfa listesinin sayfa boyu sınırı
-Web uygulaması, ana sayfa ve etiket sayfası listelerinde bir sayfada en çok 50 `.article-preview` kartı göstermelidir (SHALL).
-
-#### Scenario: AC-article-list-037 Ana sayfa elli makale gösterir
-- **GIVEN** en az 51 makale vardır
-- **WHEN** ziyaretçi `/` adresini açar
-- **THEN** sayfada 50 `.article-preview` kartı görünür
-- **AND** `.pagination` içinde `2` metinli `.page-item` bulunur
-
-#### Scenario: AC-article-list-038 Tam elli makalede sayfalama yok
-- **GIVEN** yeni `t` etiketli 50 makale vardır
-- **WHEN** ziyaretçi `/tag/<t>` adresini açar
-- **THEN** sayfada 50 `.article-preview` kartı görünür
-- **AND** sayfada `.page-item` öğesi bulunmaz
-
 ## MODIFIED Requirements
 
 ### Requirement: Ana sayfada sayfalama
@@ -64,3 +47,41 @@ Web uygulaması, `/tag/:tag` adresinde yalnızca o etiketi taşıyan makaleleri 
 - **THEN** adres `/tag/<t>?page=2` olur
 - **AND** sayfada yalnızca en eski `t` etiketli makalenin kartı görünür
 - **AND** `2` metinli `.page-item` `active` class'ını taşır
+
+## REMOVED Requirements
+
+### Requirement: En çok beğenilenler sekmesi
+**Reason**: Sayfa boyu 10'dan 50'ye çıkıyor ve iki senaryonun başlığı ("on makale") yanlış kalıyor.
+**Migration**: Senaryolar aynı ID'lerle `Most Favorited sekmesi` gereksinimine taşınır.
+
+## ADDED Requirements
+
+### Requirement: Most Favorited sekmesi
+Web uygulaması, ana sayfada herkese `.feed-toggle` içinde `/?feed=popular` adresini açan `Most Favorited` sekmesini göstermelidir (SHALL). Bu adreste sekme etkin olmalı, makaleler beğeni sırasıyla sayfa başına 50 gösterilmelidir (MUST). Sonraki sayfaların adresi `/?feed=popular&page=N` olmalıdır (MUST).
+
+#### Scenario: AC-article-list-033 Ziyaretçi en çok beğenilenleri açar
+- **GIVEN** yayımlanmış makaleler vardır ve oturumsuz ziyaretçi `/` sayfasındadır
+- **WHEN** `.feed-toggle` içindeki `Most Favorited` linkine tıklar
+- **THEN** adres `/?feed=popular` olur
+- **AND** `Most Favorited` linki `active` class'ını taşır
+- **AND** `Global Feed` linki `active` class'ını taşımaz
+- **AND** kartlar `GET /api/articles?sort=favorites&limit=50&offset=0` cevabındaki makaleleri aynı sırayla gösterir
+
+#### Scenario: AC-article-list-034 En çok beğenilenlerde ikinci sayfa
+- **GIVEN** en az 51 makale vardır ve ziyaretçi `/?feed=popular` sayfasındadır
+- **WHEN** `.pagination` içinde `2` düğmesine tıklar
+- **THEN** adres `/?feed=popular&page=2` olur
+- **AND** kartlar `GET /api/articles?sort=favorites&limit=50&offset=50` cevabındaki makaleleri aynı sırayla gösterir
+- **AND** `2` metinli `.page-item` `active` class'ını taşır
+
+#### Scenario: AC-article-list-035 Ana sayfa elli makale gösterir
+- **GIVEN** en az 51 makale vardır
+- **WHEN** ziyaretçi `/` adresini açar
+- **THEN** sayfada 50 `.article-preview` kartı görünür
+- **AND** `.pagination` içinde `2` metinli `.page-item` bulunur
+
+#### Scenario: AC-article-list-036 Tam elli makalede sayfalama yok
+- **GIVEN** yeni `t` etiketli 50 makale vardır
+- **WHEN** ziyaretçi `/tag/<t>` adresini açar
+- **THEN** sayfada 50 `.article-preview` kartı görünür
+- **AND** sayfada `.page-item` öğesi bulunmaz

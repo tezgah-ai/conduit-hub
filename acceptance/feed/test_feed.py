@@ -325,7 +325,7 @@ def test_address_opens_personal_feed(page, api, record_property):
 def test_click_page_button_in_feed(page, api, base_url, record_property):
     record_property("wi", "AC-feed-019")
     username, token = _register(api)
-    oldest = _create_articles(api, _followed_author(api, token), 21)[0]
+    oldest = _create_articles(api, _followed_author(api, token), 11)[0]
     _open_as(page, username, token, "/?feed=following")
     page.locator(".pagination .page-item").get_by_text("2", exact=True).click()
     expect(page).to_have_url(_url(base_url, "/?feed=following&page=2"))  # AC-feed-019/1
@@ -336,7 +336,7 @@ def test_click_page_button_in_feed(page, api, base_url, record_property):
 def test_second_page_address_opens_directly(page, api, record_property):
     record_property("wi", "AC-feed-020")
     username, token = _register(api)
-    oldest = _create_articles(api, _followed_author(api, token), 21)[0]
+    oldest = _create_articles(api, _followed_author(api, token), 11)[0]
     _open_as(page, username, token, "/?feed=following&page=2")
     expect(_cards(page)).to_have_text(_card_texts([oldest]))  # AC-feed-020/1
     expect(_your_feed(page)).to_have_class(ACTIVE)  # AC-feed-020/2
@@ -365,13 +365,14 @@ def test_feed_request_fails(page, api, record_property):
 def test_visitor_opens_personal_feed_address(page, api, record_property):
     record_property("wi", "AC-feed-023")
     _, author_token = _register(api)
-    _create_article(api, author_token)
+    # 10'dan fazla makale: sayfa boyutu kartlardan ayırt edilebilsin.
+    _create_articles(api, author_token, 11)
     username, token = _register(api)
     # Kontrol adımı: sekme oturumlu kullanıcıya görünür; yoksa ziyaretçi satırları boş yere geçerdi.
     _open_as(page, username, token, "/?feed=following")
     expect(_your_feed(page)).to_be_visible()
     _log_out(page)
-    status, body = api.get("/api/articles?limit=20&offset=0")
+    status, body = api.get("/api/articles?limit=10&offset=0")
     assert status == 200, f"ön koşul: liste okunamadı ({status}, {body})"
     page.goto("/?feed=following")
     expect(_global_feed(page)).to_have_class(ACTIVE)  # AC-feed-023/1

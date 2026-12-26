@@ -6,7 +6,7 @@ Ana sayfada sık sık sayfa çevirmek gerekiyor. Okuyucu tek sayfada daha çok m
 
 ## Ne değişiyor
 
-- Ana sayfanın listeleri (`Global Feed`, `Your Feed` ve etiket sayfası) sayfa başına 20 yerine 50 makale gösterir.
+- Ana sayfanın listeleri (`Global Feed`, `Your Feed`, `Most Favorited` ve etiket sayfası) sayfa başına 10 yerine 50 makale gösterir.
 - Sayfa düğmeleri bu listelerde 50'den fazla makale olunca görünür.
 
 ## Kullanıcı
@@ -36,20 +36,20 @@ Yok
 
 ### Mevcut durum
 
-- Sayfa boyu tek sabittir ve 20'dir: `conduit-web:src/HomePage.tsx:15`
-- Liste istekleri `limit` ve `offset` değerini bu sabitten hesaplar: `conduit-web:src/HomePage.tsx:131`
-- Sayfa düğmelerinin sayısı aynı sabitten hesaplanır: `conduit-web:src/HomePage.tsx:82`
-- Profil sayfası ana sayfayla aynı liste bileşenini kullanır: `conduit-web:src/ProfilePage.tsx:123`
-- Bildirimler sayfası aynı sabiti ve sayfa düğmelerini kullanır: `conduit-web:src/NotificationsPage.tsx:34`
+- Ana sayfanın sayfa boyu ayrı bir sabittir ve 10'dur: `conduit-web:src/HomePage.tsx:16`
+- Ana sayfa bu sabiti bütün listelerine (`Global Feed`, `Your Feed`, `Most Favorited`, etiket) verir: `conduit-web:src/HomePage.tsx:209`
+- Liste isteğinin `limit` ve `offset` değeri verilen sayfa boyundan hesaplanır: `conduit-web:src/HomePage.tsx:152`
+- Profil, taslak ve bildirim listeleri ayrı olan 20 değerini kullanır: `conduit-web:src/HomePage.tsx:15`
 - API gönderilmeyen `limit` için 20 kullanır: `conduit-api:src/conduit/services/validation.py:15`
-- Ana sayfada sayfa başına 20 makale beklenir: `openspec/specs/article-list/spec.md:135`
-- Kişisel akışta sayfa başına 20 makale beklenir: `openspec/specs/feed/spec.md:128`
+- Ana sayfada sayfa başına 10 makale beklenir: `openspec/specs/article-list/spec.md:135`
+- `Most Favorited` listesinde sayfa başına 10 makale beklenir: `openspec/specs/article-list/spec.md:224`
+- Kişisel akışta sayfa başına 10 makale beklenir: `openspec/specs/feed/spec.md:128`
 
 ### Değişecekler ve eklenecekler
 
-- `Global Feed`, `Your Feed` ve etiket sayfası `limit=50` ister; sayfa düğmeleri 50'ye göre hesaplanır.
-- `?page=N` adresleri artık 50'şerlik dilimleri gösterir.
-- Liste bileşeni ve sayfa düğmeleri sayfa boyunu kullanıldığı yerden alır; profil, taslak ve bildirim listeleri 20 kalır.
+- `Global Feed`, `Your Feed`, `Most Favorited` ve etiket sayfası `limit=50` ister; sayfa düğmeleri 50'ye göre hesaplanır.
+- Bu listelerin `?page=N` adresleri artık 50'şerlik dilimleri gösterir.
+- Profil, taslak ve bildirim listeleri 20 kalır.
 
 ### Etkilenen mevcut acceptance example'ler
 
@@ -57,6 +57,10 @@ Yok
 - AC-article-list-021
 - AC-article-list-022
 - AC-article-list-026
+- AC-article-list-033
+- AC-article-list-034
+- AC-article-list-035
+- AC-article-list-036
 - AC-feed-019
 - AC-feed-020
 - AC-feed-023
@@ -67,10 +71,14 @@ Yok
 
 ## Davranış değişiklikleri
 
-- `AC-article-list-020`: bugün `/?page=2` 21.–40. makaleleri gösterir → bu işten sonra 51.–100. makaleleri gösterir.
-- `AC-article-list-021`: bugün `2` düğmesi 21 makalede görünür → bu işten sonra en az 51 makalede görünür.
-- `AC-article-list-022`: bugün geçersiz `page` ile 21 makalede `1` düğmesi etkin görünür → bu işten sonra düğmeler en az 51 makalede görünür.
-- `AC-article-list-026`: bugün etiket sayfası 21 makalede ikiye bölünür → bu işten sonra 51 makalede bölünür.
-- `AC-feed-019`: bugün kişisel akış 21 makalede ikiye bölünür → bu işten sonra 51 makalede bölünür.
-- `AC-feed-020`: bugün `/?feed=following&page=2` 21. makaleden başlar → bu işten sonra 51. makaleden başlar.
-- `AC-feed-023`: bugün ziyaretçiye `limit=20` cevabındaki makaleler gösterilir → bu işten sonra `limit=50` cevabındakiler gösterilir.
+- `AC-article-list-020`: bugün `/?page=2` 11.–20. makaleleri gösterir → bu işten sonra 51.–100. makaleleri gösterir.
+- `AC-article-list-021`: bugün `2` düğmesi en az 11 makalede görünür → bu işten sonra en az 51 makalede görünür.
+- `AC-article-list-022`: bugün geçersiz `page` ile düğmeler 11 makalede görünür → bu işten sonra en az 51 makalede görünür.
+- `AC-article-list-026`: bugün etiket sayfası 11 makalede ikiye bölünür → bu işten sonra 51 makalede bölünür.
+- `AC-article-list-033`: bugün `Most Favorited` en çok beğenilen 10 makaleyi gösterir → bu işten sonra 50 makaleyi gösterir.
+- `AC-article-list-034`: bugün `Most Favorited` ikinci sayfası 11. makaleden başlar → bu işten sonra 51. makaleden başlar.
+- `AC-article-list-035`: bugün `/` 10 kart gösterir → bu işten sonra 50 kart gösterir.
+- `AC-article-list-036`: bugün sayfalama 10'dan fazla makalede çıkar → bu işten sonra 50'den fazla makalede çıkar.
+- `AC-feed-019`: bugün kişisel akış 11 makalede ikiye bölünür → bu işten sonra 51 makalede bölünür.
+- `AC-feed-020`: bugün `/?feed=following&page=2` 11. makaleden başlar → bu işten sonra 51. makaleden başlar.
+- `AC-feed-023`: bugün ziyaretçiye `limit=10` cevabındaki makaleler gösterilir → bu işten sonra `limit=50` cevabındakiler gösterilir.

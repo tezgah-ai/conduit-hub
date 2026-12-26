@@ -724,3 +724,48 @@ def test_disallowed_scheme_shows_only_text(page, api, record_property):
     content = _open_article_with_body(page, api, "[dosya](ftp://example.com/x)")
     expect(content).to_have_text("dosya")  # AC-articles-052/1
     expect(content.locator("a")).to_have_count(0)  # AC-articles-052/2
+
+
+# Makale sayfasında okuma süresi
+
+
+def _words(count):
+    """Boşlukla ayrılmış `count` sözcük."""
+    return " ".join(["kelime"] * count)
+
+
+def _reading_time(page, api, body):
+    """Verilen gövdeli makaleyi açar, `.article-meta` içindeki okuma süresi locator'ını döner."""
+    _open_article_with_body(page, api, body)
+    return page.locator(".article-meta .reading-time").first
+
+
+def test_reading_time_of_long_article(page, api, record_property):
+    record_property("wi", "AC-articles-053")
+    reading_time = _reading_time(page, api, _words(450))
+    expect(reading_time).to_have_text("3 min read")  # AC-articles-053/1
+
+
+def test_reading_time_of_exactly_200_words(page, api, record_property):
+    record_property("wi", "AC-articles-054")
+    reading_time = _reading_time(page, api, _words(200))
+    expect(reading_time).to_have_text("1 min read")  # AC-articles-054/1
+
+
+def test_reading_time_of_201_words(page, api, record_property):
+    record_property("wi", "AC-articles-055")
+    reading_time = _reading_time(page, api, _words(201))
+    expect(reading_time).to_have_text("2 min read")  # AC-articles-055/1
+
+
+def test_markdown_markers_are_not_counted_as_words(page, api, record_property):
+    record_property("wi", "AC-articles-056")
+    body = f"## {_words(100)}\n\n- {_words(50)}\n\n> {_words(50)}"
+    reading_time = _reading_time(page, api, body)
+    expect(reading_time).to_have_text("1 min read")  # AC-articles-056/1
+
+
+def test_reading_time_of_body_without_words(page, api, record_property):
+    record_property("wi", "AC-articles-057")
+    reading_time = _reading_time(page, api, "***")
+    expect(reading_time).to_have_text("1 min read")  # AC-articles-057/1
