@@ -1,0 +1,10 @@
+schema: factory/intent@1
+work_item: WI-01MAT14NTG932BPW2YD74ZDSWJ
+issue: 76
+change_id: add-article-search
+repos: [conduit-api, conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
