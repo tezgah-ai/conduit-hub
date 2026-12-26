@@ -417,6 +417,7 @@ def test_navbar_shows_unread_count(page, api, record_property):
     _, token, _ = _user_with_followers(api, "ali", "ayse")
     _open_with_token(page, token, "/")
     link = _notifications_link(page)
+    expect(link).to_be_visible()
     expect(link).to_have_attribute("href", "/notifications")  # AC-notifications-024/1
     expect(page.locator(".notification-count")).to_have_text("2")  # AC-notifications-024/2
 
@@ -521,6 +522,7 @@ def test_second_page(page, api, base_url, record_property):
     page.locator(".pagination .page-item").get_by_text("2", exact=True).click()
     expect(page).to_have_url(_url(base_url, "/notifications?page=2"))  # AC-notifications-032/1
     expect(_items(page)).to_have_text([f"{oldest} started following you"])  # AC-notifications-032/2
+    expect(_items(page)).to_be_visible()
     expect(_page_item(page, 2)).to_have_class(ACTIVE)  # AC-notifications-032/3
 
 
