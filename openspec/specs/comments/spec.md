@@ -196,3 +196,140 @@ Web uygulaması, oturumsuz ziyaretçiye yorum formu yerine `/login` ve `/registe
 - **THEN** sayfada `textarea[placeholder="Write a comment..."]` alanı bulunmaz
 - **AND** `.article-page` içinde `href` değeri `/login` olan bir link vardır
 - **AND** `.article-page` içinde `href` değeri `/register` olan bir link vardır
+
+### Requirement: Yorum düzenleme
+Sistem, yorum sahibinin `PUT /api/articles/:slug/comments/:id` isteğindeki `comment.body` ile yorumun metnini değiştirmeli ve 200 ile güncel Comment döndürmelidir (SHALL). Metin değiştiğinde `editedAt` ve `updatedAt` düzenleme anı olmalı, metin aynıysa ikisi de değişmemelidir (MUST). Yorumun sırası, `createdAt` ve `hidden` değeri değişmemeli, bildirim oluşmamalıdır (MUST NOT).
+
+#### Scenario: AC-comments-026 Sahibi yorumu düzenler
+- **GIVEN** kullanıcının bir makalede hiç düzenlenmemiş bir yorumu vardır
+- **WHEN** yorum sahibi `PUT /api/articles/:slug/comments/:id` isteğini `{"comment": {"body": "  yeni metin  "}}` gövdesiyle gönderir
+- **THEN** HTTP status 200 döner
+- **AND** `comment.body` alanı baştaki ve sondaki boşluklarla birlikte `  yeni metin  ` olur
+- **AND** `comment.editedAt` alanı `comment.createdAt` değerinden sonraki bir ISO 8601 tarih-saattir
+- **AND** `comment.updatedAt` alanı `comment.editedAt` değerine eşittir
+- **AND** `comment.id` ve `comment.createdAt` oluşturma cevabındaki değerlerle aynıdır
+- **AND** `GET /api/articles/:slug/comments` cevabındaki yorum, düzenleme cevabındaki `comment` nesnesine eşittir
+
+#### Scenario: AC-comments-027 İkinci düzenleme son anı yazar
+- **GIVEN** kullanıcı yorumunu bir kez düzenlemiştir
+- **WHEN** aynı yorumu farklı bir metinle yeniden düzenler
+- **THEN** HTTP status 200 döner
+- **AND** `comment.editedAt` alanı ilk düzenlemedeki değerden sonraki bir andır
+
+#### Scenario: AC-comments-028 Aynı metinle kaydetme
+- **GIVEN** kullanıcının hiç düzenlenmemiş bir yorumu vardır
+- **WHEN** yorum sahibi yorumun mevcut metnini aynen `PUT` ile gönderir
+- **THEN** HTTP status 200 döner
+- **AND** `comment.editedAt` alanı `null` olur
+- **AND** `comment.updatedAt` alanı oluşturma cevabındaki değerle aynıdır
+
+#### Scenario: AC-comments-029 Düzenleme sırayı değiştirmez
+- **GIVEN** bir makaleye sırayla `ilk` ve `ikinci` yorumları eklenmiştir
+- **WHEN** `ilk` yorumunun sahibi metni `ilk düzeltildi` yapar
+- **THEN** `GET /api/articles/:slug/comments` cevabındaki `body` değerleri sırasıyla `ikinci`, `ilk düzeltildi` olur
+
+#### Scenario: AC-comments-030 Gizli yorumu düzenleme
+- **GIVEN** bir kullanıcının yorumu makale yazarı tarafından gizlenmiştir
+- **WHEN** yorum sahibi yorumu yeni bir metinle düzenler
+- **THEN** HTTP status 200 döner
+- **AND** `comment.hidden` alanı `true` olur
+- **AND** oturumsuz `GET /api/articles/:slug/comments` cevabında yorum bulunmaz
+
+#### Scenario: AC-comments-031 Düzenleme bildirim üretmez
+- **GIVEN** bir kullanıcı başka bir yazarın makalesine yorum yapmıştır
+- **WHEN** yorum sahibi yorumu düzenler
+- **THEN** makale yazarının `GET /api/notifications` cevabındaki `notificationsCount` değeri düzenlemeden öncekiyle aynıdır
+
+### Requirement: Yorum düzenleme kontrolleri
+Sistem, `PUT /api/articles/:slug/comments/:id` isteğinde token yoksa ya da geçersizse 401, makale yoksa 404, o makalede bu `id` ile yorum yoksa 404, istek yapan yorumun sahibi değilse 403, `body` hatalıysa 422 döndürmeli ve yorumu değiştirmemelidir (SHALL). Kontroller bu sırayla yapılmalıdır (MUST). `body` kuralları ve hata mesajları yorum eklemeyle aynı olmalıdır (MUST).
+
+#### Scenario: AC-comments-032 Hatalı body ile düzenleme
+- **GIVEN** kullanıcının bir yorumu vardır
+- **WHEN** yorum sahibi `{"comment": {"body": ""}}`, `{"comment": {}}` ve `{"comment": {"body": 5}}` gövdeleriyle `PUT` gönderir
+- **THEN** üç istek de HTTP status 422 döner
+- **AND** ilk iki cevabın gövdesi `{"errors": {"body": ["can't be blank"]}}` olur
+- **AND** üçüncü cevabın gövdesi `{"errors": {"body": ["is invalid"]}}` olur
+- **AND** yorum listesinde yorumun `body` değeri eskisi, `editedAt` değeri `null` olur
+
+#### Scenario: AC-comments-033 Oturumsuz düzenleme
+- **GIVEN** bir makalede bir yorum vardır
+- **WHEN** istemci `Authorization` header'ı olmadan bu yorum için `PUT` gönderir
+- **THEN** HTTP status 401 döner
+- **AND** gövde `{"errors": {"token": ["is missing"]}}` olur
+- **AND** yorum listesinde yorumun `body` değeri değişmemiştir
+
+#### Scenario: AC-comments-034 Başkasının yorumunu düzenleme
+- **GIVEN** bir kullanıcının yorumu vardır ve makalenin yazarı olan başka bir kullanıcı giriş yapmıştır
+- **WHEN** makalenin yazarı bu yorum için `{"comment": {"body": ""}}` gövdesiyle `PUT` gönderir
+- **THEN** HTTP status 403 döner
+- **AND** gövde `{"errors": {"comment": ["forbidden"]}}` olur
+- **AND** yorum listesinde yorumun `body` değeri değişmemiştir
+
+#### Scenario: AC-comments-035 Olmayan yorumu düzenleme
+- **GIVEN** bir makale vardır ve kullanıcı giriş yapmıştır
+- **WHEN** kullanıcı var olmayan bir sayısal `id` ve `abc` için `PUT` gönderir
+- **THEN** iki istek de HTTP status 404 döner
+- **AND** iki cevabın gövdesi `{"errors": {"comment": ["not found"]}}` olur
+
+#### Scenario: AC-comments-036 Başka makalenin yorumunu düzenleme
+- **GIVEN** kullanıcının A makalesinde bir yorumu ve ayrıca bir B makalesi vardır
+- **WHEN** kullanıcı bu yorumun `id` değeriyle B makalesi için `PUT` gönderir
+- **THEN** HTTP status 404 döner
+- **AND** gövde `{"errors": {"comment": ["not found"]}}` olur
+- **AND** A makalesinin yorum listesinde yorumun `body` değeri değişmemiştir
+
+#### Scenario: AC-comments-037 Olmayan makalede düzenleme
+- **GIVEN** kullanıcı giriş yapmıştır
+- **WHEN** `PUT /api/articles/no-such-article/comments/1` çağırır
+- **THEN** HTTP status 404 döner
+- **AND** gövde `{"errors": {"article": ["not found"]}}` olur
+
+### Requirement: Comment cevabında editedAt alanı
+Sistem, bütün Comment cevaplarında `editedAt` alanını döndürmelidir (SHALL). Alan, hiç düzenlenmemiş yorumda ve bu işten önce eklenmiş yorumda `null`, düzenlenmiş yorumda son düzenleme anının ISO 8601 değeri olmalıdır (MUST).
+
+#### Scenario: AC-comments-038 Yeni yorum düzenlenmemiştir
+- **GIVEN** bir makale vardır ve kullanıcı giriş yapmıştır
+- **WHEN** kullanıcı yorum ekler
+- **THEN** `comment.editedAt` alanı `null` olur
+- **AND** `GET /api/articles/:slug/comments` cevabında yorumun `editedAt` alanı `null` olur
+
+### Requirement: Makale sayfasından yorum düzenleme
+Web uygulaması `Edit` düğmesini yalnızca yorum sahibine göstermeli, düğme kartta metni `textarea` içinde `Save` ve `Cancel` düğmeleriyle açmalıdır (SHALL). `Save` sayfa yenilenmeden kaydetmeli, `Cancel` istek göndermeden vazgeçmelidir (MUST). API reddederse hata `.error-messages` listesinde `<alan> <mesaj>` biçiminde gösterilmeli ve düzenleme açık kalmalıdır (MUST).
+
+#### Scenario: AC-comments-039 Edit düğmesi yalnızca sahibindedir
+- **GIVEN** bir makalede bir kullanıcının yorumu vardır ve makale yazarı başka bir kullanıcıdır
+- **WHEN** yorum sahibi, makale yazarı ve oturumsuz ziyaretçi makale sayfasını ayrı ayrı açar
+- **THEN** yorum sahibi yorum kartında `Edit` düğmesini görür
+- **AND** makale yazarının gördüğü yorum kartında `Edit` düğmesi bulunmaz
+- **AND** ziyaretçinin gördüğü yorum kartında `Edit` düğmesi bulunmaz
+
+#### Scenario: AC-comments-040 Yerinde düzenleyip kaydetme
+- **GIVEN** yorum sahibi makale sayfasındadır
+- **WHEN** `Edit` düğmesine basar, yorum kartındaki `textarea` metnini `düzeltilmiş metin` yapıp `Save` düğmesine basar
+- **THEN** `.card:not(.comment-form) .card-block` sayfa yenilenmeden `düzeltilmiş metin` gösterir
+- **AND** yorum kartında `textarea` kalmaz
+- **AND** yorum kartında `Edited` yazısı görünür
+- **AND** `GET /api/articles/:slug/comments` cevabında yorumun `body` değeri `düzeltilmiş metin` olur
+
+#### Scenario: AC-comments-041 Vazgeçme
+- **GIVEN** yorum sahibi `Edit` düğmesine basmıştır ve yorum kartındaki `textarea` yorumun mevcut metnini gösterir
+- **WHEN** metni değiştirip `Cancel` düğmesine basar
+- **THEN** yorum kartı eski metni gösterir
+- **AND** yorum kartında `Edited` yazısı bulunmaz
+- **AND** `GET /api/articles/:slug/comments` cevabında yorumun `body` değeri eskisidir
+
+#### Scenario: AC-comments-042 Boş metni kaydetme
+- **GIVEN** yorum sahibi yorumunu düzenlemeye açmıştır
+- **WHEN** `textarea` alanını boşaltıp `Save` düğmesine basar
+- **THEN** `.error-messages` listesinde `body can't be blank` görünür
+- **AND** yorum kartında `textarea` ile `Save` ve `Cancel` düğmeleri durur
+- **AND** `GET /api/articles/:slug/comments` cevabında yorumun `body` değeri eskisidir
+
+### Requirement: Düzenlenmiş yorum işareti
+Web uygulaması, `editedAt` değeri `null` olmayan yorumun kartında herkese `Edited` yazısını göstermeli, `editedAt` değeri `null` olan yorumda göstermemelidir (SHALL).
+
+#### Scenario: AC-comments-043 Ziyaretçi Edited yazısını görür
+- **GIVEN** bir makalede biri düzenlenmiş, biri hiç düzenlenmemiş iki yorum vardır
+- **WHEN** oturumsuz ziyaretçi makale sayfasını açar
+- **THEN** düzenlenmiş yorumun kartında `Edited` yazısı görünür
+- **AND** öteki yorumun kartında `Edited` yazısı bulunmaz
