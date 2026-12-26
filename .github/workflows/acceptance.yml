@@ -51,3 +51,4 @@ jobs:
         with:
           work_item: ${{ inputs.work_item }}
           commit: ${{ github.sha }}
+          rerun: ${{ !startsWith(inputs.run_key, 'red-') }}   # kırmızı koşu flaky kontrolü için tekrarlanmaz
