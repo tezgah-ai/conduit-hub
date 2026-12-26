@@ -60,4 +60,4 @@ Yok
 
 ## Davranış değişiklikleri
 
-- Profil sayfası: bugün yazarın makaleleri yalnızca en yeniden eskiye gösterilir → bu işten sonra yazarın sabitlediği makale varsa o en üstte, ötekiler en yeniden eskiye gösterilir.
+- `Profil sayfası`: bugün yazarın makaleleri yalnızca en yeniden eskiye gösterilir → bu işten sonra yazarın sabitlediği makale varsa o en üstte, ötekiler en yeniden eskiye gösterilir.
