@@ -283,4 +283,3 @@ Yok
 - `AC-settings-019`: bugün buton `Update Settings` → bu işten sonra `Ayarları Kaydet`
 - `AC-settings-020`: bugün link `Settings` → bu işten sonra `Ayarlar`
 - `AC-settings-021`: bugün `Or click here to logout` → bu işten sonra `Çıkış Yap`
-- Ayarlar sayfası formu: bugün gereksinim `Update Settings` butonunu söylüyor → bu işten sonra `Ayarları Kaydet`
