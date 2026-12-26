@@ -1,0 +1,14 @@
+schema: factory/intent@1
+work_item: WI-01MATA183K6683Q2TRKEJ6NY3X
+issue: 133
+change_id: show-initial-avatar
+repos: [conduit-web]
+constraints: []
+criteria: []
+behavior_changes:
+  - {scenario: AC-article-list-019, kind: modified}
+  - {scenario: AC-comments-019, kind: modified}
+  - {scenario: AC-profiles-020, kind: modified}
+  - {scenario: AC-settings-019, kind: modified}
+nondeterministic: []
+open_questions: []
