@@ -1,0 +1,15 @@
+schema: factory/intent@1
+work_item: WI-01MAT14N40TN128XY7PADSMRMB
+issue: 77
+change_id: add-popular-feed
+repos: [conduit-api, conduit-web]
+constraints: []
+criteria: []
+behavior_changes:
+  - {scenario: AC-article-list-020, kind: modified}
+  - {scenario: AC-article-list-026, kind: modified}
+  - {scenario: AC-feed-019, kind: modified}
+  - {scenario: AC-feed-020, kind: modified}
+  - {scenario: AC-feed-023, kind: modified}
+nondeterministic: []
+open_questions: []
