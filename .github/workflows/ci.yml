@@ -38,7 +38,7 @@ jobs:
       - run: python -m pytest smoke -o junit_family=xunit1 --junitxml=reports/smoke.xml
       - name: Acceptance test'ler
         if: ${{ !startsWith(github.head_ref, 'wi/') && hashFiles('acceptance/**/test_*.py') != '' }}
-        run: python -m pytest acceptance --continue-on-collection-errors -o junit_family=xunit1 --junitxml=reports/acceptance.xml
+        run: python -m pytest acceptance -n 4 --continue-on-collection-errors -o junit_family=xunit1 --junitxml=reports/acceptance.xml
       - if: always()
         run: |
           mkdir -p reports; cp .factory-deploy/*.log reports/ 2>/dev/null || true

@@ -22,7 +22,7 @@ services:
       report: reports/unit-web.xml
 acceptance:
   tool: pytest
-  command: "python -m pytest acceptance --continue-on-collection-errors -o junit_family=xunit1 --junitxml=reports/acceptance.xml"
+  command: "python -m pytest acceptance -n 4 --continue-on-collection-errors -o junit_family=xunit1 --junitxml=reports/acceptance.xml"
   report: reports/acceptance.xml
 deploy:
   adapter: deploy/adapter.py
