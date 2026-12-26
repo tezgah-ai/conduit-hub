@@ -1,0 +1,118 @@
+schema: factory/trace@1
+scenarios:
+  AC-comment-moderation-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_author_hides_comment, file: acceptance/comment-moderation/test_comment_moderation.py}
+      - {line: 2, kind: positive, test: test_author_hides_comment, file: acceptance/comment-moderation/test_comment_moderation.py}
+      - {line: 3, kind: positive, test: test_author_hides_comment, file: acceptance/comment-moderation/test_comment_moderation.py}
+      - {line: 4, kind: positive, test: test_author_hides_comment, file: acceptance/comment-moderation/test_comment_moderation.py}
+  AC-comment-moderation-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_hide_is_idempotent, file: acceptance/comment-moderation/test_comment_moderation.py}
+      - {line: 2, kind: positive, test: test_hide_is_idempotent, file: acceptance/comment-moderation/test_comment_moderation.py}
+  AC-comment-moderation-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_author_unhides_comment, file: acceptance/comment-moderation/test_comment_moderation.py}
+      - {line: 2, kind: positive, test: test_author_unhides_comment, file: acceptance/comment-moderation/test_comment_moderation.py}
+      - {line: 3, kind: positive, test: test_author_unhides_comment, file: acceptance/comment-moderation/test_comment_moderation.py}
+  AC-comment-moderation-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_unhide_visible_comment, file: acceptance/comment-moderation/test_comment_moderation.py}
+      - {line: 2, kind: positive, test: test_unhide_visible_comment, file: acceptance/comment-moderation/test_comment_moderation.py}
+  AC-comment-moderation-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_hide_and_unhide_without_token, file: acceptance/comment-moderation/test_comment_moderation.py}
+      - {line: 2, kind: positive, test: test_hide_and_unhide_without_token, file: acceptance/comment-moderation/test_comment_moderation.py}
+      - {line: 3, kind: positive, test: test_hide_and_unhide_without_token, file: acceptance/comment-moderation/test_comment_moderation.py}
+  AC-comment-moderation-006:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_comment_owner_cannot_hide_or_unhide, file: acceptance/comment-moderation/test_comment_moderation.py}
+      - {line: 2, kind: positive, test: test_comment_owner_cannot_hide_or_unhide, file: acceptance/comment-moderation/test_comment_moderation.py}
+      - {line: 3, kind: positive, test: test_comment_owner_cannot_hide_or_unhide, file: acceptance/comment-moderation/test_comment_moderation.py}
+  AC-comment-moderation-007:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_other_user_cannot_hide, file: acceptance/comment-moderation/test_comment_moderation.py}
+      - {line: 2, kind: positive, test: test_other_user_cannot_hide, file: acceptance/comment-moderation/test_comment_moderation.py}
+      - {line: 3, kind: positive, test: test_other_user_cannot_hide, file: acceptance/comment-moderation/test_comment_moderation.py}
+  AC-comment-moderation-008:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_hide_on_missing_article, file: acceptance/comment-moderation/test_comment_moderation.py}
+      - {line: 2, kind: positive, test: test_hide_on_missing_article, file: acceptance/comment-moderation/test_comment_moderation.py}
+  AC-comment-moderation-009:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_hide_missing_comment, file: acceptance/comment-moderation/test_comment_moderation.py}
+      - {line: 2, kind: positive, test: test_hide_missing_comment, file: acceptance/comment-moderation/test_comment_moderation.py}
+  AC-comment-moderation-010:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_hide_through_other_article, file: acceptance/comment-moderation/test_comment_moderation.py}
+      - {line: 2, kind: positive, test: test_hide_through_other_article, file: acceptance/comment-moderation/test_comment_moderation.py}
+  AC-comment-moderation-011:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_new_comment_is_not_hidden, file: acceptance/comment-moderation/test_comment_moderation.py}
+      - {line: 2, kind: positive, test: test_new_comment_is_not_hidden, file: acceptance/comment-moderation/test_comment_moderation.py}
+  AC-comment-moderation-012:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_visitor_does_not_get_hidden_comment, file: acceptance/comment-moderation/test_comment_moderation.py}
+      - {line: 2, kind: positive, test: test_visitor_does_not_get_hidden_comment, file: acceptance/comment-moderation/test_comment_moderation.py}
+  AC-comment-moderation-013:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_other_user_does_not_get_hidden_comment, file: acceptance/comment-moderation/test_comment_moderation.py}
+  AC-comment-moderation-014:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_article_author_gets_hidden_comment, file: acceptance/comment-moderation/test_comment_moderation.py}
+      - {line: 2, kind: positive, test: test_article_author_gets_hidden_comment, file: acceptance/comment-moderation/test_comment_moderation.py}
+  AC-comment-moderation-015:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_comment_owner_gets_hidden_comment, file: acceptance/comment-moderation/test_comment_moderation.py}
+      - {line: 2, kind: positive, test: test_comment_owner_gets_hidden_comment, file: acceptance/comment-moderation/test_comment_moderation.py}
+  AC-comment-moderation-016:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_owner_deletes_hidden_comment, file: acceptance/comment-moderation/test_comment_moderation.py}
+      - {line: 2, kind: negative, test: test_owner_deletes_hidden_comment, file: acceptance/comment-moderation/test_comment_moderation.py}
+  AC-comment-moderation-017:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_article_author_cannot_delete_hidden_comment, file: acceptance/comment-moderation/test_comment_moderation.py}
+      - {line: 2, kind: positive, test: test_article_author_cannot_delete_hidden_comment, file: acceptance/comment-moderation/test_comment_moderation.py}
+  AC-comment-moderation-018:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_author_hides_comment_from_page, file: acceptance/comment-moderation/test_comment_moderation.py}
+      - {line: 2, kind: positive, test: test_author_hides_comment_from_page, file: acceptance/comment-moderation/test_comment_moderation.py}
+      - {line: 3, kind: negative, test: test_author_hides_comment_from_page, file: acceptance/comment-moderation/test_comment_moderation.py}
+  AC-comment-moderation-019:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_author_unhides_comment_from_page, file: acceptance/comment-moderation/test_comment_moderation.py}
+      - {line: 2, kind: positive, test: test_author_unhides_comment_from_page, file: acceptance/comment-moderation/test_comment_moderation.py}
+      - {line: 3, kind: positive, test: test_author_unhides_comment_from_page, file: acceptance/comment-moderation/test_comment_moderation.py}
+  AC-comment-moderation-020:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_comment_owner_sees_hidden_comment_on_page, file: acceptance/comment-moderation/test_comment_moderation.py}
+      - {line: 2, kind: negative, test: test_comment_owner_sees_hidden_comment_on_page, file: acceptance/comment-moderation/test_comment_moderation.py}
+  AC-comment-moderation-021:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_visitor_does_not_see_hidden_comment_on_page, file: acceptance/comment-moderation/test_comment_moderation.py}
+      - {line: 2, kind: negative, test: test_visitor_does_not_see_hidden_comment_on_page, file: acceptance/comment-moderation/test_comment_moderation.py}
+  AC-comment-moderation-022:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_hide_deleted_comment_shows_api_error, file: acceptance/comment-moderation/test_comment_moderation.py}
