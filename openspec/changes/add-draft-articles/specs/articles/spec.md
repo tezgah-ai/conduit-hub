@@ -21,8 +21,7 @@ Sistem, `GET /api/articles/:slug` isteğine oturum istemeden 200 ve Article dön
 - **AND** gövde `{"errors": {"article": ["not found"]}}` olur
 
 ### Requirement: Makale güncelleme
-Sistem, yazarın `PUT /api/articles/:slug` isteğinde yalnızca `article` nesnesinde gönderilen `title`, `description`, `body`, `tagList` ve `draft` alanlarını değiştirmeli ve 200 ile güncel Article döndürmelidir (SHALL). `slug`, başlık değişse de değişmemelidir (MUST NOT). Gönderilen `tagList` eskisinin yerine geçmelidir (MUST). Alan doğrulaması oluşturmadaki kurallarla yapılmalı ve reddedilen istek hiçbir alanı değiştirmemelidir (MUST). `draft` alanı `drafts` capability'sindeki yayımlama kurallarına uymalıdır (MUST).
-
+Sistem, yazarın `PUT /api/articles/:slug` isteğinde yalnızca `article` nesnesinde gönderilen `title`, `description`, `body`, `tagList` ve `draft` alanlarını değiştirmeli ve 200 ile güncel Article döndürmelidir (SHALL). `slug`, başlık değişse de değişmemelidir (MUST NOT). Gönderilen `tagList` eskisinin yerine geçmelidir (MUST). Alan doğrulaması oluşturmadaki kurallarla yapılmalı ve reddedilen istek hiçbir alanı değiştirmemelidir (MUST).
 #### Scenario: AC-articles-014 Yalnızca gönderilen alan değişir
 - **GIVEN** `jake` kullanıcısının etiketli bir makalesi vardır
 - **WHEN** yazar `PUT /api/articles/:slug` isteğini `{"article": {"body": "yeni gövde"}}` gövdesiyle gönderir

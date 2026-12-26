@@ -143,7 +143,7 @@ Sistem, taslağın favori ve yorum endpoint'lerine gelen geçerli token'lı her 
 - **AND** gövde `{"errors": {"article": ["not found"]}}` olur
 
 ### Requirement: Taslak listesi
-Sistem, geçerli token taşıyan `GET /api/articles/drafts` isteğine 200 ile yalnızca token sahibinin taslaklarını, `updatedAt` değerine göre son güncellenen önce, Multiple Articles biçiminde (`body` alanı olmadan) `articles` ve `articlesCount` alanlarında döndürmelidir (SHALL). `limit` (varsayılan 20) ve `offset` (varsayılan 0) uygulanmalı, `articlesCount` bunlardan bağımsız toplam olmalı, negatif ya da tam sayı olmayan değer 422 almalıdır (MUST). Token yoksa ya da geçersizse, parametre doğrulamasından önce 401 dönmelidir (MUST).
+Sistem, geçerli token taşıyan `GET /api/articles/drafts` isteğine 200 ile yalnızca token sahibinin taslaklarını, `updatedAt` değerine göre son güncellenen önce, Multiple Articles biçiminde (`body` alanı olmadan) `articles` ve `articlesCount` alanlarında döndürmelidir (SHALL). Token yoksa ya da geçersizse, parametre doğrulamasından önce 401 dönmelidir (MUST).
 
 #### Scenario: AC-drafts-022 Yalnızca kendi taslakları son güncellenen önce
 - **GIVEN** yeni bir yazar sırayla `A` ve `B` taslaklarını oluşturmuş, sonra `A` taslağını güncellemiştir; yazarın yayımlanmış bir makalesi ve başka bir kullanıcının bir taslağı da vardır
@@ -153,24 +153,6 @@ Sistem, geçerli token taşıyan `GET /api/articles/drafts` isteğine 200 ile ya
 - **AND** `articlesCount` alanı `2` olur
 - **AND** her öğede `draft` alanı `true` olur
 - **AND** hiçbir öğede `body` alanı bulunmaz
-
-#### Scenario: AC-drafts-023 Taslak listesinde limit ve offset
-- **GIVEN** yeni bir yazar sırayla `A`, `B`, `C` taslaklarını oluşturmuştur
-- **WHEN** yazar `GET /api/articles/drafts?limit=1&offset=1` çağırır
-- **THEN** `articles` alanındaki tek makalenin başlığı `B` olur
-- **AND** `articlesCount` alanı `3` olur
-
-#### Scenario: AC-drafts-024 Taslak listesinde varsayılan limit
-- **GIVEN** yeni bir yazarın 21 taslağı vardır
-- **WHEN** yazar `GET /api/articles/drafts` çağırır
-- **THEN** `articles` alanında 20 makale döner
-- **AND** `articlesCount` alanı `21` olur
-
-#### Scenario: AC-drafts-025 Taslak listesinde geçersiz parametre
-- **GIVEN** kullanıcı giriş yapmıştır
-- **WHEN** istemci `GET /api/articles/drafts?limit=-1&offset=abc` çağırır
-- **THEN** HTTP status 422 döner
-- **AND** gövde `{"errors": {"limit": ["is invalid"], "offset": ["is invalid"]}}` olur
 
 #### Scenario: AC-drafts-026 Oturumsuz taslak listesi
 - **GIVEN** API çalışıyor
@@ -189,6 +171,27 @@ Sistem, geçerli token taşıyan `GET /api/articles/drafts` isteğine 200 ile ya
 - **WHEN** kullanıcı `GET /api/articles/drafts` çağırır
 - **THEN** HTTP status 200 döner
 - **AND** gövde `{"articles": [], "articlesCount": 0}` olur
+
+### Requirement: Taslak listesinde sayfalama
+Sistem, `GET /api/articles/drafts` isteğinde `limit` (varsayılan 20) ve `offset` (varsayılan 0) parametrelerini uygulamalı ve `articlesCount` alanında bunlardan bağımsız toplam taslak sayısını döndürmelidir (SHALL). Negatif ya da tam sayı olmayan değer 422 almalıdır (MUST).
+
+#### Scenario: AC-drafts-023 Taslak listesinde limit ve offset
+- **GIVEN** yeni bir yazar sırayla `A`, `B`, `C` taslaklarını oluşturmuştur
+- **WHEN** yazar `GET /api/articles/drafts?limit=1&offset=1` çağırır
+- **THEN** `articles` alanındaki tek makalenin başlığı `B` olur
+- **AND** `articlesCount` alanı `3` olur
+
+#### Scenario: AC-drafts-024 Taslak listesinde varsayılan limit
+- **GIVEN** yeni bir yazarın 21 taslağı vardır
+- **WHEN** yazar `GET /api/articles/drafts` çağırır
+- **THEN** `articles` alanında 20 makale döner
+- **AND** `articlesCount` alanı `21` olur
+
+#### Scenario: AC-drafts-025 Taslak listesinde geçersiz parametre
+- **GIVEN** kullanıcı giriş yapmıştır
+- **WHEN** istemci `GET /api/articles/drafts?limit=-1&offset=abc` çağırır
+- **THEN** HTTP status 422 döner
+- **AND** gövde `{"errors": {"limit": ["is invalid"], "offset": ["is invalid"]}}` olur
 
 ### Requirement: Taslağı yayımlama
 Sistem, yazarın taslak için `draft: false` içeren `PUT /api/articles/:slug` isteğiyle makaleyi yayımlamalı ve `createdAt` değerini yayım anı yapmalıdır (SHALL). Yayımlanmış makalede `draft: true` 422 almalı ve hiçbir alanı değiştirmemelidir (MUST). Boolean olmayan `draft` 422 almalıdır (MUST).

@@ -72,6 +72,6 @@ Yok
 
 ## Davranış değişiklikleri
 
-- Makale okuma: bugün var olan her `slug` herkese 200 döner → bu işten sonra taslağın `slug`'ı yazarı dışındakilere 404 döner.
-- Makale güncelleme: bugün `draft` alanı yok sayılır → bu işten sonra taslağı yayımlar; yayımlanmış makalede `draft: true` ve boolean olmayan değer 422 alır.
-- Makaleyi yalnızca yazarı değiştirir: bugün yazar olmayan kullanıcı 403 alır → bu işten sonra makale taslaksa 404 alır.
+- `Makale okuma`: bugün var olan her `slug` herkese 200 döner → bu işten sonra taslağın `slug`'ı yazarı dışındakilere 404 döner.
+- `Makale güncelleme`: bugün `draft` alanı yok sayılır → bu işten sonra `draft: false` taslağı yayımlar; yayımlanmış makalede `draft: true` ve boolean olmayan değer 422 alır.
+- `Makaleyi yalnızca yazarı değiştirir`: bugün yazar olmayan kullanıcı 403 alır → bu işten sonra makale taslaksa 404 alır.
