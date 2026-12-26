@@ -171,10 +171,10 @@ scenarios:
   AC-article-list-035:
     level: ui
     then:
-      - {line: 1, kind: positive, test: test_home_shows_ten_articles, file: acceptance/article-list/test_article_list.py}
-      - {line: 2, kind: positive, test: test_home_shows_ten_articles, file: acceptance/article-list/test_article_list.py}
+      - {line: 1, kind: positive, test: test_home_shows_fifty_articles, file: acceptance/article-list/test_article_list.py}
+      - {line: 2, kind: positive, test: test_home_shows_fifty_articles, file: acceptance/article-list/test_article_list.py}
   AC-article-list-036:
     level: ui
     then:
-      - {line: 1, kind: positive, test: test_exactly_ten_articles_have_no_pagination, file: acceptance/article-list/test_article_list.py}
-      - {line: 2, kind: negative, test: test_exactly_ten_articles_have_no_pagination, file: acceptance/article-list/test_article_list.py}
+      - {line: 1, kind: positive, test: test_exactly_fifty_articles_have_no_pagination, file: acceptance/article-list/test_article_list.py}
+      - {line: 2, kind: negative, test: test_exactly_fifty_articles_have_no_pagination, file: acceptance/article-list/test_article_list.py}

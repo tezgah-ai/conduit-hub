@@ -310,8 +310,8 @@ def test_default_avatar_on_card(page, api, record_property):
 def test_page_address_opens_that_page(page, api, record_property):
     record_property("wi", "AC-article-list-020")
     _, token = _register(api)
-    _create_articles(api, token, 21)
-    second_page = _list(api, "limit=10&offset=10")["articles"]
+    _create_articles(api, token, 51)
+    second_page = _list(api, "limit=50&offset=50")["articles"]
     page.goto("/?page=2")
     expect(_cards(page)).to_have_text(_card_texts(second_page))  # AC-article-list-020/1
     expect(_page_item(page, 2)).to_have_class(ACTIVE)  # AC-article-list-020/2
@@ -321,7 +321,7 @@ def test_page_address_opens_that_page(page, api, record_property):
 def test_click_page_button(page, api, base_url, record_property):
     record_property("wi", "AC-article-list-021")
     _, token = _register(api)
-    _create_articles(api, token, 21)
+    _create_articles(api, token, 51)
     page.goto("/")
     _click_page(page, 2)
     expect(page).to_have_url(_url(base_url, "/?page=2"))  # AC-article-list-021/1
@@ -331,7 +331,7 @@ def test_click_page_button(page, api, base_url, record_property):
 def test_invalid_page_parameter(page, api, record_property):
     record_property("wi", "AC-article-list-022")
     _, token = _register(api)
-    _create_articles(api, token, 21)
+    _create_articles(api, token, 51)
     page.goto("/?page=abc")
     expect(_page_item(page, 1)).to_have_class(ACTIVE)  # AC-article-list-022/1
 
@@ -377,7 +377,7 @@ def test_tag_page_is_paginated(page, api, base_url, record_property):
     record_property("wi", "AC-article-list-026")
     tag = _unique("t")
     _, token = _register(api)
-    oldest = _create_articles(api, token, 11, tagList=[tag])[0]
+    oldest = _create_articles(api, token, 51, tagList=[tag])[0]
     page.goto(f"/tag/{tag}")
     _click_page(page, 2)
     expect(page).to_have_url(_url(base_url, f"/tag/{tag}?page=2"))  # AC-article-list-026/1
@@ -478,8 +478,9 @@ def test_visitor_opens_most_favorited(page, api, base_url, record_property):
     record_property("wi", "AC-article-list-033")
     _, token = _register(api)
     _favorite(api, _create_article(api, token), 1)
-    _create_article(api, token)
-    popular = _list(api, "sort=favorites&limit=10&offset=0")["articles"]
+    # 10'dan fazla makale: sayfa boyu kartlardan ayırt edilebilsin.
+    _create_articles(api, token, 10)
+    popular = _list(api, "sort=favorites&limit=50&offset=0")["articles"]
     page.goto("/")
     _feed_tab(page, "Most Favorited").click()
     expect(page).to_have_url(_url(base_url, "/?feed=popular"))  # AC-article-list-033/1
@@ -491,8 +492,8 @@ def test_visitor_opens_most_favorited(page, api, base_url, record_property):
 def test_most_favorited_second_page(page, api, base_url, record_property):
     record_property("wi", "AC-article-list-034")
     _, token = _register(api)
-    _create_articles(api, token, 11)
-    second_page = _list(api, "sort=favorites&limit=10&offset=10")["articles"]
+    _create_articles(api, token, 51)
+    second_page = _list(api, "sort=favorites&limit=50&offset=50")["articles"]
     page.goto("/?feed=popular")
     _click_page(page, 2)
     expect(page).to_have_url(_url(base_url, "/?feed=popular&page=2"))  # AC-article-list-034/1
@@ -503,24 +504,24 @@ def test_most_favorited_second_page(page, api, base_url, record_property):
 # Sayfa boyutu
 
 
-def test_home_shows_ten_articles(page, api, record_property):
+def test_home_shows_fifty_articles(page, api, record_property):
     record_property("wi", "AC-article-list-035")
     _, token = _register(api)
-    _create_articles(api, token, 11)
+    _create_articles(api, token, 51)
     page.goto("/")
-    expect(_cards(page)).to_have_count(10)  # AC-article-list-035/1
+    expect(_cards(page)).to_have_count(50)  # AC-article-list-035/1
     expect(page.locator(".pagination .page-item").filter(has_text=_exact("2"))).to_have_count(1)  # AC-article-list-035/2
 
 
-def test_exactly_ten_articles_have_no_pagination(page, api, record_property):
+def test_exactly_fifty_articles_have_no_pagination(page, api, record_property):
     record_property("wi", "AC-article-list-036")
     tag = _unique("t")
     _, token = _register(api)
-    _create_articles(api, token, 10, tagList=[tag])
+    _create_articles(api, token, 50, tagList=[tag])
     page.goto(f"/tag/{tag}")
-    expect(_cards(page)).to_have_count(10)  # AC-article-list-036/1
+    expect(_cards(page)).to_have_count(50)  # AC-article-list-036/1
     expect(page.locator(".page-item")).to_have_count(0)  # AC-article-list-036/2
-    # Kontrol adımı: sınır gerçekten 10'dur; 11. makaleyle sayfalama görünür.
+    # Kontrol adımı: sınır gerçekten 50'dir; 51. makaleyle sayfalama görünür.
     _create_article(api, token, tagList=[tag])
     page.reload()
     expect(_page_item(page, 2)).to_be_visible()
