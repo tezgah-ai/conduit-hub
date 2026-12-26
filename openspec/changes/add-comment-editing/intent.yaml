@@ -1,0 +1,10 @@
+schema: factory/intent@1
+work_item: WI-01MASQ0S415A552N0BKGW5F82P
+issue: 67
+change_id: add-comment-editing
+repos: [conduit-api, conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
