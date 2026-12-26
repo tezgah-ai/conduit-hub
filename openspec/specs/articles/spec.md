@@ -85,7 +85,7 @@ Sistem, `POST /api/articles` isteğinde eksik, `null` ya da boş string olan `ti
 - **AND** gövde `{"errors": {"tagList": ["is invalid"]}}` olur
 
 ### Requirement: Makale okuma
-Sistem, `GET /api/articles/:slug` isteğine oturum istemeden 200 ve Article döndürmeli, `Authorization` header'ı cevabı hataya çevirmemeli, olmayan `slug` için 404 döndürmelidir (SHALL).
+Sistem, `GET /api/articles/:slug` isteğine oturum istemeden 200 ve Article döndürmeli, `Authorization` header'ı cevabı hataya çevirmemeli, olmayan `slug` için 404 döndürmelidir (SHALL). Taslak makale bunun istisnasıdır ve `drafts` capability'sindeki kurallara göre yalnızca yazarına dönmelidir (MUST).
 
 #### Scenario: AC-articles-011 Oturumsuz okuma
 - **GIVEN** `jake` kullanıcısının bir makalesi vardır
@@ -105,8 +105,7 @@ Sistem, `GET /api/articles/:slug` isteğine oturum istemeden 200 ve Article dön
 - **AND** gövde `{"errors": {"article": ["not found"]}}` olur
 
 ### Requirement: Makale güncelleme
-Sistem, yazarın `PUT /api/articles/:slug` isteğinde yalnızca `article` nesnesinde gönderilen `title`, `description`, `body` ve `tagList` alanlarını değiştirmeli ve 200 ile güncel Article döndürmelidir (SHALL). `slug`, başlık değişse de değişmemelidir (MUST NOT). Gönderilen `tagList` eskisinin yerine geçmelidir (MUST). Alan doğrulaması oluşturmadaki kurallarla yapılmalı ve reddedilen istek hiçbir alanı değiştirmemelidir (MUST).
-
+Sistem, yazarın `PUT /api/articles/:slug` isteğinde yalnızca `article` nesnesinde gönderilen `title`, `description`, `body`, `tagList` ve `draft` alanlarını değiştirmeli ve 200 ile güncel Article döndürmelidir (SHALL). `slug`, başlık değişse de değişmemelidir (MUST NOT). Gönderilen `tagList` eskisinin yerine geçmelidir (MUST). Alan doğrulaması oluşturmadaki kurallarla yapılmalı ve reddedilen istek hiçbir alanı değiştirmemelidir (MUST).
 #### Scenario: AC-articles-014 Yalnızca gönderilen alan değişir
 - **GIVEN** `jake` kullanıcısının etiketli bir makalesi vardır
 - **WHEN** yazar `PUT /api/articles/:slug` isteğini `{"article": {"body": "yeni gövde"}}` gövdesiyle gönderir
@@ -147,7 +146,7 @@ Sistem, yazarın `DELETE /api/articles/:slug` isteğiyle makaleyi silmeli ve gö
 - **AND** aynı `slug` ile `GET /api/articles/:slug` 404 döner
 
 ### Requirement: Makaleyi yalnızca yazarı değiştirir
-Sistem, `PUT` ve `DELETE /api/articles/:slug` isteklerinde token yoksa ya da geçersizse 401, makale yoksa 404, istek yapan yazar değilse 403 döndürmeli ve makaleyi değiştirmemelidir (SHALL). Kontroller bu sırayla ve alan doğrulamasından önce yapılmalıdır (MUST).
+Sistem, `PUT` ve `DELETE /api/articles/:slug` isteklerinde token yoksa ya da geçersizse 401, makale yoksa 404, istek yapan yazar değilse 403 döndürmeli ve makaleyi değiştirmemelidir (SHALL). Kontroller bu sırayla ve alan doğrulamasından önce yapılmalıdır (MUST). Taslak makalede yazar olmayan kullanıcıya 403 yerine 404 dönmelidir (MUST).
 
 #### Scenario: AC-articles-019 Başkasının güncellemesi
 - **GIVEN** `jake` kullanıcısının bir makalesi vardır ve başka bir kullanıcı giriş yapmıştır
