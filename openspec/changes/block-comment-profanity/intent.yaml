@@ -1,0 +1,10 @@
+schema: factory/intent@1
+work_item: WI-01MAT23P52PNEPZTWCETAH1CKX
+issue: 85
+change_id: block-comment-profanity
+repos: [conduit-api]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
