@@ -63,5 +63,5 @@ Yok
 
 ## Davranış değişiklikleri
 
-- Taslak oluşturma ve draft alanı: bugün `draft` gönderilmeyen `POST`, `publishAt` taşısa da makaleyi yayımlar ve geçersiz `publishAt` yok sayılır → bu işten sonra gelecekteki `publishAt` taslak oluşturur, geçersiz `publishAt` 422 alır.
-- Makale güncelleme: bugün `PUT` isteğindeki `publishAt` yok sayılır ve 200 döner → bu işten sonra taslağı zamanlar ya da zamanlamayı iptal eder; geçersiz değer, `draft: false` ile birlikte ya da yayımlanmış makaleye gönderilen zaman 422 alır.
+- `Taslak oluşturma ve draft alanı`: bugün `draft` gönderilmeyen `POST`, `publishAt` taşısa da makaleyi yayımlar ve geçersiz `publishAt` yok sayılır → bu işten sonra gelecekteki `publishAt` taslak oluşturur, geçersiz `publishAt` 422 alır.
+- `Makale güncelleme`: bugün `PUT` isteğindeki `publishAt` yok sayılır ve 200 döner → bu işten sonra taslağı zamanlar ya da zamanlamayı iptal eder; geçersiz değer, `draft: false` ile birlikte ya da yayımlanmış makaleye gönderilen zaman 422 alır.

@@ -139,8 +139,18 @@ Sistem, yazarın zamanlanmış makalede yayın zamanını değiştirmesine, `pub
 - **THEN** HTTP status 200 döner
 - **AND** `article.publishAt` alanı önceki değeridir
 
-### Requirement: Editor'de zamanlama
-Web uygulaması, yeni makalede ve taslak düzenlerken `input[name="publishAt"]` (`datetime-local`) alanını ve `Schedule Article` düğmesini göstermeli, yayımlanmış makaleyi düzenlerken göstermemelidir (SHALL). Girilen ve gösterilen zaman tarayıcının yerel saati olmalıdır (MUST). `Schedule Article` makaleyi girilen zamana zamanlayıp `/article/<slug>` sayfasını açmalıdır (MUST). Alan zamanlanmış makalede mevcut zamanla dolu açılmalıdır (MUST). `Schedule Article` ve `Save Draft`, alan değiştirilmediyse zamanlamayı korumalı, değiştirildiyse yeni zamanı kaydetmeli; `Save Draft` boşaltılmış alanla zamanlamayı iptal etmelidir (MUST). `Publish Article` alandaki değere bakmadan hemen yayımlamalıdır (MUST).
+### Requirement: Editor'de zamanlama alanı
+Web uygulaması, yeni makalede ve taslak düzenlerken `input[name="publishAt"]` (`datetime-local`) alanını ve `Schedule Article` düğmesini göstermeli, yayımlanmış makaleyi düzenlerken göstermemelidir (SHALL).
+
+#### Scenario: AC-scheduled-publishing-024 Yayımlanmış makalede zamanlama yoktur
+- **GIVEN** yazarın yayımlanmış bir makalesi vardır
+- **WHEN** yazar `/editor/<slug>` adresini açar
+- **THEN** `Publish Article` butonu görünür
+- **AND** sayfada `input[name="publishAt"]` alanı bulunmaz
+- **AND** sayfada `Schedule Article` düğmesi bulunmaz
+
+### Requirement: Editor'den zamanlama
+Web uygulaması, `Schedule Article` düğmesine basıldığında makaleyi tarayıcının yerel saatiyle girilen zamana zamanlayıp `/article/<slug>` sayfasını açmalıdır (SHALL).
 
 #### Scenario: AC-scheduled-publishing-018 Editor'den zamanlama
 - **GIVEN** tarayıcının saat dilimi `Europe/Istanbul`'dur ve kullanıcı `/editor` sayfasında zorunlu alanları doldurmuştur
@@ -161,6 +171,9 @@ Web uygulaması, yeni makalede ve taslak düzenlerken `input[name="publishAt"]` 
 - **THEN** `.error-messages` listesinde `publishAt is invalid` görünür
 - **AND** adres `/editor` olarak kalır
 
+### Requirement: Editor'de zamanlanmış makaleyi düzenleme
+Web uygulaması, zamanlanmış makalede alanı mevcut zamanla (tarayıcının yerel saati) dolu açmalıdır (SHALL). `Schedule Article` ve `Save Draft`, alan değiştirilmediyse zamanlamayı korumalı, değiştirildiyse yeni zamanı kaydetmelidir (MUST). `Save Draft` boşaltılmış alanla zamanlamayı iptal etmelidir (MUST). `Publish Article` alandaki değere bakmadan hemen yayımlamalıdır (MUST).
+
 #### Scenario: AC-scheduled-publishing-021 Zamanlanmış makaleyi düzenleme
 - **GIVEN** tarayıcının saat dilimi `Europe/Istanbul`'dur ve yazarın `2099-01-15T12:30:00Z` zamanına zamanlanmış makalesi vardır
 - **WHEN** yazar `/editor/<slug>` adresini açar, yalnızca gövdeyi değiştirip `Save Draft` düğmesine basar
@@ -178,13 +191,6 @@ Web uygulaması, yeni makalede ve taslak düzenlerken `input[name="publishAt"]` 
 - **WHEN** `Publish Article` butonuna basar
 - **THEN** token'sız `GET /api/articles/<slug>` cevabında `article.draft` alanı `false` olur
 - **AND** aynı cevapta `article.publishAt` alanı `null` olur
-
-#### Scenario: AC-scheduled-publishing-024 Yayımlanmış makalede zamanlama yoktur
-- **GIVEN** yazarın yayımlanmış bir makalesi vardır
-- **WHEN** yazar `/editor/<slug>` adresini açar
-- **THEN** `Publish Article` butonu görünür
-- **AND** sayfada `input[name="publishAt"]` alanı bulunmaz
-- **AND** sayfada `Schedule Article` düğmesi bulunmaz
 
 ### Requirement: Yayın zamanının yazara gösterimi
 Web uygulaması, zamanlanmış makalenin `Drafts` sekmesindeki kartında ve makale sayfasında `Scheduled for YYYY-MM-DD HH:mm` metnini tarayıcının yerel saatiyle (24 saat) göstermeli, zamanlanmamış makalede göstermemelidir (SHALL).
