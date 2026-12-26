@@ -8,6 +8,7 @@ services:
   api:
     repo: conduit-api
     path: "."
+    contract: reports/openapi.json   # conduit-api'nin ci'ı koddan üretir
     test:
       tool: pytest
       command: "python -m pytest tests --continue-on-collection-errors -o junit_family=xunit1 --junitxml=reports/unit-api.xml"
