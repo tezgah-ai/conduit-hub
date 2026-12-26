@@ -3,7 +3,9 @@
 Senaryolardaki `jake` kullanıcısı her testte benzersiz bir son ekle üretilir; testler birbirinin verisine dayanmaz.
 """
 import re
+import time
 import uuid
+from datetime import datetime
 
 from playwright.sync_api import expect
 
@@ -14,6 +16,7 @@ MISSING_ID = 2147483647
 COMMENT_CARDS = ".card:not(.comment-form)"
 COMMENT_BODIES = ".card:not(.comment-form) .card-block"
 COMMENT_INPUT = 'textarea[placeholder="Write a comment..."]'
+EDITED_LABEL = re.compile(r"\bEdited\b")
 
 
 def _register(api):
@@ -377,3 +380,310 @@ def test_visitor_sees_login_and_register_links(page, api, record_property):
     expect(article_page.locator('a[href="/login"]')).not_to_have_count(0)  # AC-comments-025/2
     expect(article_page.locator('a[href="/register"]')).not_to_have_count(0)  # AC-comments-025/3
     expect(page.locator(COMMENT_INPUT)).to_have_count(0)  # AC-comments-025/1
+
+
+# Yorum düzenleme
+
+
+def _comment_path(slug, comment_id):
+    return f"{_path(slug)}/{comment_id}"
+
+
+def _edit_comment(api, token, slug, comment_id, comment):
+    return api.put(_comment_path(slug, comment_id), {"comment": comment}, token=token)
+
+
+def _edited(api, token, slug, comment_id, text):
+    """Ön koşul olarak yorumu düzenler -> güncel Comment."""
+    status, body = _edit_comment(api, token, slug, comment_id, {"body": text})
+    assert status == 200, f"ön koşul: yorum düzenlenemedi ({status}, {body})"
+    return body["comment"]
+
+
+def _comment_scene(api, text="ilk metin"):
+    """Yazarın makalesi ve başka bir kullanıcının yorumu."""
+    author, author_token, article = _author_with_article(api)
+    owner, owner_token = _register(api)
+    comment = _create_comment(api, owner_token, article["slug"], text)
+    return {
+        "author": author,
+        "author_token": author_token,
+        "owner": owner,
+        "owner_token": owner_token,
+        "slug": article["slug"],
+        "comment": comment,
+    }
+
+
+def _find(comments, comment_id):
+    """Listedeki yorum; yoksa boş dict."""
+    return next((comment for comment in comments if comment["id"] == comment_id), {})
+
+
+def _listed_body(api, slug, comment_id):
+    return _find(_comments(api, slug), comment_id).get("body")
+
+
+def _instant(value):
+    assert isinstance(value, str) and ISO_DATETIME.match(value), f"ISO 8601 tarih-saat değil: {value!r}"
+    return datetime.fromisoformat(value.replace("Z", "+00:00"))
+
+
+def _tick():
+    """Sonraki yazmanın anı, saniye hassasiyetinde bile öncekinden farklı olsun."""
+    time.sleep(1.1)
+
+
+def test_owner_edits_comment(api, record_property):
+    record_property("wi", "AC-comments-026")
+    scene = _comment_scene(api)
+    slug, created = scene["slug"], scene["comment"]
+    _tick()
+    status, body = _edit_comment(api, scene["owner_token"], slug, created["id"], {"body": "  yeni metin  "})
+    assert status == 200  # AC-comments-026/1
+    comment = body["comment"]
+    assert comment["body"] == "  yeni metin  "  # AC-comments-026/2
+    assert _instant(comment.get("editedAt")) > _instant(comment["createdAt"])  # AC-comments-026/3
+    assert comment["updatedAt"] == comment["editedAt"]  # AC-comments-026/4
+    assert (comment["id"], comment["createdAt"]) == (created["id"], created["createdAt"])  # AC-comments-026/5
+    assert _find(_comments(api, slug), created["id"]) == comment  # AC-comments-026/6
+
+
+def test_second_edit_writes_latest_instant(api, record_property):
+    record_property("wi", "AC-comments-027")
+    scene = _comment_scene(api)
+    slug, comment_id = scene["slug"], scene["comment"]["id"]
+    _tick()
+    first = _edited(api, scene["owner_token"], slug, comment_id, "birinci düzeltme")
+    _tick()
+    status, body = _edit_comment(api, scene["owner_token"], slug, comment_id, {"body": "ikinci düzeltme"})
+    assert status == 200  # AC-comments-027/1
+    assert _instant(body["comment"].get("editedAt")) > _instant(first.get("editedAt"))  # AC-comments-027/2
+
+
+def test_save_with_same_text(api, record_property):
+    record_property("wi", "AC-comments-028")
+    scene = _comment_scene(api)
+    created = scene["comment"]
+    _tick()
+    status, body = _edit_comment(api, scene["owner_token"], scene["slug"], created["id"], {"body": created["body"]})
+    assert status == 200  # AC-comments-028/1
+    comment = body["comment"]
+    assert comment.get("editedAt", "alan yok") is None  # AC-comments-028/2
+    assert comment["updatedAt"] == created["updatedAt"]  # AC-comments-028/3
+
+
+def test_edit_keeps_order(api, record_property):
+    record_property("wi", "AC-comments-029")
+    scene = _comment_scene(api, "ilk")
+    slug = scene["slug"]
+    _create_comment(api, scene["owner_token"], slug, "ikinci")
+    _tick()
+    _edit_comment(api, scene["owner_token"], slug, scene["comment"]["id"], {"body": "ilk düzeltildi"})
+    assert [c["body"] for c in _comments(api, slug)] == ["ikinci", "ilk düzeltildi"]  # AC-comments-029/1
+
+
+def test_edit_hidden_comment(api, record_property):
+    record_property("wi", "AC-comments-030")
+    scene = _comment_scene(api)
+    slug, comment_id = scene["slug"], scene["comment"]["id"]
+    status, body = api.post(f"{_comment_path(slug, comment_id)}/hide", token=scene["author_token"])
+    assert status == 200, f"ön koşul: yorum gizlenemedi ({status}, {body})"
+    status, body = _edit_comment(api, scene["owner_token"], slug, comment_id, {"body": "gizliyken yeni metin"})
+    assert status == 200  # AC-comments-030/1
+    assert body["comment"]["hidden"] is True  # AC-comments-030/2
+    assert comment_id not in _ids(_comments(api, slug))  # AC-comments-030/3
+
+
+def test_edit_creates_no_notification(api, record_property):
+    record_property("wi", "AC-comments-031")
+    scene = _comment_scene(api)
+    status, before = api.get("/api/notifications", token=scene["author_token"])
+    assert status == 200, f"ön koşul: bildirimler okunamadı ({status}, {before})"
+    _edited(api, scene["owner_token"], scene["slug"], scene["comment"]["id"], "düzeltilmiş metin")
+    _status, after = api.get("/api/notifications", token=scene["author_token"])
+    assert after["notificationsCount"] == before["notificationsCount"]  # AC-comments-031/1
+
+
+# Yorum düzenleme kontrolleri
+
+
+def test_edit_with_invalid_body(api, record_property):
+    record_property("wi", "AC-comments-032")
+    scene = _comment_scene(api)
+    slug, comment_id = scene["slug"], scene["comment"]["id"]
+    responses = [
+        _edit_comment(api, scene["owner_token"], slug, comment_id, payload)
+        for payload in ({"body": ""}, {}, {"body": 5})
+    ]
+    assert [status for status, _ in responses] == [422, 422, 422]  # AC-comments-032/1
+    blank = {"errors": {"body": ["can't be blank"]}}
+    assert [body for _, body in responses[:2]] == [blank, blank]  # AC-comments-032/2
+    assert responses[2][1] == {"errors": {"body": ["is invalid"]}}  # AC-comments-032/3
+    listed = _find(_comments(api, slug), comment_id)
+    assert (listed.get("body"), listed.get("editedAt", "alan yok")) == ("ilk metin", None)  # AC-comments-032/4
+
+
+def test_edit_without_token(api, record_property):
+    record_property("wi", "AC-comments-033")
+    scene = _comment_scene(api)
+    slug, comment_id = scene["slug"], scene["comment"]["id"]
+    status, body = api.put(_comment_path(slug, comment_id), {"comment": {"body": "yeni metin"}})
+    assert status == 401  # AC-comments-033/1
+    assert body == {"errors": {"token": ["is missing"]}}  # AC-comments-033/2
+    assert _listed_body(api, slug, comment_id) == "ilk metin"  # AC-comments-033/3
+
+
+def test_article_author_cannot_edit_others_comment(api, record_property):
+    record_property("wi", "AC-comments-034")
+    scene = _comment_scene(api)
+    slug, comment_id = scene["slug"], scene["comment"]["id"]
+    status, body = _edit_comment(api, scene["author_token"], slug, comment_id, {"body": ""})
+    assert status == 403  # AC-comments-034/1
+    assert body == {"errors": {"comment": ["forbidden"]}}  # AC-comments-034/2
+    assert _listed_body(api, slug, comment_id) == "ilk metin"  # AC-comments-034/3
+
+
+def test_edit_missing_comment(api, record_property):
+    record_property("wi", "AC-comments-035")
+    _, token, article = _author_with_article(api)
+    responses = [
+        _edit_comment(api, token, article["slug"], comment_id, {"body": "yeni metin"})
+        for comment_id in (MISSING_ID, "abc")
+    ]
+    assert [status for status, _ in responses] == [404, 404]  # AC-comments-035/1
+    not_found = {"errors": {"comment": ["not found"]}}
+    assert [body for _, body in responses] == [not_found, not_found]  # AC-comments-035/2
+
+
+def test_edit_comment_through_other_article(api, record_property):
+    record_property("wi", "AC-comments-036")
+    _, token, article_a = _author_with_article(api)
+    article_b = _create_article(api, token)
+    comment = _create_comment(api, token, article_a["slug"], "ilk metin")
+    status, body = _edit_comment(api, token, article_b["slug"], comment["id"], {"body": "yeni metin"})
+    assert status == 404  # AC-comments-036/1
+    assert body == {"errors": {"comment": ["not found"]}}  # AC-comments-036/2
+    assert _listed_body(api, article_a["slug"], comment["id"]) == "ilk metin"  # AC-comments-036/3
+
+
+def test_edit_on_missing_article(api, record_property):
+    record_property("wi", "AC-comments-037")
+    _, token = _register(api)
+    status, body = _edit_comment(api, token, "no-such-article", 1, {"body": "yeni metin"})
+    assert status == 404  # AC-comments-037/1
+    assert body == {"errors": {"article": ["not found"]}}  # AC-comments-037/2
+
+
+# Comment cevabında editedAt alanı
+
+
+def test_new_comment_is_not_edited(api, record_property):
+    record_property("wi", "AC-comments-038")
+    _, token, article = _author_with_article(api)
+    comment = _create_comment(api, token, article["slug"])
+    assert comment.get("editedAt", "alan yok") is None  # AC-comments-038/1
+    listed = _find(_comments(api, article["slug"]), comment["id"])
+    assert listed.get("editedAt", "alan yok") is None  # AC-comments-038/2
+
+
+# Makale sayfasından yorum düzenleme
+
+
+def _button(locator, name):
+    return locator.get_by_role("button", name=name, exact=True)
+
+
+def _open_editor(page, scene):
+    """Yorum sahibi olarak makale sayfasını açıp `Edit` düğmesine basar -> yorum kartı."""
+    _open_with_token(page, scene["owner_token"], f"/article/{scene['slug']}")
+    card = page.locator(COMMENT_CARDS)
+    edit = _button(card, "Edit")
+    expect(edit).to_be_visible()
+    _mark_page(page)
+    edit.click()
+    return card
+
+
+def test_edit_button_only_for_owner(page, api, record_property):
+    record_property("wi", "AC-comments-039")
+    scene = _comment_scene(api)
+    path = f"/article/{scene['slug']}"
+    card = page.locator(COMMENT_CARDS)
+    edit = _button(card, "Edit")
+
+    _open_with_token(page, scene["owner_token"], path)
+    expect(edit).to_be_visible()  # AC-comments-039/1
+
+    _open_with_token(page, scene["author_token"], path)
+    # Kontrol adımı: yorum ve oturum yüklenmeden "bulunmaz" satırı boş yere geçerdi.
+    expect(page.locator(COMMENT_BODIES)).to_contain_text("ilk metin")
+    expect(page.locator(".navbar")).to_contain_text(scene["author"])
+    expect(edit).to_have_count(0)  # AC-comments-039/2
+
+    page.evaluate("() => localStorage.clear()")
+    page.goto(path)
+    expect(page.locator(COMMENT_BODIES)).to_contain_text("ilk metin")
+    expect(page.locator('.navbar a[href="/login"]')).to_be_visible()
+    expect(edit).to_have_count(0)  # AC-comments-039/3
+
+
+def test_edit_and_save_in_place(page, api, record_property):
+    record_property("wi", "AC-comments-040")
+    scene = _comment_scene(api)
+    card = _open_editor(page, scene)
+    textarea = card.locator("textarea")
+    textarea.fill("düzeltilmiş metin")
+    _button(card, "Save").click()
+    # Önce editörün kapanması beklenir: açıkken `textarea` içeriği de kartın metnine karışabilir.
+    expect(textarea).to_have_count(0)  # AC-comments-040/2
+    expect(page.locator(COMMENT_BODIES)).to_contain_text("düzeltilmiş metin")  # AC-comments-040/1
+    assert _page_mark(page) == 1, "sayfa yenilendi"
+    expect(card.get_by_text(EDITED_LABEL).first).to_be_visible()  # AC-comments-040/3
+    assert _listed_body(api, scene["slug"], scene["comment"]["id"]) == "düzeltilmiş metin"  # AC-comments-040/4
+
+
+def test_cancel_edit(page, api, record_property):
+    record_property("wi", "AC-comments-041")
+    scene = _comment_scene(api)
+    card = _open_editor(page, scene)
+    textarea = card.locator("textarea")
+    expect(textarea).to_have_value("ilk metin")
+    textarea.fill("vazgeçilen değişiklik")
+    _button(card, "Cancel").click()
+    expect(page.locator(COMMENT_BODIES)).to_contain_text("ilk metin")  # AC-comments-041/1
+    expect(card.get_by_text(EDITED_LABEL)).to_have_count(0)  # AC-comments-041/2
+    assert _listed_body(api, scene["slug"], scene["comment"]["id"]) == "ilk metin"  # AC-comments-041/3
+
+
+def test_save_blank_text_shows_api_error(page, api, record_property):
+    record_property("wi", "AC-comments-042")
+    scene = _comment_scene(api)
+    card = _open_editor(page, scene)
+    textarea = card.locator("textarea")
+    textarea.fill("")
+    _button(card, "Save").click()
+    errors = page.locator(".error-messages li")
+    expect(errors.filter(has_text=re.compile(r"^\s*body can't be blank\s*$"))).to_be_visible()  # AC-comments-042/1
+    # `textarea`, `Save` ve `Cancel` aynı kartta birlikte aranır.
+    editor = card.filter(has=page.locator("textarea")).filter(has=_button(page, "Save"))
+    expect(editor.filter(has=_button(page, "Cancel"))).to_be_visible()  # AC-comments-042/2
+    assert _listed_body(api, scene["slug"], scene["comment"]["id"]) == "ilk metin"  # AC-comments-042/3
+
+
+# Düzenlenmiş yorum işareti
+
+
+def test_visitor_sees_edited_label(page, api, record_property):
+    record_property("wi", "AC-comments-043")
+    scene = _comment_scene(api, "değişecek yorum")
+    slug = scene["slug"]
+    _create_comment(api, scene["owner_token"], slug, "dokunulmamış yorum")
+    _edited(api, scene["owner_token"], slug, scene["comment"]["id"], "sonradan düzeltilmiş yorum")
+    page.goto(f"/article/{slug}")
+    cards = page.locator(COMMENT_CARDS)
+    edited_card = cards.filter(has_text="sonradan düzeltilmiş yorum")
+    other_card = cards.filter(has_text="dokunulmamış yorum")
+    expect(edited_card.get_by_text(EDITED_LABEL).first).to_be_visible()  # AC-comments-043/1
+    expect(other_card).to_be_visible()
+    expect(other_card.get_by_text(EDITED_LABEL)).to_have_count(0)  # AC-comments-043/2
