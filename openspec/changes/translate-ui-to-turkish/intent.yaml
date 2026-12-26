@@ -80,6 +80,7 @@ behavior_changes:
   - {scenario: AC-feed-016, kind: modified}
   - {scenario: AC-feed-017, kind: modified}
   - {scenario: AC-feed-018, kind: modified}
+  - {scenario: AC-feed-020, kind: modified}
   - {scenario: AC-feed-023, kind: modified}
   - {scenario: AC-notifications-024, kind: modified}
   - {scenario: AC-notifications-025, kind: modified}

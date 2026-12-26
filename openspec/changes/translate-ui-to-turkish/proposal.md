@@ -134,6 +134,7 @@ Yalnızca `conduit-web`.
 - AC-feed-016
 - AC-feed-017
 - AC-feed-018
+- AC-feed-020
 - AC-feed-023
 - AC-notifications-024
 - AC-notifications-025
@@ -248,6 +249,7 @@ Yok
 - `AC-feed-016`: bugün link `Global Feed` → bu işten sonra `Genel Akış`
 - `AC-feed-017`: bugün link `Your Feed` → bu işten sonra `Akışım`
 - `AC-feed-018`: bugün link `Your Feed` → bu işten sonra `Akışım`
+- `AC-feed-020`: bugün `/?feed=following&page=2` adresinde etkin link `Your Feed` → bu işten sonra `Akışım`
 - `AC-feed-023`: bugün `Global Feed`, `Your Feed` → bu işten sonra `Genel Akış`, `Akışım`
 - `AC-notifications-024`: bugün link `Notifications` → bu işten sonra `Bildirimler`
 - `AC-notifications-025`: bugün link `Notifications` → bu işten sonra `Bildirimler`
