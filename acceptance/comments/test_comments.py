@@ -755,3 +755,296 @@ def test_visitor_sees_edited_label(page, api, record_property):
     expect(edited_card.get_by_text(EDITED_LABEL).first).to_be_visible()  # AC-comments-043/1
     expect(other_card).to_be_visible()
     expect(other_card.get_by_text(EDITED_LABEL)).to_have_count(0)  # AC-comments-043/2
+
+
+# Makalede yorumları kapatma ve açma
+
+
+def _lock_path(slug):
+    return f"/api/articles/{slug}/comment-lock"
+
+
+def _close_comments(api, token, slug):
+    """Ön koşul olarak makaleyi yorumlara kapatır."""
+    status, body = api.post(_lock_path(slug), token=token)
+    assert status == 200, f"ön koşul: yorumlar kapatılamadı ({status}, {body})"
+
+
+def _article(api, slug):
+    status, body = api.get(f"/api/articles/{slug}")
+    assert status == 200, f"GET /api/articles/{slug} başarısız ({status}, {body})"
+    return body["article"]
+
+
+def _comments_closed(api, slug):
+    """`commentsClosed` alanı; alan yoksa "alan yok"."""
+    return _article(api, slug).get("commentsClosed", "alan yok")
+
+
+def _closed_value(body):
+    """Cevaptaki `article.commentsClosed`; yoksa "alan yok"."""
+    return ((body or {}).get("article") or {}).get("commentsClosed", "alan yok")
+
+
+def test_author_closes_comments(api, record_property):
+    record_property("wi", "AC-comments-047")
+    _, token, article = _author_with_article(api)
+    _tick()
+    status, body = api.post(_lock_path(article["slug"]), token=token)
+    assert status == 200  # AC-comments-047/1
+    assert _closed_value(body) is True  # AC-comments-047/2
+    locked = body["article"]
+    assert (locked["createdAt"], locked["updatedAt"]) == (article["createdAt"], article["updatedAt"])  # AC-comments-047/3
+    assert _comments_closed(api, article["slug"]) is True  # AC-comments-047/4
+
+
+def test_author_reopens_comments(api, record_property):
+    record_property("wi", "AC-comments-048")
+    _, token, article = _author_with_article(api)
+    _close_comments(api, token, article["slug"])
+    status, body = api.delete(_lock_path(article["slug"]), token=token)
+    assert status == 200  # AC-comments-048/1
+    assert _closed_value(body) is False  # AC-comments-048/2
+    _, other_token = _register(api)
+    status, body = _post_comment(api, other_token, article["slug"], {"body": "x"})
+    assert status == 201  # AC-comments-048/3
+
+
+def test_repeated_close_and_open(api, record_property):
+    record_property("wi", "AC-comments-049")
+    _, token, article = _author_with_article(api)
+    path = _lock_path(article["slug"])
+    responses = [call(path, token=token) for call in (api.post, api.post, api.delete, api.delete)]
+    assert [status for status, _ in responses] == [200, 200, 200, 200]  # AC-comments-049/1
+    assert [_closed_value(body) for _, body in responses] == [True, True, False, False]  # AC-comments-049/2
+
+
+# Yorum kapatma kontrolleri
+
+
+def test_close_and_open_without_token(api, record_property):
+    record_property("wi", "AC-comments-050")
+    _, _, article = _author_with_article(api)
+    path = _lock_path(article["slug"])
+    responses = [api.post(path), api.delete(path)]
+    assert [status for status, _ in responses] == [401, 401]  # AC-comments-050/1
+    missing = {"errors": {"token": ["is missing"]}}
+    assert [body for _, body in responses] == [missing, missing]  # AC-comments-050/2
+    assert _comments_closed(api, article["slug"]) is False  # AC-comments-050/3
+
+
+def test_other_user_cannot_close_or_open(api, record_property):
+    record_property("wi", "AC-comments-051")
+    _, author_token, article = _author_with_article(api)
+    _close_comments(api, author_token, article["slug"])
+    _, other_token = _register(api)
+    path = _lock_path(article["slug"])
+    responses = [api.post(path, token=other_token), api.delete(path, token=other_token)]
+    assert [status for status, _ in responses] == [403, 403]  # AC-comments-051/1
+    forbidden = {"errors": {"article": ["forbidden"]}}
+    assert [body for _, body in responses] == [forbidden, forbidden]  # AC-comments-051/2
+    assert _comments_closed(api, article["slug"]) is True  # AC-comments-051/3
+
+
+def test_close_missing_article_and_draft(api, record_property):
+    record_property("wi", "AC-comments-052")
+    _, token, article = _author_with_article(api)
+    fields = {"title": f"Taslak {uuid.uuid4().hex[:10]}", "description": "d", "body": "b", "draft": True}
+    status, body = api.post("/api/articles", {"article": fields}, token=token)
+    assert status == 201 and body["article"].get("draft") is True, f"ön koşul: taslak oluşmadı ({status}, {body})"
+    draft = body["article"]
+    # Kontrol adımı: endpoint yayımlanmış makalede çalışıyor; aşağıdaki 404 adresin hiç olmamasından gelmiyor.
+    _close_comments(api, token, article["slug"])
+    responses = [api.post(_lock_path(slug), token=token) for slug in (draft["slug"], "no-such-article")]
+    assert [status for status, _ in responses] == [404, 404]  # AC-comments-052/1
+    not_found = {"errors": {"article": ["not found"]}}
+    assert [body for _, body in responses] == [not_found, not_found]  # AC-comments-052/2
+
+
+# Kapalı makaleye yorum eklenememesi
+
+
+def test_comment_on_closed_article(api, record_property):
+    record_property("wi", "AC-comments-053")
+    _, author_token, article = _author_with_article(api)
+    _close_comments(api, author_token, article["slug"])
+    _, other_token = _register(api)
+    responses = [
+        _post_comment(api, token, article["slug"], {"body": "x"}) for token in (other_token, author_token)
+    ]
+    assert [status for status, _ in responses] == [403, 403]  # AC-comments-053/1
+    closed = {"errors": {"comments": ["closed"]}}
+    assert [body for _, body in responses] == [closed, closed]  # AC-comments-053/2
+    assert _comments(api, article["slug"]) == []  # AC-comments-053/3
+
+
+def test_check_order_on_closed_article(api, record_property):
+    record_property("wi", "AC-comments-054")
+    _, author_token, article = _author_with_article(api)
+    _close_comments(api, author_token, article["slug"])
+    _, token = _register(api)
+    first_status, _body = api.post(_path(article["slug"]), {"comment": {"body": ""}})
+    second_status, second_body = _post_comment(api, token, article["slug"], {"body": ""})
+    assert first_status == 401  # AC-comments-054/1
+    assert second_status == 403  # AC-comments-054/2
+    assert second_body == {"errors": {"comments": ["closed"]}}  # AC-comments-054/3
+
+
+# Kapalı makalede mevcut yorumlar
+
+
+def _closed_scene(api, text="ilk metin"):
+    """Başka bir kullanıcının yorum yaptığı, sonradan yorumlara kapatılan makale."""
+    scene = _comment_scene(api, text)
+    _close_comments(api, scene["author_token"], scene["slug"])
+    return scene
+
+
+def test_existing_comments_remain(api, record_property):
+    record_property("wi", "AC-comments-055")
+    scene = _closed_scene(api)
+    status, body = api.get(_path(scene["slug"]))
+    assert status == 200  # AC-comments-055/1
+    assert scene["comment"]["id"] in _ids(body["comments"])  # AC-comments-055/2
+
+
+def test_manage_comment_on_closed_article(api, record_property):
+    record_property("wi", "AC-comments-056")
+    scene = _closed_scene(api)
+    path = _comment_path(scene["slug"], scene["comment"]["id"])
+    status, _body = _edit_comment(api, scene["owner_token"], scene["slug"], scene["comment"]["id"], {"body": "yeni"})
+    assert status == 200  # AC-comments-056/1
+    status, _body = api.post(f"{path}/hide", token=scene["author_token"])
+    assert status == 200  # AC-comments-056/2
+    status, _body = api.delete(path, token=scene["owner_token"])
+    assert status == 204  # AC-comments-056/3
+
+
+# Article cevabında commentsClosed alanı
+
+
+def test_new_article_is_open(api, record_property):
+    record_property("wi", "AC-comments-057")
+    username, _, article = _author_with_article(api)
+    assert article.get("commentsClosed", "alan yok") is False  # AC-comments-057/1
+    status, body = api.get(f"/api/articles?author={username}")
+    assert status == 200, f"makale listesi okunamadı ({status}, {body})"
+    assert body["articles"][0].get("commentsClosed", "alan yok") is False  # AC-comments-057/2
+
+
+# Makale sayfasından yorumları kapatma
+
+
+CLOSED_TEXT = "Comments are closed"
+
+
+def _close_button(page):
+    return page.get_by_role("button", name="Close Comments")
+
+
+def _open_button(page):
+    return page.get_by_role("button", name="Open Comments")
+
+
+def _closed_notice(page):
+    return page.locator(".article-page").get_by_text(CLOSED_TEXT)
+
+
+def test_author_closes_comments_from_page(page, api, record_property):
+    record_property("wi", "AC-comments-058")
+    _, token, article = _author_with_article(api)
+    _open_with_token(page, token, f"/article/{article['slug']}")
+    expect(_close_button(page).first).to_be_visible()
+    expect(page.locator(COMMENT_INPUT)).to_be_visible()
+    _mark_page(page)
+    _close_button(page).first.click()
+    expect(_closed_notice(page).first).to_be_visible()  # AC-comments-058/1
+    assert _page_mark(page) == 1, "sayfa yenilendi"
+    expect(page.locator(COMMENT_INPUT)).to_have_count(0)  # AC-comments-058/2
+    expect(_open_button(page).first).to_be_visible()  # AC-comments-058/3
+    expect(_close_button(page)).to_have_count(0)
+    assert _comments_closed(api, article["slug"]) is True  # AC-comments-058/4
+
+
+def test_author_opens_comments_from_page(page, api, record_property):
+    record_property("wi", "AC-comments-059")
+    _, token, article = _author_with_article(api)
+    _close_comments(api, token, article["slug"])
+    _open_with_token(page, token, f"/article/{article['slug']}")
+    expect(_open_button(page).first).to_be_visible()
+    expect(_closed_notice(page).first).to_be_visible()
+    _mark_page(page)
+    _open_button(page).first.click()
+    expect(page.locator(COMMENT_INPUT)).to_be_visible()  # AC-comments-059/1
+    assert _page_mark(page) == 1, "sayfa yenilendi"
+    expect(_closed_notice(page)).to_have_count(0)  # AC-comments-059/2
+    assert _comments_closed(api, article["slug"]) is False  # AC-comments-059/3
+
+
+def test_others_see_no_lock_buttons(page, api, record_property):
+    record_property("wi", "AC-comments-060")
+    _, author_token, article = _author_with_article(api)
+    username, token = _register(api)
+    path = f"/article/{article['slug']}"
+    close_counts, open_counts = [], []
+
+    # Oturumsuz ziyaretçi: sayfa yüklenmeden sayılırsa "bulunmaz" satırları boş yere geçerdi.
+    page.goto(path)
+    expect(page.locator('.article-page a[href="/register"]').first).to_be_visible()
+    page.wait_for_load_state("networkidle")
+    close_counts.append(_close_button(page).count())
+    open_counts.append(_open_button(page).count())
+
+    _open_with_token(page, token, path)
+    expect(page.locator(".navbar")).to_contain_text(username)
+    expect(page.locator(COMMENT_INPUT)).to_be_visible()
+    page.wait_for_load_state("networkidle")
+    close_counts.append(_close_button(page).count())
+    open_counts.append(_open_button(page).count())
+
+    # Kontrol adımı: aynı makalede yazar düğmeyi görür; "bulunmaz" satırları boş yere geçmez.
+    _open_with_token(page, author_token, path)
+    expect(_close_button(page).first).to_be_visible()
+
+    assert close_counts == [0, 0]  # AC-comments-060/1
+    assert open_counts == [0, 0]  # AC-comments-060/2
+
+
+# Kapalı makalenin sayfası
+
+
+def test_read_closed_article(page, api, record_property):
+    record_property("wi", "AC-comments-061")
+    scene = _closed_scene(api, "kapanmadan önceki yorum")
+    username, token = _register(api)
+    path = f"/article/{scene['slug']}"
+    article_page = page.locator(".article-page")
+    links = article_page.locator('p:has(a[href="/login"]), p:has(a[href="/register"])')
+    # Önce oturumsuz ziyaretçi, sonra yazar olmayan kullanıcı.
+    for session_token in (None, token):
+        if session_token is None:
+            page.goto(path)
+        else:
+            _open_with_token(page, session_token, path)
+            expect(page.locator(".navbar")).to_contain_text(username)
+        expect(_closed_notice(page).first).to_be_visible()  # AC-comments-061/1
+        expect(page.locator(COMMENT_BODIES)).to_contain_text("kapanmadan önceki yorum")  # AC-comments-061/4
+        page.wait_for_load_state("networkidle")
+        expect(page.locator(COMMENT_INPUT)).to_have_count(0)  # AC-comments-061/2
+        expect(links).to_have_count(0)  # AC-comments-061/3
+
+
+def test_comment_after_closed_while_page_open(page, api, record_property):
+    record_property("wi", "AC-comments-062")
+    _, author_token, article = _author_with_article(api)
+    _, token = _register(api)
+    _open_with_token(page, token, f"/article/{article['slug']}")
+    comment_input = page.locator(COMMENT_INPUT)
+    expect(comment_input).to_be_visible()
+    _close_comments(api, author_token, article["slug"])
+    comment_input.fill("geç kaldım")
+    _post_button(page).click()
+    errors = page.locator(".error-messages li")
+    expect(errors.filter(has_text=re.compile(r"^\s*comments closed\s*$"))).to_be_visible()  # AC-comments-062/1
+    expect(comment_input).to_have_value("geç kaldım")  # AC-comments-062/2
+    assert "geç kaldım" not in [c["body"] for c in _comments(api, article["slug"])]  # AC-comments-062/3
