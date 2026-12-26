@@ -58,7 +58,7 @@ Sistem, `POST /api/articles/:slug/comments` isteğinde token yoksa ya da geçers
 - **AND** gövde `{"errors": {"article": ["not found"]}}` olur
 
 ### Requirement: Yorumları okuma
-Sistem, `GET /api/articles/:slug/comments` isteğine oturum istemeden 200 ile yalnızca o makalenin yorumlarını `comments` dizisinde, en yeniden eskiye sıralı döndürmeli, `Authorization` header'ı cevabı hataya çevirmemeli, olmayan makale için 404 döndürmelidir (SHALL).
+Sistem, `GET /api/articles/:slug/comments` isteğine oturum istemeden 200 ile yalnızca o makalenin isteği yapanın görebildiği yorumlarını `comments` dizisinde, en yeniden eskiye sıralı döndürmeli, `Authorization` header'ı cevabı hataya çevirmemeli, olmayan makale için 404 döndürmelidir (SHALL). Gizli olmayan yorumu herkes, gizli yorumu yalnızca makalenin yazarı ve yorumun sahibi görebilmelidir (MUST).
 
 #### Scenario: AC-comments-007 Oturumsuz listeleme ve sıra
 - **GIVEN** bir makaleye sırayla `ilk` ve `ikinci` yorumları eklenmiştir ve başka bir makaleye `öteki` yorumu eklenmiştir
@@ -142,7 +142,7 @@ Sistem, makale silindiğinde yorumlarını da silmelidir (SHALL).
 - **AND** `GET /api/articles/:slug/comments` 404 döner
 
 ### Requirement: Makale sayfasında yorumları gösterme
-Web uygulaması, `/article/:slug` sayfasında oturum istemeden makalenin yorumlarını en yeniden eskiye göstermelidir (SHALL). Her yorum `.card` içinde, metni `.card-block` içinde, sahibinin username'i ve `.comment-author-img` avatarı ile gösterilmelidir (MUST). Yorum metni düz metin olarak gösterilmeli, içindeki HTML çalıştırılmamalıdır (MUST NOT).
+Web uygulaması, `/article/:slug` sayfasında oturum istemeden makalenin, ziyaretçinin ya da kullanıcının görebildiği yorumlarını en yeniden eskiye göstermelidir (SHALL). Her yorum `.card` içinde, metni `.card-block` içinde, sahibinin username'i ve `.comment-author-img` avatarı ile gösterilmelidir (MUST). Yorum metni düz metin olarak gösterilmeli, içindeki HTML çalıştırılmamalıdır (MUST NOT).
 
 #### Scenario: AC-comments-019 Ziyaretçi yorumları görür
 - **GIVEN** bir makalede `jake` kullanıcısının `image` değeri olmadan eklediği bir yorum vardır
