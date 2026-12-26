@@ -1,0 +1,101 @@
+schema: factory/intent@1
+work_item: WI-01MAT2XFNJ02VTF6PP3DSRAHS6
+issue: 97
+change_id: translate-ui-to-turkish
+repos: [conduit-web]
+constraints: []
+criteria: []
+behavior_changes:
+  - {scenario: AC-article-list-017, kind: modified}
+  - {scenario: AC-articles-025, kind: modified}
+  - {scenario: AC-articles-026, kind: modified}
+  - {scenario: AC-articles-028, kind: modified}
+  - {scenario: AC-articles-030, kind: modified}
+  - {scenario: AC-articles-032, kind: modified}
+  - {scenario: AC-articles-036, kind: modified}
+  - {scenario: AC-articles-040, kind: modified}
+  - {scenario: AC-articles-041, kind: modified}
+  - {scenario: AC-articles-042, kind: modified}
+  - {scenario: AC-articles-043, kind: modified}
+  - {scenario: AC-articles-044, kind: modified}
+  - {scenario: AC-articles-045, kind: modified}
+  - {scenario: AC-articles-046, kind: modified}
+  - {scenario: AC-auth-019, kind: modified}
+  - {scenario: AC-auth-020, kind: modified}
+  - {scenario: AC-auth-021, kind: modified}
+  - {scenario: AC-auth-022, kind: modified}
+  - {scenario: AC-auth-023, kind: modified}
+  - {scenario: AC-auth-024, kind: modified}
+  - {scenario: AC-auth-025, kind: modified}
+  - {scenario: AC-auth-027, kind: modified}
+  - {scenario: AC-comment-moderation-018, kind: modified}
+  - {scenario: AC-comment-moderation-019, kind: modified}
+  - {scenario: AC-comment-moderation-020, kind: modified}
+  - {scenario: AC-comment-moderation-021, kind: modified}
+  - {scenario: AC-comment-moderation-022, kind: modified}
+  - {scenario: AC-comments-021, kind: modified}
+  - {scenario: AC-comments-022, kind: modified}
+  - {scenario: AC-comments-025, kind: modified}
+  - {scenario: AC-comments-039, kind: modified}
+  - {scenario: AC-comments-040, kind: modified}
+  - {scenario: AC-comments-041, kind: modified}
+  - {scenario: AC-comments-042, kind: modified}
+  - {scenario: AC-comments-043, kind: modified}
+  - {scenario: AC-drafts-035, kind: modified}
+  - {scenario: AC-drafts-036, kind: modified}
+  - {scenario: AC-drafts-037, kind: modified}
+  - {scenario: AC-drafts-038, kind: modified}
+  - {scenario: AC-drafts-039, kind: modified}
+  - {scenario: AC-drafts-040, kind: modified}
+  - {scenario: AC-drafts-041, kind: modified}
+  - {scenario: AC-drafts-042, kind: modified}
+  - {scenario: AC-drafts-043, kind: modified}
+  - {scenario: AC-drafts-044, kind: modified}
+  - {scenario: AC-drafts-046, kind: modified}
+  - {scenario: AC-favorites-027, kind: modified}
+  - {scenario: AC-favorites-028, kind: modified}
+  - {scenario: AC-favorites-029, kind: modified}
+  - {scenario: AC-favorites-030, kind: modified}
+  - {scenario: AC-favorites-031, kind: modified}
+  - {scenario: AC-favorites-033, kind: modified}
+  - {scenario: AC-feed-013, kind: modified}
+  - {scenario: AC-feed-014, kind: modified}
+  - {scenario: AC-feed-015, kind: modified}
+  - {scenario: AC-feed-016, kind: modified}
+  - {scenario: AC-feed-017, kind: modified}
+  - {scenario: AC-feed-018, kind: modified}
+  - {scenario: AC-feed-023, kind: modified}
+  - {scenario: AC-notifications-024, kind: modified}
+  - {scenario: AC-notifications-025, kind: modified}
+  - {scenario: AC-notifications-026, kind: modified}
+  - {scenario: AC-notifications-027, kind: modified}
+  - {scenario: AC-notifications-028, kind: modified}
+  - {scenario: AC-profiles-019, kind: modified}
+  - {scenario: AC-profiles-022, kind: modified}
+  - {scenario: AC-profiles-026, kind: modified}
+  - {scenario: AC-profiles-027, kind: modified}
+  - {scenario: AC-profiles-028, kind: modified}
+  - {scenario: AC-profiles-029, kind: modified}
+  - {scenario: AC-profiles-030, kind: modified}
+  - {scenario: AC-profiles-031, kind: modified}
+  - {scenario: AC-profiles-032, kind: modified}
+  - {scenario: AC-profiles-033, kind: modified}
+  - {scenario: AC-profiles-034, kind: modified}
+  - {scenario: AC-scheduled-publishing-018, kind: modified}
+  - {scenario: AC-scheduled-publishing-019, kind: modified}
+  - {scenario: AC-scheduled-publishing-020, kind: modified}
+  - {scenario: AC-scheduled-publishing-021, kind: modified}
+  - {scenario: AC-scheduled-publishing-022, kind: modified}
+  - {scenario: AC-scheduled-publishing-023, kind: modified}
+  - {scenario: AC-scheduled-publishing-024, kind: modified}
+  - {scenario: AC-scheduled-publishing-025, kind: modified}
+  - {scenario: AC-scheduled-publishing-026, kind: modified}
+  - {scenario: AC-settings-015, kind: modified}
+  - {scenario: AC-settings-016, kind: modified}
+  - {scenario: AC-settings-017, kind: modified}
+  - {scenario: AC-settings-018, kind: modified}
+  - {scenario: AC-settings-019, kind: modified}
+  - {scenario: AC-settings-020, kind: modified}
+  - {scenario: AC-settings-021, kind: modified}
+nondeterministic: []
+open_questions: []
