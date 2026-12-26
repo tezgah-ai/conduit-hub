@@ -1,7 +1,7 @@
 ## MODIFIED Requirements
 
 ### Requirement: Makale sayfasından yorum ekleme
-Web uygulaması, oturumlu kullanıcıya `textarea[placeholder="Yorum yazın..."]` alanı ve `Yorum Gönder` butonu içeren `.comment-form` formunu sunmalı, eklenen yorumu sayfayı yenilemeden göstermeli ve alanı boşaltmalıdır (SHALL). API yorumu reddederse hata `.error-messages` listesinde Türkçe gösterilmelidir (MUST).
+Web uygulaması, oturumlu kullanıcıya `textarea[placeholder="Yorum yazın..."]` alanı ve `Yorum Gönder` butonu içeren `.comment-form` formunu sunmalı, eklenen yorumu sayfayı yenilemeden göstermeli ve alanı boşaltmalıdır (SHALL). API yorumu reddederse hata `.error-messages` listesinde Türkçe gösterilmelidir (MUST). Yorumları kapalı makalede form sunulmaz.
 
 #### Scenario: AC-comments-021 Yorum ekleme
 - **GIVEN** giriş yapmış kullanıcı makale sayfasındadır
@@ -17,7 +17,7 @@ Web uygulaması, oturumlu kullanıcıya `textarea[placeholder="Yorum yazın..."]
 - **AND** sayfada `.card:not(.comment-form)` öğesi bulunmaz
 
 ### Requirement: Oturumsuz ziyaretçiye yorum formu yerine linkler
-Web uygulaması, oturumsuz ziyaretçiye yorum formu yerine `/login` ve `/register` adreslerine giden linkleri göstermelidir (SHALL).
+Web uygulaması, oturumsuz ziyaretçiye yorum formu yerine `/login` ve `/register` adreslerine giden linkleri göstermelidir (SHALL). Yorumları kapalı makalede bu linkler gösterilmez.
 
 #### Scenario: AC-comments-025 Giriş ve kayıt linkleri
 - **GIVEN** `localStorage`'da `jwtToken` yoktur ve bir makale vardır
@@ -66,3 +66,45 @@ Web uygulaması, `editedAt` değeri `null` olmayan yorumun kartında herkese `D�
 - **WHEN** oturumsuz ziyaretçi makale sayfasını açar
 - **THEN** düzenlenmiş yorumun kartında `Düzenlendi` yazısı görünür
 - **AND** öteki yorumun kartında `Düzenlendi` yazısı bulunmaz
+
+### Requirement: Makale sayfasından yorumları kapatma
+Web uygulaması, yayımlanmış makalenin sayfasında yalnızca yazarına, yorumlar açıkken `Yorumları Kapat`, kapalıyken `Yorumları Aç` düğmesini göstermelidir (SHALL). Düğme sayfa yenilenmeden çalışmalıdır (MUST).
+
+#### Scenario: AC-comments-058 Yazar yorumları sayfadan kapatır
+- **GIVEN** yazar yorumlara açık makalesinin sayfasındadır
+- **WHEN** `Yorumları Kapat` düğmesine basar
+- **THEN** sayfada yenilenmeden `Yorumlar kapalı` metni görünür
+- **AND** `textarea[placeholder="Yorum yazın..."]` alanı kalkar
+- **AND** `Yorumları Kapat` yerine `Yorumları Aç` düğmesi görünür
+- **AND** `GET /api/articles/:slug` cevabında `article.commentsClosed` alanı `true` olur
+
+#### Scenario: AC-comments-059 Yazar yorumları sayfadan açar
+- **GIVEN** yazar yorumları kapalı makalesinin sayfasındadır
+- **WHEN** `Yorumları Aç` düğmesine basar
+- **THEN** `textarea[placeholder="Yorum yazın..."]` alanı sayfa yenilenmeden görünür
+- **AND** `Yorumlar kapalı` metni kalkar
+- **AND** `GET /api/articles/:slug` cevabında `article.commentsClosed` alanı `false` olur
+
+#### Scenario: AC-comments-060 Başkası düğmeyi görmez
+- **GIVEN** yorumlara açık bir makale vardır
+- **WHEN** oturumsuz ziyaretçi ve yazar olmayan bir kullanıcı makale sayfasını ayrı ayrı açar
+- **THEN** sayfada `Yorumları Kapat` düğmesi bulunmaz
+- **AND** sayfada `Yorumları Aç` düğmesi bulunmaz
+
+### Requirement: Kapalı makalenin sayfası
+Web uygulaması, yorumları kapalı makalenin sayfasında ziyaretçiye ve oturumlu kullanıcıya yorum formu ve giriş linkleri yerine `Yorumlar kapalı` metnini göstermeli, mevcut yorumları listelemeye devam etmelidir (SHALL).
+
+#### Scenario: AC-comments-061 Kapalı makaleyi okuma
+- **GIVEN** bir yorumu olan makale yorumlara kapatılmıştır
+- **WHEN** oturumsuz ziyaretçi ve yazar olmayan bir kullanıcı makale sayfasını ayrı ayrı açar
+- **THEN** sayfada `Yorumlar kapalı` metni görünür
+- **AND** `textarea[placeholder="Yorum yazın..."]` alanı bulunmaz
+- **AND** `.article-page` içinde yorum eklemek için `/login` ya da `/register` linki gösteren paragraf bulunmaz
+- **AND** `.card:not(.comment-form) .card-block` mevcut yorumun metnini gösterir
+
+#### Scenario: AC-comments-062 Sayfa açıkken kapatılan makaleye yorum
+- **GIVEN** bir kullanıcı makale sayfasındayken yazar yorumları kapatmıştır
+- **WHEN** kullanıcı yorum alanına `geç kaldım` yazıp `Yorum Gönder` butonuna basar
+- **THEN** `.error-messages` listesinde `Yorumlar kapalı` görünür
+- **AND** yorum alanında `geç kaldım` metni durur
+- **AND** `GET /api/articles/:slug/comments` cevabında bu yorum bulunmaz

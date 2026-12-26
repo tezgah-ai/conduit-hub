@@ -286,14 +286,15 @@ def test_update_only_sent_field(api, record_property):
     assert _time(article["updatedAt"]) > _time(before["updatedAt"])  # AC-articles-014/5
 
 
-def test_update_title_keeps_slug(api, record_property):
+def test_update_title_renews_slug(api, record_property):
     record_property("wi", "AC-articles-015")
     _, token, before = _author_with_article(api)
-    title = f"Yeni başlık {uuid.uuid4().hex[:10]}"
+    suffix = uuid.uuid4().hex[:10]
+    title = f"Yeni Ejderha {suffix}"
     status, body = api.put(_path(before["slug"]), {"article": {"title": title}}, token=token)
     assert status == 200, f"güncelleme başarısız ({status}, {body})"
     assert body["article"]["title"] == title  # AC-articles-015/1
-    assert body["article"]["slug"] == before["slug"]  # AC-articles-015/2
+    assert body["article"]["slug"] == f"yeni-ejderha-{suffix}"  # AC-articles-015/2
     assert _get_article(api, before["slug"])["title"] == title  # AC-articles-015/3
 
 
@@ -724,3 +725,209 @@ def test_disallowed_scheme_shows_only_text(page, api, record_property):
     content = _open_article_with_body(page, api, "[dosya](ftp://example.com/x)")
     expect(content).to_have_text("dosya")  # AC-articles-052/1
     expect(content.locator("a")).to_have_count(0)  # AC-articles-052/2
+
+
+# Makale sayfasında okuma süresi
+
+
+def _words(count):
+    """Boşlukla ayrılmış `count` sözcük."""
+    return " ".join(["kelime"] * count)
+
+
+def _reading_time(page, api, body):
+    """Verilen gövdeli makaleyi açar, `.article-meta` içindeki okuma süresi locator'ını döner."""
+    _open_article_with_body(page, api, body)
+    return page.locator(".article-meta .reading-time").first
+
+
+def test_reading_time_of_long_article(page, api, record_property):
+    record_property("wi", "AC-articles-053")
+    reading_time = _reading_time(page, api, _words(450))
+    expect(reading_time).to_have_text("3 min read")  # AC-articles-053/1
+
+
+def test_reading_time_of_exactly_200_words(page, api, record_property):
+    record_property("wi", "AC-articles-054")
+    reading_time = _reading_time(page, api, _words(200))
+    expect(reading_time).to_have_text("1 min read")  # AC-articles-054/1
+
+
+def test_reading_time_of_201_words(page, api, record_property):
+    record_property("wi", "AC-articles-055")
+    reading_time = _reading_time(page, api, _words(201))
+    expect(reading_time).to_have_text("2 min read")  # AC-articles-055/1
+
+
+def test_markdown_markers_are_not_counted_as_words(page, api, record_property):
+    record_property("wi", "AC-articles-056")
+    body = f"## {_words(100)}\n\n- {_words(50)}\n\n> {_words(50)}"
+    reading_time = _reading_time(page, api, body)
+    expect(reading_time).to_have_text("1 min read")  # AC-articles-056/1
+
+
+def test_reading_time_of_body_without_words(page, api, record_property):
+    record_property("wi", "AC-articles-057")
+    reading_time = _reading_time(page, api, "***")
+    expect(reading_time).to_have_text("1 min read")  # AC-articles-057/1
+
+
+# Başlık değişince slug
+
+
+def _unique(prefix):
+    """Daha önce kullanılmamış bir başlık."""
+    return f"{prefix} {uuid.uuid4().hex[:10]}"
+
+
+def _rename(api, token, slug, title):
+    """Başlığı değiştirir -> güncel makale."""
+    status, body = api.put(_path(slug), {"article": {"title": title}}, token=token)
+    assert status == 200, f"ön koşul: başlık değiştirilemedi ({status}, {body})"
+    return body["article"]
+
+
+def _renamed_article(api, **overrides):
+    """Başlığı bir kez değiştirilmiş makale -> (token, ilk makale, güncel makale)."""
+    _, token, before = _author_with_article(api, **overrides)
+    after = _rename(api, token, before["slug"], _unique("Yeni Ejderha"))
+    # Kontrol adımı: `slug` yenilenmeden "eski adres" ile güncel adres aynı olurdu.
+    assert after["slug"] != before["slug"], f"ön koşul: başlık değişince slug yenilenmedi ({after['slug']})"
+    return token, before, after
+
+
+def test_punctuation_fix_keeps_slug(api, record_property):
+    record_property("wi", "AC-articles-058")
+    suffix = uuid.uuid4().hex[:10]
+    _, token, created = _author_with_article(api)
+    before = _rename(api, token, created["slug"], f"dragons {suffix}")
+    # Kontrol adımı: `slug` başlığı izlemeden "değişmez" satırı boş yere geçerdi.
+    assert before["slug"] == f"dragons-{suffix}", f"ön koşul: slug başlıktan üretilmedi ({before['slug']})"
+    title = f"Dragons {suffix}!"
+    status, body = api.put(_path(before["slug"]), {"article": {"title": title}}, token=token)
+    assert status == 200, f"güncelleme başarısız ({status}, {body})"
+    assert body["article"]["title"] == title  # AC-articles-058/1
+    assert body["article"]["slug"] == before["slug"]  # AC-articles-058/2
+
+
+def test_rename_to_title_of_another_article(api, record_property):
+    record_property("wi", "AC-articles-059")
+    _, token, a = _author_with_article(api, title=_unique("A"))
+    b = _create_article(api, token, title=_unique("B"))
+    status, body = api.put(_path(b["slug"]), {"article": {"title": a["title"]}}, token=token)
+    assert status == 200  # AC-articles-059/1
+    new_slug = body["article"]["slug"]
+    # Kontrol adımı: `slug` yenilenmeden aşağıdaki "farklıdır" satırı boş yere geçerdi.
+    assert new_slug != b["slug"], f"slug yenilenmedi ({new_slug})"
+    assert new_slug != a["slug"]  # AC-articles-059/2
+    status, body = api.get(_path(a["slug"]))
+    assert (status, body["article"]["slug"], body["article"]["title"]) == (200, a["slug"], a["title"])  # AC-articles-059/3
+
+
+def test_rename_to_reserved_slug(api, record_property):
+    record_property("wi", "AC-articles-060")
+    _, token, before = _author_with_article(api)
+    status, body = api.put(_path(before["slug"]), {"article": {"title": "Feed"}}, token=token)
+    assert status == 200  # AC-articles-060/1
+    slug = body["article"]["slug"]
+    # Kontrol adımı: `slug` yenilenmeden aşağıdaki "farklıdır" satırı boş yere geçerdi.
+    assert slug != before["slug"], f"slug yenilenmedi ({slug})"
+    assert slug != "feed"  # AC-articles-060/2
+
+
+# Eski makale adresleri
+
+
+def test_old_slug_is_not_given_to_new_article(api, record_property):
+    record_property("wi", "AC-articles-061")
+    old_title = _unique("Eski")
+    token, before, after = _renamed_article(api, title=old_title)
+    _, other_token = _register(api)
+    created = _create_article(api, other_token, title=old_title)
+    assert created["slug"] != before["slug"]  # AC-articles-061/1
+    assert _get_article(api, before["slug"])["title"] == after["title"]  # AC-articles-061/2
+
+
+def test_rename_back_to_first_title(api, record_property):
+    record_property("wi", "AC-articles-062")
+    token, before, middle = _renamed_article(api)
+    article = _rename(api, token, middle["slug"], before["title"])
+    assert article["slug"] == before["slug"]  # AC-articles-062/1
+    status, body = api.get(_path(middle["slug"]))
+    assert status == 200  # AC-articles-062/2
+    assert body["article"]["slug"] == before["slug"]  # AC-articles-062/3
+
+
+def test_actions_through_old_slug(api, record_property):
+    record_property("wi", "AC-articles-063")
+    _, token, before = _author_with_article(api)
+    comments_path = f"{_path(before['slug'])}/comments"
+    status, body = api.post(comments_path, {"comment": {"body": "Harika yazı"}}, token=token)
+    assert status == 201, f"ön koşul: yorum eklenemedi ({status}, {body})"
+    status, listed = api.get(comments_path, token=token)
+    assert status == 200 and len(listed["comments"]) == 1, f"ön koşul: yorum okunamadı ({status}, {listed})"
+    after = _rename(api, token, before["slug"], _unique("Yeni Ejderha"))
+    # Kontrol adımı: `slug` yenilenmeden "eski adres" ile güncel adres aynı olurdu.
+    assert after["slug"] != before["slug"], f"ön koşul: başlık değişince slug yenilenmedi ({after['slug']})"
+    status, body = api.get(comments_path, token=token)
+    assert (status, body) == (200, listed)  # AC-articles-063/1
+    status, body = api.post(f"{_path(before['slug'])}/favorite", token=token)
+    assert status == 200 and body["article"]["slug"] == after["slug"], f"{status}, {body}"  # AC-articles-063/2
+    status, body = api.put(_path(before["slug"]), {"article": {"body": "yeni gövde"}}, token=token)
+    assert status == 200 and body["article"]["slug"] == after["slug"], f"{status}, {body}"  # AC-articles-063/3
+
+
+def test_deleted_article_addresses(api, record_property):
+    record_property("wi", "AC-articles-064")
+    token, before, after = _renamed_article(api)
+    status, _body = api.delete(_path(before["slug"]), token=token)
+    assert status == 204  # AC-articles-064/1
+    assert api.get(_path(before["slug"]))[0] == 404  # AC-articles-064/2
+    assert api.get(_path(after["slug"]))[0] == 404  # AC-articles-064/3
+
+
+def test_old_slug_of_draft_is_hidden_from_others(api, record_property):
+    record_property("wi", "AC-articles-065")
+    token, before, _after = _renamed_article(api, draft=True)
+    # Kontrol adımı: eski adres yazarı için de çözülmüyorsa 404 satırları boş yere geçerdi.
+    status, body = api.get(_path(before["slug"]), token=token)
+    assert status == 200, f"ön koşul: yazar taslağını eski adresle okuyamadı ({status}, {body})"
+    status, body = api.get(_path(before["slug"]))
+    assert status == 404  # AC-articles-065/1
+    assert body == {"errors": {"article": ["not found"]}}  # AC-articles-065/2
+
+
+# Web'de güncel makale adresi
+
+
+def test_old_article_link(page, api, base_url, record_property):
+    record_property("wi", "AC-articles-066")
+    _, before, after = _renamed_article(api)
+    page.goto(f"/article/{before['slug']}")
+    expect(_on_article_page(page, after["title"])).to_be_visible()  # AC-articles-066/1
+    expect(page).to_have_url(_url(base_url, f"/article/{after['slug']}"))  # AC-articles-066/2
+
+
+def test_old_editor_link(page, api, base_url, record_property):
+    record_property("wi", "AC-articles-067")
+    token, before, after = _renamed_article(api)
+    _open_with_token(page, token, f"/editor/{before['slug']}")
+    expect(page.locator('input[name="title"]')).to_have_value(after["title"])  # AC-articles-067/1
+    expect(page).to_have_url(_url(base_url, f"/editor/{after['slug']}"))  # AC-articles-067/2
+
+
+def test_change_title_in_editor(page, api, base_url, record_property):
+    record_property("wi", "AC-articles-068")
+    _, token, article = _author_with_article(api)
+    _open_edit_editor(page, token, article)
+    title = _unique("Yeni Ejderha")
+    page.fill('input[name="title"]', title)
+    with page.expect_response(lambda r: r.url.endswith(_path(article["slug"])) and r.request.method == "PUT") as info:
+        _publish(page)
+    response = info.value
+    assert response.status == 200, f"makale güncellenemedi ({response.status})"
+    slug = response.json()["article"]["slug"]
+    # Kontrol adımı: `slug` yenilenmeden eski adres "yeni adres" sayılırdı.
+    assert slug != article["slug"], f"slug yenilenmedi ({slug})"
+    expect(page).to_have_url(_url(base_url, f"/article/{slug}"))  # AC-articles-068/1
+    expect(_on_article_page(page, title)).to_be_visible()  # AC-articles-068/2

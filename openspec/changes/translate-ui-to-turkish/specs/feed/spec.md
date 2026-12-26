@@ -36,7 +36,7 @@ Web uygulaması, ana sayfada oturumlu kullanıcıya `.feed-toggle` içinde `Akı
 - **AND** `Akışım` linki `active` class'ını taşır
 
 ### Requirement: Kişisel akış sayfası
-Web uygulaması, oturumlu kullanıcıya `/?feed=following` adresinde yalnızca takip edilen yazarların makalelerini en yeniden eskiye, sayfa başına 20 makale olacak şekilde sayfalayarak göstermelidir (SHALL). İkinci ve sonraki sayfaların adresi `/?feed=following&page=N` olmalıdır (MUST). Akış boşsa `.empty-feed-message`, akış alınamazsa `İstek tamamlanamadı` metni gösterilmelidir (MUST). Oturumsuz ziyaretçiye bu adreste `Genel Akış` gösterilmelidir (MUST).
+Web uygulaması, oturumlu kullanıcıya `/?feed=following` adresinde yalnızca takip edilen yazarların makalelerini en yeniden eskiye, sayfa başına 50 makale olacak şekilde sayfalayarak göstermelidir (SHALL). İkinci ve sonraki sayfaların adresi `/?feed=following&page=N` olmalıdır (MUST). Akış boşsa `.empty-feed-message`, akış alınamazsa `İstek tamamlanamadı` metni gösterilmelidir (MUST). Oturumsuz ziyaretçiye bu adreste `Genel Akış` gösterilmelidir (MUST).
 
 #### Scenario: AC-feed-018 Adres kişisel akışı açar
 - **GIVEN** oturumlu kullanıcının takip ettiği yeni bir yazarın bir makalesi ve takip etmediği bir yazarın bir makalesi vardır
@@ -45,14 +45,14 @@ Web uygulaması, oturumlu kullanıcıya `/?feed=following` adresinde yalnızca t
 - **AND** sayfada yalnızca takip edilen yazarın makalesinin `.article-preview` kartı görünür
 
 #### Scenario: AC-feed-019 Akışta sayfa düğmesine tıklama
-- **GIVEN** oturumlu kullanıcının takip ettiği yeni bir yazarın 21 makalesi vardır ve kullanıcı `/?feed=following` sayfasındadır
+- **GIVEN** oturumlu kullanıcının takip ettiği yeni bir yazarın 51 makalesi vardır ve kullanıcı `/?feed=following` sayfasındadır
 - **WHEN** `.pagination` içinde `2` düğmesine tıklar
 - **THEN** adres `/?feed=following&page=2` olur
 - **AND** sayfada yalnızca yazarın en eski makalesinin kartı görünür
 - **AND** `2` metinli `.page-item` `active` class'ını taşır
 
 #### Scenario: AC-feed-020 İkinci sayfanın adresi doğrudan açılır
-- **GIVEN** oturumlu kullanıcının takip ettiği yeni bir yazarın 21 makalesi vardır
+- **GIVEN** oturumlu kullanıcının takip ettiği yeni bir yazarın 51 makalesi vardır
 - **WHEN** `/?feed=following&page=2` adresini açar
 - **THEN** sayfada yalnızca yazarın en eski makalesinin kartı görünür
 - **AND** `Akışım` linki `active` class'ını taşır
@@ -74,4 +74,4 @@ Web uygulaması, oturumlu kullanıcıya `/?feed=following` adresinde yalnızca t
 - **WHEN** `/?feed=following` adresini açar
 - **THEN** `.feed-toggle` içinde `Genel Akış` linki `active` class'ını taşır
 - **AND** `.feed-toggle` içinde `Akışım` linki bulunmaz
-- **AND** kartlar `GET /api/articles?limit=20&offset=0` cevabındaki makaleleri gösterir
+- **AND** kartlar `GET /api/articles?limit=50&offset=0` cevabındaki makaleleri gösterir

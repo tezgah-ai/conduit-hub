@@ -54,6 +54,8 @@ Web uygulaması, sayfanın dilini `tr` olarak bildirmeli ve arayüzün sabit met
 - **AND** `textarea[name="bio"]` alanının `placeholder` değeri `Kısaca kendinizden bahsedin` olur
 - **AND** `input[name="email"]` alanının `placeholder` değeri `E-posta` olur
 - **AND** `input[name="password"]` alanının `placeholder` değeri `Yeni şifre` olur
+- **AND** `input[name="currentPassword"]` alanının `placeholder` değeri `Mevcut şifre` olur
+- **AND** sayfada `Hesabınızı silmek kalıcıdır ve geri alınamaz. Makaleleriniz (taslaklar dahil) ve yorumlarınız da silinir.` metni görünür
 
 #### Scenario: AC-localization-008 Oturumsuz ziyaretçiye yorum çağrısı
 - **GIVEN** `localStorage`'da `jwtToken` yoktur ve bir makale vardır

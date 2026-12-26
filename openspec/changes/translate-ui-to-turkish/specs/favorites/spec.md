@@ -33,7 +33,7 @@ Web uygulaması, `/article/:slug` sayfasında makalenin yazarına favori düğme
 - **AND** sayfada `Favorilerden Çıkar` metinli düğme bulunmaz
 
 ### Requirement: Profilde favori makaleler
-Web uygulaması, profil sayfasında `Makaleler` sekmesinin yanında `/profile/:username/favorites` adresine giden `Favori Makaleler` sekmesini sunmalıdır (SHALL). Bu adres oturum istemeden aynı profil bilgisini ve kullanıcının favori makalelerini en yeniden eskiye `.article-preview` kartlarıyla, sayfa başına 20 makale olacak şekilde sayfalayarak göstermelidir (MUST). Favori yoksa `.empty-feed-message`, kullanıcı yoksa `Profil bulunamadı` gösterilmelidir (MUST).
+Web uygulaması, profil sayfasında `Makaleler` sekmesinin yanında `/profile/:username/favorites` adresine giden `Favori Makaleler` sekmesini sunmalıdır (SHALL). Bu adres oturum istemeden aynı profil bilgisini ve kullanıcının favori makalelerini en yeniden eskiye `.article-preview` kartlarıyla, sayfa başına 20 makaleyle sayfalayarak göstermelidir (MUST). Favori yoksa `.empty-feed-message`, kullanıcı yoksa `Profil bulunamadı` gösterilmelidir (MUST).
 
 #### Scenario: AC-favorites-031 Favori sekmesi
 - **GIVEN** bir kullanıcının kendi yazdığı bir makalesi ve favorilerine eklediği başka bir yazarın bir makalesi vardır

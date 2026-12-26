@@ -6,7 +6,11 @@ repos: [conduit-web]
 constraints: []
 criteria: []
 behavior_changes:
+  - {scenario: AC-account-deletion-013, kind: modified}
+  - {scenario: AC-account-deletion-014, kind: modified}
+  - {scenario: AC-account-deletion-015, kind: modified}
   - {scenario: AC-article-list-017, kind: modified}
+  - {scenario: AC-article-list-033, kind: modified}
   - {scenario: AC-articles-025, kind: modified}
   - {scenario: AC-articles-026, kind: modified}
   - {scenario: AC-articles-028, kind: modified}
@@ -20,6 +24,12 @@ behavior_changes:
   - {scenario: AC-articles-044, kind: modified}
   - {scenario: AC-articles-045, kind: modified}
   - {scenario: AC-articles-046, kind: modified}
+  - {scenario: AC-articles-053, kind: modified}
+  - {scenario: AC-articles-054, kind: modified}
+  - {scenario: AC-articles-055, kind: modified}
+  - {scenario: AC-articles-056, kind: modified}
+  - {scenario: AC-articles-057, kind: modified}
+  - {scenario: AC-articles-068, kind: modified}
   - {scenario: AC-auth-019, kind: modified}
   - {scenario: AC-auth-020, kind: modified}
   - {scenario: AC-auth-021, kind: modified}
@@ -28,6 +38,7 @@ behavior_changes:
   - {scenario: AC-auth-024, kind: modified}
   - {scenario: AC-auth-025, kind: modified}
   - {scenario: AC-auth-027, kind: modified}
+  - {scenario: AC-comment-profanity-006, kind: modified}
   - {scenario: AC-comment-moderation-018, kind: modified}
   - {scenario: AC-comment-moderation-019, kind: modified}
   - {scenario: AC-comment-moderation-020, kind: modified}
@@ -41,6 +52,11 @@ behavior_changes:
   - {scenario: AC-comments-041, kind: modified}
   - {scenario: AC-comments-042, kind: modified}
   - {scenario: AC-comments-043, kind: modified}
+  - {scenario: AC-comments-058, kind: modified}
+  - {scenario: AC-comments-059, kind: modified}
+  - {scenario: AC-comments-060, kind: modified}
+  - {scenario: AC-comments-061, kind: modified}
+  - {scenario: AC-comments-062, kind: modified}
   - {scenario: AC-drafts-035, kind: modified}
   - {scenario: AC-drafts-036, kind: modified}
   - {scenario: AC-drafts-037, kind: modified}

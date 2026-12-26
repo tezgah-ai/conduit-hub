@@ -38,15 +38,17 @@ Yalnızca `conduit-web`.
 ### Mevcut durum
 
 - Navbar linkleri İngilizce (`Home`, `Sign in`, `New Article`, `Settings`): `conduit-web:src/Navbar.tsx:16`
-- Ana sayfa sekmeleri, slogan ve etiket başlığı İngilizce: `conduit-web:src/HomePage.tsx:203`
+- Ana sayfa sekmeleri (`Most Favorited` dahil), slogan ve etiket başlığı İngilizce: `conduit-web:src/HomePage.tsx:233`
 - Giriş ve kayıt formunun metinleri İngilizce: `conduit-web:src/AuthPage.tsx:5`
-- Editor placeholder'ları ve butonları İngilizce: `conduit-web:src/EditorPage.tsx:164`
-- Yorum alanı ve düğmeleri İngilizce: `conduit-web:src/Comments.tsx:168`
+- Editor placeholder'ları ve butonları İngilizce: `conduit-web:src/EditorPage.tsx:168`
+- Makale sayfasında okuma süresi `min read`, yorum kilidi düğmeleri `Open Comments` / `Close Comments`: `conduit-web:src/ArticlePage.tsx:114`
+- Yorum alanı, düğmeleri ve `Comments are closed` metni İngilizce: `conduit-web:src/Comments.tsx:162`
+- Hesap silme uyarısı, alanı ve butonu İngilizce: `conduit-web:src/SettingsPage.tsx:145`
 - Bildirim cümleleri İngilizce: `conduit-web:src/NotificationsPage.tsx:14`
 - Tarihler `en-US` biçiminde: `conduit-web:src/format.ts:2`
 - Sayfanın dili `en`: `conduit-web:index.html:2`
-- Hata mesajı API'nin alan adı ve İngilizce mesajı birleştirilerek gösteriliyor: `conduit-web:src/api.ts:64`
-- API hata mesajları İngilizce üretiliyor: `conduit-api:src/conduit/services/validation.py:10`
+- Hata mesajı API'nin alan adı ve İngilizce mesajı birleştirilerek gösteriliyor: `conduit-web:src/api.ts:76`
+- API hata mesajları İngilizce üretiliyor: `conduit-api:src/conduit/services/validation.py:11`
 - Genel istek hatası ve footer'daki sürüm hatası zaten Türkçe: `conduit-web:src/api.ts:16`, `conduit-web:src/App.tsx:125`
 
 ### Değişecekler ve eklenecekler
@@ -58,7 +60,11 @@ Yalnızca `conduit-web`.
 
 ### Etkilenen mevcut acceptance example'ler
 
+- AC-account-deletion-013
+- AC-account-deletion-014
+- AC-account-deletion-015
 - AC-article-list-017
+- AC-article-list-033
 - AC-articles-025
 - AC-articles-026
 - AC-articles-028
@@ -72,6 +78,12 @@ Yalnızca `conduit-web`.
 - AC-articles-044
 - AC-articles-045
 - AC-articles-046
+- AC-articles-053
+- AC-articles-054
+- AC-articles-055
+- AC-articles-056
+- AC-articles-057
+- AC-articles-068
 - AC-auth-019
 - AC-auth-020
 - AC-auth-021
@@ -80,6 +92,7 @@ Yalnızca `conduit-web`.
 - AC-auth-024
 - AC-auth-025
 - AC-auth-027
+- AC-comment-profanity-006
 - AC-comment-moderation-018
 - AC-comment-moderation-019
 - AC-comment-moderation-020
@@ -93,6 +106,11 @@ Yalnızca `conduit-web`.
 - AC-comments-041
 - AC-comments-042
 - AC-comments-043
+- AC-comments-058
+- AC-comments-059
+- AC-comments-060
+- AC-comments-061
+- AC-comments-062
 - AC-drafts-035
 - AC-drafts-036
 - AC-drafts-037
@@ -156,7 +174,11 @@ Yok
 
 ## Davranış değişiklikleri
 
+- `AC-account-deletion-013`: bugün `Delete Account`, `Sign in` → bu işten sonra `Hesabı Sil`, `Giriş Yap`
+- `AC-account-deletion-014`: bugün `password is invalid` → bu işten sonra `Şifre geçersiz`
+- `AC-account-deletion-015`: bugün `password can't be blank` → bu işten sonra `Şifre boş bırakılamaz`
 - `AC-article-list-017`: bugün etkin sekme `Global Feed` → bu işten sonra `Genel Akış`
+- `AC-article-list-033`: bugün `Most Favorited`, `Global Feed` → bu işten sonra `En Beğenilenler`, `Genel Akış`
 - `AC-articles-025`: bugün buton `Publish Article` → bu işten sonra `Makaleyi Yayımla`
 - `AC-articles-026`: bugün buton `Publish Article` → bu işten sonra `Makaleyi Yayımla`
 - `AC-articles-028`: bugün `title can't be blank` gibi İngilizce hatalar → bu işten sonra `Başlık boş bırakılamaz` gibi Türkçe hatalar
@@ -170,6 +192,12 @@ Yok
 - `AC-articles-044`: bugün aranan `Edit Article` ve `Delete Article` → bu işten sonra `Makaleyi Düzenle` ve `Makaleyi Sil`
 - `AC-articles-045`: bugün link `Home` → bu işten sonra `Ana Sayfa`
 - `AC-articles-046`: bugün link `Home` → bu işten sonra `Ana Sayfa`
+- `AC-articles-053`: bugün `3 min read` → bu işten sonra `3 dk okuma`
+- `AC-articles-054`: bugün `1 min read` → bu işten sonra `1 dk okuma`
+- `AC-articles-055`: bugün `2 min read` → bu işten sonra `2 dk okuma`
+- `AC-articles-056`: bugün `1 min read` → bu işten sonra `1 dk okuma`
+- `AC-articles-057`: bugün `1 min read` → bu işten sonra `1 dk okuma`
+- `AC-articles-068`: bugün buton `Publish Article` → bu işten sonra `Makaleyi Yayımla`
 - `AC-auth-019`: bugün buton `Sign up` → bu işten sonra `Kayıt Ol`
 - `AC-auth-020`: bugün buton `Sign in` → bu işten sonra `Giriş Yap`
 - `AC-auth-021`: bugün `email has already been taken` → bu işten sonra `E-posta zaten kullanılıyor`
@@ -178,6 +206,7 @@ Yok
 - `AC-auth-024`: bugün `Home`, `Sign in`, `Sign up` → bu işten sonra `Ana Sayfa`, `Giriş Yap`, `Kayıt Ol`
 - `AC-auth-025`: bugün aranan `Sign in` ve `Sign up` → bu işten sonra `Giriş Yap` ve `Kayıt Ol`
 - `AC-auth-027`: bugün link `Sign in` → bu işten sonra `Giriş Yap`
+- `AC-comment-profanity-006`: bugün `Post Comment`, `body contains profanity` → bu işten sonra `Yorum Gönder`, `Metin küfür içeriyor`
 - `AC-comment-moderation-018`: bugün `Hide`, `Hidden`, `Unhide` → bu işten sonra `Gizle`, `Gizli`, `Göster`
 - `AC-comment-moderation-019`: bugün `Unhide`, `Hidden`, `Hide` → bu işten sonra `Göster`, `Gizli`, `Gizle`
 - `AC-comment-moderation-020`: bugün `Hidden` yazısı → bu işten sonra `Gizli`
@@ -191,6 +220,11 @@ Yok
 - `AC-comments-041`: bugün `Edit`, `Cancel`, `Edited` → bu işten sonra `Düzenle`, `Vazgeç`, `Düzenlendi`
 - `AC-comments-042`: bugün `body can't be blank` → bu işten sonra `Metin boş bırakılamaz`
 - `AC-comments-043`: bugün `Edited` → bu işten sonra `Düzenlendi`
+- `AC-comments-058`: bugün `Close Comments`, `Open Comments`, `Comments are closed` → bu işten sonra `Yorumları Kapat`, `Yorumları Aç`, `Yorumlar kapalı`
+- `AC-comments-059`: bugün `Open Comments`, `Comments are closed` → bu işten sonra `Yorumları Aç`, `Yorumlar kapalı`
+- `AC-comments-060`: bugün aranan `Close Comments` ve `Open Comments` → bu işten sonra `Yorumları Kapat` ve `Yorumları Aç`
+- `AC-comments-061`: bugün `Comments are closed` → bu işten sonra `Yorumlar kapalı`
+- `AC-comments-062`: bugün `Post Comment`, `comments closed` → bu işten sonra `Yorum Gönder`, `Yorumlar kapalı`
 - `AC-drafts-035`: bugün `Save Draft`, `Draft` → bu işten sonra `Taslak Kaydet`, `Taslak`
 - `AC-drafts-036`: bugün buton `Save Draft` → bu işten sonra `Taslak Kaydet`
 - `AC-drafts-037`: bugün buton `Publish Article` → bu işten sonra `Makaleyi Yayımla`

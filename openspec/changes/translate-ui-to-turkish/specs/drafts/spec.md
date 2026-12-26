@@ -58,7 +58,7 @@ Web uygulaması, taslağın makale sayfasını yalnızca yazarına göstermeli v
 - **THEN** `.article-page` içinde metni `Taslak` olan bir öğe bulunmaz
 
 ### Requirement: Profilde Drafts sekmesi
-Web uygulaması, kullanıcıya kendi profilinde `/profile/:username/drafts` adresine giden `Taslaklar` sekmesini göstermeli, orada taslakları son güncellenen önce, favori düğmesiz `.article-preview` kartlarıyla, sayfa başına 20 listelemelidir (SHALL). Başkasının profilinde sekme gösterilmemeli, adresi açan başka kullanıcı ya da ziyaretçi `/profile/:username` sayfasına yönlendirilmelidir (MUST). Taslak yoksa `.empty-feed-message` gösterilmelidir (MUST).
+Web uygulaması, kendi profilinde `/profile/:username/drafts` adresine giden `Taslaklar` sekmesini göstermeli, orada taslakları son güncellenen önce, favori düğmesiz `.article-preview` kartlarıyla, sayfa başına 20 listelemelidir (SHALL). Başkasının profilinde sekme gösterilmemeli, adresi açan başka kullanıcı ya da ziyaretçi `/profile/:username` sayfasına yönlendirilmelidir (MUST). Taslak yoksa `.empty-feed-message` gösterilmelidir (MUST).
 
 #### Scenario: AC-drafts-043 Drafts sekmesi taslakları gösterir
 - **GIVEN** yazar sırayla `A` ve `B` taslaklarını oluşturmuştur, yayımlanmış bir makalesi de vardır ve kendi profil sayfasındadır

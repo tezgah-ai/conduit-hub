@@ -136,3 +136,45 @@ scenarios:
     then:
       - {line: 1, kind: positive, test: test_list_request_fails, file: acceptance/article-list/test_article_list.py}
       - {line: 2, kind: negative, test: test_list_request_fails, file: acceptance/article-list/test_article_list.py}
+  AC-article-list-029:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_most_favorited_comes_first, file: acceptance/article-list/test_article_list.py}
+      - {line: 2, kind: positive, test: test_most_favorited_comes_first, file: acceptance/article-list/test_article_list.py}
+  AC-article-list-030:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_equal_favorites_newest_first, file: acceptance/article-list/test_article_list.py}
+  AC-article-list-031:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_sorted_list_is_paginated, file: acceptance/article-list/test_article_list.py}
+      - {line: 2, kind: positive, test: test_sorted_list_is_paginated, file: acceptance/article-list/test_article_list.py}
+  AC-article-list-032:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_unknown_sort_value_is_ignored, file: acceptance/article-list/test_article_list.py}
+      - {line: 2, kind: positive, test: test_unknown_sort_value_is_ignored, file: acceptance/article-list/test_article_list.py}
+  AC-article-list-033:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_visitor_opens_most_favorited, file: acceptance/article-list/test_article_list.py}
+      - {line: 2, kind: positive, test: test_visitor_opens_most_favorited, file: acceptance/article-list/test_article_list.py}
+      - {line: 3, kind: negative, test: test_visitor_opens_most_favorited, file: acceptance/article-list/test_article_list.py}
+      - {line: 4, kind: positive, test: test_visitor_opens_most_favorited, file: acceptance/article-list/test_article_list.py}
+  AC-article-list-034:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_most_favorited_second_page, file: acceptance/article-list/test_article_list.py}
+      - {line: 2, kind: positive, test: test_most_favorited_second_page, file: acceptance/article-list/test_article_list.py}
+      - {line: 3, kind: positive, test: test_most_favorited_second_page, file: acceptance/article-list/test_article_list.py}
+  AC-article-list-035:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_home_shows_fifty_articles, file: acceptance/article-list/test_article_list.py}
+      - {line: 2, kind: positive, test: test_home_shows_fifty_articles, file: acceptance/article-list/test_article_list.py}
+  AC-article-list-036:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_exactly_fifty_articles_have_no_pagination, file: acceptance/article-list/test_article_list.py}
+      - {line: 2, kind: negative, test: test_exactly_fifty_articles_have_no_pagination, file: acceptance/article-list/test_article_list.py}

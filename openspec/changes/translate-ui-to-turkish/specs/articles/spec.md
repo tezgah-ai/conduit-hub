@@ -163,3 +163,52 @@ Web uygulaması, uzun ya da kötü niyetle hazırlanmış gövdeli bir makalenin
 - **WHEN** oturumsuz ziyaretçi `/article/<slug>` adresini açar
 - **THEN** makalenin başlığı 5 saniye içinde görünür
 - **AND** `.article-content` içinde en az bir `blockquote` öğesi vardır
+
+### Requirement: Makale sayfasında okuma süresi
+Web uygulaması, makale sayfasında `.article-meta` içindeki `.reading-time` öğesinde tahmini okuma süresini `<N> dk okuma` biçiminde göstermelidir (SHALL). `N`, gövdedeki sözcük sayısının 200'e bölümünün yukarı yuvarlanmışıdır ve en az 1'dir. Sözcük, boşluklarla ayrılan ve en az bir harf ya da rakam içeren parçadır.
+
+#### Scenario: AC-articles-053 Uzun makalenin okuma süresi
+- **GIVEN** gövdesi 450 sözcükten oluşan bir makale vardır
+- **WHEN** oturumsuz ziyaretçi `/article/<slug>` adresini açar
+- **THEN** `.article-meta .reading-time` metni `3 dk okuma` olur
+
+#### Scenario: AC-articles-054 Tam 200 sözcük
+- **GIVEN** gövdesi 200 sözcükten oluşan bir makale vardır
+- **WHEN** `/article/<slug>` adresi açılır
+- **THEN** `.article-meta .reading-time` metni `1 dk okuma` olur
+
+#### Scenario: AC-articles-055 200 sözcüğün bir fazlası
+- **GIVEN** gövdesi 201 sözcükten oluşan bir makale vardır
+- **WHEN** `/article/<slug>` adresi açılır
+- **THEN** `.article-meta .reading-time` metni `2 dk okuma` olur
+
+#### Scenario: AC-articles-056 Markdown işaretleri sözcük sayılmaz
+- **GIVEN** gövdesi 200 sözcük ile bunlardan boşlukla ayrılmış `##`, `-` ve `>` işaretlerini içeren bir makale vardır
+- **WHEN** `/article/<slug>` adresi açılır
+- **THEN** `.article-meta .reading-time` metni `1 dk okuma` olur
+
+#### Scenario: AC-articles-057 Sözcük içermeyen gövde
+- **GIVEN** gövdesi `***` olan bir makale vardır
+- **WHEN** `/article/<slug>` adresi açılır
+- **THEN** `.article-meta .reading-time` metni `1 dk okuma` olur
+
+### Requirement: Web'de güncel makale adresi
+Web uygulaması, `/article/:slug` ya da `/editor/:slug` sayfası eski bir `slug` ile açıldığında adresi güncel `slug` ile değiştirmeli, editor'de başlık değiştirilip kaydedildiğinde yeni adresteki makale sayfasını açmalıdır (SHALL).
+
+#### Scenario: AC-articles-066 Eski makale linki
+- **GIVEN** bir makalenin başlığı değiştirilmiştir
+- **WHEN** oturumsuz ziyaretçi eski `/article/<slug>` adresini açar
+- **THEN** sayfada yeni başlık görünür
+- **AND** adres güncel `/article/<slug>` olur
+
+#### Scenario: AC-articles-067 Eski düzenleme linki
+- **GIVEN** yazarın başlığı değiştirilmiş bir makalesi vardır
+- **WHEN** yazar eski `/editor/<slug>` adresini açar
+- **THEN** `input[name="title"]` değeri yeni başlıktır
+- **AND** adres güncel `/editor/<slug>` olur
+
+#### Scenario: AC-articles-068 Editor'de başlık değiştirme
+- **GIVEN** yazar `/editor/<slug>` sayfasındadır
+- **WHEN** başlığı daha önce kullanılmamış bir değerle değiştirip `Makaleyi Yayımla` butonuna basar
+- **THEN** adres yeni `slug` değerinin `/article/<slug>` adresi olur
+- **AND** sayfada yeni başlık görünür
