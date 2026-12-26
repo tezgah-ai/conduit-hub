@@ -1,0 +1,11 @@
+schema: factory/intent@1
+work_item: WI-01MAT23NF7TQH92PFVYHTD4KMR
+issue: 86
+change_id: update-slug-on-title-change
+repos: [conduit-api, conduit-web]
+constraints: []
+criteria: []
+behavior_changes:
+  - {scenario: AC-articles-015, kind: modified}
+nondeterministic: []
+open_questions: []
