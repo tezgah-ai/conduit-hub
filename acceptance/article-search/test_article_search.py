@@ -289,7 +289,7 @@ def test_pagination_keeps_search(page, api, base_url, record_property):
     u = _word()
     _, token = _register(api)
     oldest = _create_article(api, token, title=f"{_unique('Makale')} {u}")
-    for _ in range(10):
+    for _ in range(50):
         _create_article(api, token, title=f"{_unique('Makale')} {u}")
     page.goto(f"/?q={u}")
     page.locator(".pagination .page-item").get_by_text("2", exact=True).click()
@@ -302,7 +302,7 @@ def test_changing_search_returns_to_first_page(page, api, base_url, record_prope
     u, v = _word("ilk"), _word("yeni")
     _, token = _register(api)
     oldest = _create_article(api, token, title=f"{_unique('Makale')} {u}")
-    for _ in range(9):
+    for _ in range(49):
         _create_article(api, token, title=f"{_unique('Makale')} {u}")
     newest = _create_article(api, token, title=f"{_unique('Makale')} {u} {v}")
     page.goto(f"/?q={u}&page=2")
