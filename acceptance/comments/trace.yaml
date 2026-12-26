@@ -68,9 +68,9 @@ scenarios:
   AC-comments-012:
     level: api
     then:
-      - {line: 1, kind: positive, test: test_article_author_cannot_delete_others_comment, file: acceptance/comments/test_comments.py}
-      - {line: 2, kind: positive, test: test_article_author_cannot_delete_others_comment, file: acceptance/comments/test_comments.py}
-      - {line: 3, kind: negative, test: test_article_author_cannot_delete_others_comment, file: acceptance/comments/test_comments.py}
+      - {line: 1, kind: positive, test: test_third_user_cannot_delete_others_comment, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: positive, test: test_third_user_cannot_delete_others_comment, file: acceptance/comments/test_comments.py}
+      - {line: 3, kind: negative, test: test_third_user_cannot_delete_others_comment, file: acceptance/comments/test_comments.py}
   AC-comments-013:
     level: api
     then:
@@ -132,7 +132,7 @@ scenarios:
   AC-comments-024:
     level: ui
     then:
-      - {line: 1, kind: negative, test: test_article_author_sees_no_trash_icon, file: acceptance/comments/test_comments.py}
+      - {line: 1, kind: negative, test: test_third_user_sees_no_trash_icon, file: acceptance/comments/test_comments.py}
   AC-comments-025:
     level: ui
     then:
@@ -243,3 +243,21 @@ scenarios:
     then:
       - {line: 1, kind: positive, test: test_visitor_sees_edited_label, file: acceptance/comments/test_comments.py}
       - {line: 2, kind: negative, test: test_visitor_sees_edited_label, file: acceptance/comments/test_comments.py}
+  AC-comments-044:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_article_author_deletes_others_comment, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: negative, test: test_article_author_deletes_others_comment, file: acceptance/comments/test_comments.py}
+      - {line: 3, kind: negative, test: test_article_author_deletes_others_comment, file: acceptance/comments/test_comments.py}
+      - {line: 4, kind: negative, test: test_article_author_deletes_others_comment, file: acceptance/comments/test_comments.py}
+  AC-comments-045:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_author_cannot_delete_comment_on_others_article, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: positive, test: test_author_cannot_delete_comment_on_others_article, file: acceptance/comments/test_comments.py}
+      - {line: 3, kind: negative, test: test_author_cannot_delete_comment_on_others_article, file: acceptance/comments/test_comments.py}
+  AC-comments-046:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_article_author_deletes_comment_from_page, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: negative, test: test_article_author_deletes_comment_from_page, file: acceptance/comments/test_comments.py}
