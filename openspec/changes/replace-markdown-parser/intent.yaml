@@ -1,0 +1,14 @@
+schema: factory/intent@1
+work_item: WI-01MARPWR498F1C1HMGW4YXEZ4B
+issue: 40
+change_id: replace-markdown-parser
+repos: [conduit-web]
+constraints: []
+criteria:
+  - id: SC-1
+    method: metric
+    description: Gövdesi 400 KB olan `**a ` ya da `[a](b` tekrarından oluşan makalenin sayfasında adres açıldıktan sonra başlığın görünmesi ve sayfanın tıklamaya cevap vermesi için geçen süre.
+    threshold: "<= 5 s"
+behavior_changes: []
+nondeterministic: []
+open_questions: []
