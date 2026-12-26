@@ -484,3 +484,121 @@ def test_author_sees_no_follow_button(page, api, record_property):
     # Kontrol adımı: yazara özel düğme görünene kadar beklenir.
     expect(page.get_by_role("button", name="Delete Article").first).to_be_visible()
     expect(_follow_button(page, author)).to_have_count(0)  # AC-profiles-034/1
+
+
+# Profil cevabında takipçi sayısı
+
+
+def _add_followers(api, username, count):
+    """`count` yeni kullanıcıya `username` kullanıcısını takip ettirir -> takipçi token'ları."""
+    tokens = [_register(api)[1] for _ in range(count)]
+    for token in tokens:
+        _follow(api, token, username)
+    return tokens
+
+
+def _response_followers_count(response):
+    """Başarılı bir profil cevabındaki `followersCount` değeri; alan yoksa `None`."""
+    status, body = response
+    assert status == 200, f"profil isteği başarısız ({status}, {body})"
+    return body["profile"].get("followersCount")
+
+
+def test_followers_count_without_followers(api, record_property):
+    record_property("wi", "AC-profiles-035")
+    username, _ = _register(api)
+    profile = _profile(api, username)
+    assert profile.get("followersCount") == 0  # AC-profiles-035/1
+
+
+def test_followers_count_is_same_for_everyone(api, record_property):
+    record_property("wi", "AC-profiles-036")
+    author, author_token = _register(api)
+    _add_followers(api, author, 2)
+    status, body = api.get(f"/api/profiles/{author}")
+    assert status == 200  # AC-profiles-036/1
+    assert body["profile"].get("followersCount") == 2  # AC-profiles-036/2
+    assert _profile(api, author, author_token).get("followersCount") == 2  # AC-profiles-036/3
+
+
+def test_follow_increases_followers_count_once(api, record_property):
+    record_property("wi", "AC-profiles-037")
+    author, _ = _register(api)
+    _, token = _register(api)
+    first = api.post(_follow_path(author), token=token)
+    second = api.post(_follow_path(author), token=token)
+    assert _response_followers_count(first) == 1  # AC-profiles-037/1
+    assert _response_followers_count(second) == 1  # AC-profiles-037/2
+
+
+def test_unfollow_decreases_followers_count_once(api, record_property):
+    record_property("wi", "AC-profiles-038")
+    author, _ = _register(api)
+    token, _ = _add_followers(api, author, 2)
+    first = api.delete(_follow_path(author), token=token)
+    second = api.delete(_follow_path(author), token=token)
+    assert _response_followers_count(first) == 1  # AC-profiles-038/1
+    assert _response_followers_count(second) == 1  # AC-profiles-038/2
+
+
+def test_follow_self_keeps_followers_count(api, record_property):
+    record_property("wi", "AC-profiles-039")
+    username, token = _register(api)
+    response = api.post(_follow_path(username), token=token)
+    assert _response_followers_count(response) == 0  # AC-profiles-039/1
+
+
+def test_deleted_follower_is_not_counted(api, record_property):
+    record_property("wi", "AC-profiles-040")
+    author, _ = _register(api)
+    (token,) = _add_followers(api, author, 1)
+    status, body = api.call("DELETE", "/api/user", {"user": {"password": PASSWORD}}, token)
+    assert status == 204, f"ön koşul: hesap silinemedi ({status}, {body})"
+    assert _profile(api, author).get("followersCount") == 0  # AC-profiles-040/1
+
+
+# Profil sayfasında takipçi sayısı
+
+
+def _followers_count(page):
+    return page.locator(".user-info .followers-count")
+
+
+def test_user_sees_own_followers_count(page, api, record_property):
+    record_property("wi", "AC-profiles-041")
+    username, token = _register(api)
+    _add_followers(api, username, 2)
+    _open_as(page, username, token, f"/profile/{username}")
+    expect(_followers_count(page)).to_be_visible()
+    expect(_followers_count(page)).to_have_text("Followers: 2")  # AC-profiles-041/1
+
+
+def test_visitor_sees_followers_count(page, api, record_property):
+    record_property("wi", "AC-profiles-042")
+    author, _ = _register(api)
+    page.goto(f"/profile/{author}")
+    expect(_followers_count(page)).to_be_visible()
+    expect(_followers_count(page)).to_have_text("Followers: 0")  # AC-profiles-042/1
+
+
+def test_followers_count_updates_after_follow(page, api, record_property):
+    record_property("wi", "AC-profiles-043")
+    author, _ = _register(api)
+    username, token = _register(api)
+    _open_as(page, username, token, f"/profile/{author}")
+    # Ön koşul: düğmeye basmadan önce sayfa takipçisiz durumu gösterir.
+    expect(_followers_count(page)).to_have_text("Followers: 0")
+    _click_and_wait(page, _follow_button(page, author), "POST")
+    expect(_followers_count(page)).to_have_text("Followers: 1")  # AC-profiles-043/1
+
+
+def test_followers_count_updates_after_unfollow(page, api, record_property):
+    record_property("wi", "AC-profiles-044")
+    author, _ = _register(api)
+    username, token = _register(api)
+    _follow(api, token, author)
+    _open_as(page, username, token, f"/profile/{author}")
+    # Ön koşul: düğmeye basmadan önce sayfa tek takipçiyi gösterir.
+    expect(_followers_count(page)).to_have_text("Followers: 1")
+    _click_and_wait(page, _unfollow_button(page, author), "DELETE")
+    expect(_followers_count(page)).to_have_text("Followers: 0")  # AC-profiles-044/1

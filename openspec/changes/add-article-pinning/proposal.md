@@ -16,7 +16,7 @@ Makale yazan oturumlu kullanıcı; sabitlenen yazıyı ise profili açan herkes 
 
 - Birden fazla makale sabitlemek ve sabit makaleleri sıralamak.
 - Başkasının makalesini sabitlemek ya da taslak sabitlemek.
-- Ana sayfada, etiket sayfasında, `Your Feed`, `Most Favorited` ve `Favorited Articles` listelerinde sabit makaleyi öne almak ya da işaretlemek.
+- Ana sayfada, etiket sayfasında, arama sonuçlarında, `Your Feed`, `Most Favorited` ve `Favorited Articles` listelerinde sabit makaleyi öne almak ya da işaretlemek.
 - Profil kartlarından ya da editörden sabitleme.
 
 ## Kısıtlar
@@ -36,11 +36,12 @@ Yok
 
 ### Mevcut durum
 
-- Makale listesi `createdAt` değerine göre en yeniden eskiye döner; yazarın öne aldığı bir makale yoktur. `conduit-api:src/conduit/repositories/articles.py:100`
-- `GET /api/articles` `tag`, `author`, `favorited`, `sort`, `limit` ve `offset` parametrelerini alır. `conduit-api:src/conduit/api/articles.py:49`
-- Tek makale ve liste cevapları aynı alanlardan üretilir; `pinned` alanı yoktur. `conduit-api:src/conduit/api/articles.py:20`
-- Profil sayfasının `My Articles` sekmesi listeyi yazar süzgeciyle ister. `conduit-web:src/ProfilePage.tsx:124`
-- Makale sayfasında yazara `Edit Article`, yorum açma/kapatma ve `Delete Article` eylemleri gösterilir. `conduit-web:src/ArticlePage.tsx:143`
+- Makale listesi varsayılan olarak `createdAt` değerine göre en yeniden eskiye, `sort=favorites` ile beğeni sayısına göre döner; yazarın öne aldığı bir makale yoktur. `conduit-api:src/conduit/repositories/articles.py:117`
+- `GET /api/articles` `tag`, `author`, `favorited`, `q`, `sort`, `limit` ve `offset` parametrelerini alır. `conduit-api:src/conduit/api/articles.py:49`
+- Tek makale ve liste cevapları aynı alanlardan üretilir; `pinned` alanı yoktur. `conduit-api:src/conduit/api/articles.py:16`
+- Profil sayfası yazarın makalelerini en yeniden eskiye gösterir. `openspec/specs/profiles/spec.md`
+- Profil sayfasının `My Articles` sekmesi listeyi yazar süzgeciyle ister. `conduit-web:src/ProfilePage.tsx:129`
+- Makale sayfasında yazara `Edit Article`, yorum açma/kapatma ve `Delete Article` eylemleri gösterilir. `conduit-web:src/ArticlePage.tsx:144`
 
 ### Değişecekler ve eklenecekler
 
