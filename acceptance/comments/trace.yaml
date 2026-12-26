@@ -261,3 +261,97 @@ scenarios:
     then:
       - {line: 1, kind: negative, test: test_article_author_deletes_comment_from_page, file: acceptance/comments/test_comments.py}
       - {line: 2, kind: negative, test: test_article_author_deletes_comment_from_page, file: acceptance/comments/test_comments.py}
+  AC-comments-047:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_author_closes_comments, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: positive, test: test_author_closes_comments, file: acceptance/comments/test_comments.py}
+      - {line: 3, kind: negative, test: test_author_closes_comments, file: acceptance/comments/test_comments.py}
+      - {line: 4, kind: positive, test: test_author_closes_comments, file: acceptance/comments/test_comments.py}
+  AC-comments-048:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_author_reopens_comments, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: positive, test: test_author_reopens_comments, file: acceptance/comments/test_comments.py}
+      - {line: 3, kind: positive, test: test_author_reopens_comments, file: acceptance/comments/test_comments.py}
+  AC-comments-049:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_repeated_close_and_open, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: positive, test: test_repeated_close_and_open, file: acceptance/comments/test_comments.py}
+  AC-comments-050:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_close_and_open_without_token, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: positive, test: test_close_and_open_without_token, file: acceptance/comments/test_comments.py}
+      - {line: 3, kind: negative, test: test_close_and_open_without_token, file: acceptance/comments/test_comments.py}
+  AC-comments-051:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_other_user_cannot_close_or_open, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: positive, test: test_other_user_cannot_close_or_open, file: acceptance/comments/test_comments.py}
+      - {line: 3, kind: negative, test: test_other_user_cannot_close_or_open, file: acceptance/comments/test_comments.py}
+  AC-comments-052:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_close_missing_article_and_draft, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: positive, test: test_close_missing_article_and_draft, file: acceptance/comments/test_comments.py}
+  AC-comments-053:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_comment_on_closed_article, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: positive, test: test_comment_on_closed_article, file: acceptance/comments/test_comments.py}
+      - {line: 3, kind: negative, test: test_comment_on_closed_article, file: acceptance/comments/test_comments.py}
+  AC-comments-054:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_check_order_on_closed_article, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: positive, test: test_check_order_on_closed_article, file: acceptance/comments/test_comments.py}
+      - {line: 3, kind: positive, test: test_check_order_on_closed_article, file: acceptance/comments/test_comments.py}
+  AC-comments-055:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_existing_comments_remain, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: positive, test: test_existing_comments_remain, file: acceptance/comments/test_comments.py}
+  AC-comments-056:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_manage_comment_on_closed_article, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: positive, test: test_manage_comment_on_closed_article, file: acceptance/comments/test_comments.py}
+      - {line: 3, kind: positive, test: test_manage_comment_on_closed_article, file: acceptance/comments/test_comments.py}
+  AC-comments-057:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_new_article_is_open, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: positive, test: test_new_article_is_open, file: acceptance/comments/test_comments.py}
+  AC-comments-058:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_author_closes_comments_from_page, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: negative, test: test_author_closes_comments_from_page, file: acceptance/comments/test_comments.py}
+      - {line: 3, kind: positive, test: test_author_closes_comments_from_page, file: acceptance/comments/test_comments.py}
+      - {line: 4, kind: positive, test: test_author_closes_comments_from_page, file: acceptance/comments/test_comments.py}
+  AC-comments-059:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_author_opens_comments_from_page, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: negative, test: test_author_opens_comments_from_page, file: acceptance/comments/test_comments.py}
+      - {line: 3, kind: positive, test: test_author_opens_comments_from_page, file: acceptance/comments/test_comments.py}
+  AC-comments-060:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_others_see_no_lock_buttons, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: negative, test: test_others_see_no_lock_buttons, file: acceptance/comments/test_comments.py}
+  AC-comments-061:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_read_closed_article, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: negative, test: test_read_closed_article, file: acceptance/comments/test_comments.py}
+      - {line: 3, kind: negative, test: test_read_closed_article, file: acceptance/comments/test_comments.py}
+      - {line: 4, kind: positive, test: test_read_closed_article, file: acceptance/comments/test_comments.py}
+  AC-comments-062:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_comment_after_closed_while_page_open, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: positive, test: test_comment_after_closed_while_page_open, file: acceptance/comments/test_comments.py}
+      - {line: 3, kind: negative, test: test_comment_after_closed_while_page_open, file: acceptance/comments/test_comments.py}
