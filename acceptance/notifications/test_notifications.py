@@ -1,0 +1,561 @@
+"""notifications capability acceptance test'leri (black-box).
+
+Her testte kullanıcılar ve makaleler benzersiz üretilir; testler birbirinin verisine dayanmaz.
+"""
+import re
+import uuid
+
+from playwright.sync_api import expect
+
+PASSWORD = "jakejake"
+INVALID_TOKEN = "abc.def.ghi"
+ACTIVE = re.compile(r"(^|\s)active(\s|$)")
+ISO_DATETIME = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:?\d{2})?$")
+LIST_URL = re.compile(r"/api/notifications(\?[^/]*)?$")
+READ_URL = re.compile(r"/api/notifications/read$")
+TOKEN_MISSING = {"errors": {"token": ["is missing"]}}
+
+
+# API yardımcıları
+
+
+def _unique(prefix):
+    return f"{prefix}-{uuid.uuid4().hex[:10]}"
+
+
+def _register(api, prefix="jake"):
+    """Yeni bir kullanıcı kaydeder -> (username, token)."""
+    username = _unique(prefix)
+    user = {"username": username, "email": f"{username}@jake.jake", "password": PASSWORD}
+    status, body = api.post("/api/users", {"user": user})
+    assert status == 201, f"ön koşul: kayıt başarısız ({status}, {body})"
+    return username, body["user"]["token"]
+
+
+def _create_article(api, token):
+    fields = {"title": _unique("Makale"), "description": "Ever wonder how?", "body": "Makale gövdesi"}
+    status, body = api.post("/api/articles", {"article": fields}, token=token)
+    assert status == 201, f"ön koşul: makale oluşturulamadı ({status}, {body})"
+    return body["article"]
+
+
+def _author_with_article(api):
+    """-> (yazarın username'i, token'ı, yayımlanmış makalesi)."""
+    author, token = _register(api, "yazar")
+    return author, token, _create_article(api, token)
+
+
+def _follow(api, token, username):
+    status, body = api.post(f"/api/profiles/{username}/follow", token=token)
+    assert status == 200, f"ön koşul: takip edilemedi ({status}, {body})"
+
+
+def _unfollow(api, token, username):
+    status, body = api.delete(f"/api/profiles/{username}/follow", token=token)
+    assert status == 200, f"ön koşul: takip bırakılamadı ({status}, {body})"
+
+
+def _favorite(api, token, slug):
+    status, body = api.post(f"/api/articles/{slug}/favorite", token=token)
+    assert status == 200, f"ön koşul: favorilenemedi ({status}, {body})"
+
+
+def _comment(api, token, slug, text="It takes a Jacobian"):
+    status, body = api.post(f"/api/articles/{slug}/comments", {"comment": {"body": text}}, token=token)
+    assert status == 201, f"ön koşul: yorum oluşturulamadı ({status}, {body})"
+    return body["comment"]
+
+
+def _notifications(api, token, query=""):
+    path = "/api/notifications" + (f"?{query}" if query else "")
+    status, body = api.get(path, token=token)
+    assert status == 200, f"GET {path} başarısız ({status}, {body})"
+    return body
+
+
+def _mark_read(api, token):
+    status, body = api.post("/api/notifications/read", token=token)
+    assert status == 200, f"ön koşul: bildirimler okunmuş yapılamadı ({status}, {body})"
+
+
+def _actors(body):
+    return [notification["actor"]["username"] for notification in body["notifications"]]
+
+
+def _types(body):
+    return [notification["type"] for notification in body["notifications"]]
+
+
+def _user_with_followers(api, *prefixes):
+    """Yeni bir kullanıcıyı sırayla takip eden kullanıcılar -> (username, token, [(takipçi, token)])."""
+    username, token = _register(api)
+    followers = []
+    for prefix in prefixes:
+        follower = _register(api, prefix)
+        _follow(api, follower[1], username)
+        followers.append(follower)
+    return username, token, followers
+
+
+def _user_with_21_notifications(api):
+    """Makalesine 21 yorum yazılmış yeni yazar -> token."""
+    _, author_token, article = _author_with_article(api)
+    _, token = _register(api)
+    for number in range(21):
+        _comment(api, token, article["slug"], f"yorum {number}")
+    return author_token
+
+
+# Tarayıcı yardımcıları
+
+
+def _url(base_url, path):
+    return base_url.rstrip("/") + path
+
+
+def _exact(text):
+    return re.compile(rf"^\s*{re.escape(text)}\s*$")
+
+
+def _open_with_token(page, token, path):
+    """Token'ı localStorage'a bir kez yazıp verilen adresi açar."""
+    page.goto("/")
+    page.evaluate("token => localStorage.setItem('jwtToken', token)", token)
+    page.goto(path)
+
+
+def _is_list_response(response):
+    return response.request.method == "GET" and bool(LIST_URL.search(response.url))
+
+
+def _is_read_response(response):
+    return response.request.method == "POST" and bool(READ_URL.search(response.url))
+
+
+def _notifications_link(page):
+    return page.locator(".navbar a").filter(has_text="Notifications")
+
+
+def _items(page):
+    return page.locator(".notification-item")
+
+
+def _page_item(page, number):
+    return page.locator(".page-item").filter(has_text=_exact(str(number)))
+
+
+# Bildirim oluşturma
+
+
+def test_follow_creates_notification(api, record_property):
+    record_property("wi", "AC-notifications-001")
+    ali, ali_token = _register(api, "ali")
+    ayse, ayse_token = _register(api, "ayse")
+    image = f"https://example.com/{ali}.png"
+    status, body = api.put("/api/user", {"user": {"image": image}}, token=ali_token)
+    assert status == 200, f"ön koşul: resim güncellenemedi ({status}, {body})"
+    _follow(api, ali_token, ayse)
+    status, body = api.get("/api/notifications", token=ayse_token)
+    assert status == 200  # AC-notifications-001/1
+    assert body["notificationsCount"] == 1  # AC-notifications-001/2
+    assert body["unreadCount"] == 1  # AC-notifications-001/3
+    notification = body["notifications"][0]
+    assert type(notification["id"]) is int  # AC-notifications-001/4
+    assert notification["type"] == "follow"  # AC-notifications-001/5
+    actor = notification["actor"]
+    assert (actor["username"], actor["image"]) == (ali, image)  # AC-notifications-001/6
+    assert notification["article"] is None  # AC-notifications-001/7
+    assert ISO_DATETIME.match(notification["createdAt"])  # AC-notifications-001/8
+    assert notification["read"] is False  # AC-notifications-001/9
+
+
+def test_comment_creates_notification(api, record_property):
+    record_property("wi", "AC-notifications-002")
+    _, author_token, article = _author_with_article(api)
+    commenter, token = _register(api)
+    _comment(api, token, article["slug"])
+    notification = _notifications(api, author_token)["notifications"][0]
+    assert notification["type"] == "comment"  # AC-notifications-002/1
+    assert notification["actor"]["username"] == commenter  # AC-notifications-002/2
+    assert notification["article"] == {"slug": article["slug"], "title": article["title"]}  # AC-notifications-002/3
+
+
+def test_favorite_creates_notification(api, record_property):
+    record_property("wi", "AC-notifications-003")
+    _, author_token, article = _author_with_article(api)
+    fan, token = _register(api)
+    _favorite(api, token, article["slug"])
+    notification = _notifications(api, author_token)["notifications"][0]
+    assert notification["type"] == "favorite"  # AC-notifications-003/1
+    assert notification["actor"]["username"] == fan  # AC-notifications-003/2
+    assert notification["article"] == {"slug": article["slug"], "title": article["title"]}  # AC-notifications-003/3
+
+
+def test_own_actions_create_no_notification(api, record_property):
+    record_property("wi", "AC-notifications-004")
+    author, author_token, article = _author_with_article(api)
+    _comment(api, author_token, article["slug"])
+    _favorite(api, author_token, article["slug"])
+    # Kendini takip isteğinin cevabı bu senaryonun konusu değildir.
+    api.post(f"/api/profiles/{author}/follow", token=author_token)
+    _status, body = api.get("/api/notifications", token=author_token)
+    assert body == {"notifications": [], "notificationsCount": 0, "unreadCount": 0}  # AC-notifications-004/1
+
+
+def test_repeated_follow_and_favorite(api, record_property):
+    record_property("wi", "AC-notifications-005")
+    author, author_token, article = _author_with_article(api)
+    _, token = _register(api)
+    _follow(api, token, author)
+    _favorite(api, token, article["slug"])
+    _mark_read(api, author_token)
+    _follow(api, token, author)
+    _favorite(api, token, article["slug"])
+    body = _notifications(api, author_token)
+    assert body["notificationsCount"] == 2  # AC-notifications-005/1
+    assert body["unreadCount"] == 0  # AC-notifications-005/2
+
+
+def test_two_comments_create_two_notifications(api, record_property):
+    record_property("wi", "AC-notifications-006")
+    _, author_token, article = _author_with_article(api)
+    _, token = _register(api)
+    _comment(api, token, article["slug"], "ilk")
+    _comment(api, token, article["slug"], "ikinci")
+    body = _notifications(api, author_token)
+    assert body["notificationsCount"] == 2  # AC-notifications-006/1
+    assert _types(body) == ["comment", "comment"]  # AC-notifications-006/2
+
+
+def test_other_commenter_is_not_notified(api, record_property):
+    record_property("wi", "AC-notifications-007")
+    _, _, article = _author_with_article(api)
+    _, ali_token = _register(api, "ali")
+    _, ayse_token = _register(api, "ayse")
+    _comment(api, ali_token, article["slug"])
+    _comment(api, ayse_token, article["slug"])
+    body = _notifications(api, ali_token)
+    assert body["notificationsCount"] == 0  # AC-notifications-007/1
+
+
+# Bildirimleri okuma ve sayfalama
+
+
+def test_order_and_reading_has_no_effect(api, record_property):
+    record_property("wi", "AC-notifications-008")
+    _, token, followers = _user_with_followers(api, "ali", "ayse")
+    ali, ayse = (username for username, _ in followers)
+    first = _notifications(api, token)
+    second = _notifications(api, token)
+    assert [_actors(first), _actors(second)] == [[ayse, ali], [ayse, ali]]  # AC-notifications-008/1
+    assert second["unreadCount"] == 2  # AC-notifications-008/2
+
+
+def test_limit_and_offset(api, record_property):
+    record_property("wi", "AC-notifications-009")
+    _, token, followers = _user_with_followers(api, "a", "b", "c")
+    body = _notifications(api, token, "limit=1&offset=1")
+    assert _actors(body) == [followers[1][0]]  # AC-notifications-009/1
+    assert body["notificationsCount"] == 3  # AC-notifications-009/2
+    assert body["unreadCount"] == 3  # AC-notifications-009/3
+
+
+def test_default_limit(api, record_property):
+    record_property("wi", "AC-notifications-010")
+    author_token = _user_with_21_notifications(api)
+    body = _notifications(api, author_token)
+    assert len(body["notifications"]) == 20  # AC-notifications-010/1
+    assert body["notificationsCount"] == 21  # AC-notifications-010/2
+    assert body["unreadCount"] == 21  # AC-notifications-010/3
+
+
+def test_invalid_limit_and_offset(api, record_property):
+    record_property("wi", "AC-notifications-011")
+    _, token = _register(api)
+    status, body = api.get("/api/notifications?limit=-1&offset=abc", token=token)
+    assert status == 422  # AC-notifications-011/1
+    assert body == {"errors": {"limit": ["is invalid"], "offset": ["is invalid"]}}  # AC-notifications-011/2
+
+
+# Bildirim listesine erişim
+
+
+def test_list_without_token(api, record_property):
+    record_property("wi", "AC-notifications-012")
+    status, body = api.get("/api/notifications?limit=abc")
+    assert status == 401  # AC-notifications-012/1
+    assert body == TOKEN_MISSING  # AC-notifications-012/2
+
+
+def test_list_with_invalid_token(api, record_property):
+    record_property("wi", "AC-notifications-013")
+    status, body = api.get("/api/notifications", token=INVALID_TOKEN)
+    assert status == 401  # AC-notifications-013/1
+    assert body == {"errors": {"token": ["is invalid"]}}  # AC-notifications-013/2
+
+
+# Bildirimleri okunmuş yapma
+
+
+def test_mark_all_read(api, record_property):
+    record_property("wi", "AC-notifications-014")
+    token = _user_with_21_notifications(api)
+    status, body = api.post("/api/notifications/read", token=token)
+    assert status == 200  # AC-notifications-014/1
+    assert body == {"unreadCount": 0}  # AC-notifications-014/2
+    listed = _notifications(api, token, "limit=21")
+    assert [n["read"] for n in listed["notifications"]] == [True] * 21  # AC-notifications-014/3
+    assert listed["notificationsCount"] == 21  # AC-notifications-014/4
+
+
+def test_notification_after_mark_read(api, record_property):
+    record_property("wi", "AC-notifications-015")
+    username, token, _ = _user_with_followers(api, "ali")
+    _mark_read(api, token)
+    _, new_token = _register(api)
+    _follow(api, new_token, username)
+    body = _notifications(api, token)
+    assert body["unreadCount"] == 1  # AC-notifications-015/1
+    assert body["notifications"][0]["read"] is False  # AC-notifications-015/2
+
+
+def test_mark_read_does_not_affect_others(api, record_property):
+    record_property("wi", "AC-notifications-016")
+    _, first_token, _ = _user_with_followers(api, "ali")
+    _, second_token, _ = _user_with_followers(api, "ayse")
+    _mark_read(api, first_token)
+    assert _notifications(api, second_token)["unreadCount"] == 1  # AC-notifications-016/1
+
+
+def test_mark_read_without_token(api, record_property):
+    record_property("wi", "AC-notifications-017")
+    _, token, _ = _user_with_followers(api, "ali")
+    status, body = api.post("/api/notifications/read")
+    assert status == 401  # AC-notifications-017/1
+    assert body == TOKEN_MISSING  # AC-notifications-017/2
+    assert _notifications(api, token)["unreadCount"] == 1  # AC-notifications-017/3
+
+
+# Geri alınan eylemin bildirimi
+
+
+def test_unfollow_removes_notification(api, record_property):
+    record_property("wi", "AC-notifications-018")
+    username, token, followers = _user_with_followers(api, "ali", "ayse")
+    (_, ali_token), (ayse, _) = followers
+    _unfollow(api, ali_token, username)
+    body = _notifications(api, token)
+    assert _actors(body) == [ayse]  # AC-notifications-018/1
+    assert body["unreadCount"] == 1  # AC-notifications-018/2
+
+
+def test_unfavorite_removes_notification(api, record_property):
+    record_property("wi", "AC-notifications-019")
+    _, author_token, article = _author_with_article(api)
+    _, ali_token = _register(api, "ali")
+    ayse, ayse_token = _register(api, "ayse")
+    _favorite(api, ali_token, article["slug"])
+    _favorite(api, ayse_token, article["slug"])
+    status, body = api.delete(f"/api/articles/{article['slug']}/favorite", token=ali_token)
+    assert status == 200, f"ön koşul: favoriden çıkarılamadı ({status}, {body})"
+    assert _actors(_notifications(api, author_token)) == [ayse]  # AC-notifications-019/1
+
+
+def test_comment_delete_removes_notification(api, record_property):
+    record_property("wi", "AC-notifications-020")
+    _, author_token, article = _author_with_article(api)
+    _, token = _register(api)
+    first = _comment(api, token, article["slug"], "ilk")
+    _comment(api, token, article["slug"], "ikinci")
+    status, body = api.delete(f"/api/articles/{article['slug']}/comments/{first['id']}", token=token)
+    assert status == 204, f"ön koşul: yorum silinemedi ({status}, {body})"
+    listed = _notifications(api, author_token)
+    assert listed["notificationsCount"] == 1  # AC-notifications-020/1
+    assert listed["unreadCount"] == 1  # AC-notifications-020/2
+
+
+def test_article_delete_removes_its_notifications(api, record_property):
+    record_property("wi", "AC-notifications-021")
+    author, author_token, article = _author_with_article(api)
+    _, token = _register(api)
+    _follow(api, token, author)
+    _comment(api, token, article["slug"])
+    _favorite(api, token, article["slug"])
+    status, _body = api.delete(f"/api/articles/{article['slug']}", token=author_token)
+    assert status == 204  # AC-notifications-021/1
+    assert _types(_notifications(api, author_token)) == ["follow"]  # AC-notifications-021/2
+
+
+def test_redone_follow_creates_unread_notification(api, record_property):
+    record_property("wi", "AC-notifications-022")
+    author, author_token = _register(api, "yazar")
+    _, token = _register(api)
+    _follow(api, token, author)
+    _mark_read(api, author_token)
+    _unfollow(api, token, author)
+    _follow(api, token, author)
+    body = _notifications(api, author_token)
+    assert body["notificationsCount"] == 1  # AC-notifications-022/1
+    assert body["unreadCount"] == 1  # AC-notifications-022/2
+
+
+def test_hidden_comment_keeps_notification(api, record_property):
+    record_property("wi", "AC-notifications-023")
+    _, author_token, article = _author_with_article(api)
+    _, token = _register(api)
+    comment = _comment(api, token, article["slug"])
+    status, body = api.post(f"/api/articles/{article['slug']}/comments/{comment['id']}/hide", token=author_token)
+    assert status == 200, f"ön koşul: yorum gizlenemedi ({status}, {body})"
+    assert _notifications(api, author_token)["notificationsCount"] == 1  # AC-notifications-023/1
+
+
+# Navbar'da bildirim linki ve sayısı
+
+
+def test_navbar_shows_unread_count(page, api, record_property):
+    record_property("wi", "AC-notifications-024")
+    _, token, _ = _user_with_followers(api, "ali", "ayse")
+    _open_with_token(page, token, "/")
+    link = _notifications_link(page)
+    expect(link).to_be_visible()
+    expect(link).to_have_attribute("href", "/notifications")  # AC-notifications-024/1
+    expect(page.locator(".notification-count")).to_have_text("2")  # AC-notifications-024/2
+
+
+def test_navbar_without_unread_has_no_count(page, api, record_property):
+    record_property("wi", "AC-notifications-025")
+    _, token = _register(api)
+    # Kontrol adımı: sayı yüklenmeden "bulunmaz" satırı boş yere geçerdi.
+    with page.expect_response(_is_list_response):
+        _open_with_token(page, token, "/")
+    page.wait_for_load_state("networkidle")
+    expect(_notifications_link(page)).to_be_visible()  # AC-notifications-025/1
+    expect(page.locator(".notification-count")).to_have_count(0)  # AC-notifications-025/2
+
+
+def test_count_updates_on_navigation(page, api, record_property):
+    record_property("wi", "AC-notifications-026")
+    username, token = _register(api)
+    with page.expect_response(_is_list_response):
+        _open_with_token(page, token, "/settings")
+    expect(page.locator('input[name="username"]')).to_have_value(username)
+    page.wait_for_load_state("networkidle")
+    _, other_token = _register(api)
+    _follow(api, other_token, username)
+    page.evaluate("() => { window.__noReload = 1 }")
+    page.locator(".navbar a.nav-link").filter(has_text=_exact("Home")).click()
+    expect(page.locator(".notification-count")).to_have_text("1")  # AC-notifications-026/1
+    assert page.evaluate("() => window.__noReload") == 1, "sayfa yenilendi"
+
+
+def test_visitor_navbar_has_no_link(page, api, record_property):
+    record_property("wi", "AC-notifications-027")
+    _, token = _register(api)
+    # Kontrol adımı: link hiç yokken de "bulunmaz"; önce oturumlu navbar'da göründüğü doğrulanır.
+    _open_with_token(page, token, "/")
+    expect(_notifications_link(page)).to_be_visible()
+    page.evaluate("() => localStorage.removeItem('jwtToken')")
+    page.goto("/")
+    expect(page.locator(".navbar")).to_contain_text("Sign in")
+    expect(_notifications_link(page)).to_have_count(0)  # AC-notifications-027/1
+
+
+# Bildirimler sayfası
+
+
+def test_page_lists_notifications(page, api, record_property):
+    record_property("wi", "AC-notifications-028")
+    author, author_token, article = _author_with_article(api)
+    ali, ali_token = _register(api, "ali")
+    _follow(api, ali_token, author)
+    _comment(api, ali_token, article["slug"])
+    _favorite(api, ali_token, article["slug"])
+    _open_with_token(page, author_token, "/notifications")
+    items = _items(page)
+    expect(items.nth(0)).to_have_text(f"{ali} favorited {article['title']}")  # AC-notifications-028/1
+    expect(items.nth(1)).to_have_text(f"{ali} commented on {article['title']}")  # AC-notifications-028/2
+    expect(items.nth(2)).to_have_text(f"{ali} started following you")  # AC-notifications-028/3
+
+
+def test_opening_page_marks_read(page, api, record_property):
+    record_property("wi", "AC-notifications-029")
+    token = _user_with_21_notifications(api)
+    with page.expect_response(_is_read_response):
+        _open_with_token(page, token, "/notifications")
+    # Kontrol adımı: sayfa yüklenmeden "bulunmaz" satırı boş yere geçerdi.
+    expect(_items(page).first).to_be_visible()
+    page.wait_for_load_state("networkidle")
+    expect(page.locator(".notification-count")).to_have_count(0)  # AC-notifications-029/1
+    assert _notifications(api, token)["unreadCount"] == 0  # AC-notifications-029/2
+
+
+# Bildirim öğesinin linki
+
+
+def test_follow_item_links_to_profile(page, api, base_url, record_property):
+    record_property("wi", "AC-notifications-030")
+    _, token, followers = _user_with_followers(api, "ali")
+    _open_with_token(page, token, "/notifications")
+    _items(page).locator("a").click()
+    expect(page).to_have_url(_url(base_url, f"/profile/{followers[0][0]}"))  # AC-notifications-030/1
+
+
+def test_comment_and_favorite_items_link_to_article(page, api, base_url, record_property):
+    record_property("wi", "AC-notifications-031")
+    for act in (_comment, _favorite):
+        _, author_token, article = _author_with_article(api)
+        _, token = _register(api)
+        act(api, token, article["slug"])
+        _open_with_token(page, author_token, "/notifications")
+        _items(page).locator("a").click()
+        expect(page).to_have_url(_url(base_url, f"/article/{article['slug']}"))  # AC-notifications-031/1
+
+
+# Sayfalama, boş liste, erişim ve hata
+
+
+def test_second_page(page, api, base_url, record_property):
+    record_property("wi", "AC-notifications-032")
+    _, token, followers = _user_with_followers(api, *["takipci"] * 21)
+    oldest = followers[0][0]
+    _open_with_token(page, token, "/notifications")
+    page.locator(".pagination .page-item").get_by_text("2", exact=True).click()
+    expect(page).to_have_url(_url(base_url, "/notifications?page=2"))  # AC-notifications-032/1
+    expect(_items(page)).to_have_text([f"{oldest} started following you"])  # AC-notifications-032/2
+    expect(_items(page)).to_be_visible()
+    expect(_page_item(page, 2)).to_have_class(ACTIVE)  # AC-notifications-032/3
+
+
+def test_empty_page(page, api, record_property):
+    record_property("wi", "AC-notifications-033")
+    _, token = _register(api)
+    _open_with_token(page, token, "/notifications")
+    expect(page.locator(".empty-notifications-message")).to_be_visible()  # AC-notifications-033/1
+    expect(_items(page)).to_have_count(0)  # AC-notifications-033/2
+
+
+def test_visitor_is_redirected_to_login(page, base_url, record_property):
+    record_property("wi", "AC-notifications-034")
+    page.goto("/notifications")
+    expect(page).to_have_url(_url(base_url, "/login"))  # AC-notifications-034/1
+
+
+def test_reload_keeps_notifications_page(page, api, base_url, record_property):
+    record_property("wi", "AC-notifications-035")
+    username, token = _register(api)
+    _open_with_token(page, token, "/notifications")
+    # Kontrol adımı: sayfa hiç yokken de adres değişmez; önce bildirimler sayfasının açıldığı doğrulanır.
+    expect(page.locator(".empty-notifications-message")).to_be_visible()
+    page.reload()
+    # Oturum geri yüklenmeden adres kontrolü boş yere geçerdi.
+    expect(page.locator(".navbar")).to_contain_text(username)
+    page.wait_for_load_state("networkidle")
+    expect(page).to_have_url(_url(base_url, "/notifications"))  # AC-notifications-035/1
+
+
+def test_list_request_fails(page, api, record_property):
+    record_property("wi", "AC-notifications-036")
+    _, token = _register(api)
+    page.route(LIST_URL, lambda route: route.fulfill(status=500, body="error"))
+    _open_with_token(page, token, "/notifications")
+    expect(page.get_by_text("İstek tamamlanamadı").first).to_be_visible()  # AC-notifications-036/1

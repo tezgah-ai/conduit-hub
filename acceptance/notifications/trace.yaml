@@ -1,0 +1,186 @@
+schema: factory/trace@1
+scenarios:
+  AC-notifications-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_follow_creates_notification, file: acceptance/notifications/test_notifications.py}
+      - {line: 2, kind: positive, test: test_follow_creates_notification, file: acceptance/notifications/test_notifications.py}
+      - {line: 3, kind: positive, test: test_follow_creates_notification, file: acceptance/notifications/test_notifications.py}
+      - {line: 4, kind: positive, test: test_follow_creates_notification, file: acceptance/notifications/test_notifications.py}
+      - {line: 5, kind: positive, test: test_follow_creates_notification, file: acceptance/notifications/test_notifications.py}
+      - {line: 6, kind: positive, test: test_follow_creates_notification, file: acceptance/notifications/test_notifications.py}
+      - {line: 7, kind: positive, test: test_follow_creates_notification, file: acceptance/notifications/test_notifications.py}
+      - {line: 8, kind: positive, test: test_follow_creates_notification, file: acceptance/notifications/test_notifications.py}
+      - {line: 9, kind: positive, test: test_follow_creates_notification, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_comment_creates_notification, file: acceptance/notifications/test_notifications.py}
+      - {line: 2, kind: positive, test: test_comment_creates_notification, file: acceptance/notifications/test_notifications.py}
+      - {line: 3, kind: positive, test: test_comment_creates_notification, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_favorite_creates_notification, file: acceptance/notifications/test_notifications.py}
+      - {line: 2, kind: positive, test: test_favorite_creates_notification, file: acceptance/notifications/test_notifications.py}
+      - {line: 3, kind: positive, test: test_favorite_creates_notification, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-004:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_own_actions_create_no_notification, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_repeated_follow_and_favorite, file: acceptance/notifications/test_notifications.py}
+      - {line: 2, kind: positive, test: test_repeated_follow_and_favorite, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-006:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_two_comments_create_two_notifications, file: acceptance/notifications/test_notifications.py}
+      - {line: 2, kind: positive, test: test_two_comments_create_two_notifications, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-007:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_other_commenter_is_not_notified, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-008:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_order_and_reading_has_no_effect, file: acceptance/notifications/test_notifications.py}
+      - {line: 2, kind: positive, test: test_order_and_reading_has_no_effect, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-009:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_limit_and_offset, file: acceptance/notifications/test_notifications.py}
+      - {line: 2, kind: positive, test: test_limit_and_offset, file: acceptance/notifications/test_notifications.py}
+      - {line: 3, kind: positive, test: test_limit_and_offset, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-010:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_default_limit, file: acceptance/notifications/test_notifications.py}
+      - {line: 2, kind: positive, test: test_default_limit, file: acceptance/notifications/test_notifications.py}
+      - {line: 3, kind: positive, test: test_default_limit, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-011:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_invalid_limit_and_offset, file: acceptance/notifications/test_notifications.py}
+      - {line: 2, kind: positive, test: test_invalid_limit_and_offset, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-012:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_list_without_token, file: acceptance/notifications/test_notifications.py}
+      - {line: 2, kind: positive, test: test_list_without_token, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-013:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_list_with_invalid_token, file: acceptance/notifications/test_notifications.py}
+      - {line: 2, kind: positive, test: test_list_with_invalid_token, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-014:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_mark_all_read, file: acceptance/notifications/test_notifications.py}
+      - {line: 2, kind: positive, test: test_mark_all_read, file: acceptance/notifications/test_notifications.py}
+      - {line: 3, kind: positive, test: test_mark_all_read, file: acceptance/notifications/test_notifications.py}
+      - {line: 4, kind: positive, test: test_mark_all_read, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-015:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_notification_after_mark_read, file: acceptance/notifications/test_notifications.py}
+      - {line: 2, kind: positive, test: test_notification_after_mark_read, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-016:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_mark_read_does_not_affect_others, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-017:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_mark_read_without_token, file: acceptance/notifications/test_notifications.py}
+      - {line: 2, kind: positive, test: test_mark_read_without_token, file: acceptance/notifications/test_notifications.py}
+      - {line: 3, kind: positive, test: test_mark_read_without_token, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-018:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_unfollow_removes_notification, file: acceptance/notifications/test_notifications.py}
+      - {line: 2, kind: positive, test: test_unfollow_removes_notification, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-019:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_unfavorite_removes_notification, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-020:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_comment_delete_removes_notification, file: acceptance/notifications/test_notifications.py}
+      - {line: 2, kind: positive, test: test_comment_delete_removes_notification, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-021:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_article_delete_removes_its_notifications, file: acceptance/notifications/test_notifications.py}
+      - {line: 2, kind: positive, test: test_article_delete_removes_its_notifications, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-022:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_redone_follow_creates_unread_notification, file: acceptance/notifications/test_notifications.py}
+      - {line: 2, kind: positive, test: test_redone_follow_creates_unread_notification, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-023:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_hidden_comment_keeps_notification, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-024:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_navbar_shows_unread_count, file: acceptance/notifications/test_notifications.py}
+      - {line: 2, kind: positive, test: test_navbar_shows_unread_count, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-025:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_navbar_without_unread_has_no_count, file: acceptance/notifications/test_notifications.py}
+      - {line: 2, kind: negative, test: test_navbar_without_unread_has_no_count, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-026:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_count_updates_on_navigation, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-027:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_visitor_navbar_has_no_link, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-028:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_page_lists_notifications, file: acceptance/notifications/test_notifications.py}
+      - {line: 2, kind: positive, test: test_page_lists_notifications, file: acceptance/notifications/test_notifications.py}
+      - {line: 3, kind: positive, test: test_page_lists_notifications, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-029:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_opening_page_marks_read, file: acceptance/notifications/test_notifications.py}
+      - {line: 2, kind: positive, test: test_opening_page_marks_read, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-030:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_follow_item_links_to_profile, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-031:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_comment_and_favorite_items_link_to_article, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-032:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_second_page, file: acceptance/notifications/test_notifications.py}
+      - {line: 2, kind: positive, test: test_second_page, file: acceptance/notifications/test_notifications.py}
+      - {line: 3, kind: positive, test: test_second_page, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-033:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_empty_page, file: acceptance/notifications/test_notifications.py}
+      - {line: 2, kind: negative, test: test_empty_page, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-034:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_visitor_is_redirected_to_login, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-035:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_reload_keeps_notifications_page, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-036:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_list_request_fails, file: acceptance/notifications/test_notifications.py}
