@@ -69,6 +69,29 @@ Web uygulaması, başkasının profilinde takip durumuna göre `Takip et: {usern
 - **THEN** sayfada `İstek tamamlanamadı` metni görünür
 - **AND** `Takip et: <yazar>` düğmesi görünür
 
+### Requirement: Profil sayfasında takipçi sayısı
+Web uygulaması, `/profile/:username` sayfasının `.user-info` bölümündeki `.followers-count` öğesinde yazarın takipçi sayısını `Takipçi: N` biçiminde herkese göstermelidir (SHALL). Bu sayfadaki takip düğmesiyle takip durumu değiştiğinde sayı sayfa yenilenmeden güncellenmelidir (MUST).
+
+#### Scenario: AC-profiles-041 Kullanıcı kendi takipçi sayısını görür
+- **GIVEN** iki takipçisi olan bir kullanıcı giriş yapmıştır
+- **WHEN** `/profile/<kendi username'i>` adresini açar
+- **THEN** `.followers-count` içinde `Takipçi: 2` metni görünür
+
+#### Scenario: AC-profiles-042 Ziyaretçi takipçi sayısını görür
+- **GIVEN** takipçisi olmayan bir yazar vardır
+- **WHEN** oturumsuz ziyaretçi `/profile/<yazar>` adresini açar
+- **THEN** `.followers-count` içinde `Takipçi: 0` metni görünür
+
+#### Scenario: AC-profiles-043 Takip edince sayı güncellenir
+- **GIVEN** oturumlu kullanıcı takipçisi olmayan bir yazarın profilindedir
+- **WHEN** `Takip et: <yazar>` düğmesine basar
+- **THEN** `.followers-count` içinde `Takipçi: 1` metni görünür
+
+#### Scenario: AC-profiles-044 Takibi bırakınca sayı güncellenir
+- **GIVEN** oturumlu kullanıcı tek takipçisi olduğu yazarın profilindedir
+- **WHEN** `Takibi bırak: <yazar>` düğmesine basar
+- **THEN** `.followers-count` içinde `Takipçi: 0` metni görünür
+
 ### Requirement: Makale sayfasında takip düğmesi
 Web uygulaması, `/article/:slug` sayfasında yazar olmayan ziyaretçi ve kullanıcıya takip durumuna göre `Takip et: {username}` ya da `Takibi bırak: {username}` düğmesini göstermelidir (SHALL). Oturumsuz ziyaretçi düğmeye basınca `/login` sayfasına gitmelidir (MUST). Makalenin yazarına takip düğmesi gösterilmemelidir (MUST NOT).
 

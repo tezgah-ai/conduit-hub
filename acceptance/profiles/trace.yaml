@@ -170,3 +170,47 @@ scenarios:
     level: ui
     then:
       - {line: 1, kind: negative, test: test_author_sees_no_follow_button, file: acceptance/profiles/test_profiles.py}
+  AC-profiles-035:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_followers_count_without_followers, file: acceptance/profiles/test_profiles.py}
+  AC-profiles-036:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_followers_count_is_same_for_everyone, file: acceptance/profiles/test_profiles.py}
+      - {line: 2, kind: positive, test: test_followers_count_is_same_for_everyone, file: acceptance/profiles/test_profiles.py}
+      - {line: 3, kind: positive, test: test_followers_count_is_same_for_everyone, file: acceptance/profiles/test_profiles.py}
+  AC-profiles-037:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_follow_increases_followers_count_once, file: acceptance/profiles/test_profiles.py}
+      - {line: 2, kind: negative, test: test_follow_increases_followers_count_once, file: acceptance/profiles/test_profiles.py}
+  AC-profiles-038:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_unfollow_decreases_followers_count_once, file: acceptance/profiles/test_profiles.py}
+      - {line: 2, kind: negative, test: test_unfollow_decreases_followers_count_once, file: acceptance/profiles/test_profiles.py}
+  AC-profiles-039:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_follow_self_keeps_followers_count, file: acceptance/profiles/test_profiles.py}
+  AC-profiles-040:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_deleted_follower_is_not_counted, file: acceptance/profiles/test_profiles.py}
+  AC-profiles-041:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_user_sees_own_followers_count, file: acceptance/profiles/test_profiles.py}
+  AC-profiles-042:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_visitor_sees_followers_count, file: acceptance/profiles/test_profiles.py}
+  AC-profiles-043:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_followers_count_updates_after_follow, file: acceptance/profiles/test_profiles.py}
+  AC-profiles-044:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_followers_count_updates_after_unfollow, file: acceptance/profiles/test_profiles.py}

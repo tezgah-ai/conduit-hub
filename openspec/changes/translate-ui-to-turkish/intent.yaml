@@ -98,6 +98,10 @@ behavior_changes:
   - {scenario: AC-profiles-032, kind: modified}
   - {scenario: AC-profiles-033, kind: modified}
   - {scenario: AC-profiles-034, kind: modified}
+  - {scenario: AC-profiles-041, kind: modified}
+  - {scenario: AC-profiles-042, kind: modified}
+  - {scenario: AC-profiles-043, kind: modified}
+  - {scenario: AC-profiles-044, kind: modified}
   - {scenario: AC-scheduled-publishing-018, kind: modified}
   - {scenario: AC-scheduled-publishing-019, kind: modified}
   - {scenario: AC-scheduled-publishing-020, kind: modified}

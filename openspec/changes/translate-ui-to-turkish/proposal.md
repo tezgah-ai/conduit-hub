@@ -45,6 +45,7 @@ Yalnızca `conduit-web`.
 - Yorum alanı, düğmeleri ve `Comments are closed` metni İngilizce: `conduit-web:src/Comments.tsx:162`
 - Hesap silme uyarısı, alanı ve butonu İngilizce: `conduit-web:src/SettingsPage.tsx:145`
 - Bildirim cümleleri İngilizce: `conduit-web:src/NotificationsPage.tsx:14`
+- Profil sayfasındaki takipçi sayısı `Followers: N` biçiminde: `conduit-web:src/ProfilePage.tsx:70`
 - Tarihler `en-US` biçiminde: `conduit-web:src/format.ts:2`
 - Sayfanın dili `en`: `conduit-web:index.html:2`
 - Hata mesajı API'nin alan adı ve İngilizce mesajı birleştirilerek gösteriliyor: `conduit-web:src/api.ts:76`
@@ -152,6 +153,10 @@ Yalnızca `conduit-web`.
 - AC-profiles-032
 - AC-profiles-033
 - AC-profiles-034
+- AC-profiles-041
+- AC-profiles-042
+- AC-profiles-043
+- AC-profiles-044
 - AC-scheduled-publishing-018
 - AC-scheduled-publishing-019
 - AC-scheduled-publishing-020
@@ -267,6 +272,10 @@ Yok
 - `AC-profiles-032`: bugün `Unfollow` / `Follow` → bu işten sonra `Takibi bırak:` / `Takip et:`
 - `AC-profiles-033`: bugün `Follow <yazar>` → bu işten sonra `Takip et: <yazar>`
 - `AC-profiles-034`: bugün aranan `Follow` → bu işten sonra `Takip et:`
+- `AC-profiles-041`: bugün `Followers: 2` → bu işten sonra `Takipçi: 2`
+- `AC-profiles-042`: bugün `Followers: 0` → bu işten sonra `Takipçi: 0`
+- `AC-profiles-043`: bugün `Follow <yazar>`, `Followers: 1` → bu işten sonra `Takip et: <yazar>`, `Takipçi: 1`
+- `AC-profiles-044`: bugün `Unfollow <yazar>`, `Followers: 0` → bu işten sonra `Takibi bırak: <yazar>`, `Takipçi: 0`
 - `AC-scheduled-publishing-018`: bugün düğme `Schedule Article` → bu işten sonra `Makaleyi Zamanla`
 - `AC-scheduled-publishing-019`: bugün `publishAt is invalid` → bu işten sonra `Yayın zamanı geçersiz`
 - `AC-scheduled-publishing-020`: bugün `publishAt is invalid` → bu işten sonra `Yayın zamanı geçersiz`
