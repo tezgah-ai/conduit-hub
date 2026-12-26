@@ -66,7 +66,7 @@ Yok
 
 ## Davranış değişiklikleri
 
-- Yorum ekleme: bugün geçerli her istek yorum oluşturur → bu işten sonra yazarın kapattığı makale bunun dışındadır.
-- Yorum ekleme kontrolleri: bugün kimlik ve makale kontrolünden sonra `body` doğrulanır → bu işten sonra arada kapalı makale kontrolü vardır; kapalı makalede hatalı `body` 422 yerine 403 alır.
-- Makale sayfasından yorum ekleme: bugün her oturumlu kullanıcı formu görür → bu işten sonra kapalı makalede form yoktur.
-- Oturumsuz ziyaretçiye yorum formu yerine linkler: bugün ziyaretçi her makalede giriş linklerini görür → bu işten sonra kapalı makalede linkler yoktur.
+- `Yorum ekleme`: bugün geçerli her istek yorum oluşturur → bu işten sonra yazarın kapattığı makale bunun dışındadır.
+- `Yorum ekleme kontrolleri`: bugün kimlik ve makale kontrolünden sonra `body` doğrulanır → bu işten sonra arada kapalı makale kontrolü vardır; kapalı makalede hatalı `body` 422 yerine 403 alır.
+- `Makale sayfasından yorum ekleme`: bugün her oturumlu kullanıcı formu görür → bu işten sonra kapalı makalede form yoktur.
+- `Oturumsuz ziyaretçiye yorum formu yerine linkler`: bugün ziyaretçi her makalede giriş linklerini görür → bu işten sonra kapalı makalede linkler yoktur.
