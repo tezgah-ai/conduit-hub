@@ -1,0 +1,10 @@
+schema: factory/intent@1
+work_item: WI-01MAS4EFFS1ZMWDWQNYSE94KG2
+issue: 52
+change_id: add-scheduled-publishing
+repos: [conduit-api, conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
