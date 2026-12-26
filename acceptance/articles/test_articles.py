@@ -607,3 +607,120 @@ def test_visitor_sees_no_author_actions(page, api, record_property):
     expect(_on_article_page(page, article["title"])).to_be_visible()
     expect(_edit_link(page)).to_have_count(0)  # AC-articles-044/1
     expect(_delete_button(page)).to_have_count(0)  # AC-articles-044/2
+
+
+# Uzun gövdeli makale sayfası
+
+PAGE_LIMIT_SECONDS = 5
+
+
+def _remaining_ms(start):
+    """`start` anından itibaren sınırdan kalan süre. Playwright'ta 0 "sınırsız" demek olduğu için en az 1."""
+    return max(1, int((start + PAGE_LIMIT_SECONDS - time.monotonic()) * 1000))
+
+
+def _open_timed(page, article):
+    """Makale adresini açar -> sürenin başladığı an."""
+    start = time.monotonic()
+    page.goto(f"/article/{article['slug']}", wait_until="commit")
+    return start
+
+
+def _click_home(page, start):
+    page.locator(".navbar").get_by_role("link", name="Home", exact=True).click(timeout=_remaining_ms(start))
+
+
+def test_repeated_bold_marker_does_not_freeze_page(page, api, base_url, record_property):
+    record_property("wi", "AC-articles-045")
+    _, _, article = _author_with_article(api, body="**a " * 102400)
+    start = _open_timed(page, article)
+    title = _on_article_page(page, article["title"])
+    expect(title).to_be_visible(timeout=_remaining_ms(start))  # AC-articles-045/1
+    _click_home(page, start)
+    expect(page).to_have_url(_url(base_url, "/"), timeout=_remaining_ms(start))  # AC-articles-045/2
+
+
+def test_repeated_half_link_does_not_freeze_page(page, api, base_url, record_property):
+    record_property("wi", "AC-articles-046")
+    _, _, article = _author_with_article(api, body="[a](b" * 81920)
+    start = _open_timed(page, article)
+    title = _on_article_page(page, article["title"])
+    expect(title).to_be_visible(timeout=_remaining_ms(start))  # AC-articles-046/1
+    _click_home(page, start)
+    expect(page).to_have_url(_url(base_url, "/"), timeout=_remaining_ms(start))  # AC-articles-046/2
+
+
+def test_deeply_nested_quote(page, api, record_property):
+    record_property("wi", "AC-articles-047")
+    _, _, article = _author_with_article(api, body="> " * 102400)
+    start = _open_timed(page, article)
+    title = _on_article_page(page, article["title"])
+    expect(title).to_be_visible(timeout=_remaining_ms(start))  # AC-articles-047/1
+    expect(page.locator(".article-content blockquote").first).to_be_attached()  # AC-articles-047/2
+
+
+# Makale gövdesinde Markdown öğeleri
+
+
+def _open_article_with_body(page, api, body):
+    """Verilen gövdeli makaleyi açar, sayfa yüklenince `.article-content` locator'ını döner."""
+    _, _, article = _author_with_article(api, body=body)
+    page.goto(f"/article/{article['slug']}")
+    expect(_on_article_page(page, article["title"])).to_be_visible()
+    return page.locator(".article-content")
+
+
+def test_supported_markdown_elements(page, api, record_property):
+    record_property("wi", "AC-articles-048")
+    parts = [
+        "*eğik*",
+        "~~silik~~",
+        "[belge](https://example.com/docs)",
+        "- madde",
+        "> alıntı",
+        "```\nkod satırı\n```",
+    ]
+    content = _open_article_with_body(page, api, "\n\n".join(parts))
+    em = content.locator("em").filter(has_text=re.compile(r"^\s*eğik\s*$"))
+    expect(em).to_be_visible()  # AC-articles-048/1
+    deleted = content.locator("del").filter(has_text=re.compile(r"^\s*silik\s*$"))
+    expect(deleted).to_be_visible()  # AC-articles-048/2
+    link = content.locator('a[href="https://example.com/docs"]').filter(has_text=re.compile(r"^\s*belge\s*$"))
+    expect(link).to_be_visible()  # AC-articles-048/3
+    item = content.locator("ul li").filter(has_text=re.compile(r"^\s*madde\s*$"))
+    expect(item).to_be_visible()  # AC-articles-048/4
+    expect(content.locator("blockquote").filter(has_text="alıntı")).to_be_visible()  # AC-articles-048/5
+    expect(content.locator("pre code").filter(has_text="kod satırı")).to_be_visible()  # AC-articles-048/6
+
+
+def test_table_syntax_stays_plain_text(page, api, record_property):
+    record_property("wi", "AC-articles-049")
+    content = _open_article_with_body(page, api, "| a | b |\n|---|---|")
+    # Kontrol adımı: gövde çizilmeden "bulunmaz" satırı boş yere geçerdi.
+    expect(content).to_contain_text("a")
+    expect(content.locator("table")).to_have_count(0)  # AC-articles-049/1
+    expect(content.get_by_text("| a | b |")).to_be_visible()  # AC-articles-049/2
+
+
+# Güvenli olmayan gövde içeriğinin gösterimi
+
+
+def test_raw_html_is_shown_as_text(page, api, record_property):
+    record_property("wi", "AC-articles-050")
+    content = _open_article_with_body(page, api, "<b>ham</b>")
+    expect(content.get_by_text("<b>ham</b>")).to_be_visible()  # AC-articles-050/1
+    expect(content.locator("b")).to_have_count(0)  # AC-articles-050/2
+
+
+def test_javascript_link_shows_only_text(page, api, record_property):
+    record_property("wi", "AC-articles-051")
+    content = _open_article_with_body(page, api, "[tıkla](javascript:window.__xss=3)")
+    expect(content).to_have_text("tıkla")  # AC-articles-051/1
+    expect(content.locator("a")).to_have_count(0)  # AC-articles-051/2
+
+
+def test_disallowed_scheme_shows_only_text(page, api, record_property):
+    record_property("wi", "AC-articles-052")
+    content = _open_article_with_body(page, api, "[dosya](ftp://example.com/x)")
+    expect(content).to_have_text("dosya")  # AC-articles-052/1
+    expect(content.locator("a")).to_have_count(0)  # AC-articles-052/2

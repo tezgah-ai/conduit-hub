@@ -241,3 +241,47 @@ scenarios:
     then:
       - {line: 1, kind: negative, test: test_visitor_sees_no_author_actions, file: acceptance/articles/test_articles.py}
       - {line: 2, kind: negative, test: test_visitor_sees_no_author_actions, file: acceptance/articles/test_articles.py}
+  AC-articles-045:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_repeated_bold_marker_does_not_freeze_page, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_repeated_bold_marker_does_not_freeze_page, file: acceptance/articles/test_articles.py}
+  AC-articles-046:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_repeated_half_link_does_not_freeze_page, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_repeated_half_link_does_not_freeze_page, file: acceptance/articles/test_articles.py}
+  AC-articles-047:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_deeply_nested_quote, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_deeply_nested_quote, file: acceptance/articles/test_articles.py}
+  AC-articles-048:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_supported_markdown_elements, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_supported_markdown_elements, file: acceptance/articles/test_articles.py}
+      - {line: 3, kind: positive, test: test_supported_markdown_elements, file: acceptance/articles/test_articles.py}
+      - {line: 4, kind: positive, test: test_supported_markdown_elements, file: acceptance/articles/test_articles.py}
+      - {line: 5, kind: positive, test: test_supported_markdown_elements, file: acceptance/articles/test_articles.py}
+      - {line: 6, kind: positive, test: test_supported_markdown_elements, file: acceptance/articles/test_articles.py}
+  AC-articles-049:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_table_syntax_stays_plain_text, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_table_syntax_stays_plain_text, file: acceptance/articles/test_articles.py}
+  AC-articles-050:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_raw_html_is_shown_as_text, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: negative, test: test_raw_html_is_shown_as_text, file: acceptance/articles/test_articles.py}
+  AC-articles-051:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_javascript_link_shows_only_text, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: negative, test: test_javascript_link_shows_only_text, file: acceptance/articles/test_articles.py}
+  AC-articles-052:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_disallowed_scheme_shows_only_text, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: negative, test: test_disallowed_scheme_shows_only_text, file: acceptance/articles/test_articles.py}
