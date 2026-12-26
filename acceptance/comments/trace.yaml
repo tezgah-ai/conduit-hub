@@ -139,3 +139,107 @@ scenarios:
       - {line: 1, kind: negative, test: test_visitor_sees_login_and_register_links, file: acceptance/comments/test_comments.py}
       - {line: 2, kind: positive, test: test_visitor_sees_login_and_register_links, file: acceptance/comments/test_comments.py}
       - {line: 3, kind: positive, test: test_visitor_sees_login_and_register_links, file: acceptance/comments/test_comments.py}
+  AC-comments-026:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_owner_edits_comment, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: positive, test: test_owner_edits_comment, file: acceptance/comments/test_comments.py}
+      - {line: 3, kind: positive, test: test_owner_edits_comment, file: acceptance/comments/test_comments.py}
+      - {line: 4, kind: positive, test: test_owner_edits_comment, file: acceptance/comments/test_comments.py}
+      - {line: 5, kind: positive, test: test_owner_edits_comment, file: acceptance/comments/test_comments.py}
+      - {line: 6, kind: positive, test: test_owner_edits_comment, file: acceptance/comments/test_comments.py}
+  AC-comments-027:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_second_edit_writes_latest_instant, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: positive, test: test_second_edit_writes_latest_instant, file: acceptance/comments/test_comments.py}
+  AC-comments-028:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_save_with_same_text, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: negative, test: test_save_with_same_text, file: acceptance/comments/test_comments.py}
+      - {line: 3, kind: negative, test: test_save_with_same_text, file: acceptance/comments/test_comments.py}
+  AC-comments-029:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_edit_keeps_order, file: acceptance/comments/test_comments.py}
+  AC-comments-030:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_edit_hidden_comment, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: positive, test: test_edit_hidden_comment, file: acceptance/comments/test_comments.py}
+      - {line: 3, kind: negative, test: test_edit_hidden_comment, file: acceptance/comments/test_comments.py}
+  AC-comments-031:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_edit_creates_no_notification, file: acceptance/comments/test_comments.py}
+  AC-comments-032:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_edit_with_invalid_body, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: positive, test: test_edit_with_invalid_body, file: acceptance/comments/test_comments.py}
+      - {line: 3, kind: positive, test: test_edit_with_invalid_body, file: acceptance/comments/test_comments.py}
+      - {line: 4, kind: negative, test: test_edit_with_invalid_body, file: acceptance/comments/test_comments.py}
+  AC-comments-033:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_edit_without_token, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: positive, test: test_edit_without_token, file: acceptance/comments/test_comments.py}
+      - {line: 3, kind: negative, test: test_edit_without_token, file: acceptance/comments/test_comments.py}
+  AC-comments-034:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_article_author_cannot_edit_others_comment, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: positive, test: test_article_author_cannot_edit_others_comment, file: acceptance/comments/test_comments.py}
+      - {line: 3, kind: negative, test: test_article_author_cannot_edit_others_comment, file: acceptance/comments/test_comments.py}
+  AC-comments-035:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_edit_missing_comment, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: positive, test: test_edit_missing_comment, file: acceptance/comments/test_comments.py}
+  AC-comments-036:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_edit_comment_through_other_article, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: positive, test: test_edit_comment_through_other_article, file: acceptance/comments/test_comments.py}
+      - {line: 3, kind: negative, test: test_edit_comment_through_other_article, file: acceptance/comments/test_comments.py}
+  AC-comments-037:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_edit_on_missing_article, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: positive, test: test_edit_on_missing_article, file: acceptance/comments/test_comments.py}
+  AC-comments-038:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_new_comment_is_not_edited, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: positive, test: test_new_comment_is_not_edited, file: acceptance/comments/test_comments.py}
+  AC-comments-039:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_edit_button_only_for_owner, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: negative, test: test_edit_button_only_for_owner, file: acceptance/comments/test_comments.py}
+      - {line: 3, kind: negative, test: test_edit_button_only_for_owner, file: acceptance/comments/test_comments.py}
+  AC-comments-040:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_edit_and_save_in_place, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: negative, test: test_edit_and_save_in_place, file: acceptance/comments/test_comments.py}
+      - {line: 3, kind: positive, test: test_edit_and_save_in_place, file: acceptance/comments/test_comments.py}
+      - {line: 4, kind: positive, test: test_edit_and_save_in_place, file: acceptance/comments/test_comments.py}
+  AC-comments-041:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_cancel_edit, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: negative, test: test_cancel_edit, file: acceptance/comments/test_comments.py}
+      - {line: 3, kind: negative, test: test_cancel_edit, file: acceptance/comments/test_comments.py}
+  AC-comments-042:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_save_blank_text_shows_api_error, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: positive, test: test_save_blank_text_shows_api_error, file: acceptance/comments/test_comments.py}
+      - {line: 3, kind: negative, test: test_save_blank_text_shows_api_error, file: acceptance/comments/test_comments.py}
+  AC-comments-043:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_visitor_sees_edited_label, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: negative, test: test_visitor_sees_edited_label, file: acceptance/comments/test_comments.py}
