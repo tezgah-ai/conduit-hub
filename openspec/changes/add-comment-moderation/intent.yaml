@@ -1,0 +1,10 @@
+schema: factory/intent@1
+work_item: WI-01MAS6Q13GDZVE7AKZ5YQQG8SP
+issue: 57
+change_id: add-comment-moderation
+repos: [conduit-api, conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
