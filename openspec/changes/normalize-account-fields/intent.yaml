@@ -1,0 +1,10 @@
+schema: factory/intent@1
+work_item: WI-01MASQ0SSJ81GAB9KRWGAFG88S
+issue: 66
+change_id: normalize-account-fields
+repos: [conduit-api]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []

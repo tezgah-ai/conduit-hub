@@ -2,8 +2,12 @@
 
 Senaryolardaki `jake` kullanıcısı her testte benzersiz bir son ekle üretilir; testler birbirinin verisine dayanmaz.
 """
+import random
 import re
+import string
+import threading
 import uuid
+from concurrent.futures import ThreadPoolExecutor
 
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 from playwright.sync_api import expect
@@ -27,6 +31,28 @@ def _register(api):
 
 def _login_request(email, password):
     return {"user": {"email": email, "password": password}}
+
+
+def _register_as(api, **fields):
+    """Verilen alanlarla yeni bir kullanıcı kaydeder -> gönderilen bilgiler."""
+    user = {**_new_user(), **fields}
+    status, body = api.post("/api/users", {"user": user})
+    assert status == 201, f"ön koşul: kayıt başarısız ({status}, {body})"
+    return user
+
+
+def _long_username(length):
+    """Tam `length` karakterlik, benzersiz bir username."""
+    return uuid.uuid4().hex.ljust(length, "a")
+
+
+def _long_email(length):
+    """Tam `length` karakterlik, benzersiz, local part'ı 64 karakter olan geçerli bir e-posta."""
+    local = uuid.uuid4().hex.ljust(64, "a")
+    head = f"{'b' * 63}.{'c' * 63}."
+    tail = ".com"
+    last = "d" * (length - len(local) - len("@") - len(head) - len(tail))
+    return f"{local}@{head}{last}{tail}"
 
 
 def _open_form(page, path, button):
@@ -165,6 +191,99 @@ def test_register_with_taken_username_and_email(api, record_property):
     assert body == {"errors": {"username": ["has already been taken"], "email": ["has already been taken"]}}  # AC-auth-009/2
 
 
+def test_register_with_username_in_other_case(api, record_property):
+    record_property("wi", "AC-auth-031")
+    existing, _ = _register(api)
+    status, body = api.post("/api/users", {"user": {**_new_user(), "username": existing["username"].upper()}})
+    assert status == 409  # AC-auth-031/1
+    assert body == {"errors": {"username": ["has already been taken"]}}  # AC-auth-031/2
+
+
+def test_register_with_email_in_other_case(api, record_property):
+    record_property("wi", "AC-auth-032")
+    suffix = uuid.uuid4().hex[:10]
+    _register_as(api, email=f"foo-{suffix}@x.com")
+    status, body = api.post("/api/users", {"user": {**_new_user(), "email": f"Foo-{suffix}@X.com"}})
+    assert status == 409  # AC-auth-032/1
+    assert body == {"errors": {"email": ["has already been taken"]}}  # AC-auth-032/2
+
+
+def test_concurrent_registrations_with_same_email(api, record_property):
+    record_property("wi", "AC-auth-033")
+    suffix = uuid.uuid4().hex[:10]
+    users = [{**_new_user(), "email": email} for email in (f"foo-{suffix}@x.com", f"FOO-{suffix}@x.com")]
+    barrier = threading.Barrier(len(users))
+
+    def register(user):
+        barrier.wait(timeout=10)
+        return api.post("/api/users", {"user": user})[0]
+
+    with ThreadPoolExecutor(max_workers=len(users)) as pool:
+        statuses = list(pool.map(register, users))
+    assert statuses.count(201) == 1, statuses  # AC-auth-033/1
+    assert statuses.count(409) == 1, statuses  # AC-auth-033/2
+
+
+# Kayıtta kenar boşluğu
+
+
+def test_register_trims_edges_and_keeps_case(api, record_property):
+    record_property("wi", "AC-auth-036")
+    suffix = uuid.uuid4().hex[:10]
+    username = f"JakeDoe{suffix}"
+    email = f"Jake.Doe.{suffix}@jake.jake"
+    status, body = api.post(
+        "/api/users", {"user": {"username": f"  {username}  ", "email": f"  {email}  ", "password": PASSWORD}}
+    )
+    assert status == 201  # AC-auth-036/1
+    assert body["user"]["username"] == username  # AC-auth-036/2
+    assert body["user"]["email"] == email  # AC-auth-036/3
+
+
+def test_register_with_whitespace_only_fields(api, record_property):
+    record_property("wi", "AC-auth-037")
+    status, body = api.post("/api/users", {"user": {"username": "   ", "email": "   ", "password": PASSWORD}})
+    assert status == 422  # AC-auth-037/1
+    assert body == {"errors": {"username": ["can't be blank"], "email": ["can't be blank"]}}  # AC-auth-037/2
+
+
+def test_register_taken_values_with_surrounding_spaces(api, record_property):
+    record_property("wi", "AC-auth-038")
+    existing, _ = _register(api)
+    padded = {"username": f" {existing['username']} ", "email": f" {existing['email']} ", "password": PASSWORD}
+    status, body = api.post("/api/users", {"user": padded})
+    assert status == 409  # AC-auth-038/1
+    assert body == {"errors": {"username": ["has already been taken"], "email": ["has already been taken"]}}  # AC-auth-038/2
+
+
+# Kayıtta uzunluk sınırı
+
+
+def test_register_with_values_at_length_limit(api, record_property):
+    record_property("wi", "AC-auth-039")
+    new = {"username": f"  {_long_username(100)}  ", "email": _long_email(254), "password": PASSWORD}
+    status, body = api.post("/api/users", {"user": new})
+    assert status == 201  # AC-auth-039/1
+    assert len(body["user"]["username"]) == 100  # AC-auth-039/2
+    assert len(body["user"]["email"]) == 254  # AC-auth-039/3
+
+
+def test_register_with_values_over_length_limit(api, record_property):
+    record_property("wi", "AC-auth-040")
+    new = {"username": _long_username(101), "email": _long_email(255), "password": PASSWORD}
+    status, body = api.post("/api/users", {"user": new})
+    assert status == 422  # AC-auth-040/1
+    assert body == {"errors": {"username": ["is too long (maximum is 100 characters)"], "email": ["is too long (maximum is 254 characters)"]}}  # AC-auth-040/2
+
+
+def test_register_with_huge_username(api, record_property):
+    record_property("wi", "AC-auth-041")
+    username = "".join(random.choices(string.ascii_letters + string.digits, k=100_000))
+    status, body = api.post("/api/users", {"user": {**_new_user(), "username": username}})
+    assert status == 422  # AC-auth-041/1
+    assert body == {"errors": {"username": ["is too long (maximum is 100 characters)"]}}  # AC-auth-041/2
+
+
 # Giriş
 
 
@@ -205,6 +324,24 @@ def test_login_with_invalid_email(api, record_property):
     status, body = api.post("/api/users/login", _login_request("not-an-email", PASSWORD))
     assert status == 422  # AC-auth-014/1
     assert body == {"errors": {"email": ["is invalid"]}}  # AC-auth-014/2
+
+
+def test_login_with_email_in_other_case(api, record_property):
+    record_property("wi", "AC-auth-034")
+    suffix = uuid.uuid4().hex[:10]
+    existing = _register_as(api, email=f"Jake.Doe.{suffix}@jake.jake")
+    status, body = api.post(
+        "/api/users/login", _login_request(f"jake.doe.{suffix}@JAKE.JAKE", existing["password"])
+    )
+    assert status == 200  # AC-auth-034/1
+    assert body["user"]["email"] == existing["email"]  # AC-auth-034/2
+
+
+def test_login_with_surrounding_spaces_in_email(api, record_property):
+    record_property("wi", "AC-auth-035")
+    existing, _ = _register(api)
+    status, _body = api.post("/api/users/login", _login_request(f"  {existing['email']}  ", existing["password"]))
+    assert status == 200  # AC-auth-035/1
 
 
 # Mevcut kullanıcı
