@@ -1,0 +1,17 @@
+schema: factory/trace@1
+scenarios:
+  AC-home-performance-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_anonymous_article_list_is_fast, file: acceptance/home-performance/test_home_performance.py}
+      - {line: 2, kind: positive, test: test_anonymous_article_list_is_fast, file: acceptance/home-performance/test_home_performance.py}
+  AC-home-performance-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_tag_list_is_fast, file: acceptance/home-performance/test_home_performance.py}
+      - {line: 2, kind: positive, test: test_tag_list_is_fast, file: acceptance/home-performance/test_home_performance.py}
+  AC-home-performance-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_authenticated_article_list_is_fast, file: acceptance/home-performance/test_home_performance.py}
+      - {line: 2, kind: positive, test: test_authenticated_article_list_is_fast, file: acceptance/home-performance/test_home_performance.py}
