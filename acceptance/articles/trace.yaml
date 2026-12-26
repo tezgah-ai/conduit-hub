@@ -285,3 +285,23 @@ scenarios:
     then:
       - {line: 1, kind: positive, test: test_disallowed_scheme_shows_only_text, file: acceptance/articles/test_articles.py}
       - {line: 2, kind: negative, test: test_disallowed_scheme_shows_only_text, file: acceptance/articles/test_articles.py}
+  AC-articles-053:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_reading_time_of_long_article, file: acceptance/articles/test_articles.py}
+  AC-articles-054:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_reading_time_of_exactly_200_words, file: acceptance/articles/test_articles.py}
+  AC-articles-055:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_reading_time_of_201_words, file: acceptance/articles/test_articles.py}
+  AC-articles-056:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_markdown_markers_are_not_counted_as_words, file: acceptance/articles/test_articles.py}
+  AC-articles-057:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_reading_time_of_body_without_words, file: acceptance/articles/test_articles.py}
