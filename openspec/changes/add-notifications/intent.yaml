@@ -1,0 +1,10 @@
+schema: factory/intent@1
+work_item: WI-01MAS8K70NYRX67D6DG9V0HSMD
+issue: 61
+change_id: add-notifications
+repos: [conduit-api, conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
