@@ -87,9 +87,9 @@ scenarios:
   AC-articles-015:
     level: api
     then:
-      - {line: 1, kind: positive, test: test_update_title_keeps_slug, file: acceptance/articles/test_articles.py}
-      - {line: 2, kind: negative, test: test_update_title_keeps_slug, file: acceptance/articles/test_articles.py}
-      - {line: 3, kind: positive, test: test_update_title_keeps_slug, file: acceptance/articles/test_articles.py}
+      - {line: 1, kind: positive, test: test_update_title_renews_slug, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_update_title_renews_slug, file: acceptance/articles/test_articles.py}
+      - {line: 3, kind: positive, test: test_update_title_renews_slug, file: acceptance/articles/test_articles.py}
   AC-articles-016:
     level: api
     then:
@@ -305,3 +305,62 @@ scenarios:
     level: ui
     then:
       - {line: 1, kind: positive, test: test_reading_time_of_body_without_words, file: acceptance/articles/test_articles.py}
+  AC-articles-058:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_punctuation_fix_keeps_slug, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: negative, test: test_punctuation_fix_keeps_slug, file: acceptance/articles/test_articles.py}
+  AC-articles-059:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_rename_to_title_of_another_article, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: negative, test: test_rename_to_title_of_another_article, file: acceptance/articles/test_articles.py}
+      - {line: 3, kind: positive, test: test_rename_to_title_of_another_article, file: acceptance/articles/test_articles.py}
+  AC-articles-060:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_rename_to_reserved_slug, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: negative, test: test_rename_to_reserved_slug, file: acceptance/articles/test_articles.py}
+  AC-articles-061:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_old_slug_is_not_given_to_new_article, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_old_slug_is_not_given_to_new_article, file: acceptance/articles/test_articles.py}
+  AC-articles-062:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_rename_back_to_first_title, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_rename_back_to_first_title, file: acceptance/articles/test_articles.py}
+      - {line: 3, kind: positive, test: test_rename_back_to_first_title, file: acceptance/articles/test_articles.py}
+  AC-articles-063:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_actions_through_old_slug, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_actions_through_old_slug, file: acceptance/articles/test_articles.py}
+      - {line: 3, kind: positive, test: test_actions_through_old_slug, file: acceptance/articles/test_articles.py}
+  AC-articles-064:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_deleted_article_addresses, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_deleted_article_addresses, file: acceptance/articles/test_articles.py}
+      - {line: 3, kind: positive, test: test_deleted_article_addresses, file: acceptance/articles/test_articles.py}
+  AC-articles-065:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_old_slug_of_draft_is_hidden_from_others, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_old_slug_of_draft_is_hidden_from_others, file: acceptance/articles/test_articles.py}
+  AC-articles-066:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_old_article_link, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_old_article_link, file: acceptance/articles/test_articles.py}
+  AC-articles-067:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_old_editor_link, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_old_editor_link, file: acceptance/articles/test_articles.py}
+  AC-articles-068:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_change_title_in_editor, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_change_title_in_editor, file: acceptance/articles/test_articles.py}
