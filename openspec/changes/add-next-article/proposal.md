@@ -8,7 +8,9 @@ Bir yazıyı bitiren okuyucu, okuyacak başka bir yazı bulmak için ana sayfaya
 
 - Yayımlanmış makalenin sayfasında, gövde ve etiketlerin altında, yorumlardan önce `Sıradaki yazı` bölümü çıkar.
 - Bölümde bir makalenin başlığı, açıklaması ve yazarı görünür; başlığa basınca o makale en üstten açılır.
-- Sıradaki yazı, okunanla ortak etiketi olan en yeni yazıdır. Böyle bir yazı yoksa sitedeki en yeni öteki yazıdır.
+- Sıradaki yazı, okunanla ortak etiketi olan ve ondan önce yayımlanmış yazıların en yenisidir. Böylece etikette sırayla eskiye gidilir.
+- Etikette daha eski yazı kalmayınca (ya da hiç yoksa) sitedeki en yeni yazı önerilir.
+- Bağlantıyla gelinen bir önceki yazı yeniden önerilmez; iki yazı arasında gidip gelinmez.
 - Oturumlu okuyucuya kendi yazdığı makale önerilmez.
 - Önerilecek makale kalmazsa bölüm görünmez.
 
@@ -21,7 +23,7 @@ Makale okuyan ziyaretçi ve oturumlu kullanıcı.
 - Yazara, takibe, beğeniye ya da okuma geçmişine göre öneri.
 - Ortak etiket sayısına göre sıralama.
 - Birden çok öneri ya da öneri listesi.
-- Daha önce okunmuş makaleleri atlamak.
+- Bir önceki yazı dışında, daha önce okunmuş makaleleri atlamak.
 - Oturumu kapalı ziyaretçinin kendi yazılarını tanımak.
 - "Önceki yazı" bağlantısı.
 - Sayfa sonuna gelince sıradaki makaleyi kendiliğinden açmak ya da altına eklemek.
@@ -53,7 +55,7 @@ Yok
 
 ### Değişecekler ve eklenecekler
 
-- Yeni endpoint: `GET /api/articles/:slug/next`.
+- Yeni endpoint: `GET /api/articles/:slug/next`, isteğe bağlı `previous` parametresiyle.
 - Makale sayfasına `Sıradaki yazı` bölümü eklenir.
 - Mevcut endpoint'lerin ve sayfa öğelerinin davranışı değişmez.
 
