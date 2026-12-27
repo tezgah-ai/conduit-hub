@@ -18,6 +18,39 @@ COMMENT_CARDS = ".card:not(.comment-form)"
 COMMENT_INPUT = 'textarea[placeholder="Yorum yazın..."]'
 BLOCKED_MESSAGE = re.compile(r"^\s*Bu makaleye yorum yapamazsınız\s*$")
 ANY_BLOCK_BUTTON = re.compile(r"^\W*Engelle:")
+MIN_CONTRAST = 4.5
+
+# Öğenin ve alt öğelerinin kendi metni olan her görünür parçası için görünen zemini (ata zeminleriyle
+# birlikte, saydamlık dahil) ve metin rengini canvas'ta üst üste boyar.
+_TEXT_COLORS_JS = """
+elements => {
+    const context = Object.assign(document.createElement('canvas'), { width: 1, height: 1 })
+        .getContext('2d', { willReadFrequently: true });
+    const paint = (color, alpha) => {
+        context.globalAlpha = alpha;
+        context.fillStyle = color;
+        context.fillRect(0, 0, 1, 1);
+    };
+    const pixel = () => Array.from(context.getImageData(0, 0, 1, 1).data).slice(0, 3);
+    const visible = el => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
+    const hasOwnText = el => [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
+    const targets = elements.flatMap(el => [el, ...el.querySelectorAll('*')]).filter(hasOwnText);
+    return targets.filter(visible).map(el => {
+        const chain = [];
+        for (let node = el; node; node = node.parentElement) chain.unshift(node);
+        paint('#ffffff', 1);
+        let opacity = 1;
+        for (const node of chain) {
+            const style = getComputedStyle(node);
+            opacity *= Number(style.opacity);
+            paint(style.backgroundColor, opacity);
+        }
+        const background = pixel();
+        paint(getComputedStyle(el).color, opacity);
+        return { background, color: pixel() };
+    });
+}
+"""
 
 
 # API yardımcıları
@@ -149,6 +182,34 @@ def _button(locator, name):
 
 def _blocked_error(page):
     return page.locator(".error-messages li").filter(has_text=BLOCKED_MESSAGE)
+
+
+def _luminance(rgb):
+    """WCAG göreli parlaklığı."""
+    channels = [c / 255 for c in rgb]
+    r, g, b = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def _contrast(first, second):
+    low, high = sorted((_luminance(first), _luminance(second)))
+    return (high + 0.05) / (low + 0.05)
+
+
+def _text_contrast(page, locator):
+    """Öğedeki metnin en düşük kontrast oranı; renk geçişleri için eşiğe ulaşmasını en çok 5 sn bekler."""
+
+    def read():
+        items = locator.evaluate_all(_TEXT_COLORS_JS)
+        return min((_contrast(item["color"], item["background"]) for item in items), default=0)
+
+    value = read()
+    for _ in range(50):
+        if value >= MIN_CONTRAST:
+            break
+        page.wait_for_timeout(100)
+        value = read()
+    return value
 
 
 # Kullanıcıyı engelleme ve engeli kaldırma
@@ -424,6 +485,29 @@ def test_block_request_fails(page, api, record_property):
     button.click()
     expect(page.get_by_text("İstek tamamlanamadı").first).to_be_visible()  # AC-blocking-021/1
     expect(_block_button(page, veli)).to_be_visible()  # AC-blocking-021/2
+
+
+# Koyu temada engelleme düğmesi
+
+
+def test_block_buttons_are_readable_in_dark_theme(page, api, record_property):
+    record_property("wi", "AC-blocking-024")
+    (ali, ali_token), (veli, _) = _blocked_pair(api)
+    ayse, _ = _register(api, "ayse")
+    page.goto("/")
+    page.evaluate("() => localStorage.setItem('theme', 'dark')")
+
+    _open_as(page, ali, ali_token, f"/profile/{veli}")
+    expect(page.locator("html")).to_have_attribute("data-theme", "dark")
+    unblock = _unblock_button(page, veli)
+    expect(unblock).to_be_visible()
+    assert _text_contrast(page, unblock) >= MIN_CONTRAST  # AC-blocking-024/1
+
+    page.goto(f"/profile/{ayse}")
+    expect(page.locator("html")).to_have_attribute("data-theme", "dark")
+    block = _block_button(page, ayse)
+    expect(block).to_be_visible()
+    assert _text_contrast(page, block) >= MIN_CONTRAST  # AC-blocking-024/2
 
 
 # Engellenen kullanıcıya yorum hatası

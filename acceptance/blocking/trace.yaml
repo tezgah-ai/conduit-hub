@@ -121,3 +121,8 @@ scenarios:
     then:
       - {line: 1, kind: positive, test: test_blocked_edit_shows_error_on_page, file: acceptance/blocking/test_blocking.py}
       - {line: 2, kind: positive, test: test_blocked_edit_shows_error_on_page, file: acceptance/blocking/test_blocking.py}
+  AC-blocking-024:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_block_buttons_are_readable_in_dark_theme, file: acceptance/blocking/test_blocking.py}
+      - {line: 2, kind: positive, test: test_block_buttons_are_readable_in_dark_theme, file: acceptance/blocking/test_blocking.py}
