@@ -687,3 +687,84 @@ def test_mention_item_links_to_article(page, api, base_url, record_property):
     expect(link).to_have_text(text)  # AC-notifications-046/1
     link.click()
     expect(page).to_have_url(_url(base_url, f"/article/{article['slug']}"))  # AC-notifications-046/2
+
+
+# Okunmuş yapma: erken ayrılma, adres yazımları ve hata
+
+
+def _wait_until(page, condition, timeout_ms=5000):
+    """Koşul sağlanana ya da süre dolana kadar bekler; tarayıcı olayları bu sırada işlenir."""
+    for _ in range(timeout_ms // 100):
+        if condition():
+            return True
+        page.wait_for_timeout(100)
+    return condition()
+
+
+def test_leaving_before_response_still_updates_count(page, api, base_url, record_property):
+    record_property("wi", "AC-notifications-057")
+    _, token, _ = _user_with_followers(api, "ali", "ayse")
+    held, released, list_responses = [], [], []
+
+    def _delay(route):
+        if released:
+            route.continue_()
+        else:
+            held.append(route)
+
+    page.route(READ_URL, _delay)
+    _open_with_token(page, token, "/")
+    expect(page.locator(".notification-count")).to_have_text("2")
+    page.evaluate("() => { window.__noReload = 1 }")
+    _notifications_link(page).click()
+    assert _wait_until(page, lambda: held), "ön koşul: okunmuş yapma isteği gönderilmedi"
+    expect(_items(page)).to_have_count(2)
+    page.on("response", lambda response: list_responses.append(response) if _is_list_response(response) else None)
+    page.locator(".navbar a.nav-link").filter(has_text=_exact("Ana Sayfa")).click()
+    expect(page).to_have_url(_url(base_url, "/"))
+    # Ana sayfanın sayı sorgusu (varsa) okunmuş yapmadan önce cevaplansın; aksi hâlde test boş yere geçebilirdi.
+    _wait_until(page, lambda: list_responses, timeout_ms=3000)
+    page.wait_for_timeout(500)
+    with page.expect_response(_is_read_response):
+        released.append(True)
+        for route in held:
+            route.continue_()
+    expect(page.locator(".notification-count")).to_have_count(0)  # AC-notifications-057/1
+    assert page.evaluate("() => window.__noReload") == 1, "sayfa yenilendi"
+    expect(page).to_have_url(_url(base_url, "/"))  # AC-notifications-057/2
+
+
+def test_trailing_slash_address_marks_read(page, api, record_property):
+    record_property("wi", "AC-notifications-058")
+    _, token, _ = _user_with_followers(api, "ali", "ayse")
+    _open_with_token(page, token, "/notifications/")
+    expect(_items(page)).to_have_count(2)  # AC-notifications-058/1
+    _wait_until(page, lambda: _notifications(api, token)["unreadCount"] == 0)
+    assert _notifications(api, token)["unreadCount"] == 0  # AC-notifications-058/2
+    page.wait_for_load_state("networkidle")
+    expect(page.locator(".notification-count")).to_have_count(0)  # AC-notifications-058/3
+
+
+def test_uppercase_address_marks_read(page, api, record_property):
+    record_property("wi", "AC-notifications-059")
+    _, token, _ = _user_with_followers(api, "ali", "ayse")
+    _open_with_token(page, token, "/Notifications")
+    expect(_items(page)).to_have_count(2)  # AC-notifications-059/1
+    _wait_until(page, lambda: _notifications(api, token)["unreadCount"] == 0)
+    assert _notifications(api, token)["unreadCount"] == 0  # AC-notifications-059/2
+    page.wait_for_load_state("networkidle")
+    expect(page.locator(".notification-count")).to_have_count(0)  # AC-notifications-059/3
+
+
+def test_failed_mark_read_keeps_count(page, api, record_property):
+    record_property("wi", "AC-notifications-060")
+    _, token, _ = _user_with_followers(api, "ali", "ayse")
+    page.route(READ_URL, lambda route: route.fulfill(status=500, body="error"))
+    _open_with_token(page, token, "/")
+    expect(page.locator(".notification-count")).to_have_text("2")
+    with page.expect_response(_is_read_response):
+        _notifications_link(page).click()
+    expect(_items(page)).to_have_count(2)  # AC-notifications-060/1
+    # Hata cevabı işlenmeden bakılırsa sayı henüz değişmemiş olabilirdi.
+    page.wait_for_timeout(500)
+    expect(page.locator(".notification-count")).to_have_text("2")  # AC-notifications-060/2
