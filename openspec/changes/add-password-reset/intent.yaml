@@ -1,0 +1,10 @@
+schema: factory/intent@1
+work_item: WI-01MATDCP8VT9AZ4Y1AT9MTVSEJ
+issue: 147
+change_id: add-password-reset
+repos: [conduit-api, conduit-web, conduit-hub]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
