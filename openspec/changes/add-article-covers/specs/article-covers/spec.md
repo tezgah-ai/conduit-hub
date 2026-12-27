@@ -1,6 +1,6 @@
 ## Purpose
 
-Her makalenin başlığından ve ilk etiketinden hesaplanan renkli kapağının web uygulamasında nerede ve nasıl gösterildiğini tanımlar.
+Her makalenin başlığından ve ilk etiketinden hesaplanan renkli kapağının web uygulamasında nerede ve nasıl gösterildiğini, makale sayfasının başlık bandının bu rengi nasıl taşıdığını tanımlar.
 
 ## ADDED Requirements
 
@@ -68,6 +68,30 @@ Web uygulaması, makale sayfasının kapağını `.article-page .banner` içinde
 - **WHEN** sayfa 360x740 px ve 1280x720 px görünümde ayrı ayrı gösterilir
 - **THEN** iki görünümde de `.article-page .banner .cover` görünür ve yatayda tamamen ekranın içindedir
 - **AND** kapağın kutusu banddaki `h1`, açıklama, `.article-meta` ve `Makaleyi Düzenle` linkinin kutularıyla kesişmez
+
+### Requirement: Makale sayfasının başlık bandı kapak rengindedir
+Web uygulaması, `.article-page .banner` zeminini açık, kâğıt ve koyu görünümde o makalenin kapak renginde göstermelidir (SHALL). Banddaki yazıların ve butonların, üzerine gelince ve odaktayken de, görünen zeminlerine WCAG kontrast oranı en az 4.5 olmalıdır (MUST). Bandın altındaki makale gövdesi ve sayfa zemini kapak rengine boyanmamalıdır (MUST NOT).
+
+#### Scenario: AC-article-covers-012 Bant iki temada kapak rengindedir
+- **GIVEN** açıklaması ve etiketi olan yayımlanmış bir makale vardır
+- **WHEN** oturumsuz ziyaretçi `/article/<slug>` adresini önce açık, sonra koyu temada açar
+- **THEN** iki temada da `.article-page .banner` görünen zemini içindeki `.cover` öğesinin zemin rengiyle aynıdır
+- **AND** iki temada da banddaki başlık, açıklama, yazar adı, tarih, okuma süresi ve `Takip et:` butonu yazısının görünen zemine kontrast oranı en az `4.5` olur
+- **AND** açık temada gövde paragrafının görünen zemini `rgb(255, 255, 255)` olur
+- **AND** koyu temada gövde paragrafının görünen zemininin WCAG göreli parlaklığı `0.2` değerinden küçük olur
+
+#### Scenario: AC-article-covers-013 Yazarın bandındaki yazılar okunur
+- **GIVEN** yazarın yayımlanmış bir makalesi ve ileri tarihe zamanlanmış bir taslağı vardır
+- **WHEN** yazar iki sayfayı önce açık, sonra koyu temada açar
+- **THEN** iki sayfada da `.banner` görünen zemini içindeki `.cover` zemin rengiyle aynıdır
+- **AND** `Makaleyi Düzenle` linki yazısının görünen zemine kontrast oranı en az `4.5` olur
+- **AND** yayımlanmış makalede okuyucu sayısının görünen zemine kontrast oranı en az `4.5` olur
+- **AND** taslakta `Taslak` etiketi ve yayın zamanı yazısının görünen zemine kontrast oranı en az `4.5` olur
+
+#### Scenario: AC-article-covers-014 Banddaki butonlar üzerine gelince ve odakta okunur
+- **GIVEN** bir yazarın yayımlanmış makalesi vardır
+- **WHEN** başka bir kullanıcı `Takip et:` butonunun, yazar da `Makaleyi Düzenle` linkinin üzerine gelir ve klavyeyle odaklanır, her biri açık ve koyu temada
+- **THEN** her durumda butonun yazısının görünen zemine kontrast oranı en az `4.5` olur
 
 ### Requirement: Profil ve okuma listesi satırlarında küçük kare kapak
 Web uygulaması, profil ve okuma listesindeki `.article-preview` satırlarında kapağı küçük bir kare olarak göstermelidir (SHALL): 900 px ve üstünde 148 px kenarlı ve başlığın solunda, altında 92 px kenarlı ve başlığın sağında. Satırda başlık, açıklama, yazar sırası korunmalıdır (MUST).

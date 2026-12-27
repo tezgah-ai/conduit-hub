@@ -9,5 +9,7 @@ behavior_changes:
   - {scenario: AC-localization-002, kind: modified}
   - {scenario: AC-theme-008, kind: modified}
   - {scenario: AC-reading-preferences-012, kind: modified}
+  - {scenario: AC-theme-009, kind: modified}
+  - {scenario: AC-reading-preferences-006, kind: modified}
 nondeterministic: []
 open_questions: []
