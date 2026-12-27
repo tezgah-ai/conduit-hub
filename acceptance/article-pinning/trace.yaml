@@ -1,0 +1,102 @@
+schema: factory/trace@1
+scenarios:
+  AC-article-pinning-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_pin_article, file: acceptance/article-pinning/test_article_pinning.py}
+      - {line: 2, kind: positive, test: test_pin_article, file: acceptance/article-pinning/test_article_pinning.py}
+      - {line: 3, kind: positive, test: test_pin_article, file: acceptance/article-pinning/test_article_pinning.py}
+      - {line: 4, kind: positive, test: test_pin_article, file: acceptance/article-pinning/test_article_pinning.py}
+  AC-article-pinning-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_new_pin_replaces_old_one, file: acceptance/article-pinning/test_article_pinning.py}
+      - {line: 2, kind: positive, test: test_new_pin_replaces_old_one, file: acceptance/article-pinning/test_article_pinning.py}
+  AC-article-pinning-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_unpin_article, file: acceptance/article-pinning/test_article_pinning.py}
+      - {line: 2, kind: positive, test: test_unpin_article, file: acceptance/article-pinning/test_article_pinning.py}
+      - {line: 3, kind: positive, test: test_unpin_article, file: acceptance/article-pinning/test_article_pinning.py}
+  AC-article-pinning-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_pin_pinned_article_again, file: acceptance/article-pinning/test_article_pinning.py}
+      - {line: 2, kind: positive, test: test_pin_pinned_article_again, file: acceptance/article-pinning/test_article_pinning.py}
+  AC-article-pinning-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_unpin_not_pinned_article, file: acceptance/article-pinning/test_article_pinning.py}
+      - {line: 2, kind: positive, test: test_unpin_not_pinned_article, file: acceptance/article-pinning/test_article_pinning.py}
+      - {line: 3, kind: positive, test: test_unpin_not_pinned_article, file: acceptance/article-pinning/test_article_pinning.py}
+  AC-article-pinning-006:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_pin_someone_elses_article, file: acceptance/article-pinning/test_article_pinning.py}
+      - {line: 2, kind: positive, test: test_pin_someone_elses_article, file: acceptance/article-pinning/test_article_pinning.py}
+      - {line: 3, kind: positive, test: test_pin_someone_elses_article, file: acceptance/article-pinning/test_article_pinning.py}
+  AC-article-pinning-007:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_unpin_someone_elses_article, file: acceptance/article-pinning/test_article_pinning.py}
+      - {line: 2, kind: positive, test: test_unpin_someone_elses_article, file: acceptance/article-pinning/test_article_pinning.py}
+  AC-article-pinning-008:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_pin_without_token, file: acceptance/article-pinning/test_article_pinning.py}
+      - {line: 2, kind: positive, test: test_pin_without_token, file: acceptance/article-pinning/test_article_pinning.py}
+  AC-article-pinning-009:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_pin_draft, file: acceptance/article-pinning/test_article_pinning.py}
+      - {line: 2, kind: positive, test: test_pin_draft, file: acceptance/article-pinning/test_article_pinning.py}
+  AC-article-pinning-010:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_pinned_article_is_listed_first, file: acceptance/article-pinning/test_article_pinning.py}
+      - {line: 2, kind: positive, test: test_pinned_article_is_listed_first, file: acceptance/article-pinning/test_article_pinning.py}
+      - {line: 3, kind: positive, test: test_pinned_article_is_listed_first, file: acceptance/article-pinning/test_article_pinning.py}
+  AC-article-pinning-011:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_pagination_applies_to_pinned_order, file: acceptance/article-pinning/test_article_pinning.py}
+  AC-article-pinning-012:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_order_is_unchanged_without_parameter, file: acceptance/article-pinning/test_article_pinning.py}
+  AC-article-pinning-013:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_pinned_article_is_deleted, file: acceptance/article-pinning/test_article_pinning.py}
+      - {line: 2, kind: positive, test: test_pinned_article_is_deleted, file: acceptance/article-pinning/test_article_pinning.py}
+  AC-article-pinning-014:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_author_pins_from_article_page, file: acceptance/article-pinning/test_article_pinning.py}
+      - {line: 2, kind: positive, test: test_author_pins_from_article_page, file: acceptance/article-pinning/test_article_pinning.py}
+  AC-article-pinning-015:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_author_unpins_from_article_page, file: acceptance/article-pinning/test_article_pinning.py}
+      - {line: 2, kind: positive, test: test_author_unpins_from_article_page, file: acceptance/article-pinning/test_article_pinning.py}
+  AC-article-pinning-016:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_non_author_sees_no_pin_button, file: acceptance/article-pinning/test_article_pinning.py}
+      - {line: 2, kind: negative, test: test_non_author_sees_no_pin_button, file: acceptance/article-pinning/test_article_pinning.py}
+  AC-article-pinning-017:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_pin_request_fails, file: acceptance/article-pinning/test_article_pinning.py}
+      - {line: 2, kind: positive, test: test_pin_request_fails, file: acceptance/article-pinning/test_article_pinning.py}
+  AC-article-pinning-018:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_visitor_sees_pinned_article_on_top, file: acceptance/article-pinning/test_article_pinning.py}
+      - {line: 2, kind: positive, test: test_visitor_sees_pinned_article_on_top, file: acceptance/article-pinning/test_article_pinning.py}
+      - {line: 3, kind: negative, test: test_visitor_sees_pinned_article_on_top, file: acceptance/article-pinning/test_article_pinning.py}
+  AC-article-pinning-019:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_tag_page_has_no_pinned_mark, file: acceptance/article-pinning/test_article_pinning.py}
+      - {line: 2, kind: negative, test: test_tag_page_has_no_pinned_mark, file: acceptance/article-pinning/test_article_pinning.py}
