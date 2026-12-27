@@ -30,7 +30,7 @@ Sistem, geçerli token'lı `GET /api/user/export` isteğine 200 ile `exportedAt`
 - **AND** her yorumun `article` alanı `{"slug": <slug>, "title": <title>}` olur
 
 ### Requirement: Etkileşimleri dışa aktarma
-Aynı cevap `favorites` ve `readArticles` (`{slug, title}`), `following` ve `followers` (username), `notifications` (`type`, `actor`, `article`, `createdAt`, `read`) ile `pinnedArticle` (`{slug, title}` ya da `null`) alanlarını içermelidir (SHALL). Listeler sayfalanmadan bütün kayıtları taşımalı (MUST), dışa aktarma bildirimleri okunmuş yapmamalıdır (MUST NOT).
+Aynı cevap `favorites`, `readArticles` ve `readLaterArticles` (`{slug, title}`), `following` ve `followers` (username), `notifications` (`type`, `actor`, `article`, `createdAt`, `read`) ile `pinnedArticle` (`{slug, title}` ya da `null`) alanlarını içermelidir (SHALL). Listeler sayfalanmadan bütün kayıtları taşımalı (MUST), dışa aktarma bildirimleri okunmuş yapmamalıdır (MUST NOT).
 
 #### Scenario: AC-data-export-004 Favoriler ve takipler
 - **GIVEN** yeni bir kullanıcı `ali`, `veli` kullanıcısının makalesini favorilemiş ve `veli` kullanıcısını takip etmiştir, `ayse` de `ali` kullanıcısını takip etmiştir
@@ -56,13 +56,18 @@ Aynı cevap `favorites` ve `readArticles` (`{slug, title}`), `following` ve `fol
 - **GIVEN** yeni kayıt olmuş bir kullanıcı vardır
 - **WHEN** kullanıcı `GET /api/user/export` çağırır
 - **THEN** HTTP status 200 döner
-- **AND** `articles`, `comments`, `favorites`, `following`, `followers`, `notifications` ve `readArticles` alanları `[]` olur
+- **AND** `articles`, `comments`, `favorites`, `following`, `followers`, `notifications`, `readArticles` ve `readLaterArticles` alanları `[]` olur
 - **AND** `pinnedArticle` alanı `null` olur
 
 #### Scenario: AC-data-export-008 Listeler kesilmez
 - **GIVEN** kullanıcının 21 makalesi vardır
 - **WHEN** kullanıcı `GET /api/user/export` çağırır
 - **THEN** `articles` alanında 21 öğe bulunur
+
+#### Scenario: AC-data-export-014 Okuma listesi
+- **GIVEN** yeni bir kullanıcı okuma listesine sırayla `A` ve `B` makalelerini eklemiş, başka bir kullanıcı da `C` makalesini eklemiştir
+- **WHEN** ilk kullanıcı `GET /api/user/export` çağırır
+- **THEN** `readLaterArticles` alanı sırasıyla `B` ve `A` makalelerinin `{"slug": <slug>, "title": <title>}` öğelerinden oluşur
 
 ### Requirement: Dışa aktarma yalnızca sahibine aittir
 Sistem, `GET /api/user/export` isteğinde token yoksa ya da geçersizse veya hesabı silinmişse 401 döndürmelidir (SHALL). Cevap başkalarının e-postasını, taslaklarını, makale gövdelerini ve yorum metinlerini içermemelidir (MUST NOT).
