@@ -12,3 +12,4 @@
 - [ ] 2.2 Başlık bağlantısına basılınca yeni makaleyi sayfanın en üstünden aç ve ayrılınan makalenin `slug` değerini gezinme durumunda (router state) taşı; yeni sayfa bunu `previous` olarak göndersin.
 - [ ] 2.3 Unit test: `article` alanı `null` ise ya da istek başarısız olursa bölüm görünmez, makale sayfasının geri kalanı aynen çalışır.
 - [ ] 2.4 Unit test: makale doğrudan ya da listeden açılınca `previous` gönderilmez; tarayıcıda geri dönülünce sayfa ilk açılışındaki `previous` değerini kullanır.
+- [ ] 2.5 Kâğıt zeminde `.next-article` bölümünü zemine uydur: beyaz zemin kalmasın; başlık, açıklama ve yazar adı en az 4.5 kontrastla okunsun.
