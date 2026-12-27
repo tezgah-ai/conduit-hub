@@ -8,6 +8,7 @@ Kullanıcı, sitede kendisiyle ilgili tutulan her şeyin bir kopyasını almak i
 
 - Ayarlar sayfasına `Verilerimi İndir` butonu gelir; basınca `conduit-verilerim.json` dosyası iner.
 - Dosyada hesap bilgileri, taslaklar dahil makaleler, gizlenenler dahil yorumlar, favoriler, takip edilenler, takipçiler, engellenen kullanıcılar, bildirimler, okuma listesi, oturumluyken okunan makaleler ve sabitlenen makale bulunur.
+- Cevap olarak yazılmış yorumlarda üst yorumun `id` değeri `parentId` alanında yer alır.
 - Başkalarına ait bilgi olarak yalnızca kullanıcı adları ile makale başlığı ve `slug`'ı yer alır.
 
 ## Kullanıcı
@@ -51,6 +52,7 @@ Yok
 - Yayımlanmış makale taslağa çevrilemez: AC-drafts-031
 - Engellemeler engelleyen ve engellenen kullanıcı kimliğiyle saklanır: `conduit-api:src/conduit/models/block.py:13`
 - Engel, engellenen kullanıcıya görünmez: AC-blocking-005
+- Yorumlara cevap yazılabilir ve yorum cevaplarında `parentId` alanı döner: `conduit-api:src/conduit/api/comments.py:23`
 - Ayarlar sayfasında kaydetme, çıkış ve hesap silme vardır; indirme yoktur: `conduit-web:src/SettingsPage.tsx:141`
 
 ### Değişecekler ve eklenecekler
