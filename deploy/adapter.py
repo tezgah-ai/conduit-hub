@@ -144,7 +144,8 @@ def cmd_deploy(a, st):
     # `-h 127.0.0.1`: image'ın ilk kurulumda açtığı geçici sunucu yalnızca socket dinler, hazır sayılmaz.
     wait_for("PostgreSQL", lambda: subprocess.run(["docker", "exec", container, "pg_isready", "-q", "-h", "127.0.0.1", "-U", "conduit"],
                                                   capture_output=True).returncode == 0)
-    api_env = {"DATABASE_URL": f"postgresql+psycopg://conduit:{password}@127.0.0.1:{port['db']}/conduit", "APP_COMMIT": commits["api"]}
+    api_env = {"DATABASE_URL": f"postgresql+psycopg://conduit:{password}@127.0.0.1:{port['db']}/conduit", "APP_COMMIT": commits["api"],
+               "MAIL_TEST_MAILBOX": "1", "WEB_URL": f"http://127.0.0.1:{port['web']}"}   # gerçek mail gitmez; bu adapter yalnızca preview ve test kurar
     run([str(api_python()), "-m", "alembic", "upgrade", "head"], cwd=src["api"], env=api_env)
     api_url = f"http://127.0.0.1:{port['api']}"
     new["pids"]["api"] = start(a.env, "api", [str(api_python()), "-m", "uvicorn", "conduit.main:app", "--host", "127.0.0.1", "--port", str(port["api"])], src["api"], api_env)
