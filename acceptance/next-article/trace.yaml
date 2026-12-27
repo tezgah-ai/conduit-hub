@@ -176,3 +176,14 @@ scenarios:
         kind: positive
         test: test_no_back_and_forth_between_two_articles
         file: acceptance/next-article/test_next_article.py
+  AC-next-article-021:
+    level: ui
+    then:
+      - line: 1
+        kind: negative
+        test: test_suggestion_on_paper_background
+        file: acceptance/next-article/test_next_article.py
+      - line: 2
+        kind: positive
+        test: test_suggestion_on_paper_background
+        file: acceptance/next-article/test_next_article.py

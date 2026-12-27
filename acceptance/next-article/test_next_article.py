@@ -13,6 +13,46 @@ HEADING = "Sıradaki yazı"
 NOT_FOUND = {"errors": {"article": ["not found"]}}
 # Ekrandan uzun gövde.
 LONG_BODY = "\n\n".join(f"Paragraf {number}: It takes a Jacobian." for number in range(1, 81))
+WHITE_PIXEL = [255, 255, 255]
+MIN_CONTRAST = 4.5
+
+# Eşleşen her görünür öğenin görünen zeminini (ata zeminleriyle birlikte, saydamlık dahil) canvas'ta
+# üst üste boyar. `text` istenirse öğenin ve alt öğelerinin kendi metni olanlar için metin rengini de boyar.
+_PAINT_JS = """
+(elements, text) => {
+    const context = Object.assign(document.createElement('canvas'), { width: 1, height: 1 })
+        .getContext('2d', { willReadFrequently: true });
+    const paint = (color, alpha = 1) => {
+        context.globalAlpha = alpha;
+        context.fillStyle = color;
+        context.fillRect(0, 0, 1, 1);
+    };
+    const pixel = () => Array.from(context.getImageData(0, 0, 1, 1).data).slice(0, 3);
+    const visible = el => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
+    const hasOwnText = el => [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
+    const targets = text
+        ? elements.flatMap(el => [el, ...el.querySelectorAll('*')]).filter(hasOwnText)
+        : elements;
+    return targets.filter(visible).map(el => {
+        const chain = [];
+        for (let node = el; node; node = node.parentElement) chain.unshift(node);
+        paint('#ffffff');
+        let opacity = 1;
+        for (const node of chain) {
+            const style = getComputedStyle(node);
+            opacity *= Number(style.opacity);
+            paint(style.backgroundColor, opacity);
+        }
+        const background = pixel();
+        if (text) paint(getComputedStyle(el).color, opacity);
+        return {
+            label: `${el.tagName.toLowerCase()}.${el.className} "${el.textContent.trim().slice(0, 30)}"`,
+            background,
+            color: text ? pixel() : null,
+        };
+    });
+}
+"""
 
 
 def _unique(prefix):
@@ -78,6 +118,64 @@ def _next_link(page, article):
 
 def _banner_title(page):
     return page.locator(".article-page .banner h1")
+
+
+def _eventually(page, read, done):
+    """Renk geçişleri ve gecikmeli güncellemeler için: `done` sağlanana kadar en çok 5 sn okur."""
+    value = read()
+    for _ in range(50):
+        if done(value):
+            break
+        page.wait_for_timeout(100)
+        value = read()
+    return value
+
+
+def _luminance(rgb):
+    """WCAG göreli parlaklığı."""
+    channels = [c / 255 for c in rgb]
+    r, g, b = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def _contrast(first, second):
+    low, high = sorted((_luminance(first), _luminance(second)))
+    return (high + 0.05) / (low + 0.05)
+
+
+def _white_surfaces(page, locators):
+    """Görünen zemini beyaz olan ya da bulunamayan öğeler; sorun yoksa boş liste."""
+
+    def read():
+        problems = []
+        for name, locator in locators.items():
+            items = locator.evaluate_all(_PAINT_JS, False)
+            if not items:
+                problems.append(f"{name}: görünür öğe yok")
+            for item in items:
+                if item["background"] == WHITE_PIXEL:
+                    problems.append(f"{name}: {item['label']} zemin beyaz")
+        return problems
+
+    return _eventually(page, read, lambda problems: not problems)
+
+
+def _low_contrast_texts(page, locators):
+    """Kontrastı yetersiz ya da bulunamayan metinler; hepsi okunursa boş liste."""
+
+    def read():
+        problems = []
+        for name, locator in locators.items():
+            items = locator.evaluate_all(_PAINT_JS, True)
+            if not items:
+                problems.append(f"{name}: görünür metin yok")
+            for item in items:
+                value = _contrast(item["color"], item["background"])
+                if value < MIN_CONTRAST:
+                    problems.append(f"{name}: {item['label']} kontrast {value:.2f}")
+        return problems
+
+    return _eventually(page, read, lambda problems: not problems)
 
 
 # Aynı etiketten sıradaki yazı
@@ -337,6 +435,33 @@ def test_long_title_fits_phone(page, api, record_property):
         }"""
     )
     assert right <= 390  # AC-next-article-013/1
+
+
+# Sıradaki yazı kâğıt zemine uyar
+
+
+def test_suggestion_on_paper_background(page, api, record_property):
+    record_property("wi", "AC-next-article-021")
+    tag = _unique("x")
+    author, token = _register(api)
+    expected = _create_article(api, token, tag)  # A
+    current = _create_article(api, token, tag)  # R
+    page.emulate_media(color_scheme="light")
+    page.goto(f"/article/{current['slug']}")
+    section = _next_section(page)
+    texts = {
+        "başlık": _next_link(page, expected),
+        "açıklama": section.get_by_text(expected["description"]),
+        "yazar adı": section.get_by_text(author),
+    }
+    for locator in texts.values():
+        expect(locator.first).to_be_visible()
+    settings = page.get_by_role("button", name="Okuma ayarları", exact=True)
+    settings.click()
+    paper = page.get_by_role("group", name="Zemin", exact=True).get_by_role("button", name="Kâğıt", exact=True)
+    paper.click()
+    assert _white_surfaces(page, {"bölüm": section, **texts}) == []  # AC-next-article-021/1
+    assert _low_contrast_texts(page, texts) == []  # AC-next-article-021/2
 
 
 # Sıradaki yazıya geçiş
