@@ -176,7 +176,9 @@ def test_export_includes_hidden_comment(api, record_property):
     article = _create_article(api, author_token)
     path = f"/api/articles/{article['slug']}/comments"
     first = _comment(api, token, article["slug"])
-    second = _comment(api, token, article["slug"])
+    status, body = api.post(f"{path}/{first['id']}/replies", {"comment": {"body": _unique("cevap")}}, token=token)
+    assert status == 201, f"ön koşul: cevap oluşturulamadı ({status}, {body})"
+    second = body["comment"]
     status, body = api.post(f"{path}/{first['id']}/hide", token=author_token)
     assert status == 200, f"ön koşul: yorum gizlenemedi ({status}, {body})"
     status, body = api.get(path, token=token)
@@ -187,6 +189,9 @@ def test_export_includes_hidden_comment(api, record_property):
     assert sorted(comment["id"] for comment in exported) == sorted([first["id"], second["id"]])  # AC-data-export-003/1
     assert {c["id"]: _values(c, COMMENT_FIELDS) for c in exported} == {i: _values(c, COMMENT_FIELDS) for i, c in current.items()}  # AC-data-export-003/2
     assert [comment.get("article") for comment in exported] == [_ref(article)] * 2  # AC-data-export-003/3
+    parents = {comment["id"]: comment.get("parentId", "alan yok") for comment in exported}
+    assert parents[second["id"]] == first["id"]  # AC-data-export-003/4
+    assert parents[first["id"]] is None  # AC-data-export-003/5
 
 
 # Etkileşimleri dışa aktarma
