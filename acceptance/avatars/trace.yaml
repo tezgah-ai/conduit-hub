@@ -29,3 +29,11 @@ scenarios:
     level: ui
     then:
       - {line: 1, kind: positive, test: test_user_with_image_keeps_it, file: acceptance/avatars/test_avatars.py}
+  AC-avatars-007:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_sharp_s_initial_is_single_character, file: acceptance/avatars/test_avatars.py}
+  AC-avatars-008:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_ligature_initial_is_single_character, file: acceptance/avatars/test_avatars.py}
