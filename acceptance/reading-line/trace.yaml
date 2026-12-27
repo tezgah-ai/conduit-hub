@@ -1,0 +1,79 @@
+schema: factory/trace@1
+scenarios:
+  AC-reading-line-001:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_line_is_empty_on_open
+        file: acceptance/reading-line/test_reading_line.py
+      - line: 2
+        kind: positive
+        test: test_line_is_empty_on_open
+        file: acceptance/reading-line/test_reading_line.py
+      - line: 3
+        kind: positive
+        test: test_line_is_empty_on_open
+        file: acceptance/reading-line/test_reading_line.py
+      - line: 4
+        kind: positive
+        test: test_line_is_empty_on_open
+        file: acceptance/reading-line/test_reading_line.py
+  AC-reading-line-002:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_middle_of_the_body
+        file: acceptance/reading-line/test_reading_line.py
+      - line: 2
+        kind: positive
+        test: test_middle_of_the_body
+        file: acceptance/reading-line/test_reading_line.py
+      - line: 3
+        kind: positive
+        test: test_middle_of_the_body
+        file: acceptance/reading-line/test_reading_line.py
+  AC-reading-line-003:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_comments_do_not_count
+        file: acceptance/reading-line/test_reading_line.py
+      - line: 2
+        kind: positive
+        test: test_comments_do_not_count
+        file: acceptance/reading-line/test_reading_line.py
+      - line: 3
+        kind: positive
+        test: test_comments_do_not_count
+        file: acceptance/reading-line/test_reading_line.py
+  AC-reading-line-004:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_line_goes_back_when_scrolling_up
+        file: acceptance/reading-line/test_reading_line.py
+  AC-reading-line-005:
+    level: ui
+    then:
+      - line: 1
+        kind: negative
+        test: test_no_line_when_body_fits_screen
+        file: acceptance/reading-line/test_reading_line.py
+  AC-reading-line-006:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_line_appears_when_screen_shrinks
+        file: acceptance/reading-line/test_reading_line.py
+  AC-reading-line-007:
+    level: ui
+    then:
+      - line: 1
+        kind: negative
+        test: test_line_is_removed_on_other_page
+        file: acceptance/reading-line/test_reading_line.py
