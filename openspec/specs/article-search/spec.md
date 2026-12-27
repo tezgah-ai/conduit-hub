@@ -73,14 +73,14 @@ Sistem, `q` değerinin baştaki ve sondaki boşluklarını yok saymalı, boş ka
 - **AND** gövde `{"articles": [], "articlesCount": 0}` olur
 
 ### Requirement: Ana sayfada arama kutusu
-Web uygulaması, `/` adresinde oturum istemeden `.search-form` içinde `input[name="q"]` arama kutusu göstermelidir (SHALL). Kutuya yazıldıkça, Enter'a basmadan, `Global Feed` içinde arama sonuçları gösterilmeli ve adres `/?q=<metin>` olmalıdır (MUST). Kutu boşaltılınca bütün makaleler geri gelmelidir (MUST).
+Web uygulaması, `/` adresinde oturum istemeden `.search-form` içinde `input[name="q"]` arama kutusu göstermelidir (SHALL). Kutuya yazıldıkça, Enter'a basmadan, `Genel Akış` içinde arama sonuçları gösterilmeli ve adres `/?q=<metin>` olmalıdır (MUST). Kutu boşaltılınca bütün makaleler geri gelmelidir (MUST).
 
 #### Scenario: AC-article-search-011 Yazınca sonuçlar çıkar
 - **GIVEN** yalnızca birinin başlığında benzersiz `u` kelimesi bulunan iki makale vardır ve oturumsuz ziyaretçi `/` sayfasındadır
 - **WHEN** `.search-form` içindeki `input[name="q"]` kutusuna `u` yazar
 - **THEN** sayfada yalnızca `u` içeren makalenin `.article-preview` kartı görünür
 - **AND** adres `/?q=<u>` olur
-- **AND** `Global Feed` linki `active` class'ını taşır
+- **AND** `Genel Akış` linki `active` class'ını taşır
 - **AND** kutunun `maxlength` değeri `100` olur
 
 #### Scenario: AC-article-search-012 Kutuyu boşaltmak listeyi geri getirir
@@ -105,11 +105,11 @@ Web uygulaması, `/` adresinde oturum istemeden `.search-form` içinde `input[na
 - **GIVEN** oturumlu kullanıcı `/?feed=following` sayfasındadır ve takip etmediği bir yazarın başlığında benzersiz `u` kelimesi olan makalesi vardır
 - **WHEN** arama kutusuna `u` yazar
 - **THEN** sayfada o makalenin kartı görünür
-- **AND** `Global Feed` linki `active` class'ını taşır
+- **AND** `Genel Akış` linki `active` class'ını taşır
 
 #### Scenario: AC-article-search-016 Global Feed linki aramayı temizler
 - **GIVEN** ziyaretçi `/?q=no-match-<benzersiz>` sayfasındadır
-- **WHEN** `Global Feed` linkine tıklar
+- **WHEN** `Genel Akış` linkine tıklar
 - **THEN** adres `/` olur
 - **AND** `input[name="q"]` kutusu boş olur
 
