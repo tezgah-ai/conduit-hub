@@ -1,0 +1,44 @@
+schema: factory/trace@1
+scenarios:
+  AC-auth-pages-001:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_login_page_on_wide_screen, file: acceptance/auth-pages/test_auth_pages.py}
+      - {line: 2, kind: positive, test: test_login_page_on_wide_screen, file: acceptance/auth-pages/test_auth_pages.py}
+      - {line: 3, kind: positive, test: test_login_page_on_wide_screen, file: acceptance/auth-pages/test_auth_pages.py}
+      - {line: 4, kind: positive, test: test_login_page_on_wide_screen, file: acceptance/auth-pages/test_auth_pages.py}
+  AC-auth-pages-002:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_four_pages_on_phone, file: acceptance/auth-pages/test_auth_pages.py}
+  AC-auth-pages-003:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_register_page_labels, file: acceptance/auth-pages/test_auth_pages.py}
+      - {line: 2, kind: positive, test: test_register_page_labels, file: acceptance/auth-pages/test_auth_pages.py}
+      - {line: 3, kind: positive, test: test_register_page_labels, file: acceptance/auth-pages/test_auth_pages.py}
+  AC-auth-pages-004:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_password_pages_labels, file: acceptance/auth-pages/test_auth_pages.py}
+      - {line: 2, kind: positive, test: test_password_pages_labels, file: acceptance/auth-pages/test_auth_pages.py}
+  AC-auth-pages-005:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_labels_are_readable_in_both_themes, file: acceptance/auth-pages/test_auth_pages.py}
+  AC-auth-pages-006:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_submit_button_of_four_pages, file: acceptance/auth-pages/test_auth_pages.py}
+      - {line: 2, kind: positive, test: test_submit_button_of_four_pages, file: acceptance/auth-pages/test_auth_pages.py}
+      - {line: 3, kind: positive, test: test_submit_button_of_four_pages, file: acceptance/auth-pages/test_auth_pages.py}
+  AC-auth-pages-007:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_wrong_password_message_is_in_column, file: acceptance/auth-pages/test_auth_pages.py}
+      - {line: 2, kind: negative, test: test_wrong_password_message_is_in_column, file: acceptance/auth-pages/test_auth_pages.py}
+      - {line: 3, kind: positive, test: test_wrong_password_message_is_in_column, file: acceptance/auth-pages/test_auth_pages.py}
+  AC-auth-pages-008:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_reset_link_message_is_in_column, file: acceptance/auth-pages/test_auth_pages.py}

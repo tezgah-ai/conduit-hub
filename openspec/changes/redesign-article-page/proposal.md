@@ -12,6 +12,7 @@ Makale okurken satırlar çok uzun, sayfanın üstündeki butonlar da birbirine 
 - Favori, okuma listesi, link kopyalama ve yazar menüsü ayrı bir işlem çubuğuna taşınır: geniş ekranda metnin sağında, dar ekranda altta sabit.
 - `Makaleyi Sabitle`, `Yorumları Kapat` ve `Makaleyi Sil` yazara `Diğer işlemler` menüsünde gösterilir.
 - Silmeden önce onay istenir.
+- İşlem çubuğunun ve onay penceresinin butonları sitenin ortak buton biçimine uyar: hap biçimi, en az 44 px, aralarında en az 8 px.
 - Gövdedeki `##` başlıklarından `İçindekiler` listesi çıkar.
 
 ## Kullanıcı
@@ -52,6 +53,7 @@ Yalnızca `conduit-web`. API değişmez.
 - `Okuma ayarları` butonu üst bandın altında, metnin üstünde durur: `conduit-web:src/ArticlePage.tsx:262`
 - `Linki Kopyala` butonunun `.article-meta` içinde olması gerekir: `openspec/specs/article-link-copy/spec.md`
 - Silme butonuna doğrudan basılır ve makale silinir: AC-articles-042
+- İşlem butonları (`.btn`) hap biçimli, en az 44 px ve aralarında en az 8 px boşlukludur; açılır menü öğeleri ve seçenek grubu butonları bunun dışındadır: `openspec/specs/button-style/spec.md`
 
 ### Değişecekler ve eklenecekler
 
