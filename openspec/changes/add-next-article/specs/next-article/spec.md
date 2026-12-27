@@ -115,6 +115,15 @@ Web uygulaması, yayımlanmış makalenin sayfasında etiketlerden sonra, yoruml
 - **WHEN** ziyaretçi `/article/<R>` adresini açar
 - **THEN** `.next-article` içindeki başlık bağlantısının sağ kenarı 390 px'i aşmaz
 
+### Requirement: Sıradaki yazı kâğıt zemine uyar
+Makale sayfasında kâğıt zemin seçiliyken `.next-article` bölümünün zemini beyaz olmamalıdır (MUST NOT). Bölümdeki makale başlığı, açıklaması ve yazar adı görünen zemine en az 4.5 kontrastla okunmalıdır (SHALL).
+
+#### Scenario: AC-next-article-021 Kâğıt zeminde öneri
+- **GIVEN** sırayla `A` ve `R` makaleleri `x` etiketiyle yayımlanmıştır ve ziyaretçi açık temada `/article/<R>` sayfasında `Okuma ayarları` panelini açmıştır
+- **WHEN** `Kâğıt` butonuna basar
+- **THEN** `.next-article` öğesi ile içindeki başlık, açıklama ve yazar adı için görünen zemin `rgb(255, 255, 255)` olmaz
+- **AND** başlığın, açıklamanın ve yazar adının görünen zemine WCAG kontrast oranı en az `4.5` olur
+
 ### Requirement: Sıradaki yazıya geçiş
 Web uygulaması, `.next-article` içindeki başlık bağlantısına basılınca sayfayı yeniden yüklemeden sıradaki makaleyi açmalı ve en üstten göstermelidir (SHALL). Açılan sayfa, ayrılınan makaleyi `previous` olarak göndererek kendi sıradaki yazısını göstermelidir (MUST).
 

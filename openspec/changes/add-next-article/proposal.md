@@ -13,6 +13,7 @@ Bir yazıyı bitiren okuyucu, okuyacak başka bir yazı bulmak için ana sayfaya
 - Bağlantıyla gelinen bir önceki yazı yeniden önerilmez; iki yazı arasında gidip gelinmez.
 - Oturumlu okuyucuya kendi yazdığı makale önerilmez.
 - Önerilecek makale kalmazsa bölüm görünmez.
+- Kâğıt zeminde bölüm de zemine uyar: beyaz kalmaz, yazıları okunur.
 
 ## Kullanıcı
 
@@ -52,6 +53,7 @@ Yok
 - Genel liste taslakları içermez: `conduit-api:src/conduit/repositories/articles.py:91`
 - Oturum istemeyen okumalar geçersiz token'ı oturumsuz sayar: `conduit-api:src/conduit/services/users.py:108`
 - Makale sayfası her `slug` için baştan kurulur: `conduit-web:src/App.tsx:33`
+- Kâğıt zemin seçiliyken sayfa, kart ve form zeminleri beyaz olmaz: `conduit-web:public/styles.css:1851`
 
 ### Değişecekler ve eklenecekler
 
