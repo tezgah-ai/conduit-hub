@@ -1,0 +1,10 @@
+schema: factory/intent@1
+work_item: WI-01MAWNPJ159K4YEWDD8YDPNEAV
+issue: 280
+change_id: keep-bottom-menu-visible
+repos: [conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
