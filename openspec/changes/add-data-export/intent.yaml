@@ -1,0 +1,10 @@
+schema: factory/intent@1
+work_item: WI-01MAW4F5GW2SVFFFMB4T6K804V
+issue: 213
+change_id: add-data-export
+repos: [conduit-api, conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
