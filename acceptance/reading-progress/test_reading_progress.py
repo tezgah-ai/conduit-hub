@@ -85,8 +85,8 @@ def _read(api, slug, token=None):
     return body["article"]
 
 
-def _seen(api, slug, token):
-    """Kullanıcının gördüğü `readingProgress`; alan yoksa `None`."""
+def _seen(api, slug, token=None):
+    """Kullanıcının (token yoksa ziyaretçinin) gördüğü `readingProgress`; alan yoksa `None`."""
     return _read(api, slug, token).get("readingProgress")
 
 
