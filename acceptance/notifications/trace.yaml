@@ -184,3 +184,55 @@ scenarios:
     level: ui
     then:
       - {line: 1, kind: positive, test: test_list_request_fails, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-037:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_mentioned_user_is_notified, file: acceptance/notifications/test_notifications.py}
+      - {line: 2, kind: positive, test: test_mentioned_user_is_notified, file: acceptance/notifications/test_notifications.py}
+      - {line: 3, kind: positive, test: test_mentioned_user_is_notified, file: acceptance/notifications/test_notifications.py}
+      - {line: 4, kind: positive, test: test_mentioned_user_is_notified, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-038:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_mention_with_uppercase_punctuation_and_suffix, file: acceptance/notifications/test_notifications.py}
+      - {line: 2, kind: positive, test: test_mention_with_uppercase_punctuation_and_suffix, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-039:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_text_that_is_not_a_mention, file: acceptance/notifications/test_notifications.py}
+      - {line: 2, kind: positive, test: test_text_that_is_not_a_mention, file: acceptance/notifications/test_notifications.py}
+      - {line: 3, kind: negative, test: test_text_that_is_not_a_mention, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-040:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_repeated_mention_creates_one_notification, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-041:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_self_mention_creates_no_notification, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-042:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_mentioned_article_author_gets_only_comment_notification, file: acceptance/notifications/test_notifications.py}
+      - {line: 2, kind: positive, test: test_mentioned_article_author_gets_only_comment_notification, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-043:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_mention_limit_is_ten_users, file: acceptance/notifications/test_notifications.py}
+      - {line: 2, kind: positive, test: test_mention_limit_is_ten_users, file: acceptance/notifications/test_notifications.py}
+      - {line: 3, kind: negative, test: test_mention_limit_is_ten_users, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-044:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_mention_added_on_edit_creates_no_notification, file: acceptance/notifications/test_notifications.py}
+      - {line: 2, kind: negative, test: test_mention_added_on_edit_creates_no_notification, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-045:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_deleting_comment_removes_mention_notification, file: acceptance/notifications/test_notifications.py}
+      - {line: 2, kind: negative, test: test_deleting_comment_removes_mention_notification, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-046:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_mention_item_links_to_article, file: acceptance/notifications/test_notifications.py}
+      - {line: 2, kind: positive, test: test_mention_item_links_to_article, file: acceptance/notifications/test_notifications.py}
