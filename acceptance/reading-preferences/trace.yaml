@@ -251,3 +251,10 @@ scenarios:
         kind: positive
         test: test_font_survives_reload_and_other_article
         file: acceptance/reading-preferences/test_reading_preferences.py
+  AC-reading-preferences-018:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_enlarge_text_on_phone
+        file: acceptance/reading-preferences/test_reading_preferences.py

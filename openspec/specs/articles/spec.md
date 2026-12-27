@@ -273,7 +273,7 @@ Web uygulaması, `/article/:slug` adresinde oturum istemeden `.article-page` iç
 - **THEN** sayfada `Makale bulunamadı` metni görünür
 
 ### Requirement: Makale sayfasında yazar işlemleri
-Web uygulaması, makale sayfasında `Makaleyi Düzenle` linkini ve `Makaleyi Sil` butonunu yalnızca makalenin yazarına göstermelidir (SHALL). `Makaleyi Sil` makaleyi silip ana sayfayı açmalıdır (MUST).
+Web uygulaması, makale sayfasında `Makaleyi Düzenle` linkini ve `Makaleyi Sil` butonunu yalnızca makalenin yazarına göstermelidir (SHALL). `Makaleyi Sil` `Diğer işlemler` menüsünde olmalı; onaylanınca makaleyi silip ana sayfayı açmalıdır (MUST).
 
 #### Scenario: AC-articles-041 Yazar düzenleme sayfasına gider
 - **GIVEN** yazar kendi makalesinin sayfasındadır
@@ -282,7 +282,7 @@ Web uygulaması, makale sayfasında `Makaleyi Düzenle` linkini ve `Makaleyi Sil
 
 #### Scenario: AC-articles-042 Yazar makaleyi sayfadan siler
 - **GIVEN** yazar kendi makalesinin sayfasındadır
-- **WHEN** `Makaleyi Sil` butonuna basar
+- **WHEN** `Diğer işlemler` menüsünden `Makaleyi Sil` seçer ve onay penceresinde `Makaleyi Sil` butonuna basar
 - **THEN** adres `/` olur
 - **AND** `GET /api/articles/:slug` 404 döner
 
