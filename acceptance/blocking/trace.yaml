@@ -1,0 +1,128 @@
+schema: factory/trace@1
+scenarios:
+  AC-blocking-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_block_user, file: acceptance/blocking/test_blocking.py}
+      - {line: 2, kind: positive, test: test_block_user, file: acceptance/blocking/test_blocking.py}
+      - {line: 3, kind: positive, test: test_block_user, file: acceptance/blocking/test_blocking.py}
+      - {line: 4, kind: positive, test: test_block_user, file: acceptance/blocking/test_blocking.py}
+  AC-blocking-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_unblock_user, file: acceptance/blocking/test_blocking.py}
+      - {line: 2, kind: negative, test: test_unblock_user, file: acceptance/blocking/test_blocking.py}
+      - {line: 3, kind: positive, test: test_unblock_user, file: acceptance/blocking/test_blocking.py}
+  AC-blocking-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_repeated_block_and_unblock, file: acceptance/blocking/test_blocking.py}
+      - {line: 2, kind: positive, test: test_repeated_block_and_unblock, file: acceptance/blocking/test_blocking.py}
+  AC-blocking-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_block_self, file: acceptance/blocking/test_blocking.py}
+      - {line: 2, kind: negative, test: test_block_self, file: acceptance/blocking/test_blocking.py}
+  AC-blocking-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_block_is_not_visible_to_others, file: acceptance/blocking/test_blocking.py}
+      - {line: 2, kind: negative, test: test_block_is_not_visible_to_others, file: acceptance/blocking/test_blocking.py}
+  AC-blocking-006:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_block_without_token, file: acceptance/blocking/test_blocking.py}
+      - {line: 2, kind: positive, test: test_block_without_token, file: acceptance/blocking/test_blocking.py}
+  AC-blocking-007:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_block_missing_user, file: acceptance/blocking/test_blocking.py}
+      - {line: 2, kind: positive, test: test_block_missing_user, file: acceptance/blocking/test_blocking.py}
+  AC-blocking-008:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_block_removes_follows, file: acceptance/blocking/test_blocking.py}
+      - {line: 2, kind: negative, test: test_block_removes_follows, file: acceptance/blocking/test_blocking.py}
+      - {line: 3, kind: negative, test: test_block_removes_follows, file: acceptance/blocking/test_blocking.py}
+      - {line: 4, kind: negative, test: test_block_removes_follows, file: acceptance/blocking/test_blocking.py}
+  AC-blocking-009:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_follow_while_blocked, file: acceptance/blocking/test_blocking.py}
+      - {line: 2, kind: positive, test: test_follow_while_blocked, file: acceptance/blocking/test_blocking.py}
+      - {line: 3, kind: negative, test: test_follow_while_blocked, file: acceptance/blocking/test_blocking.py}
+  AC-blocking-010:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_follow_after_unblock, file: acceptance/blocking/test_blocking.py}
+      - {line: 2, kind: positive, test: test_follow_after_unblock, file: acceptance/blocking/test_blocking.py}
+  AC-blocking-011:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_blocked_user_cannot_comment, file: acceptance/blocking/test_blocking.py}
+      - {line: 2, kind: positive, test: test_blocked_user_cannot_comment, file: acceptance/blocking/test_blocking.py}
+      - {line: 3, kind: negative, test: test_blocked_user_cannot_comment, file: acceptance/blocking/test_blocking.py}
+      - {line: 4, kind: negative, test: test_blocked_user_cannot_comment, file: acceptance/blocking/test_blocking.py}
+  AC-blocking-012:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_blocked_user_cannot_edit_but_can_delete, file: acceptance/blocking/test_blocking.py}
+      - {line: 2, kind: positive, test: test_blocked_user_cannot_edit_but_can_delete, file: acceptance/blocking/test_blocking.py}
+  AC-blocking-013:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_old_comment_stays, file: acceptance/blocking/test_blocking.py}
+  AC-blocking-014:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_block_does_not_cover_other_comments, file: acceptance/blocking/test_blocking.py}
+  AC-blocking-015:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_blocked_user_favorite_creates_no_notification, file: acceptance/blocking/test_blocking.py}
+      - {line: 2, kind: negative, test: test_blocked_user_favorite_creates_no_notification, file: acceptance/blocking/test_blocking.py}
+  AC-blocking-016:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_blocked_user_mention_creates_no_notification, file: acceptance/blocking/test_blocking.py}
+      - {line: 2, kind: negative, test: test_blocked_user_mention_creates_no_notification, file: acceptance/blocking/test_blocking.py}
+  AC-blocking-017:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_old_notification_stays, file: acceptance/blocking/test_blocking.py}
+  AC-blocking-018:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_block_from_profile, file: acceptance/blocking/test_blocking.py}
+      - {line: 2, kind: negative, test: test_block_from_profile, file: acceptance/blocking/test_blocking.py}
+      - {line: 3, kind: positive, test: test_block_from_profile, file: acceptance/blocking/test_blocking.py}
+      - {line: 4, kind: positive, test: test_block_from_profile, file: acceptance/blocking/test_blocking.py}
+  AC-blocking-019:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_unblock_from_profile, file: acceptance/blocking/test_blocking.py}
+      - {line: 2, kind: positive, test: test_unblock_from_profile, file: acceptance/blocking/test_blocking.py}
+  AC-blocking-020:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_block_button_is_hidden_on_own_profile_and_for_visitor, file: acceptance/blocking/test_blocking.py}
+  AC-blocking-021:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_block_request_fails, file: acceptance/blocking/test_blocking.py}
+      - {line: 2, kind: positive, test: test_block_request_fails, file: acceptance/blocking/test_blocking.py}
+  AC-blocking-022:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_blocked_comment_shows_error_on_page, file: acceptance/blocking/test_blocking.py}
+      - {line: 2, kind: positive, test: test_blocked_comment_shows_error_on_page, file: acceptance/blocking/test_blocking.py}
+  AC-blocking-023:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_blocked_edit_shows_error_on_page, file: acceptance/blocking/test_blocking.py}
+      - {line: 2, kind: positive, test: test_blocked_edit_shows_error_on_page, file: acceptance/blocking/test_blocking.py}
+  AC-blocking-024:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_block_buttons_are_readable_in_dark_theme, file: acceptance/blocking/test_blocking.py}
+      - {line: 2, kind: positive, test: test_block_buttons_are_readable_in_dark_theme, file: acceptance/blocking/test_blocking.py}
