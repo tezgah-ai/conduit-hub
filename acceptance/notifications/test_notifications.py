@@ -3,7 +3,9 @@
 Her testte kullanıcılar ve makaleler benzersiz üretilir; testler birbirinin verisine dayanmaz.
 """
 import re
+import time
 import uuid
+from datetime import datetime, timedelta, timezone
 
 from playwright.sync_api import expect
 
@@ -14,6 +16,7 @@ ISO_DATETIME = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\
 LIST_URL = re.compile(r"/api/notifications(\?[^/]*)?$")
 READ_URL = re.compile(r"/api/notifications/read$")
 TOKEN_MISSING = {"errors": {"token": ["is missing"]}}
+SOON_SECONDS = 8
 
 
 # API yardımcıları
@@ -32,8 +35,8 @@ def _register(api, prefix="jake"):
     return username, body["user"]["token"]
 
 
-def _create_article(api, token):
-    fields = {"title": _unique("Makale"), "description": "Ever wonder how?", "body": "Makale gövdesi"}
+def _create_article(api, token, **overrides):
+    fields = {"title": _unique("Makale"), "description": "Ever wonder how?", "body": "Makale gövdesi", **overrides}
     status, body = api.post("/api/articles", {"article": fields}, token=token)
     assert status == 201, f"ön koşul: makale oluşturulamadı ({status}, {body})"
     return body["article"]
@@ -95,6 +98,45 @@ def _user_with_followers(api, *prefixes):
         _follow(api, follower[1], username)
         followers.append(follower)
     return username, token, followers
+
+
+def _author_with_followers(api, *prefixes):
+    """Takipçileri olan yeni bir yazar -> (username, token, [(takipçi, token)])."""
+    author, author_token = _register(api, "yazar")
+    followers = []
+    for prefix in prefixes:
+        follower = _register(api, prefix)
+        _follow(api, follower[1], author)
+        followers.append(follower)
+    return author, author_token, followers
+
+
+def _update_article(api, token, slug, **fields):
+    status, body = api.put(f"/api/articles/{slug}", {"article": fields}, token=token)
+    assert status == 200, f"ön koşul: makale güncellenemedi ({status}, {body})"
+    return body["article"]
+
+
+def _instant(value):
+    """ISO 8601 metni -> datetime; metin değilse `None`."""
+    if not isinstance(value, str):
+        return None
+    return datetime.fromisoformat(value.replace("Z", "+00:00"))
+
+
+def _schedule_article(api, token):
+    """Birkaç saniye sonrasına zamanlanmış makale -> (makale, yayın zamanı metni)."""
+    moment = datetime.now(timezone.utc).replace(microsecond=0) + timedelta(seconds=SOON_SECONDS)
+    publish_at = moment.strftime("%Y-%m-%dT%H:%M:%SZ")
+    article = _create_article(api, token, publishAt=publish_at)
+    assert article.get("draft") is True, f"ön koşul: makale zamanlanmadı ({article})"
+    return article, publish_at
+
+
+def _wait_past(publish_at):
+    """Uygulamaya istek göndermeden yayın zamanının geçmesini bekler."""
+    remaining = (_instant(publish_at) - datetime.now(timezone.utc)).total_seconds()
+    time.sleep(max(remaining, 0) + 2)
 
 
 def _user_with_21_notifications(api):
@@ -780,3 +822,155 @@ def test_failed_mark_read_keeps_count(page, api, record_property):
     # Hata cevabı işlenmeden bakılırsa sayı henüz değişmemiş olabilirdi.
     page.wait_for_timeout(500)
     expect(page.locator(".notification-count")).to_have_text("2")  # AC-notifications-060/2
+
+
+# Yeni makale bildirimi
+
+
+def test_published_article_notifies_follower(api, record_property):
+    record_property("wi", "AC-notifications-061")
+    author, author_token, followers = _author_with_followers(api, "okur")
+    token = followers[0][1]
+    article = _create_article(api, author_token)
+    body = _notifications(api, token)
+    assert _types(body)[:1] == ["article"]  # AC-notifications-061/1
+    notification = body["notifications"][0]
+    assert notification["actor"]["username"] == author  # AC-notifications-061/2
+    assert notification["article"] == {"slug": article["slug"], "title": article["title"]}  # AC-notifications-061/3
+    assert notification["read"] is False  # AC-notifications-061/4
+    assert body["unreadCount"] == 1  # AC-notifications-061/5
+
+
+def test_only_followers_are_notified_of_article(api, record_property):
+    record_property("wi", "AC-notifications-062")
+    _, author_token, followers = _author_with_followers(api, "ali", "ayse")
+    _, other_token = _register(api, "veli")
+    _create_article(api, author_token)
+    counts = [_notifications(api, token)["notificationsCount"] for _, token in followers]
+    assert counts == [1, 1]  # AC-notifications-062/1
+    assert _notifications(api, other_token)["notificationsCount"] == 0  # AC-notifications-062/2
+    assert "article" not in _types(_notifications(api, author_token))  # AC-notifications-062/3
+
+
+def test_publishing_draft_notifies_follower(api, record_property):
+    record_property("wi", "AC-notifications-063")
+    _, author_token, followers = _author_with_followers(api, "okur")
+    token = followers[0][1]
+    draft = _create_article(api, author_token, draft=True)
+    assert draft.get("draft") is True, f"ön koşul: makale taslak olarak oluşmadı ({draft})"
+    first = _notifications(api, token)
+    _update_article(api, author_token, draft["slug"], draft=False)
+    second = _notifications(api, token)
+    assert first["notificationsCount"] == 0  # AC-notifications-063/1
+    assert second["notificationsCount"] == 1  # AC-notifications-063/2
+    assert second["notifications"][0]["type"] == "article"  # AC-notifications-063/3
+
+
+# Zamanlanmış makale bildirimi
+
+
+def test_due_scheduled_article_notifies_follower(api, record_property):
+    record_property("wi", "AC-notifications-064")
+    _, author_token, followers = _author_with_followers(api, "okur")
+    token = followers[0][1]
+    _, publish_at = _schedule_article(api, author_token)
+    first = _notifications(api, token)
+    assert datetime.now(timezone.utc) < _instant(publish_at), "ön koşul: ilk çağrı yayın zamanından sonraya kaldı"
+    _wait_past(publish_at)
+    second = _notifications(api, token)
+    assert first["notificationsCount"] == 0  # AC-notifications-064/1
+    assert _types(second)[:1] == ["article"]  # AC-notifications-064/2
+    assert _instant(second["notifications"][0]["createdAt"]) == _instant(publish_at)  # AC-notifications-064/3
+
+
+def test_block_after_publish_time_keeps_article_notification(api, record_property):
+    record_property("wi", "AC-notifications-070")
+    author, author_token, followers = _author_with_followers(api, "ali", "ayse")
+    (ali, ali_token), (_, ayse_token) = followers
+    _, publish_at = _schedule_article(api, author_token)
+    _wait_past(publish_at)
+    status, body = api.post(f"/api/profiles/{ali}/block", token=author_token)
+    assert status == 200, f"ön koşul: yazar takipçiyi engelleyemedi ({status}, {body})"
+    status, body = api.post(f"/api/profiles/{author}/block", token=ayse_token)
+    assert status == 200, f"ön koşul: takipçi yazarı engelleyemedi ({status}, {body})"
+    first = _notifications(api, ali_token)
+    second = _notifications(api, ayse_token)
+    assert (first["notificationsCount"], _types(first)) == (1, ["article"])  # AC-notifications-070/1
+    assert (second["notificationsCount"], _types(second)) == (1, ["article"])  # AC-notifications-070/2
+
+
+def test_export_includes_due_article_notification(api, record_property):
+    record_property("wi", "AC-notifications-072")
+    author, author_token, followers = _author_with_followers(api, "okur")
+    token = followers[0][1]
+    article, publish_at = _schedule_article(api, author_token)
+    _wait_past(publish_at)
+    status, body = api.get("/api/user/export", token=token)
+    assert status == 200, f"GET /api/user/export başarısız ({status}, {body})"
+    notifications = body["notifications"]
+    summary = [(n.get("type"), n.get("actor"), n.get("read")) for n in notifications]
+    assert summary == [("article", author, False)]  # AC-notifications-072/1
+    assert notifications[0].get("article") == {"slug": article["slug"], "title": article["title"]}  # AC-notifications-072/2
+    assert _instant(notifications[0].get("createdAt")) == _instant(publish_at)  # AC-notifications-072/3
+
+
+# Yeni makale bildiriminin kalıcılığı
+
+
+def test_updating_article_does_not_notify_again(api, record_property):
+    record_property("wi", "AC-notifications-065")
+    _, author_token, followers = _author_with_followers(api, "okur")
+    token = followers[0][1]
+    article = _create_article(api, author_token)
+    assert _types(_notifications(api, token)) == ["article"], "ön koşul: makale bildirimi oluşmadı"
+    _mark_read(api, token)
+    _update_article(api, author_token, article["slug"], title=_unique("Yeni başlık"), draft=False)
+    body = _notifications(api, token)
+    assert body["notificationsCount"] == 1  # AC-notifications-065/1
+    assert body["unreadCount"] == 0  # AC-notifications-065/2
+
+
+def test_later_follower_is_not_notified(api, record_property):
+    record_property("wi", "AC-notifications-066")
+    author, _, _ = _author_with_article(api)
+    _, token = _register(api, "okur")
+    _follow(api, token, author)
+    assert _notifications(api, token)["notificationsCount"] == 0  # AC-notifications-066/1
+
+
+def test_unfollow_keeps_article_notification(api, record_property):
+    record_property("wi", "AC-notifications-067")
+    author, author_token, followers = _author_with_followers(api, "okur")
+    token = followers[0][1]
+    first = _create_article(api, author_token)
+    assert _types(_notifications(api, token)) == ["article"], "ön koşul: makale bildirimi oluşmadı"
+    _unfollow(api, token, author)
+    _create_article(api, author_token)
+    body = _notifications(api, token)
+    assert body["notificationsCount"] == 1  # AC-notifications-067/1
+    assert body["notifications"][0]["article"]["title"] == first["title"]  # AC-notifications-067/2
+
+
+def test_deleting_article_removes_article_notification(api, record_property):
+    record_property("wi", "AC-notifications-068")
+    _, author_token, followers = _author_with_followers(api, "okur")
+    token = followers[0][1]
+    article = _create_article(api, author_token)
+    assert _types(_notifications(api, token)) == ["article"], "ön koşul: makale bildirimi oluşmadı"
+    status, body = api.delete(f"/api/articles/{article['slug']}", token=author_token)
+    assert status == 204, f"ön koşul: makale silinemedi ({status}, {body})"
+    assert _notifications(api, token)["notificationsCount"] == 0  # AC-notifications-068/1
+
+
+# Bildirimler sayfasında yeni makale bildirimi
+
+
+def test_article_item_links_to_article(page, api, base_url, record_property):
+    record_property("wi", "AC-notifications-069")
+    author, author_token, followers = _author_with_followers(api, "okur")
+    article = _create_article(api, author_token)
+    _open_with_token(page, followers[0][1], "/notifications")
+    link = _items(page).locator("a")
+    expect(link).to_have_text(f"{author}, {article['title']} makalesini yayımladı")  # AC-notifications-069/1
+    link.click()
+    expect(page).to_have_url(_url(base_url, f"/article/{article['slug']}"))  # AC-notifications-069/2
