@@ -582,9 +582,11 @@ def test_author_deletes_from_article_page(page, api, base_url, record_property):
     _, token, article = _author_with_article(api)
     slug = article["slug"]
     _open_with_token(page, token, f"/article/{slug}")
-    expect(_delete_button(page).first).to_be_visible()
+    page.get_by_role("button", name="Diğer işlemler").click()
+    _delete_button(page).first.click()
+    confirm = page.get_by_role("dialog").get_by_role("button", name="Makaleyi Sil")
     with page.expect_response(lambda r: r.url.endswith(_path(slug)) and r.request.method == "DELETE"):
-        _delete_button(page).first.click()
+        confirm.click()
     expect(page).to_have_url(_url(base_url, "/"))  # AC-articles-042/1
     assert api.get(_path(slug))[0] == 404  # AC-articles-042/2
 

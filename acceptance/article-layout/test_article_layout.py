@@ -1,0 +1,337 @@
+"""article-layout capability acceptance test'leri (black-box).
+
+Kullanıcılar ve makaleler her testte benzersiz üretilir; testler birbirinin verisine dayanmaz.
+"""
+import itertools
+import uuid
+
+from playwright.sync_api import expect
+
+PASSWORD = "jakejake"
+PARAGRAPH = "Kanallar birbirine bağlanır ve su yolunu bulur. " * 12
+# Her iki yönde kaydırma gerektirecek kadar uzun gövde.
+LONG_BODY = "\n\n".join([PARAGRAPH] * 30)
+
+
+def _unique(prefix):
+    return f"{prefix}-{uuid.uuid4().hex[:10]}"
+
+
+def _register(api):
+    """Yeni bir kullanıcı kaydeder -> (username, token)."""
+    username = _unique("jake")
+    user = {"username": username, "email": f"{username}@jake.jake", "password": PASSWORD}
+    status, body = api.post("/api/users", {"user": user})
+    assert status == 201, f"ön koşul: kayıt başarısız ({status}, {body})"
+    return username, body["user"]["token"]
+
+
+def _create_article(api, token, **overrides):
+    fields = {
+        "title": _unique("Makale"),
+        "description": "Ever wonder how?",
+        "body": "It takes a Jacobian",
+    }
+    fields.update(overrides)
+    status, body = api.post("/api/articles", {"article": fields}, token=token)
+    assert status == 201, f"ön koşul: makale oluşturulamadı ({status}, {body})"
+    return body["article"]
+
+
+def _published_article(api, **overrides):
+    """-> (yazar, token, makale)"""
+    username, token = _register(api)
+    return username, token, _create_article(api, token, **overrides)
+
+
+def _open_as(page, username, token, path):
+    """Token'ı localStorage'a yazıp adresi açar ve oturum yüklenene kadar bekler."""
+    page.goto("/")
+    page.evaluate("token => localStorage.setItem('jwtToken', token)", token)
+    page.goto(path)
+    expect(page.locator(".navbar")).to_contain_text(username)
+
+
+def _wait_for_article(page):
+    """Gövde görünene ve sayfanın istekleri bitene kadar bekler."""
+    expect(_paragraph(page)).to_be_visible()
+    page.wait_for_load_state("networkidle")
+
+
+def _set_width(page, width, height=800):
+    page.set_viewport_size({"width": width, "height": height})
+
+
+def _content(page):
+    return page.locator(".article-content").first
+
+
+def _paragraph(page):
+    return page.locator(".article-content p").first
+
+
+def _toolbar(page):
+    return page.get_by_role("toolbar", name="İşlemler")
+
+
+def _menu_button(page):
+    return page.get_by_role("button", name="Diğer işlemler")
+
+
+def _pin_button(page):
+    return page.get_by_role("button", name="Makaleyi Sabitle")
+
+
+def _close_comments_button(page):
+    return page.get_by_role("button", name="Yorumları Kapat")
+
+
+def _delete_button(page):
+    """Menüdeki `Makaleyi Sil`; onay penceresi kapalıyken penceredeki düğme sayılmaz."""
+    return page.get_by_role("button", name="Makaleyi Sil")
+
+
+def _dialog(page):
+    return page.get_by_role("dialog", name="Makale silinsin mi?")
+
+
+def _scroll_to(page, ratio):
+    """Sayfayı yüksekliğinin `ratio` oranına, animasyonsuz kaydırır."""
+    page.evaluate(
+        "ratio => window.scrollTo({top: document.documentElement.scrollHeight * ratio, behavior: 'instant'})",
+        ratio,
+    )
+
+
+def _overlaps(first, second):
+    return (
+        first["x"] < second["x"] + second["width"]
+        and second["x"] < first["x"] + first["width"]
+        and first["y"] < second["y"] + second["height"]
+        and second["y"] < first["y"] + first["height"]
+    )
+
+
+def _open_delete_dialog(page, api):
+    """Yazar kendi makalesinde menüden `Makaleyi Sil` seçer -> slug."""
+    username, token, article = _published_article(api)
+    _open_as(page, username, token, f"/article/{article['slug']}")
+    _menu_button(page).click()
+    _delete_button(page).click()
+    expect(_dialog(page)).to_be_visible()
+    return article["slug"]
+
+
+# Okuma kolonu ve metin ölçüsü
+
+
+def test_reading_column_on_wide_screen(page, api, record_property):
+    record_property("wi", "AC-article-layout-001")
+    description = _unique("Açıklama")
+    _, _, article = _published_article(api, description=description, body=LONG_BODY)
+    _set_width(page, 1280)
+    page.goto(f"/article/{article['slug']}")
+    _wait_for_article(page)
+    assert _content(page).bounding_box()["width"] <= 660  # AC-article-layout-001/1
+    expect(_paragraph(page)).to_have_css("font-size", "20px")  # AC-article-layout-001/2
+    expect(_paragraph(page)).to_have_css("line-height", "32.4px")  # AC-article-layout-001/3
+    expect(page.locator(".banner")).to_contain_text(description)  # AC-article-layout-001/4
+
+
+def test_text_fits_on_phone(page, api, record_property):
+    record_property("wi", "AC-article-layout-002")
+    title = (uuid.uuid4().hex * 4)[:100]
+    body = f"{'w' * 300}\n\n```\n{'c' * 300}\n```"
+    _, _, article = _published_article(api, title=title, body=body)
+    _set_width(page, 390, 844)
+    page.goto(f"/article/{article['slug']}")
+    _wait_for_article(page)
+    expect(_paragraph(page)).to_have_css("font-size", "18px")  # AC-article-layout-002/1
+    assert page.locator(".article-page").evaluate("el => el.scrollWidth") <= 390  # AC-article-layout-002/2
+
+
+# İşlem çubuğu
+
+
+def test_actions_on_the_right_on_wide_screen(page, api, record_property):
+    record_property("wi", "AC-article-layout-003")
+    _, _, article = _published_article(api, body=LONG_BODY)
+    _set_width(page, 1280)
+    page.goto(f"/article/{article['slug']}")
+    _wait_for_article(page)
+    _scroll_to(page, 0.5)
+    expect(_toolbar(page)).to_be_in_viewport(ratio=0.99)  # AC-article-layout-003/1
+    content = _content(page).bounding_box()
+    assert _toolbar(page).bounding_box()["x"] > content["x"] + content["width"]  # AC-article-layout-003/2
+
+
+def test_actions_at_the_bottom_on_narrow_screen(page, api, record_property):
+    record_property("wi", "AC-article-layout-004")
+    _, _, article = _published_article(api, body=LONG_BODY)
+    _set_width(page, 390, 844)
+    page.goto(f"/article/{article['slug']}")
+    _wait_for_article(page)
+    _scroll_to(page, 0.5)
+    expect(_toolbar(page)).to_be_visible()
+    box = _toolbar(page).bounding_box()
+    assert abs(box["y"] + box["height"] - 844) <= 1  # AC-article-layout-004/1
+    for name in ("Favorilere Ekle", "Sonra Oku", "Linki Kopyala"):
+        expect(_toolbar(page).get_by_role("button", name=name)).to_be_visible()  # AC-article-layout-004/2
+
+
+def test_bottom_bar_does_not_cover_content(page, api, record_property):
+    record_property("wi", "AC-article-layout-005")
+    _, _, article = _published_article(api, body=LONG_BODY)
+    _set_width(page, 390, 844)
+    page.goto(f"/article/{article['slug']}")
+    _wait_for_article(page)
+    _scroll_to(page, 1)
+    expect(_toolbar(page)).to_be_visible()
+    footer = page.locator("footer").last.bounding_box()
+    assert footer["y"] + footer["height"] <= _toolbar(page).bounding_box()["y"] + 1  # AC-article-layout-005/1
+
+
+def test_buttons_do_not_touch(page, api, record_property):
+    record_property("wi", "AC-article-layout-006")
+    username, token, article = _published_article(api)
+    _open_as(page, username, token, f"/article/{article['slug']}")
+    elements = {
+        "Makaleyi Düzenle": page.locator(".banner").get_by_role("link", name="Makaleyi Düzenle"),
+        "Linki Kopyala": _toolbar(page).get_by_role("button", name="Linki Kopyala"),
+        "Diğer işlemler": _toolbar(page).get_by_role("button", name="Diğer işlemler"),
+    }
+    overlapping, short = [], []
+    for width in (360, 1280):
+        _set_width(page, width)
+        boxes = {}
+        for name, element in elements.items():
+            expect(element).to_be_visible()
+            boxes[name] = element.bounding_box()
+        for first, second in itertools.combinations(boxes, 2):
+            if _overlaps(boxes[first], boxes[second]):
+                overlapping.append((width, first, second))
+        short += [(width, name, box["height"]) for name, box in boxes.items() if box["height"] < 43.99]
+    assert overlapping == []  # AC-article-layout-006/1
+    assert short == []  # AC-article-layout-006/2
+
+
+# Yazar menüsü
+
+
+def test_author_opens_menu(page, api, record_property):
+    record_property("wi", "AC-article-layout-007")
+    username, token, article = _published_article(api)
+    _set_width(page, 360, 740)
+    _open_as(page, username, token, f"/article/{article['slug']}")
+    _menu_button(page).click()
+    buttons = (_pin_button(page), _close_comments_button(page), _delete_button(page))
+    for button in buttons:
+        expect(button).to_be_visible()  # AC-article-layout-007/1
+    for button in buttons:
+        expect(button).to_be_in_viewport(ratio=0.99)  # AC-article-layout-007/2
+
+
+def test_menu_closes(page, api, record_property):
+    record_property("wi", "AC-article-layout-008")
+    username, token, article = _published_article(api)
+    _open_as(page, username, token, f"/article/{article['slug']}")
+    title = page.locator(".article-page h1").first
+    for close in (lambda: page.keyboard.press("Escape"), title.click):
+        _menu_button(page).click()
+        expect(_delete_button(page)).to_be_visible()
+        close()
+        expect(_delete_button(page)).to_be_hidden()  # AC-article-layout-008/1
+
+
+def test_others_see_no_menu(page, api, record_property):
+    record_property("wi", "AC-article-layout-009")
+    author, author_token, article = _published_article(api)
+    username, token = _register(api)
+    path = f"/article/{article['slug']}"
+    counts = []
+    # Oturumsuz ziyaretçi: sayfa yüklenmeden sayılırsa "bulunmaz" satırı boş yere geçerdi.
+    page.goto(path)
+    _wait_for_article(page)
+    counts.append(_menu_button(page).count())
+    _open_as(page, username, token, path)
+    _wait_for_article(page)
+    counts.append(_menu_button(page).count())
+    # Kontrol adımı: aynı makalede yazar düğmeyi görür.
+    _open_as(page, author, author_token, path)
+    expect(_menu_button(page)).to_be_visible()
+    assert counts == [0, 0]  # AC-article-layout-009/1
+
+
+def test_draft_menu(page, api, record_property):
+    record_property("wi", "AC-article-layout-010")
+    username, token, draft = _published_article(api, draft=True)
+    assert draft.get("draft") is True, f"ön koşul: makale taslak olarak oluşmadı ({draft})"
+    _open_as(page, username, token, f"/article/{draft['slug']}")
+    _menu_button(page).click()
+    expect(_delete_button(page)).to_be_visible()  # AC-article-layout-010/1
+    for button in (_pin_button(page), _close_comments_button(page)):
+        expect(button).to_have_count(0)  # AC-article-layout-010/2
+
+
+# Silme onayı
+
+
+def test_cancel_delete(page, api, record_property):
+    record_property("wi", "AC-article-layout-011")
+    slug = _open_delete_dialog(page, api)
+    _dialog(page).get_by_role("button", name="Vazgeç").click()
+    expect(_dialog(page)).to_be_hidden()  # AC-article-layout-011/1
+    page.wait_for_load_state("networkidle")
+    assert api.get(f"/api/articles/{slug}")[0] == 200  # AC-article-layout-011/2
+
+
+def test_cancel_delete_with_escape(page, api, record_property):
+    record_property("wi", "AC-article-layout-012")
+    slug = _open_delete_dialog(page, api)
+    page.keyboard.press("Escape")
+    expect(_dialog(page)).to_be_hidden()  # AC-article-layout-012/1
+    page.wait_for_load_state("networkidle")
+    assert api.get(f"/api/articles/{slug}")[0] == 200  # AC-article-layout-012/2
+
+
+# İçindekiler
+
+
+def test_go_to_heading_on_wide_screen(page, api, record_property):
+    record_property("wi", "AC-article-layout-013")
+    filler = "\n\n".join([PARAGRAPH] * 12)
+    body = f"## Sonuç\n\n{filler}\n\n## Sonuç\n\n{filler}"
+    _, _, article = _published_article(api, body=body)
+    _set_width(page, 1280)
+    page.goto(f"/article/{article['slug']}")
+    _wait_for_article(page)
+    links = page.get_by_role("link", name="Sonuç", exact=True)
+    expect(links).to_have_count(2)
+    heading = page.locator(".article-content h2").nth(1)
+    expect(heading).not_to_be_in_viewport()
+    address = page.url
+    links.nth(1).click()
+    expect(heading).to_be_in_viewport()  # AC-article-layout-013/1
+    expect(page).to_have_url(address)  # AC-article-layout-013/2
+
+
+def test_contents_closed_on_narrow_screen(page, api, record_property):
+    record_property("wi", "AC-article-layout-014")
+    _, _, article = _published_article(api, body=f"## Giriş\n\n{PARAGRAPH}")
+    _set_width(page, 390, 844)
+    page.goto(f"/article/{article['slug']}")
+    _wait_for_article(page)
+    contents = page.get_by_text("İçindekiler", exact=True)
+    expect(contents).to_be_visible()
+    link = page.get_by_role("link", name="Giriş", exact=True)
+    expect(link).to_be_hidden()
+    contents.click()
+    expect(link).to_be_visible()  # AC-article-layout-014/1
+
+
+def test_article_without_headings(page, api, record_property):
+    record_property("wi", "AC-article-layout-015")
+    _, _, article = _published_article(api, body=f"{PARAGRAPH}\n\n### Ara not\n\n{PARAGRAPH}")
+    page.goto(f"/article/{article['slug']}")
+    _wait_for_article(page)
+    expect(page.get_by_text("İçindekiler")).to_have_count(0)  # AC-article-layout-015/1
