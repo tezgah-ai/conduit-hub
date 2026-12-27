@@ -644,6 +644,18 @@ def test_mention_limit_is_ten_users(api, record_property):
     assert counts[10] == 0  # AC-notifications-043/3
 
 
+def test_mention_after_many_unmatched_tags(api, record_property):
+    record_property("wi", "AC-notifications-071")
+    _, _, article = _author_with_article(api)
+    ali, ali_token = _register(api, "ali")
+    _, token = _register(api)
+    unmatched = " ".join(f"@x{number}" + "." * 97 for number in range(1, 111))
+    text = f"{unmatched} @{ali}"
+    status, body = api.post(f"/api/articles/{article['slug']}/comments", {"comment": {"body": text}}, token=token)
+    assert status == 201  # AC-notifications-071/1
+    assert _notifications(api, ali_token)["notificationsCount"] == 1  # AC-notifications-071/2
+
+
 # Etiket bildiriminin yorum değişikliğinde durumu
 
 
