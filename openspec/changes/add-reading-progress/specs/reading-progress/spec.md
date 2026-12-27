@@ -74,16 +74,16 @@ Sistem, ilerleme kaydı bulunan bir makalenin ya da kullanıcı hesabının sili
 - **THEN** HTTP status 204 döner
 
 ### Requirement: Makale sayfasında ilerlemenin bildirilmesi
-Web uygulaması, yayımlanmış makalede oturumlu kullanıcının ekranın alt kenarıyla makale gövdesinin (`.article-content`) yüzde kaçına ulaştığını, kaydırma durduktan sonra en geç 2 saniye içinde kaydetmelidir (SHALL). Etiketler ve yorumlar hesaba katılmamalıdır (MUST NOT). Oturumsuz ziyaretçi için istek gönderilmemelidir (MUST NOT).
+Web uygulaması, yayımlanmış makalede oturumlu kullanıcının görünen alt sınırla gövdenin (`.article-content`) yüzde kaçına ulaştığını, kaydırma durduktan sonra en geç 2 saniye içinde kaydetmelidir (SHALL). Alt sınır 1100 px altında `İşlemler` çubuğunun üst kenarı, diğer genişliklerde ekranın alt kenarıdır (MUST). Etiketler ve yorumlar hesaba katılmamalıdır (MUST NOT). Oturumsuz ziyaretçi için istek gönderilmemelidir (MUST NOT).
 
 #### Scenario: AC-reading-progress-011 Yarıda bırakılan yazı
-- **GIVEN** oturumlu kullanıcı ekrandan çok uzun bir makalenin sayfasını açmıştır
-- **WHEN** gövdenin ortası ekranın alt kenarına gelene kadar kaydırıp 5 saniye bekler
+- **GIVEN** oturumlu kullanıcı 390x844 px görünümde ekrandan çok uzun bir makalenin sayfasını açmıştır
+- **WHEN** gövdenin ortası `İşlemler` çubuğunun üst kenarına gelene kadar kaydırıp 5 saniye bekler
 - **THEN** kullanıcının gördüğü `readingProgress` `45` ile `55` arasında olur
 
 #### Scenario: AC-reading-progress-012 Sonuna kadar okunan yazı
-- **GIVEN** oturumlu kullanıcı yorumları olan uzun bir makalenin sayfasını açmıştır
-- **WHEN** gövdenin sonu ekranda görünene kadar kaydırıp 5 saniye bekler
+- **GIVEN** oturumlu kullanıcı 390x844 px görünümde yorumları olan uzun bir makalenin sayfasını açmıştır
+- **WHEN** gövdenin sonu `İşlemler` çubuğunun üst kenarına gelene kadar kaydırıp 5 saniye bekler
 - **THEN** kullanıcının gördüğü `readingProgress` `100` olur
 
 #### Scenario: AC-reading-progress-013 Kaydırmadan açmak ilerleme yazmaz
@@ -103,7 +103,7 @@ Web uygulaması, yayımlanmış makalede oturumlu kullanıcının ekranın alt k
 - **THEN** tarayıcı `/progress` ile biten bir adrese istek göndermez
 
 ### Requirement: Kaldığı yerden devam butonu
-`readingProgress` 1-99 ise ve o nokta açılışta ekranın altında kalıyorsa web uygulaması makalenin üstünde `Kaldığın yerden devam et` butonu göstermelidir (SHALL). Sayfa kendiliğinden kaydırılmamalıdır (MUST NOT). Buton, o noktayı ekranın alt kenarına getirmelidir (MUST). Butona basılınca ya da sayfa başından ekran yüksekliğinin yarısından fazla inilince buton kalkmalıdır (MUST). Buton bir `.btn` olmalıdır (MUST).
+`readingProgress` 1-99 ise ve o nokta açılışta görünen alt sınırın altında kalıyorsa web uygulaması makalenin üstünde `Kaldığın yerden devam et` butonu göstermelidir (SHALL). Sayfa kendiliğinden kaydırılmamalıdır (MUST NOT). Buton, o noktayı görünen alt sınıra getirmelidir (MUST). Butona basılınca ya da sayfa başından ekran yüksekliğinin yarısından fazla inilince buton kalkmalıdır (MUST). Buton bir `.btn` olmalıdır (MUST).
 
 #### Scenario: AC-reading-progress-016 Başka cihazda buton çıkar, sayfa kaymaz
 - **GIVEN** kullanıcı telefon boyutlu ekranda uzun bir makalenin yarısına kadar okumuştur
@@ -118,9 +118,9 @@ Web uygulaması, yayımlanmış makalede oturumlu kullanıcının ekranın alt k
 - **AND** sayfanın dikey kaydırma konumu `0` olur
 
 #### Scenario: AC-reading-progress-020 Butona basınca kaldığı yere gider
-- **GIVEN** ilerlemesi `50` olan kullanıcı çok uzun bir makalenin sayfasında `Kaldığın yerden devam et` butonunu görmektedir
+- **GIVEN** ilerlemesi `50` olan kullanıcı 390x844 px görünümde, tek satırlık paragraflardan oluşan çok uzun bir makalenin sayfasında `Kaldığın yerden devam et` butonunu görmektedir
 - **WHEN** butona basar
-- **THEN** gövdenin ortasındaki paragraf ekranda görünür
+- **THEN** gövdenin ortasındaki paragraf tamamen ekranın içinde ve `İşlemler` çubuğunun üst kenarından yukarıda görünür
 - **AND** `Kaldığın yerden devam et` butonu sayfada bulunmaz
 
 #### Scenario: AC-reading-progress-021 Baştan okumaya başlayınca buton kaybolur

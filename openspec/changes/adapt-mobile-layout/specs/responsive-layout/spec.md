@@ -119,10 +119,12 @@ Web uygulaması, 360 px ve daha geniş ekranda hiçbir sayfayı yana kaydırmama
 - **AND** kod bloğu yatayda ekranın içindedir ve kendi içinde yana kaydırılabilir
 
 #### Scenario: AC-responsive-layout-009 Yazarın makale düğmeleri telefona sığar
-- **GIVEN** yazar kendi yayımlanmış makalesinin sayfasındadır ve ekran 360 px genişliktedir
-- **WHEN** sayfa yüklenir
-- **THEN** `Makaleyi Düzenle`, `Makaleyi Sabitle`, `Yorumları Kapat`, `Makaleyi Sil` ve link kopyalama düğmelerinin her biri yatayda tamamen ekranın içindedir
-- **AND** bu düğmelerin hiçbiri bir diğerinin üstüne binmez
+- **GIVEN** yazar kendi yayımlanmış, sabit olmayan, yorumlara açık makalesinin sayfasındadır ve ekran 360x740 px'tir
+- **WHEN** sayfa yüklenir ve ardından `Diğer işlemler` düğmesine basar
+- **THEN** menü açılmadan önce `Makaleyi Düzenle`, `Linki Kopyala` ve `Diğer işlemler` öğelerinin her biri yatayda tamamen ekranın içindedir
+- **AND** menü açılmadan önce bu üç öğenin hiçbiri bir diğerinin üstüne binmez
+- **AND** menü açılınca `Makaleyi Sabitle`, `Yorumları Kapat` ve `Makaleyi Sil` düğmelerinin her biri tamamen ekranın içindedir
+- **AND** menü açılınca bu üç menü düğmesinin hiçbiri bir diğerinin üstüne binmez
 
 #### Scenario: AC-responsive-layout-010 Diğer sayfalar telefona sığar
 - **GIVEN** giriş yapmış kullanıcının `bio` değerinde 200 karakterlik boşluksuz metin, okuma listesinde ve bildirimlerinde 80 karakterlik boşluksuz başlıklı bir makale vardır ve ekran 360 px genişliktedir
