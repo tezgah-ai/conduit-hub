@@ -207,13 +207,39 @@ Web uygulaması, `/notifications` adresinde bildirimleri en yeniden eskiye `.not
 - **AND** üçüncü `.notification-item` metni `<ali> sizi takip etmeye başladı` olur
 
 ### Requirement: Bildirimler sayfasında okunmuş yapma
-Web uygulaması, `/notifications` sayfası açılınca bütün bildirimleri okunmuş yapmalı ve navbar'daki okunmamış sayısını kaldırmalıdır (SHALL).
+Web uygulaması, `/notifications` sayfası açılınca bütün bildirimleri okunmuş yapmalı ve navbar'daki okunmamış sayısını kaldırmalıdır (SHALL). Bu, sayfayı açan bütün adres yazımlarında geçerli olmalıdır (MUST). Cevap gelmeden sayfadan ayrılınsa da sayı güncellenmelidir (MUST). Okunmuş yapma başarısız olursa görünen sayı kalmalıdır (MUST).
 
 #### Scenario: AC-notifications-029 Açılınca okunmuş olur
 - **GIVEN** yeni bir kullanıcının 21 okunmamış bildirimi vardır
 - **WHEN** kullanıcı `/notifications` adresini açar
 - **THEN** sayfada `.notification-count` öğesi bulunmaz
 - **AND** kullanıcının token'ı ile `GET /api/notifications` cevabında `unreadCount` alanı `0` olur
+
+#### Scenario: AC-notifications-057 Cevap gelmeden sayfadan ayrılma
+- **GIVEN** iki okunmamış bildirimi olan kullanıcı `/` sayfasındadır ve `POST /api/notifications/read` isteği birkaç saniye geciktirilmektedir
+- **WHEN** `Bildirimler` linkine tıklar, cevap gelmeden `Ana Sayfa` linkine tıklar ve ardından cevap gelir
+- **THEN** `.notification-count` öğesi sayfa yeniden yüklenmeden ve başka bir sayfaya geçilmeden kaybolur
+- **AND** adres `/` olarak kalır
+
+#### Scenario: AC-notifications-058 Sonu eğik çizgili adres
+- **GIVEN** yeni bir kullanıcının iki okunmamış bildirimi vardır
+- **WHEN** kullanıcı `/notifications/` adresini açar
+- **THEN** sayfada iki `.notification-item` öğesi görünür
+- **AND** kullanıcının token'ı ile `GET /api/notifications` cevabında `unreadCount` alanı `0` olur
+- **AND** sayfada `.notification-count` öğesi bulunmaz
+
+#### Scenario: AC-notifications-059 Büyük harfli adres
+- **GIVEN** yeni bir kullanıcının iki okunmamış bildirimi vardır
+- **WHEN** kullanıcı `/Notifications` adresini açar
+- **THEN** sayfada iki `.notification-item` öğesi görünür
+- **AND** kullanıcının token'ı ile `GET /api/notifications` cevabında `unreadCount` alanı `0` olur
+- **AND** sayfada `.notification-count` öğesi bulunmaz
+
+#### Scenario: AC-notifications-060 Okunmuş yapma başarısız
+- **GIVEN** iki okunmamış bildirimi olan kullanıcı `/` sayfasındadır ve `POST /api/notifications/read` isteği 500 döner
+- **WHEN** `Bildirimler` linkine tıklar
+- **THEN** sayfada iki `.notification-item` öğesi görünür
+- **AND** `.notification-count` öğesinin metni `2` olarak kalır
 
 ### Requirement: Bildirim öğesinin linki
 Web uygulaması, her `.notification-item` öğesinde bir link göstermelidir (SHALL). Link takipte `/profile/<username>`, yorum ve favoride `/article/<slug>` adresine gitmelidir (MUST).
