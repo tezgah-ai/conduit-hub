@@ -1,7 +1,7 @@
 ## MODIFIED Requirements
 
 ### Requirement: Ayarlar sayfasının bölümleri
-`/settings` sayfası `h2` başlıklı beş bölümden oluşmalıdır (SHALL): `Profil`, `Verileriniz`, `Silinen yazılar`, `Oturum`, `Hesabı sil`. Her başlığın altında `docs/design/kanal.html`'deki açıklaması, `Silinen yazılar` altında `Silinenler 30 gün saklanır.` bulunur; `Hesabı sil` uyarısı kalır. 900 px ve üstünde başlık içeriğin solunda, altında üstünde durmalıdır (MUST).
+`/settings` sayfası `h2` başlıklı beş bölümden oluşmalıdır (SHALL): `Profil`, `Verileriniz`, `Silinen yazılar`, `Oturum`, `Hesabı sil`. Her başlığın altında `docs/design/kanal.html`'deki kısa açıklaması, `Silinen yazılar` altında `Silinenler 30 gün saklanır.` bulunur; `Hesabı sil` bölümünde bugünkü uyarı metni kalır. 900 px ve üstünde başlık içeriğin solunda, altında ise üstünde durmalıdır (MUST).
 
 #### Scenario: AC-settings-031 Bölüm başlıkları
 - **GIVEN** `jake` kullanıcısı giriş yapmıştır

@@ -1,5 +1,5 @@
 ## Purpose
-Yazarın sildiği makaleyi 30 gün içinde `/settings` sayfasındaki `Silinen yazılar` bölümünden bağlı kayıtlarıyla birlikte geri getirmesini, bu sürede makalenin başka hiçbir yerde görünmemesini tanımlar.
+Yazarın sildiği makaleyi 30 gün içinde silmenin hemen ardından ya da `/settings` sayfasındaki `Silinen yazılar` bölümünden bağlı kayıtlarıyla geri getirmesini veya beklemeden kalıcı olarak silmesini, silinen makalenin başka hiçbir yerde görünmemesini tanımlar.
 
 ## ADDED Requirements
 
@@ -21,7 +21,7 @@ Sistem, silinen makaleyi (taslaklar dahil) 30 gün saklamalı ve `GET /api/user/
 - **AND** `articlesCount` alanı `2` olur
 
 ### Requirement: Silinen yazı görünmez
-Sistem, silinen makaleyi yazarı dahil herkese, `/api/articles/:slug` ve alt adreslerinde güncel ya da eski `slug` ile gelen isteklerde yokmuş gibi 404 `{"errors": {"article": ["not found"]}}` ile yanıtlamalıdır (SHALL). Silinen makale listelerde, aramada, etiket sayılarında, bildirimlerde ve dışa aktarmada görünmemeli ve sayılmamalıdır (MUST NOT).
+Sistem, silinen makaleyi yazarı dahil herkese, `/api/articles/:slug` ve alt adreslerinde güncel ya da eski `slug` ile gelen isteklerde yokmuş gibi 404 `{"errors": {"article": ["not found"]}}` ile yanıtlamalıdır (SHALL). Silinen makale listelerde, aramada, sıradaki yazı önerisinde, etiket sayılarında, bildirimlerde ve dışa aktarmada görünmemeli ve sayılmamalıdır (MUST NOT).
 
 #### Scenario: AC-article-trash-003 Linki bilen de açamaz
 - **GIVEN** başlığı bir kez değiştirilmiş, yorumlu bir makale silinmiştir
@@ -59,6 +59,12 @@ Sistem, silinen makaleyi yazarı dahil herkese, `/api/articles/:slug` ve alt adr
 - **THEN** iki cevapta da HTTP status 200 döner
 - **AND** iki cevap metninde de makalenin `slug` ve `title` değerleri geçmez
 - **AND** okuyucunun `comments` alanında bu makaledeki yorumu bulunmaz
+
+#### Scenario: AC-article-trash-023 Sıradaki yazı olarak önerilmez
+- **GIVEN** sırayla `A`, `B` ve `R` makaleleri benzersiz bir etiketle yayımlanmış, yazar `B` makalesini silmiştir
+- **WHEN** istemci `GET /api/articles/<R>/next` çağırır, yazar `B` makalesini geri getirir ve istemci aynı isteği yineler
+- **THEN** ilk cevapta `article.slug` alanı `A` makalesinin `slug` değeridir
+- **AND** ikinci cevapta `article.slug` alanı `B` makalesinin `slug` değeridir
 
 ### Requirement: Silinen yazının geri getirilmesi
 Sistem, yazarın `POST /api/user/deleted-articles/:slug/restore` isteğiyle silinen makaleyi geri getirmeli ve 200 ile makale cevabını döndürmelidir (SHALL). Başlık, açıklama, gövde, etiketler, `slug`, eski adresler, zamanlar, taslak durumu, yorumlar, favoriler ve okuyucu sayısı silinmeden önceki gibi olmalıdır (MUST).
@@ -127,15 +133,97 @@ Sistem, silinen yazılar adreslerinde token yoksa ya da geçersizse 401 döndür
 
 #### Scenario: AC-article-trash-017 Oturumsuz istek
 - **GIVEN** yazar bir makalesini silmiştir
-- **WHEN** istemci listeleme ve geri getirme isteklerini `Authorization` header'ı olmadan gönderir
-- **THEN** iki cevapta da HTTP status 401 döner
-- **AND** iki gövde de `{"errors": {"token": ["is missing"]}}` olur
+- **WHEN** istemci listeleme, geri getirme ve kalıcı silme isteklerini `Authorization` header'ı olmadan gönderir
+- **THEN** her cevapta HTTP status 401 döner
+- **AND** her gövde `{"errors": {"token": ["is missing"]}}` olur
 
 #### Scenario: AC-article-trash-018 Silinmiş olmayan makaleyi geri getirme
 - **GIVEN** yazar sildiği makaleyi bir kez geri getirmiştir
 - **WHEN** aynı geri getirme isteğini yeniden gönderir
 - **THEN** HTTP status 404 döner
 - **AND** `GET /api/articles/:slug` 200 döner
+
+### Requirement: Silinen yazıyı kalıcı silme
+Sistem, yazarın `DELETE /api/user/deleted-articles/:slug` isteğiyle silinen makaleyi bağlı kayıtlarıyla birlikte geri getirilemeyecek biçimde silmeli, gövdesiz 204 döndürmeli ve `slug` değerlerini serbest bırakmalıdır (SHALL). `slug` isteği yapanın silinen yazılarında yoksa 404 `{"errors": {"article": ["not found"]}}` dönmeli ve hiçbir makale silinmemelidir (MUST).
+
+#### Scenario: AC-article-trash-024 Kalıcı silinen geri gelmez
+- **GIVEN** yazar yorumlu bir makalesini silmiştir
+- **WHEN** yazar `DELETE /api/user/deleted-articles/<slug>` çağırır
+- **THEN** HTTP status 204 döner
+- **AND** `GET /api/user/deleted-articles` cevabında makale bulunmaz
+- **AND** geri getirme isteği 404 döner
+- **AND** aynı kalıcı silme isteği yinelenince 404 döner
+- **AND** başka bir kullanıcının aynı başlıkla oluşturduğu makale silinen makalenin `slug` değerini alır
+
+#### Scenario: AC-article-trash-025 Başkasının silinen makalesi kalıcı silinemez
+- **GIVEN** yazar bir makalesini silmiştir
+- **WHEN** başka bir kullanıcı bu makale için kalıcı silme isteği gönderir
+- **THEN** HTTP status 404 döner
+- **AND** yazarın silinen yazılar listesinde makale durur
+
+#### Scenario: AC-article-trash-026 Silinmemiş makale kalıcı silinemez
+- **GIVEN** yazarın silmediği bir makalesi vardır
+- **WHEN** yazar bu makale için `DELETE /api/user/deleted-articles/<slug>` çağırır
+- **THEN** HTTP status 404 döner
+- **AND** `GET /api/articles/:slug` 200 döner
+
+### Requirement: Silmenin ardından geri alma satırı
+Web uygulaması, makale sayfasından silmenin ardından açılan ana sayfada `Yazı silindi` metnini ve `Geri al` butonunu taşıyan bir `.undo-delete` satırını 10 saniye göstermelidir (SHALL). `Geri al` makaleyi geri getirip sayfasını açmalıdır (MUST). Sayfa yenilenince ya da başka sayfaya geçince satır geri gelmemelidir (MUST NOT). API hataları `.error-messages` listesinde Türkçe görünmelidir (MUST).
+
+#### Scenario: AC-article-trash-027 Silince satır çıkar
+- **GIVEN** yazar kendi makalesinin sayfasındadır
+- **WHEN** `Makaleyi Sil` butonuna basar
+- **THEN** adres `/` olur
+- **AND** `.undo-delete` öğesinde `Yazı silindi` metni ve `Geri al` butonu görünür
+
+#### Scenario: AC-article-trash-028 Geri al
+- **GIVEN** yazar makalesini sayfasından silmiştir ve `.undo-delete` satırı görünür
+- **WHEN** `Geri al` butonuna basar
+- **THEN** adres makalenin `/article/<slug>` adresi olur
+- **AND** sayfada makalenin başlığı görünür
+- **AND** `GET /api/articles/:slug` 200 döner
+
+#### Scenario: AC-article-trash-029 Satır bir süre sonra kaybolur
+- **GIVEN** yazar makalesini sayfasından silmiştir
+- **WHEN** hiçbir şeye basmadan bekler
+- **THEN** 5 saniye sonra `.undo-delete` öğesi görünür
+- **AND** 15 saniye sonra `.undo-delete` öğesi bulunmaz
+- **AND** `GET /api/user/deleted-articles` cevabında makale durur
+
+#### Scenario: AC-article-trash-030 Sayfa yenilenince satır çıkmaz
+- **GIVEN** yazar makalesini sayfasından silmiştir ve `.undo-delete` satırı görünür
+- **WHEN** sayfayı yeniler
+- **THEN** sayfada `.undo-delete` öğesi bulunmaz
+
+#### Scenario: AC-article-trash-031 Geri alınamayan yazı
+- **GIVEN** `.undo-delete` satırı görünürken makale API ile kalıcı silinmiştir
+- **WHEN** yazar `Geri al` butonuna basar
+- **THEN** `.error-messages` listesinde `Makale bulunamadı` görünür
+
+### Requirement: Ayarlar sayfasından kalıcı silme
+Web uygulaması, her `.deleted-article` öğesinde `Kalıcı Sil` butonu sunmalı ve basılınca `Yazı kalıcı olarak silinsin mi?` başlıklı bir onay penceresi (`dialog`) göstermelidir (SHALL). Makale yalnızca penceredeki `Kalıcı Sil` butonuyla silinmeli ve sayfa yenilenmeden listeden çıkmalıdır (MUST). `Vazgeç` pencereyi silmeden kapatmalıdır (MUST). API hataları `.error-messages` listesinde Türkçe görünmelidir (MUST).
+
+#### Scenario: AC-article-trash-032 Onaydan vazgeçme
+- **GIVEN** yazar bir makalesini silmiş ve `/settings` sayfasında `Kalıcı Sil` butonuna basmıştır
+- **WHEN** onay penceresinde `Vazgeç` butonuna basar
+- **THEN** onay penceresi kapanır
+- **AND** makalenin `.deleted-article` öğesi listede durur
+- **AND** `GET /api/user/deleted-articles` cevabında makale bulunur
+
+#### Scenario: AC-article-trash-033 Onaylayınca kalıcı silinir
+- **GIVEN** yazar bir makalesini silmiş ve `/settings` sayfasında `Kalıcı Sil` butonuna basmıştır
+- **WHEN** onay penceresindeki `Kalıcı Sil` butonuna basar
+- **THEN** makalenin `.deleted-article` öğesi listeden çıkar
+- **AND** adres `/settings` olarak kalır
+- **AND** `GET /api/user/deleted-articles` cevabında makale bulunmaz
+
+#### Scenario: AC-article-trash-034 Butonlar ortak biçimdedir
+- **GIVEN** yazar bir makalesini silmiştir ve penceresi 360x740'tır
+- **WHEN** `/settings` adresini açar
+- **THEN** `Geri Getir` ve `Kalıcı Sil` butonlarının yüksekliği en az 44 px'tir
+- **AND** her birinin `border-radius` değeri yüksekliğinin yarısından küçük değildir
+- **AND** her birinin `font-weight` değeri `700` olur
+- **AND** iki buton arasında en az 8 px boşluk vardır
 
 ### Requirement: Hesap silme silinen yazıları da siler
 Sistem, hesabı silinen kullanıcının silinmiş makalelerini de beklemeden kalıcı olarak silmelidir (SHALL).

@@ -1,26 +1,28 @@
-# Silinen yazıyı 30 gün içinde geri getirme
+# Silinen yazıyı geri alma ve kalıcı silme
 
 ## Neden
 
-Yanlışlıkla silinen yazı, yorumlarıyla birlikte geri dönülmez biçimde kayboluyor.
+Yanlışlıkla silinen yazı, yorumlarıyla birlikte geri dönülmez biçimde kayboluyor. Yanlışlık çoğu zaman silindiği anda fark ediliyor; hassas bir yazıyı silen yazar ise 30 gün saklanmasını istemiyor.
 
 ## Ne değişiyor
 
 - Silinen makale (taslaklar dahil) 30 gün saklanır, sonra kalıcı olarak silinir.
-- `Ayarlar` sayfasına `Silinen yazılar` bölümü gelir; yazar buradan `Geri Getir` ile makaleyi geri alır.
+- Silmenin ardından açılan ana sayfada `Yazı silindi · Geri al` satırı 10 saniye durur.
+- `Ayarlar` sayfasına `Silinen yazılar` bölümü gelir; yazar buradan `Geri Getir` ile makaleyi geri alır ya da onay vererek `Kalıcı Sil` ile hemen siler.
 - Geri gelen makalenin yorumları, beğenileri, etiketleri, linki, okuyucu sayısı, okuma listesi kayıtları ve bildirimleri eskisi gibidir.
-- Silinmiş makale bu sürede hiçbir yerde görünmez; linkini bilen de açamaz.
+- Silinmiş makale hiçbir yerde görünmez ve sıradaki yazı olarak önerilmez; linkini bilen de açamaz.
 
 ## Kullanıcı
 
-Makalesini yanlışlıkla silen yazar.
+Makalesini yanlışlıkla silen ya da silip hemen yok etmek isteyen yazar.
 
 ## Kapsam dışı
 
-- Silinen makaleyi 30 gün dolmadan elle kalıcı olarak silmek.
+- Makale sayfasından tek adımda kalıcı silmek; kalıcı silme yalnızca `Silinen yazılar` listesindendir.
+- Silinen yazıların hepsini tek seferde kalıcı silmek.
 - Silinen makalenin içeriğini geri getirmeden önizlemek ya da düzenlemek.
 - Silinen yorumları ve silinen hesapları geri getirmek.
-- Silme onayı penceresi ve silmenin hemen ardından "Geri al" bildirimi.
+- `Makaleyi Sil` butonuna onay penceresi eklemek.
 - Bu işten önce silinmiş makaleleri geri getirmek.
 
 ## Kısıtlar
@@ -35,25 +37,28 @@ Yok
 
 ### Etkilenen repolar ve sıra
 
-1. `conduit-api`: silinen makaleyi saklar, gizler, listeler, geri getirir ve süresi dolunca siler.
-2. `conduit-web`: ayarlar sayfasındaki `Silinen yazılar` bölümü.
+1. `conduit-api`: silinen makaleyi saklar, gizler, listeler, geri getirir, istenince ya da süresi dolunca siler.
+2. `conduit-web`: ayarlar sayfasındaki `Silinen yazılar` bölümü ve ana sayfadaki geri alma satırı.
 
 ### Mevcut durum
 
-- `DELETE /api/articles/:slug` makale satırını kalıcı olarak siler: `conduit-api:src/conduit/repositories/articles.py:190`
+- `DELETE /api/articles/:slug` makale satırını kalıcı olarak siler: `conduit-api:src/conduit/repositories/articles.py:215`
 - Yorumlar, favoriler, bildirimler, okumalar, okuma listesi, sabitleme ve eski adresler makaleyle birlikte veritabanında silinir: `conduit-api:src/conduit/models/comment.py:21`, `conduit-api:src/conduit/models/notification.py:51`, `conduit-api:src/conduit/models/article.py:21`
 - Silinen makalenin `slug` değeri hemen serbest kalır; aynı başlıklı yeni makale onu alabilir: `conduit-api:src/conduit/services/articles.py:38`
 - Zamanlanmış taslaklar arka plan işi olmadan, makale okumalarından önce yayımlanır: `conduit-api:src/conduit/repositories/articles.py:15`
+- Sıradaki yazı yayımlanmış makaleler arasından seçilir: `conduit-api:src/conduit/repositories/articles.py:123`
 - Hesap silme kullanıcının bütün makale satırlarını siler: `conduit-api:src/conduit/repositories/users.py:96`
-- Web'de `Makaleyi Sil` butonu onay sormadan siler: `conduit-web:src/ArticlePage.tsx:238`
+- Web'de `Makaleyi Sil` butonu onay sormadan siler: `conduit-web:src/ArticlePage.tsx:270`
+- Silmeden sonra ana sayfa hiçbir bildirim göstermeden açılır: `conduit-web:src/ArticlePage.tsx:140`
 - Ayarlar sayfasında dört bölüm vardır: AC-settings-031
 
 ### Değişecekler ve eklenecekler
 
-- Yeni endpoint'ler: `GET /api/user/deleted-articles`, `POST /api/user/deleted-articles/:slug/restore`.
+- Yeni endpoint'ler: `GET /api/user/deleted-articles`, `POST /api/user/deleted-articles/:slug/restore`, `DELETE /api/user/deleted-articles/:slug`.
 - Makale tablosuna silinme zamanı ve migration.
 - `DELETE /api/articles/:slug` dışarıya aynı cevabı verir, ama kayıtları 30 gün saklar.
-- Silinen makalenin `slug` değeri bugün hemen serbest kalır; bu işten sonra 30 gün ayrılmış kalır.
+- Silinen makalenin `slug` değeri bugün hemen serbest kalır; bu işten sonra kalıcı silinene kadar ayrılmış kalır.
+- Silmeden sonra açılan ana sayfaya geri alma satırı gelir.
 - Ayarlar sayfasına beşinci bölüm eklenir.
 
 ### Etkilenen mevcut acceptance example'ler
