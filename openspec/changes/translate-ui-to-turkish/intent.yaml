@@ -102,6 +102,11 @@ behavior_changes:
   - {scenario: AC-notifications-026, kind: modified}
   - {scenario: AC-notifications-027, kind: modified}
   - {scenario: AC-notifications-028, kind: modified}
+  - {scenario: AC-password-reset-014, kind: modified}
+  - {scenario: AC-password-reset-015, kind: modified}
+  - {scenario: AC-password-reset-016, kind: modified}
+  - {scenario: AC-password-reset-017, kind: modified}
+  - {scenario: AC-password-reset-018, kind: modified}
   - {scenario: AC-profiles-019, kind: modified}
   - {scenario: AC-profiles-022, kind: modified}
   - {scenario: AC-profiles-026, kind: modified}

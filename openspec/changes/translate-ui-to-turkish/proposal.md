@@ -6,7 +6,7 @@ Sitenin kullanıcıları Türk, arayüz ise İngilizce. Kullanıcılar menüleri
 
 ## Ne değişiyor
 
-Web uygulamasının menüleri, başlıkları, düğmeleri, sekmeleri, placeholder'ları, erişilebilirlik adları, boş liste ve bildirim metinleri, tarihleri ve hata mesajları Türkçe olur. API değişmez; hata mesajlarını web çevirir.
+Şifremi unuttum ve şifre yenileme sayfaları dahil, web uygulamasının menüleri, başlıkları, düğmeleri, sekmeleri, placeholder'ları, erişilebilirlik adları, boş liste ve bildirim metinleri, tarihleri ve hata mesajları Türkçe olur. API değişmez; hata mesajlarını web çevirir.
 
 ## Kullanıcı
 
@@ -16,6 +16,7 @@ Siteyi kullanan herkes: ziyaretçi, okur ve yazar.
 
 - Dil seçici ya da çok dil desteği; İngilizce arayüz kalmaz.
 - API'nin hata mesajları ve cevap gövdeleri.
+- API'nin gönderdiği şifre yenileme e-postasının konusu ve metni; İngilizce kalır.
 - Kullanıcıların yazdığı içerik ve etiketler.
 - `conduit` marka adı, adresler (`/login`, `/settings` gibi), CSS class'ları ve form alanlarının `name` değerleri.
 - Tarayıcının kendi çizdiği parçalar (örneğin tarih-saat seçicisinin biçimi).
@@ -50,6 +51,10 @@ Yalnızca `conduit-web`.
 - Link kopyalama butonu `Copy Link` / `Link Copied`, elle kopyalama alanının adı `Article link`: `conduit-web:src/CopyLinkButton.tsx:34`
 - Arama kutusunun placeholder'ı ve erişilebilirlik adı `Search articles`: `conduit-web:src/SearchBox.tsx:50`
 - Uzun arama metninde API `q` alanı için İngilizce hata döndürüyor: `conduit-api:src/conduit/services/validation.py:111`
+- Giriş sayfasındaki `Forgot password?` linki ve şifre yenilendi mesajı İngilizce: `conduit-web:src/AuthPage.tsx:93`, `conduit-web:src/AuthPage.tsx:66`
+- Şifremi unuttum ve şifre yenileme sayfalarının başlık, placeholder, buton ve bilgi metinleri İngilizce: `conduit-web:src/PasswordPages.tsx:72`
+- Geçersiz ya da eksik yenileme token'ı bugün `token is invalid` / `token can't be blank` olarak görünüyor: `conduit-api:src/conduit/services/password_resets.py:39`, AC-password-reset-017
+- Yenileme e-postası İngilizce: `conduit-api:src/conduit/services/password_resets.py:33`
 - Tarihler `en-US` biçiminde: `conduit-web:src/format.ts:2`
 - Sayfanın dili `en`: `conduit-web:index.html:2`
 - Hata mesajı API'nin alan adı ve İngilizce mesajı birleştirilerek gösteriliyor: `conduit-web:src/api.ts:76`
@@ -161,6 +166,11 @@ Yalnızca `conduit-web`.
 - AC-notifications-026
 - AC-notifications-027
 - AC-notifications-028
+- AC-password-reset-014
+- AC-password-reset-015
+- AC-password-reset-016
+- AC-password-reset-017
+- AC-password-reset-018
 - AC-profiles-019
 - AC-profiles-022
 - AC-profiles-026
@@ -295,6 +305,11 @@ Yok
 - `AC-notifications-026`: bugün link `Home` → bu işten sonra `Ana Sayfa`
 - `AC-notifications-027`: bugün aranan `Notifications` → bu işten sonra `Bildirimler`
 - `AC-notifications-028`: bugün İngilizce bildirim cümleleri → bu işten sonra Türkçe cümleler
+- `AC-password-reset-014`: bugün `Forgot password?`, `Send reset link` → bu işten sonra `Şifremi unuttum`, `Yenileme bağlantısı gönder`
+- `AC-password-reset-015`: bugün `Send reset link`, `If an account exists for that email, we sent a reset link.` → bu işten sonra `Yenileme bağlantısı gönder`, `Bu e-postaya ait bir hesap varsa yenileme bağlantısı gönderdik.`
+- `AC-password-reset-016`: bugün `Reset password`, `Your password has been reset. Sign in with your new password.` → bu işten sonra `Şifreyi yenile`, `Şifreniz yenilendi. Yeni şifrenizle giriş yapın.`
+- `AC-password-reset-017`: bugün `token is invalid` → bu işten sonra `Şifre yenileme bağlantısı geçersiz ya da süresi dolmuş`
+- `AC-password-reset-018`: bugün `email can't be blank` → bu işten sonra `E-posta boş bırakılamaz`
 - `AC-profiles-019`: bugün sekme `My Articles` → bu işten sonra `Makaleler`
 - `AC-profiles-022`: bugün `Profile not found` → bu işten sonra `Profil bulunamadı`
 - `AC-profiles-026`: bugün `Follow <yazar>` → bu işten sonra `Takip et: <yazar>`

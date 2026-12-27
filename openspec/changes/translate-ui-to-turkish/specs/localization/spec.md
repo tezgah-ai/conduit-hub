@@ -82,6 +82,19 @@ Web uygulaması, sayfanın dilini `tr` olarak bildirmeli ve arayüzün sabit met
 - **THEN** `input[name="q"]` alanının `placeholder` değeri `Makale ara` olur
 - **AND** `input[name="q"]` alanının `aria-label` değeri `Makale ara` olur
 
+#### Scenario: AC-localization-017 Şifre yenileme sayfalarının metinleri
+- **GIVEN** `localStorage`'da `jwtToken` yoktur
+- **WHEN** ziyaretçi önce `/forgot-password`, sonra `/reset-password?token=abc` adresini açar
+- **THEN** ilk sayfada `h1` metni `Şifremi unuttum` olur
+- **AND** ilk sayfada `input[name="email"]` alanının `placeholder` değeri `E-posta` olur
+- **AND** ikinci sayfada `h1` metni `Şifre yenileme` olur
+- **AND** ikinci sayfada `input[name="password"]` alanının `placeholder` değeri `Yeni şifre` olur
+
+#### Scenario: AC-localization-018 Token'sız yenileme adresi
+- **GIVEN** ziyaretçi `/reset-password` adresini `token` parametresi olmadan açmıştır
+- **WHEN** bir şifre yazıp `Şifreyi yenile` butonuna basar
+- **THEN** `.error-messages` listesinde `Şifre yenileme bağlantısı geçersiz ya da süresi dolmuş` görünür
+
 ### Requirement: Türkçe tarih biçimi
 Web uygulaması, makale ve yorum tarihlerini gün, Türkçe ay adı ve yıl sırasıyla göstermelidir (SHALL).
 
