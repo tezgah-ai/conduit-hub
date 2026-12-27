@@ -104,7 +104,8 @@ scenarios:
   AC-profiles-020:
     level: ui
     then:
-      - {line: 1, kind: positive, test: test_profile_without_image_shows_default_avatar, file: acceptance/profiles/test_profiles.py}
+      - {line: 1, kind: positive, test: test_profile_without_image_shows_initial_avatar, file: acceptance/profiles/test_profiles.py}
+      - {line: 2, kind: positive, test: test_profile_without_image_shows_initial_avatar, file: acceptance/profiles/test_profiles.py}
   AC-profiles-021:
     level: ui
     then:

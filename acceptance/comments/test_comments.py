@@ -2,10 +2,13 @@
 
 Senaryolardaki `jake` kullanıcısı her testte benzersiz bir son ekle üretilir; testler birbirinin verisine dayanmaz.
 """
+import base64
 import re
 import time
 import uuid
 from datetime import datetime
+from urllib.parse import unquote_to_bytes
+from xml.etree import ElementTree
 
 from playwright.sync_api import expect
 
@@ -324,6 +327,16 @@ def test_delete_article_with_comments(api, record_property):
 # Makale sayfasında yorumları gösterme
 
 
+def _svg_text(img):
+    """`img` öğesinin SVG data URL'indeki `<text>` metni; `src` bir SVG data URL olana kadar bekler."""
+    expect(img).to_have_attribute("src", re.compile(r"^data:image/svg\+xml"))
+    header, data = img.get_attribute("src").split(",", 1)
+    raw = base64.b64decode(data) if header.endswith(";base64") else unquote_to_bytes(data)
+    texts = [el for el in ElementTree.fromstring(raw).iter() if el.tag.rsplit("}", 1)[-1] == "text"]
+    assert len(texts) == 1, f"SVG'de tek bir <text> öğesi bekleniyordu: {raw!r}"
+    return "".join(texts[0].itertext()).strip()
+
+
 def test_visitor_sees_comments(page, api, record_property):
     record_property("wi", "AC-comments-019")
     _, _, article = _author_with_article(api)
@@ -335,7 +348,7 @@ def test_visitor_sees_comments(page, api, record_property):
     card = page.locator(COMMENT_CARDS)
     expect(card.get_by_text(username, exact=True).first).to_be_visible()  # AC-comments-019/2
     avatar = card.locator(".comment-author-img")
-    expect(avatar).to_have_attribute("src", re.compile(r"default-avatar\.svg"))  # AC-comments-019/3
+    assert _svg_text(avatar) == "J"  # AC-comments-019/3
 
 
 def test_html_in_comment_does_not_run(page, api, record_property):

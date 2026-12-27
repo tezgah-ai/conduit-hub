@@ -2,8 +2,11 @@
 
 Kullanıcılar, başlıklar ve etiketler her testte benzersiz üretilir; testler birbirinin verisine dayanmaz.
 """
+import base64
 import re
 import uuid
+from urllib.parse import unquote_to_bytes
+from xml.etree import ElementTree
 
 from playwright.sync_api import expect
 
@@ -302,14 +305,24 @@ def test_card_opens_article_page(page, api, base_url, record_property):
     expect(title).to_be_visible()  # AC-article-list-018/2
 
 
-def test_default_avatar_on_card(page, api, record_property):
+def _svg_text(img):
+    """`img` öğesinin SVG data URL'indeki `<text>` metni; `src` bir SVG data URL olana kadar bekler."""
+    expect(img).to_have_attribute("src", re.compile(r"^data:image/svg\+xml"))
+    header, data = img.get_attribute("src").split(",", 1)
+    raw = base64.b64decode(data) if header.endswith(";base64") else unquote_to_bytes(data)
+    texts = [el for el in ElementTree.fromstring(raw).iter() if el.tag.rsplit("}", 1)[-1] == "text"]
+    assert len(texts) == 1, f"SVG'de tek bir <text> öğesi bekleniyordu: {raw!r}"
+    return "".join(texts[0].itertext()).strip()
+
+
+def test_initial_avatar_on_card(page, api, record_property):
     record_property("wi", "AC-article-list-019")
-    _, token = _register(api)
+    username, token = _register(api)
     article = _create_article(api, token)
     assert article["author"]["image"] is None, "ön koşul: yazarın resmi olmamalı"
     page.goto("/")
     avatar = _card(page, article).locator(".article-meta img")
-    expect(avatar).to_have_attribute("src", re.compile(r"default-avatar\.svg"))  # AC-article-list-019/1
+    assert _svg_text(avatar) == username[0].upper()  # AC-article-list-019/1
 
 
 # Ana sayfada sayfalama
