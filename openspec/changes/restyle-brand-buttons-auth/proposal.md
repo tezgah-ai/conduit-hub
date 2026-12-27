@@ -44,7 +44,7 @@ Yalnızca `conduit-web`. API değişmez.
 - Marka `Lora` adlı yazı tipi ve 1.5rem boyutla yazılır: `conduit-web:public/styles.css:796`
 - Butonların köşe yarıçapı 0.5rem'dir ve en az yükseklik tanımı yoktur: `conduit-web:public/styles.css:447`
 - Küçük butonlar daha da küçük dolgu ve yazıyla çizilir: `conduit-web:public/styles.css:726`
-- Yorum düzenlemede `Kaydet` ile `İptal` arasında yalnızca bir boşluk karakteri vardır: `conduit-web:src/Comments.tsx:58`
+- Yorum düzenlemede `Kaydet` ile `Vazgeç` arasında yalnızca bir boşluk karakteri vardır: `conduit-web:src/Comments.tsx:58`
 - Giriş ve kayıt sayfasında başlık ortalıdır: `conduit-web:src/AuthPage.tsx:60`
 - Giriş ve kayıt alanlarının görünür etiketi yoktur, yalnızca `placeholder` vardır: `conduit-web:src/AuthPage.tsx:80`
 - Giriş ve kayıt butonu sağa yaslıdır: `conduit-web:src/AuthPage.tsx:94`

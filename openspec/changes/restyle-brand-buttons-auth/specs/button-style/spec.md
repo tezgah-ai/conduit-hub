@@ -34,7 +34,7 @@ Aynı sayfada görünen iki işlem butonu (`.btn`) üst üste binmemeli, yan yan
 - **THEN** görünen hiçbir iki `.btn` öğesi kesişmez
 - **AND** her iki `.btn` öğesi arasında yatayda ya da dikeyde en az 8 px boşluk vardır
 
-#### Scenario: AC-button-style-005 Yorum düzenlerken Kaydet ile İptal
+#### Scenario: AC-button-style-005 Yorum düzenlerken Kaydet ile Vazgeç
 - **GIVEN** kullanıcı kendi yorumunu düzenlemeye başlamıştır
-- **WHEN** `Kaydet` ve `İptal` butonlarına bakar
+- **WHEN** `Kaydet` ve `Vazgeç` butonlarına bakar
 - **THEN** iki buton arasında en az 8 px boşluk vardır
