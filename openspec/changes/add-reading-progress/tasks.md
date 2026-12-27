@@ -10,5 +10,5 @@
 
 - [ ] 2.1 Makale sayfasında oturumlu kullanıcı için `.article-content` ilerlemesini hesapla ve kaydır durunca bildir; yalnızca büyüyen değeri gönder. Gövde ekrana sığıyorsa `100` gönder; ölçümü gövdedeki görseller yüklendikten sonra yap.
 - [ ] 2.2 Bekleyen ilerlemeyi sayfadan ayrılırken (uygulama içi geçiş, sekmenin gizlenmesi) hemen gönder. İstek başarısız olursa sayfada hata gösterme. Unit test ekle.
-- [ ] 2.3 `readingProgress` 1-99 ise gövde yerleştikten sonra sayfayı bir kez o noktaya kaydır; kullanıcı daha önce kaydırdıysa dokunma. Unit test ekle.
+- [ ] 2.3 `readingProgress` 1-99 ise ve gövde yerleştikten sonra o nokta ekranın altında kalıyorsa makalenin üstünde `Kaldığın yerden devam et` butonunu göster; sayfayı kendiliğinden kaydırma. Butona basılınca o noktaya kaydır. Butona basılınca ya da ekran yüksekliğinin yarısından fazla inilince butonu o ziyaret için kaldır; kaldırmak okunan metni yerinden oynatmasın. Unit test ekle.
 - [ ] 2.4 Okuma listesi kartlarında `.reading-progress` metnini göster; öteki listelerdeki kartlar değişmesin.

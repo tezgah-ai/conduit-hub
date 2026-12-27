@@ -7,7 +7,8 @@ Telefonda yarım bırakılan yazıya bilgisayarda kaldığı yerden devam edilem
 ## Ne değişiyor
 
 - Oturumlu kullanıcının her makalede ulaştığı en ileri yer, hesabına yüzde olarak kaydedilir.
-- Makale yeniden açıldığında (aynı ya da başka cihazda) sayfa o yere kayar.
+- Makale yeniden açıldığında (aynı ya da başka cihazda) sayfa kendiliğinden kaymaz; üstte `Kaldığın yerden devam et` butonu çıkar, basılınca o yere gider.
+- Kullanıcı baştan okumaya başlarsa buton kaybolur.
 - Okuma listesindeki kartlarda `%40 okundu` ya da `Okundu` görünür.
 - Bu kayıt veri dışa aktarmaya girer; makale ya da hesap silinince silinir.
 
@@ -36,7 +37,7 @@ Yok
 ### Etkilenen repolar ve sıra
 
 1. `conduit-api`: ilerlemeyi saklar, Article cevaplarında ve dışa aktarmada döndürür.
-2. `conduit-web`: ilerlemeyi ölçüp bildirir, sayfayı kaydırır, okuma listesinde gösterir.
+2. `conduit-web`: ilerlemeyi ölçüp bildirir, devam butonunu ve okuma listesindeki ilerlemeyi gösterir.
 
 ### Mevcut durum
 
@@ -53,7 +54,7 @@ Yok
 - Article döndüren bütün cevaplara `readingProgress` alanı eklenir.
 - Dışa aktarma cevabına `readingProgress` listesi eklenir.
 - Yeni tablo ve migration.
-- Makale sayfasında ilerleme bildirme ve kaldığı yere kayma; okuma listesi kartlarında ilerleme metni.
+- Makale sayfasında ilerleme bildirme ve `Kaldığın yerden devam et` butonu; okuma listesi kartlarında ilerleme metni.
 
 ### Etkilenen mevcut acceptance example'ler
 

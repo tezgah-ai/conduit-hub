@@ -90,6 +90,7 @@ Web uygulaması, yayımlanmış makalede oturumlu kullanıcının ekranın alt k
 - **GIVEN** kullanıcının hiç okumadığı, ekrandan çok uzun bir makale vardır
 - **WHEN** kullanıcı sayfayı açar ve kaydırmadan 5 saniye bekler
 - **THEN** kullanıcının gördüğü `readingProgress` `0` olur
+- **AND** sayfada `Kaldığın yerden devam et` butonu bulunmaz
 
 #### Scenario: AC-reading-progress-014 Ekrana sığan yazı okunmuş sayılır
 - **GIVEN** gövdesi ekrana tamamen sığan bir makale vardır
@@ -101,18 +102,42 @@ Web uygulaması, yayımlanmış makalede oturumlu kullanıcının ekranın alt k
 - **WHEN** gövdenin sonuna kadar kaydırıp 5 saniye bekler
 - **THEN** tarayıcı `/progress` ile biten bir adrese istek göndermez
 
-### Requirement: Kaldığı yerden devam
-Web uygulaması, `readingProgress` değeri 1-99 olan bir makale açıldığında sayfayı, gövdenin o yüzdedeki noktası ekranın alt kenarına gelecek biçimde kaydırmalıdır (SHALL). Değer `0` ya da `100` ise sayfa kaydırılmamalıdır (MUST NOT).
+### Requirement: Kaldığı yerden devam butonu
+`readingProgress` 1-99 ise ve o nokta açılışta ekranın altında kalıyorsa web uygulaması makalenin üstünde `Kaldığın yerden devam et` butonu göstermelidir (SHALL). Sayfa kendiliğinden kaydırılmamalıdır (MUST NOT). Buton, o noktayı ekranın alt kenarına getirmelidir (MUST). Butona basılınca ya da sayfa başından ekran yüksekliğinin yarısından fazla inilince buton kalkmalıdır (MUST).
 
-#### Scenario: AC-reading-progress-016 Başka cihazda devam
+#### Scenario: AC-reading-progress-016 Başka cihazda buton çıkar, sayfa kaymaz
 - **GIVEN** kullanıcı telefon boyutlu ekranda uzun bir makalenin yarısına kadar okumuştur
-- **WHEN** aynı hesapla bilgisayar boyutlu başka bir tarayıcıda makaleyi açar
-- **THEN** gövdenin ortasındaki paragraf kaydırmadan ekranda görünür
+- **WHEN** aynı hesapla bilgisayar boyutlu başka bir tarayıcıda makaleyi açar ve 5 saniye bekler
+- **THEN** `Kaldığın yerden devam et` butonu kaydırmadan, makale başlığının üstünde görünür
+- **AND** sayfanın dikey kaydırma konumu `0` olur
 
-#### Scenario: AC-reading-progress-017 Bitirilen yazı baştan açılır
+#### Scenario: AC-reading-progress-017 Bitirilen yazıda buton yoktur
 - **GIVEN** kullanıcının uzun bir makaledeki ilerlemesi `100` değeridir
-- **WHEN** kullanıcı makaleyi açar
-- **THEN** makale başlığı ekranda görünür
+- **WHEN** kullanıcı makaleyi açar ve 5 saniye bekler
+- **THEN** sayfada `Kaldığın yerden devam et` butonu bulunmaz
+- **AND** sayfanın dikey kaydırma konumu `0` olur
+
+#### Scenario: AC-reading-progress-020 Butona basınca kaldığı yere gider
+- **GIVEN** ilerlemesi `50` olan kullanıcı çok uzun bir makalenin sayfasında `Kaldığın yerden devam et` butonunu görmektedir
+- **WHEN** butona basar
+- **THEN** gövdenin ortasındaki paragraf ekranda görünür
+- **AND** `Kaldığın yerden devam et` butonu sayfada bulunmaz
+
+#### Scenario: AC-reading-progress-021 Baştan okumaya başlayınca buton kaybolur
+- **GIVEN** ilerlemesi `50` olan kullanıcı çok uzun bir makalenin sayfasında `Kaldığın yerden devam et` butonunu görmektedir
+- **WHEN** ekran yüksekliğinden fazla aşağı kaydırıp sayfanın başına geri döner
+- **THEN** `Kaldığın yerden devam et` butonu sayfada bulunmaz
+- **AND** 5 saniye sonra kullanıcının gördüğü `readingProgress` `50` olarak kalır
+
+#### Scenario: AC-reading-progress-022 Küçük bir kaydırma butonu kaldırmaz
+- **GIVEN** ilerlemesi `50` olan kullanıcı çok uzun bir makalenin sayfasında `Kaldığın yerden devam et` butonunu görmektedir ve ekran yüksekliği 720 px'tir
+- **WHEN** 100 px aşağı kaydırıp sayfanın başına geri döner
+- **THEN** `Kaldığın yerden devam et` butonu görünür
+
+#### Scenario: AC-reading-progress-023 Kalınan yer zaten ekrandaysa buton çıkmaz
+- **GIVEN** kullanıcının çok uzun bir makaledeki ilerlemesi `1` değeridir ve bu nokta açılışta ekrandadır
+- **WHEN** kullanıcı makaleyi açar ve 5 saniye bekler
+- **THEN** sayfada `Kaldığın yerden devam et` butonu bulunmaz
 
 ### Requirement: Okuma listesinde ilerleme
 Web uygulaması, `/reading-list` kartlarında `.reading-progress` öğesinde `readingProgress` 1-99 ise `%<N> okundu`, `100` ise `Okundu` göstermelidir (SHALL). Değer `0` ise bu öğe bulunmamalıdır (MUST NOT).
