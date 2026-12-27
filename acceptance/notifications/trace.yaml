@@ -258,3 +258,8 @@ scenarios:
     then:
       - {line: 1, kind: positive, test: test_failed_mark_read_keeps_count, file: acceptance/notifications/test_notifications.py}
       - {line: 2, kind: positive, test: test_failed_mark_read_keeps_count, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-071:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_mention_after_many_unmatched_tags, file: acceptance/notifications/test_notifications.py}
+      - {line: 2, kind: positive, test: test_mention_after_many_unmatched_tags, file: acceptance/notifications/test_notifications.py}
