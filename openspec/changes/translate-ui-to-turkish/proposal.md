@@ -39,12 +39,12 @@ Yalnızca `conduit-web`.
 ### Mevcut durum
 
 - Navbar linkleri İngilizce (`Home`, `Sign in`, `New Article`, `Settings`): `conduit-web:src/Navbar.tsx:16`
-- Ana sayfa sekmeleri (`Most Favorited` dahil), slogan ve etiket başlığı İngilizce: `conduit-web:src/HomePage.tsx:233`
+- Ana sayfa sekmeleri (`Most Favorited` dahil), slogan ve etiket başlığı İngilizce: `conduit-web:src/HomePage.tsx:273`
 - Giriş ve kayıt formunun metinleri İngilizce: `conduit-web:src/AuthPage.tsx:5`
 - Editor placeholder'ları ve butonları İngilizce: `conduit-web:src/EditorPage.tsx:168`
-- Makale sayfasında okuma süresi `min read`, yorum kilidi düğmeleri `Open Comments` / `Close Comments`: `conduit-web:src/ArticlePage.tsx:114`
+- Makale sayfasında okuma süresi `min read`, yorum kilidi düğmeleri `Open Comments` / `Close Comments`: `conduit-web:src/ArticlePage.tsx:130`, `conduit-web:src/ArticlePage.tsx:185`
 - Yorum alanı, düğmeleri ve `Comments are closed` metni İngilizce: `conduit-web:src/Comments.tsx:162`
-- Hesap silme uyarısı, alanı ve butonu İngilizce: `conduit-web:src/SettingsPage.tsx:145`
+- Hesap silme uyarısı, alanı ve butonu İngilizce: `conduit-web:src/SettingsPage.tsx:146`
 - Bildirim cümleleri İngilizce: `conduit-web:src/NotificationsPage.tsx:14`
 - Profil sayfasındaki takipçi sayısı `Followers: N` biçiminde: `conduit-web:src/ProfilePage.tsx:70`
 - Sabitleme düğmesi `Pin Article` / `Unpin Article`, kart etiketi `Pinned`: `conduit-web:src/ArticlePage.tsx:174`, `conduit-web:src/HomePage.tsx:71`
@@ -53,13 +53,13 @@ Yalnızca `conduit-web`.
 - Uzun arama metninde API `q` alanı için İngilizce hata döndürüyor: `conduit-api:src/conduit/services/validation.py:111`
 - Giriş sayfasındaki `Forgot password?` linki ve şifre yenilendi mesajı İngilizce: `conduit-web:src/AuthPage.tsx:93`, `conduit-web:src/AuthPage.tsx:66`
 - Şifremi unuttum ve şifre yenileme sayfalarının başlık, placeholder, buton ve bilgi metinleri İngilizce: `conduit-web:src/PasswordPages.tsx:72`
-- Geçersiz ya da eksik yenileme token'ı bugün `token is invalid` / `token can't be blank` olarak görünüyor: `conduit-api:src/conduit/services/password_resets.py:39`, AC-password-reset-017
-- Yenileme e-postası İngilizce: `conduit-api:src/conduit/services/password_resets.py:33`
+- Geçersiz ya da eksik yenileme token'ı bugün `token is invalid` / `token can't be blank` olarak görünüyor: `conduit-api:src/conduit/services/password_resets.py:41`, AC-password-reset-017
+- Yenileme e-postası İngilizce: `conduit-api:src/conduit/services/password_resets.py:34`
 - Tarihler `en-US` biçiminde: `conduit-web:src/format.ts:2`
 - Sayfanın dili `en`: `conduit-web:index.html:2`
-- Hata mesajı API'nin alan adı ve İngilizce mesajı birleştirilerek gösteriliyor: `conduit-web:src/api.ts:76`
+- Hata mesajı API'nin alan adı ve İngilizce mesajı birleştirilerek gösteriliyor: `conduit-web:src/api.ts:103`
 - API hata mesajları İngilizce üretiliyor: `conduit-api:src/conduit/services/validation.py:11`
-- Genel istek hatası ve footer'daki sürüm hatası zaten Türkçe: `conduit-web:src/api.ts:16`, `conduit-web:src/App.tsx:125`
+- Genel istek hatası ve footer'daki sürüm hatası zaten Türkçe: `conduit-web:src/api.ts:16`, `conduit-web:src/App.tsx:128`
 
 ### Değişecekler ve eklenecekler
 

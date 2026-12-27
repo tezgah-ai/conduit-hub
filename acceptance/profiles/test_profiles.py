@@ -2,15 +2,18 @@
 
 Kullanıcılar, başlıklar ve etiketler her testte benzersiz üretilir; testler birbirinin verisine dayanmaz.
 """
+import base64
 import re
 import uuid
+from urllib.parse import unquote_to_bytes
+from xml.etree import ElementTree
 
 from playwright.sync_api import expect
 
 PASSWORD = "jakejake"
 INVALID_TOKEN = "abc.def.ghi"
 ACTIVE = re.compile(r"(^|\s)active(\s|$)")
-DEFAULT_AVATAR = re.compile(r"default-avatar\.svg")
+SVG_DATA_URL = re.compile(r"^data:image/svg\+xml")
 PROFILE_URL = re.compile(r"/api/profiles/[^/?]+(\?.*)?$")
 FOLLOW_URL = re.compile(r"/api/profiles/[^/?]+/follow$")
 NOT_FOUND = {"errors": {"profile": ["not found"]}}
@@ -322,12 +325,23 @@ def test_visitor_sees_profile_and_articles(page, api, record_property):
     expect(_cards(page)).to_have_text(_card_texts([article]))  # AC-profiles-019/4
 
 
-def test_profile_without_image_shows_default_avatar(page, api, record_property):
+def _svg_text(img):
+    """`img` öğesinin SVG data URL'indeki `<text>` metni."""
+    header, data = img.get_attribute("src").split(",", 1)
+    raw = base64.b64decode(data) if header.endswith(";base64") else unquote_to_bytes(data)
+    texts = [el for el in ElementTree.fromstring(raw).iter() if el.tag.rsplit("}", 1)[-1] == "text"]
+    assert len(texts) == 1, f"SVG'de tek bir <text> öğesi bekleniyordu: {raw!r}"
+    return "".join(texts[0].itertext()).strip()
+
+
+def test_profile_without_image_shows_initial_avatar(page, api, record_property):
     record_property("wi", "AC-profiles-020")
     author, token = _register(api)
     assert _create_article(api, token)["author"]["image"] is None, "ön koşul: yazarın resmi olmamalı"
     page.goto(f"/profile/{author}")
-    expect(page.locator(".user-img")).to_have_attribute("src", DEFAULT_AVATAR)  # AC-profiles-020/1
+    avatar = page.locator(".user-img")
+    expect(avatar).to_have_attribute("src", SVG_DATA_URL)  # AC-profiles-020/1
+    assert _svg_text(avatar) == author[0].upper()  # AC-profiles-020/2
 
 
 def test_author_without_articles(page, api, record_property):

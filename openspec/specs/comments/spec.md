@@ -149,7 +149,7 @@ Web uygulaması, `/article/:slug` sayfasında oturum istemeden makalenin, ziyare
 - **WHEN** oturumsuz ziyaretçi `/article/<slug>` adresini açar
 - **THEN** `.card:not(.comment-form) .card-block` yorum metnini gösterir
 - **AND** yorum kartında `jake` username'i görünür
-- **AND** `.comment-author-img` öğesinin `src` değeri `default-avatar.svg` içerir
+- **AND** `.comment-author-img` öğesinin `src` değeri `data:image/svg+xml` ile başlar ve SVG'nin `<text>` metni `J` olur
 
 #### Scenario: AC-comments-020 Yorumdaki HTML çalışmaz
 - **GIVEN** metni `<img src="x" onerror="window.__xss = 1">` olan bir yorum vardır

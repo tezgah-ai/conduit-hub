@@ -46,7 +46,7 @@ Web uygulaması, `Ayarları Kaydet` butonuna basılınca form değerlerini kayde
 #### Scenario: AC-settings-019 Resmi silinen kullanıcı varsayılan avatar görür
 - **GIVEN** `image` değeri dolu olan kullanıcı `/settings` sayfasındadır
 - **WHEN** `input[name="image"]` alanını boşaltıp `Ayarları Kaydet` butonuna basar
-- **THEN** navbar'daki `.user-pic` resminin `src` değeri `default-avatar.svg` içerir
+- **THEN** navbar'daki `.user-pic` resminin `src` değeri `data:image/svg+xml` ile başlar ve SVG'nin `<text>` metni kullanıcının username'inin büyük harfli ilk karakteridir
 
 ### Requirement: Navbar'da ayarlar linki
 Web uygulaması, oturumlu kullanıcının navbar'ında `/settings` adresine giden `Ayarlar` linkini göstermelidir (SHALL).

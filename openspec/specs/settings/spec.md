@@ -163,7 +163,7 @@ Web uygulaması, `Update Settings` butonuna basılınca form değerlerini kaydet
 #### Scenario: AC-settings-019 Resmi silinen kullanıcı varsayılan avatar görür
 - **GIVEN** `image` değeri dolu olan kullanıcı `/settings` sayfasındadır
 - **WHEN** `input[name="image"]` alanını boşaltıp `Update Settings` butonuna basar
-- **THEN** navbar'daki `.user-pic` resminin `src` değeri `default-avatar.svg` içerir
+- **THEN** navbar'daki `.user-pic` resminin `src` değeri `data:image/svg+xml` ile başlar ve SVG'nin `<text>` metni kullanıcının username'inin büyük harfli ilk karakteridir
 
 ### Requirement: Navbar'da ayarlar linki
 Web uygulaması, oturumlu kullanıcının navbar'ında `/settings` adresine giden `Settings` linkini göstermelidir (SHALL).

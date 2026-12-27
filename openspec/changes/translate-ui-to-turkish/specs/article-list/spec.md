@@ -19,7 +19,7 @@ Web uygulaması, `/` adresinde oturum istemeden `.feed-toggle` içinde etkin `Ge
 #### Scenario: AC-article-list-019 Resmi olmayan yazarın avatarı
 - **GIVEN** `image` değeri `null` olan bir yazarın az önce yayımlanmış bir makalesi vardır
 - **WHEN** ziyaretçi `/` adresini açar
-- **THEN** makale kartındaki `.article-meta img` öğesinin `src` değeri `default-avatar.svg` içerir
+- **THEN** makale kartındaki `.article-meta img` öğesinin `src` değeri `data:image/svg+xml` ile başlar ve SVG'nin `<text>` metni yazarın username'inin büyük harfli ilk karakteridir
 
 ### Requirement: Most Favorited sekmesi
 Web uygulaması, ana sayfada herkese `.feed-toggle` içinde `/?feed=popular` adresini açan `En Beğenilenler` sekmesini göstermelidir (SHALL). Bu adreste sekme etkin olmalı, makaleler beğeni sırasıyla sayfa başına 50 gösterilmelidir (MUST). Sonraki sayfaların adresi `/?feed=popular&page=N` olmalıdır (MUST).
