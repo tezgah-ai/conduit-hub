@@ -559,3 +559,131 @@ def test_list_request_fails(page, api, record_property):
     page.route(LIST_URL, lambda route: route.fulfill(status=500, body="error"))
     _open_with_token(page, token, "/notifications")
     expect(page.get_by_text("İstek tamamlanamadı").first).to_be_visible()  # AC-notifications-036/1
+
+
+# Yorumda etiketleme bildirimi
+
+
+def test_mentioned_user_is_notified(api, record_property):
+    record_property("wi", "AC-notifications-037")
+    _, _, article = _author_with_article(api)
+    ali, ali_token = _register(api, "ali")
+    commenter, token = _register(api)
+    _comment(api, token, article["slug"], f"merhaba @{ali}")
+    body = _notifications(api, ali_token)
+    assert _types(body)[:1] == ["mention"]  # AC-notifications-037/1
+    notification = body["notifications"][0]
+    assert notification["actor"]["username"] == commenter  # AC-notifications-037/2
+    assert notification["article"] == {"slug": article["slug"], "title": article["title"]}  # AC-notifications-037/3
+    assert body["unreadCount"] == 1  # AC-notifications-037/4
+
+
+def test_mention_with_uppercase_punctuation_and_suffix(api, record_property):
+    record_property("wi", "AC-notifications-038")
+    _, _, article = _author_with_article(api)
+    ali, ali_token = _register(api, "ali")
+    ayse, ayse_token = _register(api, "ayse")
+    _, token = _register(api)
+    _comment(api, token, article["slug"], f"Bak (@{ali.upper()}), sonra @{ayse}'ye sor.")
+    assert _notifications(api, ali_token)["notificationsCount"] == 1  # AC-notifications-038/1
+    assert _notifications(api, ayse_token)["notificationsCount"] == 1  # AC-notifications-038/2
+
+
+def test_text_that_is_not_a_mention(api, record_property):
+    record_property("wi", "AC-notifications-039")
+    _, _, article = _author_with_article(api)
+    ali, ali_token = _register(api, "ali")
+    _, token = _register(api)
+    text = f"posta@{ali} ve @boyle-biri-yok"
+    status, body = api.post(f"/api/articles/{article['slug']}/comments", {"comment": {"body": text}}, token=token)
+    assert status == 201  # AC-notifications-039/1
+    assert body["comment"]["body"] == text  # AC-notifications-039/2
+    assert _notifications(api, ali_token)["notificationsCount"] == 0  # AC-notifications-039/3
+
+
+# Etiket bildiriminin sınırları
+
+
+def test_repeated_mention_creates_one_notification(api, record_property):
+    record_property("wi", "AC-notifications-040")
+    _, _, article = _author_with_article(api)
+    ali, ali_token = _register(api, "ali")
+    _, token = _register(api)
+    _comment(api, token, article["slug"], f"@{ali} @{ali}")
+    assert _notifications(api, ali_token)["notificationsCount"] == 1  # AC-notifications-040/1
+
+
+def test_self_mention_creates_no_notification(api, record_property):
+    record_property("wi", "AC-notifications-041")
+    _, _, article = _author_with_article(api)
+    ali, ali_token = _register(api, "ali")
+    _comment(api, ali_token, article["slug"], f"not: @{ali}")
+    assert _notifications(api, ali_token)["notificationsCount"] == 0  # AC-notifications-041/1
+
+
+def test_mentioned_article_author_gets_only_comment_notification(api, record_property):
+    record_property("wi", "AC-notifications-042")
+    author, author_token, article = _author_with_article(api)
+    _, token = _register(api)
+    _comment(api, token, article["slug"], f"@{author}")
+    body = _notifications(api, author_token)
+    assert body["notificationsCount"] == 1  # AC-notifications-042/1
+    assert body["notifications"][0]["type"] == "comment"  # AC-notifications-042/2
+
+
+def test_mention_limit_is_ten_users(api, record_property):
+    record_property("wi", "AC-notifications-043")
+    _, _, article = _author_with_article(api)
+    users = [_register(api, "kisi") for _ in range(11)]
+    _, token = _register(api)
+    text = " ".join(f"@{username}" for username, _ in users)
+    status, body = api.post(f"/api/articles/{article['slug']}/comments", {"comment": {"body": text}}, token=token)
+    assert status == 201  # AC-notifications-043/1
+    counts = [_notifications(api, user_token)["notificationsCount"] for _, user_token in users]
+    assert counts[:10] == [1] * 10  # AC-notifications-043/2
+    assert counts[10] == 0  # AC-notifications-043/3
+
+
+# Etiket bildiriminin yorum değişikliğinde durumu
+
+
+def test_mention_added_on_edit_creates_no_notification(api, record_property):
+    record_property("wi", "AC-notifications-044")
+    _, _, article = _author_with_article(api)
+    ali, ali_token = _register(api, "ali")
+    _, token = _register(api)
+    comment = _comment(api, token, article["slug"], "etiketsiz yorum")
+    path = f"/api/articles/{article['slug']}/comments/{comment['id']}"
+    status, _body = api.put(path, {"comment": {"body": f"@{ali}"}}, token=token)
+    assert status == 200  # AC-notifications-044/1
+    assert _notifications(api, ali_token)["notificationsCount"] == 0  # AC-notifications-044/2
+
+
+def test_deleting_comment_removes_mention_notification(api, record_property):
+    record_property("wi", "AC-notifications-045")
+    _, _, article = _author_with_article(api)
+    ali, ali_token = _register(api, "ali")
+    _, token = _register(api)
+    comment = _comment(api, token, article["slug"], f"@{ali}")
+    # Kontrol adımı: bildirim hiç oluşmadan "sayı 0" satırı boş yere geçerdi.
+    assert _notifications(api, ali_token)["notificationsCount"] == 1, "ön koşul: etiket bildirimi oluşmadı"
+    status, _body = api.delete(f"/api/articles/{article['slug']}/comments/{comment['id']}", token=token)
+    assert status == 204  # AC-notifications-045/1
+    assert _notifications(api, ali_token)["notificationsCount"] == 0  # AC-notifications-045/2
+
+
+# Bildirimler sayfasında etiket bildirimi
+
+
+def test_mention_item_links_to_article(page, api, base_url, record_property):
+    record_property("wi", "AC-notifications-046")
+    _, _, article = _author_with_article(api)
+    ali, ali_token = _register(api, "ali")
+    commenter, token = _register(api)
+    _comment(api, token, article["slug"], f"merhaba @{ali}")
+    _open_with_token(page, ali_token, "/notifications")
+    link = _items(page).locator("a")
+    text = f"{commenter}, {article['title']} makalesindeki bir yorumda sizden bahsetti"
+    expect(link).to_have_text(text)  # AC-notifications-046/1
+    link.click()
+    expect(page).to_have_url(_url(base_url, f"/article/{article['slug']}"))  # AC-notifications-046/2
