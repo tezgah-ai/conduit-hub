@@ -7,7 +7,7 @@ Kullanıcının takip, yorum ve favori tepkilerinden API ve web uygulaması üze
 ## Requirements
 
 ### Requirement: Bildirim oluşturma
-Sistem, bir kullanıcı başka bir kullanıcıyı takip ettiğinde takip edilene, başkasının makalesine yorum yazdığında ya da onu favorilediğinde makalenin yazarına bir bildirim oluşturmalıdır (SHALL). Kullanıcının kendi makalesindeki kendi eylemi ve kendini takip isteği bildirim oluşturmamalıdır (MUST NOT). Zaten yapılmış takip ya da favori isteğinin tekrarı yeni bildirim oluşturmamalı ve mevcut bildirimi değiştirmemelidir (MUST NOT). Her yorum ayrı bir bildirim oluşturmalıdır (MUST).
+Sistem, takipte takip edilene, başkasının makalesine yorumda ve favoride makalenin yazarına bildirim oluşturmalıdır (SHALL). Engellenen kullanıcının eylemi engelleyene bildirim oluşturmaz. Kendi makalesindeki eylem ve kendini takip bildirim oluşturmamalıdır (MUST NOT). Yapılmış takip ya da favorinin tekrarı yeni bildirim oluşturmamalı, mevcut olanı değiştirmemelidir (MUST NOT). Her yorum ayrı bildirim oluşturmalıdır (MUST).
 
 #### Scenario: AC-notifications-001 Takip bildirimi
 - **GIVEN** yeni `ali` ve `ayse` kullanıcıları vardır
@@ -266,7 +266,7 @@ Web uygulaması, bildirim listesi alınamazsa `/notifications` sayfasında `İst
 - **THEN** sayfada `İstek tamamlanamadı` metni görünür
 
 ### Requirement: Yorumda etiketleme bildirimi
-Sistem, yeni bir yorumun metninde `@<username>` ile etiketlenen kayıtlı kullanıcıya `mention` türünde bir bildirim oluşturmalıdır (SHALL). Username harf büyüklüğüne bakılmadan eşleşmelidir (MUST). `@` metnin başında ya da harf ve rakam olmayan bir karakterden sonra gelmelidir (MUST). Ardından gelen noktalama ve kesme işaretli ek eşleşmeyi engellememelidir (MUST NOT).
+Sistem, yeni bir yorumun metninde `@<username>` ile etiketlenen kayıtlı kullanıcıya `mention` türünde bir bildirim oluşturmalıdır (SHALL). Yorumu yazanı engelleyen kullanıcıya oluşmaz. Username harf büyüklüğüne bakılmadan eşleşmelidir (MUST). `@` metnin başında ya da harf ve rakam olmayan bir karakterden sonra gelmelidir (MUST). Ardından gelen noktalama ve kesme işaretli ek eşleşmeyi engellememelidir (MUST NOT).
 
 #### Scenario: AC-notifications-037 Etiketlenen kullanıcıya bildirim
 - **GIVEN** yazarın yayımlanmış bir makalesi ve makalenin yazarı olmayan `ali` kullanıcısı vardır
