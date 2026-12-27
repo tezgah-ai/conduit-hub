@@ -178,3 +178,27 @@ scenarios:
     then:
       - {line: 1, kind: positive, test: test_exactly_fifty_articles_have_no_pagination, file: acceptance/article-list/test_article_list.py}
       - {line: 2, kind: negative, test: test_exactly_fifty_articles_have_no_pagination, file: acceptance/article-list/test_article_list.py}
+  AC-article-list-037:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_tag_counts, file: acceptance/article-list/test_article_list.py}
+      - {line: 2, kind: positive, test: test_tag_counts, file: acceptance/article-list/test_article_list.py}
+      - {line: 3, kind: positive, test: test_tag_counts, file: acceptance/article-list/test_article_list.py}
+  AC-article-list-038:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_drafts_are_not_counted, file: acceptance/article-list/test_article_list.py}
+      - {line: 2, kind: negative, test: test_drafts_are_not_counted, file: acceptance/article-list/test_article_list.py}
+  AC-article-list-039:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_deleted_article_is_not_counted, file: acceptance/article-list/test_article_list.py}
+  AC-article-list-040:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_sidebar_shows_tag_count, file: acceptance/article-list/test_article_list.py}
+  AC-article-list-041:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_click_counted_tag, file: acceptance/article-list/test_article_list.py}
+      - {line: 2, kind: positive, test: test_click_counted_tag, file: acceptance/article-list/test_article_list.py}
