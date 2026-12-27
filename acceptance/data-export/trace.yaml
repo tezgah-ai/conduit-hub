@@ -1,0 +1,79 @@
+schema: factory/trace@1
+scenarios:
+  AC-data-export-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_export_account_fields, file: acceptance/data-export/test_data_export.py}
+      - {line: 2, kind: positive, test: test_export_account_fields, file: acceptance/data-export/test_data_export.py}
+      - {line: 3, kind: positive, test: test_export_account_fields, file: acceptance/data-export/test_data_export.py}
+      - {line: 4, kind: negative, test: test_export_account_fields, file: acceptance/data-export/test_data_export.py}
+      - {line: 5, kind: negative, test: test_export_account_fields, file: acceptance/data-export/test_data_export.py}
+  AC-data-export-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_export_includes_drafts_and_scheduled_articles, file: acceptance/data-export/test_data_export.py}
+      - {line: 2, kind: positive, test: test_export_includes_drafts_and_scheduled_articles, file: acceptance/data-export/test_data_export.py}
+  AC-data-export-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_export_includes_hidden_comment, file: acceptance/data-export/test_data_export.py}
+      - {line: 2, kind: positive, test: test_export_includes_hidden_comment, file: acceptance/data-export/test_data_export.py}
+      - {line: 3, kind: positive, test: test_export_includes_hidden_comment, file: acceptance/data-export/test_data_export.py}
+  AC-data-export-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_export_favorites_and_follows, file: acceptance/data-export/test_data_export.py}
+      - {line: 2, kind: positive, test: test_export_favorites_and_follows, file: acceptance/data-export/test_data_export.py}
+      - {line: 3, kind: positive, test: test_export_favorites_and_follows, file: acceptance/data-export/test_data_export.py}
+  AC-data-export-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_export_keeps_notifications_unread, file: acceptance/data-export/test_data_export.py}
+      - {line: 2, kind: positive, test: test_export_keeps_notifications_unread, file: acceptance/data-export/test_data_export.py}
+      - {line: 3, kind: positive, test: test_export_keeps_notifications_unread, file: acceptance/data-export/test_data_export.py}
+  AC-data-export-006:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_export_read_and_pinned_articles, file: acceptance/data-export/test_data_export.py}
+      - {line: 2, kind: positive, test: test_export_read_and_pinned_articles, file: acceptance/data-export/test_data_export.py}
+  AC-data-export-007:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_export_of_new_user, file: acceptance/data-export/test_data_export.py}
+      - {line: 2, kind: positive, test: test_export_of_new_user, file: acceptance/data-export/test_data_export.py}
+      - {line: 3, kind: positive, test: test_export_of_new_user, file: acceptance/data-export/test_data_export.py}
+  AC-data-export-008:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_export_lists_are_not_truncated, file: acceptance/data-export/test_data_export.py}
+  AC-data-export-009:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_export_has_no_content_of_others, file: acceptance/data-export/test_data_export.py}
+      - {line: 2, kind: negative, test: test_export_has_no_content_of_others, file: acceptance/data-export/test_data_export.py}
+      - {line: 3, kind: negative, test: test_export_has_no_content_of_others, file: acceptance/data-export/test_data_export.py}
+      - {line: 4, kind: negative, test: test_export_has_no_content_of_others, file: acceptance/data-export/test_data_export.py}
+  AC-data-export-010:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_export_without_valid_token, file: acceptance/data-export/test_data_export.py}
+      - {line: 2, kind: positive, test: test_export_without_valid_token, file: acceptance/data-export/test_data_export.py}
+      - {line: 3, kind: positive, test: test_export_without_valid_token, file: acceptance/data-export/test_data_export.py}
+  AC-data-export-011:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_export_with_token_of_deleted_account, file: acceptance/data-export/test_data_export.py}
+      - {line: 2, kind: positive, test: test_export_with_token_of_deleted_account, file: acceptance/data-export/test_data_export.py}
+  AC-data-export-012:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_download_from_settings, file: acceptance/data-export/test_data_export.py}
+      - {line: 2, kind: positive, test: test_download_from_settings, file: acceptance/data-export/test_data_export.py}
+      - {line: 3, kind: positive, test: test_download_from_settings, file: acceptance/data-export/test_data_export.py}
+      - {line: 4, kind: positive, test: test_download_from_settings, file: acceptance/data-export/test_data_export.py}
+  AC-data-export-013:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_download_failure, file: acceptance/data-export/test_data_export.py}
+      - {line: 2, kind: negative, test: test_download_failure, file: acceptance/data-export/test_data_export.py}
+      - {line: 3, kind: positive, test: test_download_failure, file: acceptance/data-export/test_data_export.py}
