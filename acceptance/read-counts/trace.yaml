@@ -1,0 +1,161 @@
+schema: factory/trace@1
+scenarios:
+  AC-read-counts-001:
+    level: api
+    then:
+      - line: 1
+        kind: positive
+        test: test_logged_in_reader_is_counted
+        file: acceptance/read-counts/test_read_counts.py
+      - line: 2
+        kind: positive
+        test: test_logged_in_reader_is_counted
+        file: acceptance/read-counts/test_read_counts.py
+  AC-read-counts-002:
+    level: api
+    then:
+      - line: 1
+        kind: positive
+        test: test_anonymous_readers_are_counted_separately
+        file: acceptance/read-counts/test_read_counts.py
+  AC-read-counts-003:
+    level: api
+    then:
+      - line: 1
+        kind: positive
+        test: test_same_reader_is_counted_once
+        file: acceptance/read-counts/test_read_counts.py
+      - line: 2
+        kind: negative
+        test: test_same_reader_is_counted_once
+        file: acceptance/read-counts/test_read_counts.py
+  AC-read-counts-004:
+    level: api
+    then:
+      - line: 1
+        kind: positive
+        test: test_authors_own_read_is_not_counted
+        file: acceptance/read-counts/test_read_counts.py
+      - line: 2
+        kind: negative
+        test: test_authors_own_read_is_not_counted
+        file: acceptance/read-counts/test_read_counts.py
+  AC-read-counts-005:
+    level: api
+    then:
+      - line: 1
+        kind: negative
+        test: test_fetching_article_is_not_counted
+        file: acceptance/read-counts/test_read_counts.py
+  AC-read-counts-006:
+    level: api
+    then:
+      - line: 1
+        kind: positive
+        test: test_missing_reader_id
+        file: acceptance/read-counts/test_read_counts.py
+      - line: 2
+        kind: positive
+        test: test_missing_reader_id
+        file: acceptance/read-counts/test_read_counts.py
+      - line: 3
+        kind: negative
+        test: test_missing_reader_id
+        file: acceptance/read-counts/test_read_counts.py
+  AC-read-counts-007:
+    level: api
+    then:
+      - line: 1
+        kind: positive
+        test: test_too_long_reader_id
+        file: acceptance/read-counts/test_read_counts.py
+      - line: 2
+        kind: positive
+        test: test_too_long_reader_id
+        file: acceptance/read-counts/test_read_counts.py
+  AC-read-counts-008:
+    level: api
+    then:
+      - line: 1
+        kind: positive
+        test: test_read_of_missing_article
+        file: acceptance/read-counts/test_read_counts.py
+      - line: 2
+        kind: positive
+        test: test_read_of_missing_article
+        file: acceptance/read-counts/test_read_counts.py
+  AC-read-counts-009:
+    level: api
+    then:
+      - line: 1
+        kind: positive
+        test: test_read_of_draft
+        file: acceptance/read-counts/test_read_counts.py
+      - line: 2
+        kind: positive
+        test: test_read_of_draft
+        file: acceptance/read-counts/test_read_counts.py
+  AC-read-counts-010:
+    level: api
+    then:
+      - line: 1
+        kind: positive
+        test: test_non_author_cannot_get_read_count
+        file: acceptance/read-counts/test_read_counts.py
+      - line: 2
+        kind: positive
+        test: test_non_author_cannot_get_read_count
+        file: acceptance/read-counts/test_read_counts.py
+  AC-read-counts-011:
+    level: api
+    then:
+      - line: 1
+        kind: positive
+        test: test_read_count_requires_token
+        file: acceptance/read-counts/test_read_counts.py
+      - line: 2
+        kind: positive
+        test: test_read_count_requires_token
+        file: acceptance/read-counts/test_read_counts.py
+  AC-read-counts-012:
+    level: api
+    then:
+      - line: 1
+        kind: positive
+        test: test_deleted_readers_read_is_removed
+        file: acceptance/read-counts/test_read_counts.py
+  AC-read-counts-013:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_anonymous_visitor_is_counted_once
+        file: acceptance/read-counts/test_read_counts.py
+  AC-read-counts-014:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_logged_in_reader_is_counted_by_account
+        file: acceptance/read-counts/test_read_counts.py
+  AC-read-counts-015:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_author_sees_read_count
+        file: acceptance/read-counts/test_read_counts.py
+  AC-read-counts-016:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_author_sees_single_reader
+        file: acceptance/read-counts/test_read_counts.py
+  AC-read-counts-017:
+    level: ui
+    then:
+      - line: 1
+        kind: negative
+        test: test_non_author_sees_no_read_count
+        file: acceptance/read-counts/test_read_counts.py
