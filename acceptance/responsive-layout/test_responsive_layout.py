@@ -266,6 +266,22 @@ def _overflow(page):
     return _eventually(page, read, lambda value: value == 0)
 
 
+def _overlapping(locators):
+    """Kutuları üst üste binen öğe çiftleri; hiçbiri binmiyorsa boş liste."""
+    boxes = [
+        (name, locator.nth(index).bounding_box())
+        for name, locator in locators.items()
+        for index in range(locator.count())
+    ]
+    return [
+        (first, second)
+        for position, (first, a) in enumerate(boxes)
+        for second, b in boxes[position + 1 :]
+        if min(a["x"] + a["width"], b["x"] + b["width"]) - max(a["x"], b["x"]) > 0.5
+        and min(a["y"] + a["height"], b["y"] + b["height"]) - max(a["y"], b["y"]) > 0.5
+    ]
+
+
 def _outside(locators):
     """Yatayda ekrandan taşan ya da sayfada bulunamayan öğeler; hepsi içerideyse boş liste."""
     problems = []
@@ -637,32 +653,32 @@ def test_author_buttons_fit_phone(page, api, record_property):
     _size(page)
     _log_in(page, token)
     _open(page, f"/article/{article['slug']}")
-    area = page.locator(".article-page")
     # Düğmedeki ikon karakteri ada karışabileceği için yalnızca metnin sonu eşleştirilir.
     buttons = {
-        "Makaleyi Düzenle": area.get_by_role("link", name=re.compile(r"Makaleyi Düzenle\s*$")),
-        "Makaleyi Sabitle": area.get_by_role("button", name=re.compile(r"Makaleyi Sabitle\s*$")),
-        "Yorumları Kapat": area.get_by_role("button", name=re.compile(r"Yorumları Kapat\s*$")),
-        "Makaleyi Sil": area.get_by_role("button", name=re.compile(r"Makaleyi Sil\s*$")),
-        "Linki Kopyala": area.get_by_role("button", name=re.compile(r"Linki Kopyala\s*$")),
+        "Makaleyi Düzenle": page.locator(".article-page").get_by_role(
+            "link", name=re.compile(r"Makaleyi Düzenle\s*$")
+        ),
+        "Linki Kopyala": page.get_by_role("button", name=re.compile(r"Linki Kopyala\s*$")),
+        "Diğer işlemler": page.get_by_role("button", name=re.compile(r"Diğer işlemler\s*$")),
     }
     for locator in buttons.values():
         expect(locator.first).to_be_visible()
     page.wait_for_load_state("networkidle")
     assert _outside(buttons) == []  # AC-responsive-layout-009/1
-    boxes = [
-        (name, locator.nth(index).bounding_box())
-        for name, locator in buttons.items()
-        for index in range(locator.count())
-    ]
-    overlapping = [
-        (first, second)
-        for position, (first, a) in enumerate(boxes)
-        for second, b in boxes[position + 1 :]
-        if min(a["x"] + a["width"], b["x"] + b["width"]) - max(a["x"], b["x"]) > 0.5
-        and min(a["y"] + a["height"], b["y"] + b["height"]) - max(a["y"], b["y"]) > 0.5
-    ]
-    assert overlapping == []  # AC-responsive-layout-009/2
+    assert _overlapping(buttons) == []  # AC-responsive-layout-009/2
+    buttons["Diğer işlemler"].click()
+    menu = {
+        name: page.get_by_role("button", name=re.compile(rf"{name}\s*$"))
+        for name in ("Makaleyi Sabitle", "Yorumları Kapat", "Makaleyi Sil")
+    }
+    for locator in menu.values():
+        expect(locator).to_be_visible()
+
+    def not_fully_on_screen():
+        return [name for name, locator in menu.items() if not _fully_on_screen(_box(locator))]
+
+    assert _eventually(page, not_fully_on_screen, lambda names: not names) == []  # AC-responsive-layout-009/3
+    assert _overlapping(menu) == []  # AC-responsive-layout-009/4
 
 
 def test_other_pages_fit_phone(page, api, record_property):

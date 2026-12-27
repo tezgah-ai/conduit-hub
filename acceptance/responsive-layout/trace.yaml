@@ -47,6 +47,8 @@ scenarios:
     then:
       - {line: 1, kind: positive, test: test_author_buttons_fit_phone, file: acceptance/responsive-layout/test_responsive_layout.py}
       - {line: 2, kind: negative, test: test_author_buttons_fit_phone, file: acceptance/responsive-layout/test_responsive_layout.py}
+      - {line: 3, kind: positive, test: test_author_buttons_fit_phone, file: acceptance/responsive-layout/test_responsive_layout.py}
+      - {line: 4, kind: negative, test: test_author_buttons_fit_phone, file: acceptance/responsive-layout/test_responsive_layout.py}
   AC-responsive-layout-010:
     level: ui
     then:
