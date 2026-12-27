@@ -74,6 +74,11 @@ def _follow(api, token, username):
     assert status == 200, f"ön koşul: takip edilemedi ({status}, {body})"
 
 
+def _block(api, token, username):
+    status, body = api.post(f"/api/profiles/{username}/block", token=token)
+    assert status == 200, f"ön koşul: engellenemedi ({status}, {body})"
+
+
 def _export(api, token):
     """Ön koşul: dışa aktarma 200 döner -> gövde."""
     status, body = api.get(EXPORT_PATH, token=token)
@@ -238,7 +243,7 @@ def test_export_of_new_user(api, record_property):
     _, token = _register(api)
     status, body = api.get(EXPORT_PATH, token=token)
     assert status == 200  # AC-data-export-007/1
-    lists = ("articles", "comments", "favorites", "following", "followers", "notifications", "readArticles", "readLaterArticles")
+    lists = ("articles", "comments", "favorites", "following", "followers", "blockedUsers", "notifications", "readArticles", "readLaterArticles")
     assert {name: body.get(name) for name in lists} == {name: [] for name in lists}  # AC-data-export-007/2
     assert body.get("pinnedArticle", "alan yok") is None  # AC-data-export-007/3
 
@@ -264,6 +269,18 @@ def test_export_reading_list(api, record_property):
         status, body = api.post(f"/api/articles/{article['slug']}/read-later", token=saver_token)
         assert status == 200, f"ön koşul: okuma listesine eklenemedi ({status}, {body})"
     assert _export(api, token).get("readLaterArticles") == [_ref(b), _ref(a)]  # AC-data-export-014/1
+
+
+def test_export_blocked_users(api, record_property):
+    record_property("wi", "AC-data-export-015")
+    ali, ali_token = _register(api, "ali")
+    veli, _ = _register(api, "veli")
+    ayse, ayse_token = _register(api, "ayse")
+    _block(api, ali_token, veli["username"])
+    _block(api, ayse_token, ali["username"])
+    body = _export(api, ali_token)
+    assert body.get("blockedUsers") == [veli["username"]]  # AC-data-export-015/1
+    assert ayse["username"] not in _text(body)  # AC-data-export-015/2
 
 
 # Dışa aktarma yalnızca sahibine aittir
