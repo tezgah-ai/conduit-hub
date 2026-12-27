@@ -173,11 +173,12 @@ def _low_contrast_texts(page, selectors):
     return _eventually(page, read, lambda problems: not problems)
 
 
-# Varsayılan açık tema
+# Cihaz tercihine uyan varsayılan tema
 
 
 def test_first_visit_is_light(page, record_property):
     record_property("wi", "AC-theme-001")
+    page.emulate_media(color_scheme="light")
     _open_home(page)
     expect(page.locator("html")).to_have_attribute("data-theme", "light")  # AC-theme-001/1
     expect(page.locator("body")).to_have_css("background-color", WHITE)  # AC-theme-001/2
@@ -185,20 +186,37 @@ def test_first_visit_is_light(page, record_property):
     expect(_toggle(page)).to_have_attribute("aria-pressed", "false")  # AC-theme-001/4
 
 
-def test_browser_dark_preference_is_ignored(page, record_property):
-    record_property("wi", "AC-theme-002")
-    page.emulate_media(color_scheme="dark")
-    _open_home(page)
-    expect(page.locator("html")).to_have_attribute("data-theme", "light")  # AC-theme-002/1
-
-
 def test_unknown_stored_value_is_light(page, record_property):
     record_property("wi", "AC-theme-003")
+    page.emulate_media(color_scheme="light")
     page.goto("/")
     page.evaluate("() => localStorage.setItem('theme', 'mavi')")
     _open_home(page)
     expect(page.locator("html")).to_have_attribute("data-theme", "light")  # AC-theme-003/1
     expect(_toggle(page)).to_have_attribute("aria-pressed", "false")  # AC-theme-003/2
+
+
+def test_first_visit_follows_dark_preference(page, record_property):
+    record_property("wi", "AC-theme-010")
+    page.emulate_media(color_scheme="dark")
+    _open_home(page)
+    expect(page.locator("html")).to_have_attribute("data-theme", "dark")  # AC-theme-010/1
+    assert _eventually(page, lambda: _body_luminance(page), lambda v: v < DARK_LIMIT) < DARK_LIMIT  # AC-theme-010/2
+    expect(_toggle(page)).to_have_attribute("aria-pressed", "true")  # AC-theme-010/3
+    assert page.evaluate("() => localStorage.getItem('theme')") is None  # AC-theme-010/4
+
+
+def test_open_page_follows_preference_change(page, record_property):
+    record_property("wi", "AC-theme-012")
+    page.emulate_media(color_scheme="light")
+    _open_home(page)
+    expect(page.locator("html")).to_have_attribute("data-theme", "light")
+    # Sayfa yenilenirse bu işaret kaybolur.
+    page.evaluate("() => { window.notReloaded = true; }")
+    page.emulate_media(color_scheme="dark")
+    theme = _eventually(page, lambda: page.locator("html").get_attribute("data-theme"), lambda v: v == "dark")
+    assert (theme, page.evaluate("() => window.notReloaded === true")) == ("dark", True)  # AC-theme-012/1
+    expect(_toggle(page)).to_have_attribute("aria-pressed", "true")  # AC-theme-012/2
 
 
 # Temayı değiştirme ve saklama
@@ -248,6 +266,18 @@ def test_theme_survives_logout(page, api, record_property):
     expect(_navbar_link(page, "Giriş Yap")).to_be_visible()
     expect(page.locator("html")).to_have_attribute("data-theme", "dark")  # AC-theme-007/1
     assert _stored_theme_after(page, "dark") == "dark"  # AC-theme-007/2
+
+
+def test_chosen_light_theme_overrides_dark_preference(page, record_property):
+    record_property("wi", "AC-theme-011")
+    page.emulate_media(color_scheme="dark")
+    _open_home(page)
+    expect(page.locator("html")).to_have_attribute("data-theme", "dark")
+    _named_toggle(page).click()
+    page.reload()
+    expect(page.locator("html")).to_have_attribute("data-theme", "light")  # AC-theme-011/1
+    expect(_toggle(page)).to_have_attribute("aria-pressed", "false")  # AC-theme-011/2
+    assert _stored_theme_after(page, "light") == "light"  # AC-theme-011/3
 
 
 # Koyu temada okunabilirlik

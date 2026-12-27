@@ -19,13 +19,6 @@ scenarios:
         kind: positive
         test: test_first_visit_is_light
         file: acceptance/theme/test_theme.py
-  AC-theme-002:
-    level: ui
-    then:
-      - line: 1
-        kind: positive
-        test: test_browser_dark_preference_is_ignored
-        file: acceptance/theme/test_theme.py
   AC-theme-003:
     level: ui
     then:
@@ -118,4 +111,49 @@ scenarios:
       - line: 2
         kind: positive
         test: test_dark_article_page_is_readable
+        file: acceptance/theme/test_theme.py
+  AC-theme-010:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_first_visit_follows_dark_preference
+        file: acceptance/theme/test_theme.py
+      - line: 2
+        kind: positive
+        test: test_first_visit_follows_dark_preference
+        file: acceptance/theme/test_theme.py
+      - line: 3
+        kind: positive
+        test: test_first_visit_follows_dark_preference
+        file: acceptance/theme/test_theme.py
+      - line: 4
+        kind: negative
+        test: test_first_visit_follows_dark_preference
+        file: acceptance/theme/test_theme.py
+  AC-theme-011:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_chosen_light_theme_overrides_dark_preference
+        file: acceptance/theme/test_theme.py
+      - line: 2
+        kind: positive
+        test: test_chosen_light_theme_overrides_dark_preference
+        file: acceptance/theme/test_theme.py
+      - line: 3
+        kind: positive
+        test: test_chosen_light_theme_overrides_dark_preference
+        file: acceptance/theme/test_theme.py
+  AC-theme-012:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_open_page_follows_preference_change
+        file: acceptance/theme/test_theme.py
+      - line: 2
+        kind: positive
+        test: test_open_page_follows_preference_change
         file: acceptance/theme/test_theme.py
