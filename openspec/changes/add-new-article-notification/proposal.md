@@ -39,15 +39,16 @@ Yok
 
 - Bildirim yalnızca takip, favori, yorum ve etiketlemede oluşuyor. `conduit-api:src/conduit/services/notifications.py:19`
 - Makale oluşturma bildirim üretmiyor; takipçinin `GET /api/notifications` cevabı yazar yayımlayınca değişmiyor. `conduit-api:src/conduit/services/articles.py:46`
-- Taslak, güncelleme isteğiyle yayımlanıyor. `conduit-api:src/conduit/services/articles.py:196`
-- Zamanlanmış yayında arka plan işi yok; yayın zamanı gelen taslak, makale okuyan sorgudan önce yayımlanıyor. Bildirim listesi bu yolu çağırmıyor. `conduit-api:src/conduit/repositories/articles.py:13`
+- Taslak, güncelleme isteğiyle yayımlanıyor. `conduit-api:src/conduit/services/articles.py:202`
+- Zamanlanmış yayında arka plan işi yok; yayın zamanı gelen taslak, makale okuyan sorgudan önce yayımlanıyor. Bildirim listesi bu yolu çağırmıyor. `conduit-api:src/conduit/repositories/articles.py:14`
 - Takibi bırakma yalnızca `follow` türündeki bildirimi siliyor. `conduit-api:src/conduit/repositories/notifications.py:23`
-- Web bildirim türü olarak `follow`, `comment`, `favorite` ve `mention` tanıyor. `conduit-web:src/api.ts:595`
+- Engelleme iki yöndeki takipleri ve takip bildirimlerini kaldırıyor; zamanı gelen taslakları yayımlamıyor. `conduit-api:src/conduit/services/blocks.py:17`
+- Web bildirim türü olarak `follow`, `comment`, `favorite` ve `mention` tanıyor. `conduit-web:src/api.ts:651`
 
 ### Değişecekler ve eklenecekler
 
 - Yeni bildirim türü: `article`. Takipçinin bildirim listesi ve okunmamış sayısı, takip ettiği yazar yayımladığında bugünkünden farklı olarak artacak.
-- Bildirim listesi, okunmuş yapma, takip ve takibi bırakma istekleri zamanı gelmiş makaleleri önce yayımlayacak.
+- Bildirim listesi, okunmuş yapma, takip, takibi bırakma ve engelleme istekleri zamanı gelmiş makaleleri önce yayımlayacak.
 - Web bu tür için `<username>, <title> makalesini yayımladı` metnini gösterecek.
 
 ### Etkilenen mevcut acceptance example'ler

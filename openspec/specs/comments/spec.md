@@ -7,7 +7,7 @@ Kullanıcının makaleye yorum yazmasını ve kendi yorumunu silmesini, herkesin
 ## Requirements
 
 ### Requirement: Yorum ekleme
-Sistem, geçerli token taşıyan ve `comment` nesnesinde `body` bulunan `POST /api/articles/:slug/comments` isteğiyle yorum oluşturmalı ve 201 ile Comment döndürmelidir (SHALL). Yorumları kapalı makale bunun istisnasıdır.
+Sistem, geçerli token taşıyan ve `comment` nesnesinde `body` bulunan `POST /api/articles/:slug/comments` isteğiyle yorum oluşturmalı ve 201 ile Comment döndürmelidir (SHALL). Yorumları kapalı makale ve makale yazarının engellediği kullanıcı bunun istisnasıdır.
 
 #### Scenario: AC-comments-001 Geçerli yorum ekleme
 - **GIVEN** bir makale vardır ve `jake` kullanıcısı giriş yapmıştır
@@ -204,7 +204,7 @@ Web uygulaması, oturumsuz ziyaretçiye yorum formu yerine `/login` ve `/registe
 - **AND** `.article-page` içinde `href` değeri `/register` olan bir link vardır
 
 ### Requirement: Yorum düzenleme
-Sistem, yorum sahibinin `PUT /api/articles/:slug/comments/:id` isteğindeki `comment.body` ile yorumun metnini değiştirmeli ve 200 ile güncel Comment döndürmelidir (SHALL). Metin değiştiğinde `editedAt` ve `updatedAt` düzenleme anı olmalı, metin aynıysa ikisi de değişmemelidir (MUST). Yorumun sırası, `createdAt` ve `hidden` değeri değişmemeli, bildirim oluşmamalıdır (MUST NOT).
+Sistem, yorum sahibinin `PUT /api/articles/:slug/comments/:id` isteğindeki `comment.body` ile yorumun metnini değiştirmeli ve 200 ile güncel Comment döndürmelidir (SHALL). Makale yazarının engellediği kullanıcı bunun istisnasıdır. Metin değiştiğinde `editedAt` ve `updatedAt` düzenleme anı olmalı, metin aynıysa ikisi de değişmemelidir (MUST). Yorumun sırası, `createdAt` ve `hidden` değeri değişmemeli, bildirim oluşmamalıdır (MUST NOT).
 
 #### Scenario: AC-comments-026 Sahibi yorumu düzenler
 - **GIVEN** kullanıcının bir makalede hiç düzenlenmemiş bir yorumu vardır

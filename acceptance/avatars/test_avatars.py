@@ -119,3 +119,17 @@ def test_user_with_image_keeps_it(page, api, record_property):
     assert status == 200, f"ön koşul: image yazılamadı ({status}, {body})"
     _open_profile(page, username)
     expect(page.locator(".user-img")).to_have_attribute("src", image)  # AC-avatars-006/1
+
+
+def test_sharp_s_initial_is_single_character(page, api, record_property):
+    record_property("wi", "AC-avatars-007")
+    username, _ = _register(api, "ß")
+    _open_profile(page, username)
+    assert _svg_text(page.locator(".user-img")) == "S"  # AC-avatars-007/1
+
+
+def test_ligature_initial_is_single_character(page, api, record_property):
+    record_property("wi", "AC-avatars-008")
+    username, _ = _register(api, "\ufb01")  # U+FB01 "ﬁ" bitişik harfi
+    _open_profile(page, username)
+    assert _svg_text(page.locator(".user-img")) == "F"  # AC-avatars-008/1

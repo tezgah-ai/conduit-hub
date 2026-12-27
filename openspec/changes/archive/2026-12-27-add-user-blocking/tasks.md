@@ -12,3 +12,4 @@
 - [ ] 2.1 `Profile` tipine `blocking` alanını ve engelleme isteğini ekle
 - [ ] 2.2 Profil sayfasına `Engelle: {username}` / `Engeli kaldır: {username}` düğmesini ekle; engellenen profilde takip düğmesini gizle; `following` ve takipçi sayısını cevaptan güncelle
 - [ ] 2.3 `comments blocked` ve `comment blocked` hatalarını `Bu makaleye yorum yapamazsınız` olarak çevir; yorum formu ve düzenleme alanı metni korusun
+- [ ] 2.4 `Engelle` / `Engeli kaldır` düğmeleri iki temada da okunur olsun: takip düğmesinin sınıflarını (`btn btn-sm btn-outline-secondary action-btn`) kullan, sabit renk yazma
