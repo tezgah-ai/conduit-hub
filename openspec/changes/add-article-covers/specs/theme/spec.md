@@ -1,7 +1,7 @@
 ## MODIFIED Requirements
 
 ### Requirement: Koyu temada okunabilirlik
-Koyu temada web uygulaması, sayfa, kart ve form zeminlerini koyu göstermeli (SHALL); metinlerin kendi zeminine WCAG kontrast oranı en az 4.5 olmalıdır (MUST).
+Koyu temada web uygulaması, sayfa, kart ve form zeminlerini koyu göstermeli (SHALL; manşet ve kapaklar kendi renklerini korur); metinlerin kendi zeminine WCAG kontrast oranı en az 4.5 olmalıdır (MUST).
 
 #### Scenario: AC-theme-008 Ana sayfada koyu zeminler
 - **GIVEN** koyu tema seçilidir ve ana sayfada sayfalama gösterecek kadar makale vardır

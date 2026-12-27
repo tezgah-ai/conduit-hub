@@ -1,0 +1,96 @@
+schema: factory/trace@1
+scenarios:
+  AC-member-pages-001:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_band_color_comes_from_username, file: acceptance/member-pages/test_member_pages.py}
+      - {line: 2, kind: positive, test: test_band_color_comes_from_username, file: acceptance/member-pages/test_member_pages.py}
+      - {line: 3, kind: positive, test: test_band_color_comes_from_username, file: acceptance/member-pages/test_member_pages.py}
+  AC-member-pages-002:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_same_user_gets_same_art, file: acceptance/member-pages/test_member_pages.py}
+      - {line: 2, kind: positive, test: test_same_user_gets_same_art, file: acceptance/member-pages/test_member_pages.py}
+  AC-member-pages-003:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_art_is_on_the_right_on_wide_screen, file: acceptance/member-pages/test_member_pages.py}
+      - {line: 2, kind: positive, test: test_art_is_on_the_right_on_wide_screen, file: acceptance/member-pages/test_member_pages.py}
+  AC-member-pages-004:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_art_is_on_top_on_narrow_screen, file: acceptance/member-pages/test_member_pages.py}
+      - {line: 2, kind: positive, test: test_art_is_on_top_on_narrow_screen, file: acceptance/member-pages/test_member_pages.py}
+  AC-member-pages-005:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_band_texts_are_readable_on_all_colors, file: acceptance/member-pages/test_member_pages.py}
+  AC-member-pages-006:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_band_error_text_is_readable, file: acceptance/member-pages/test_member_pages.py}
+      - {line: 2, kind: positive, test: test_band_error_text_is_readable, file: acceptance/member-pages/test_member_pages.py}
+  AC-member-pages-007:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_follow_and_block_buttons_are_separate, file: acceptance/member-pages/test_member_pages.py}
+      - {line: 2, kind: positive, test: test_follow_and_block_buttons_are_separate, file: acceptance/member-pages/test_member_pages.py}
+      - {line: 3, kind: positive, test: test_follow_and_block_buttons_are_separate, file: acceptance/member-pages/test_member_pages.py}
+  AC-member-pages-008:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_long_username_buttons_fit_on_phone, file: acceptance/member-pages/test_member_pages.py}
+      - {line: 2, kind: positive, test: test_long_username_buttons_fit_on_phone, file: acceptance/member-pages/test_member_pages.py}
+      - {line: 3, kind: negative, test: test_long_username_buttons_fit_on_phone, file: acceptance/member-pages/test_member_pages.py}
+  AC-member-pages-009:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_own_profile_settings_link_is_pill, file: acceptance/member-pages/test_member_pages.py}
+      - {line: 2, kind: positive, test: test_own_profile_settings_link_is_pill, file: acceptance/member-pages/test_member_pages.py}
+  AC-member-pages-010:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_active_tab_has_background, file: acceptance/member-pages/test_member_pages.py}
+      - {line: 2, kind: positive, test: test_active_tab_has_background, file: acceptance/member-pages/test_member_pages.py}
+      - {line: 3, kind: positive, test: test_active_tab_has_background, file: acceptance/member-pages/test_member_pages.py}
+  AC-member-pages-011:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_three_tabs_on_phone, file: acceptance/member-pages/test_member_pages.py}
+      - {line: 2, kind: negative, test: test_three_tabs_on_phone, file: acceptance/member-pages/test_member_pages.py}
+  AC-member-pages-012:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_row_title_is_above_author, file: acceptance/member-pages/test_member_pages.py}
+      - {line: 2, kind: positive, test: test_row_title_is_above_author, file: acceptance/member-pages/test_member_pages.py}
+      - {line: 3, kind: negative, test: test_row_title_is_above_author, file: acceptance/member-pages/test_member_pages.py}
+  AC-member-pages-013:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_row_width_on_wide_screen, file: acceptance/member-pages/test_member_pages.py}
+      - {line: 2, kind: positive, test: test_row_width_on_wide_screen, file: acceptance/member-pages/test_member_pages.py}
+  AC-member-pages-014:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_notification_row_has_avatar_and_bold_name, file: acceptance/member-pages/test_member_pages.py}
+      - {line: 2, kind: positive, test: test_notification_row_has_avatar_and_bold_name, file: acceptance/member-pages/test_member_pages.py}
+      - {line: 3, kind: positive, test: test_notification_row_has_avatar_and_bold_name, file: acceptance/member-pages/test_member_pages.py}
+      - {line: 4, kind: positive, test: test_notification_row_has_avatar_and_bold_name, file: acceptance/member-pages/test_member_pages.py}
+  AC-member-pages-015:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_empty_part_of_row_is_link, file: acceptance/member-pages/test_member_pages.py}
+  AC-member-pages-016:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_long_title_notification_fits_on_phone, file: acceptance/member-pages/test_member_pages.py}
+      - {line: 2, kind: negative, test: test_long_title_notification_fits_on_phone, file: acceptance/member-pages/test_member_pages.py}
+  AC-member-pages-017:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_only_new_notification_is_marked, file: acceptance/member-pages/test_member_pages.py}
+      - {line: 2, kind: negative, test: test_only_new_notification_is_marked, file: acceptance/member-pages/test_member_pages.py}
+  AC-member-pages-018:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_reopening_removes_mark, file: acceptance/member-pages/test_member_pages.py}

@@ -27,7 +27,7 @@ Web uygulaması, her `.article-preview` kartında ve makale sayfasının `.banne
 - **THEN** dört listedeki her `.article-preview` kartında bir `.cover svg` bulunur
 
 ### Requirement: Kapağın deseni başlıktan, rengi ilk etiketten
-Web uygulaması, kapağın desenini yalnızca başlıktan, renklerini yalnızca ilk etiketten docs/design prototipindeki `art` ve `pal` kurallarıyla hesaplamalıdır (SHALL). Zemin rengi prototipin altı renginden biri olmalıdır (MUST). Etiketsiz makaleler de kapak almalıdır (MUST).
+Web uygulaması, kapağın desenini yalnızca başlıktan, renklerini yalnızca ilk etiketten docs/design prototipindeki `art` ve `pal` kurallarıyla hesaplamalıdır (SHALL). Zemin rengi prototipin altı renginden biri olmalıdır (MUST). Etiketsiz makale, editör önizlemesindeki gibi paletin ilk renklerini almalıdır (MUST).
 
 #### Scenario: AC-article-covers-004 Aynı başlık ve ilk etiket aynı kapağı verir
 - **GIVEN** aynı başlıklı ve aynı ilk etiketli, ikinci etiketleri farklı iki makale vardır
@@ -52,10 +52,37 @@ Web uygulaması, kapağın desenini yalnızca başlıktan, renklerini yalnızca 
 - **GIVEN** yeni bir kullanıcının başlıkları farklı, etiketsiz iki makalesi vardır
 - **WHEN** ziyaretçi `/profile/<username>` adresini açar
 - **THEN** iki kartta da bir `.cover svg` bulunur
-- **AND** iki kartın `.cover` zemin rengi aynıdır
+- **AND** iki kartın `.cover` zemin rengi `#0d5c3a` olur
 
 #### Scenario: AC-article-covers-008 Başlık değişince desen değişir
 - **GIVEN** yazar etiketli bir makalenin kapağını makale sayfasında görmüş, sonra makalenin başlığını değiştirmiştir
 - **WHEN** ziyaretçi makalenin yeni `/article/<slug>` adresini açar
 - **THEN** `.cover svg` iç işaretlemesi öncekinden farklıdır
 - **AND** `.cover` zemin rengi öncekiyle aynıdır
+
+### Requirement: Makale sayfasında kapak bandın içine sığar
+Web uygulaması, makale sayfasının kapağını `.article-page .banner` içinde, 360 px ve daha geniş ekranda yatayda taşmadan ve banddaki yazıların ve butonların üstüne binmeden göstermelidir (SHALL).
+
+#### Scenario: AC-article-covers-009 Kapak başlık ve butonlarla çakışmaz
+- **GIVEN** yazar uzun başlıklı, açıklamalı ve etiketli yayımlanmış makalesinin sayfasındadır
+- **WHEN** sayfa 360x740 px ve 1280x720 px görünümde ayrı ayrı gösterilir
+- **THEN** iki görünümde de `.article-page .banner .cover` görünür ve yatayda tamamen ekranın içindedir
+- **AND** kapağın kutusu banddaki `h1`, açıklama, `.article-meta` ve `Makaleyi Düzenle` linkinin kutularıyla kesişmez
+
+### Requirement: Profil ve okuma listesi satırlarında küçük kare kapak
+Web uygulaması, profil ve okuma listesindeki `.article-preview` satırlarında kapağı küçük bir kare olarak göstermelidir (SHALL): 900 px ve üstünde 148 px kenarlı ve başlığın solunda, altında 92 px kenarlı ve başlığın sağında. Satırda başlık, açıklama, yazar sırası korunmalıdır (MUST).
+
+#### Scenario: AC-article-covers-010 Geniş ekranda kapak soldadır
+- **GIVEN** kullanıcının etiketli, yayımlanmış bir makalesi okuma listesindedir ve görünüm 1280x720 px'tir
+- **WHEN** kullanıcı kendi profilini ve `/reading-list` adresini açar
+- **THEN** iki sayfada da satırdaki `.cover` öğesinin genişliği ve yüksekliği 148 px'tir
+- **AND** `.cover` öğesinin sağ kenarı başlığın sol kenarından soldadır
+- **AND** başlık açıklamanın, açıklama yazar adının üstündedir
+
+#### Scenario: AC-article-covers-011 Telefonda kapak sağdadır
+- **GIVEN** kullanıcının uzun başlıklı, etiketli bir makalesi okuma listesindedir ve görünüm 360x740 px'tir
+- **WHEN** kullanıcı kendi profilini ve `/reading-list` adresini açar
+- **THEN** iki sayfada da satırdaki `.cover` öğesinin genişliği ve yüksekliği 92 px'tir
+- **AND** `.cover` öğesinin sol kenarı başlığın sağ kenarından sağdadır
+- **AND** `.cover` öğesi yatayda tamamen ekranın içindedir ve başlık, yazar adı ve favori düğmesiyle kesişmez
+- **AND** başlık açıklamanın, açıklama yazar adının üstündedir

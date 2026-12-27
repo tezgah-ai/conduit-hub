@@ -1,0 +1,260 @@
+schema: factory/trace@1
+scenarios:
+  AC-reading-preferences-001:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_visitor_opens_panel
+        file: acceptance/reading-preferences/test_reading_preferences.py
+      - line: 2
+        kind: positive
+        test: test_visitor_opens_panel
+        file: acceptance/reading-preferences/test_reading_preferences.py
+      - line: 3
+        kind: positive
+        test: test_visitor_opens_panel
+        file: acceptance/reading-preferences/test_reading_preferences.py
+      - line: 4
+        kind: positive
+        test: test_visitor_opens_panel
+        file: acceptance/reading-preferences/test_reading_preferences.py
+      - line: 5
+        kind: positive
+        test: test_visitor_opens_panel
+        file: acceptance/reading-preferences/test_reading_preferences.py
+  AC-reading-preferences-002:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_panel_closes
+        file: acceptance/reading-preferences/test_reading_preferences.py
+      - line: 2
+        kind: negative
+        test: test_panel_closes
+        file: acceptance/reading-preferences/test_reading_preferences.py
+  AC-reading-preferences-003:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_enlarge_text
+        file: acceptance/reading-preferences/test_reading_preferences.py
+      - line: 2
+        kind: positive
+        test: test_enlarge_text
+        file: acceptance/reading-preferences/test_reading_preferences.py
+      - line: 3
+        kind: positive
+        test: test_enlarge_text
+        file: acceptance/reading-preferences/test_reading_preferences.py
+      - line: 4
+        kind: positive
+        test: test_enlarge_text
+        file: acceptance/reading-preferences/test_reading_preferences.py
+  AC-reading-preferences-004:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_largest_size
+        file: acceptance/reading-preferences/test_reading_preferences.py
+      - line: 2
+        kind: positive
+        test: test_largest_size
+        file: acceptance/reading-preferences/test_reading_preferences.py
+  AC-reading-preferences-005:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_small_size_and_back_to_normal
+        file: acceptance/reading-preferences/test_reading_preferences.py
+      - line: 2
+        kind: positive
+        test: test_small_size_and_back_to_normal
+        file: acceptance/reading-preferences/test_reading_preferences.py
+  AC-reading-preferences-006:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_turn_paper_background_on
+        file: acceptance/reading-preferences/test_reading_preferences.py
+      - line: 2
+        kind: negative
+        test: test_turn_paper_background_on
+        file: acceptance/reading-preferences/test_reading_preferences.py
+      - line: 3
+        kind: positive
+        test: test_turn_paper_background_on
+        file: acceptance/reading-preferences/test_reading_preferences.py
+      - line: 4
+        kind: positive
+        test: test_turn_paper_background_on
+        file: acceptance/reading-preferences/test_reading_preferences.py
+      - line: 5
+        kind: positive
+        test: test_turn_paper_background_on
+        file: acceptance/reading-preferences/test_reading_preferences.py
+  AC-reading-preferences-007:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_return_to_white_background
+        file: acceptance/reading-preferences/test_reading_preferences.py
+      - line: 2
+        kind: positive
+        test: test_return_to_white_background
+        file: acceptance/reading-preferences/test_reading_preferences.py
+  AC-reading-preferences-008:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_dark_theme_from_panel
+        file: acceptance/reading-preferences/test_reading_preferences.py
+      - line: 2
+        kind: positive
+        test: test_dark_theme_from_panel
+        file: acceptance/reading-preferences/test_reading_preferences.py
+      - line: 3
+        kind: positive
+        test: test_dark_theme_from_panel
+        file: acceptance/reading-preferences/test_reading_preferences.py
+  AC-reading-preferences-009:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_paper_survives_navbar_theme_round_trip
+        file: acceptance/reading-preferences/test_reading_preferences.py
+      - line: 2
+        kind: positive
+        test: test_paper_survives_navbar_theme_round_trip
+        file: acceptance/reading-preferences/test_reading_preferences.py
+      - line: 3
+        kind: positive
+        test: test_paper_survives_navbar_theme_round_trip
+        file: acceptance/reading-preferences/test_reading_preferences.py
+      - line: 4
+        kind: positive
+        test: test_paper_survives_navbar_theme_round_trip
+        file: acceptance/reading-preferences/test_reading_preferences.py
+  AC-reading-preferences-010:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_dark_theme_to_paper
+        file: acceptance/reading-preferences/test_reading_preferences.py
+      - line: 2
+        kind: positive
+        test: test_dark_theme_to_paper
+        file: acceptance/reading-preferences/test_reading_preferences.py
+      - line: 3
+        kind: positive
+        test: test_dark_theme_to_paper
+        file: acceptance/reading-preferences/test_reading_preferences.py
+  AC-reading-preferences-011:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_size_survives_reload_and_other_article
+        file: acceptance/reading-preferences/test_reading_preferences.py
+      - line: 2
+        kind: positive
+        test: test_size_survives_reload_and_other_article
+        file: acceptance/reading-preferences/test_reading_preferences.py
+  AC-reading-preferences-012:
+    level: ui
+    then:
+      - line: 1
+        kind: negative
+        test: test_home_page_is_white_after_paper
+        file: acceptance/reading-preferences/test_reading_preferences.py
+      - line: 2
+        kind: positive
+        test: test_home_page_is_white_after_paper
+        file: acceptance/reading-preferences/test_reading_preferences.py
+      - line: 3
+        kind: positive
+        test: test_home_page_is_white_after_paper
+        file: acceptance/reading-preferences/test_reading_preferences.py
+  AC-reading-preferences-013:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_unknown_stored_values_are_defaults
+        file: acceptance/reading-preferences/test_reading_preferences.py
+      - line: 2
+        kind: positive
+        test: test_unknown_stored_values_are_defaults
+        file: acceptance/reading-preferences/test_reading_preferences.py
+      - line: 3
+        kind: positive
+        test: test_unknown_stored_values_are_defaults
+        file: acceptance/reading-preferences/test_reading_preferences.py
+  AC-reading-preferences-014:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_article_after_other_page_is_paper
+        file: acceptance/reading-preferences/test_reading_preferences.py
+      - line: 2
+        kind: positive
+        test: test_article_after_other_page_is_paper
+        file: acceptance/reading-preferences/test_reading_preferences.py
+  AC-reading-preferences-015:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_switch_to_sans_font
+        file: acceptance/reading-preferences/test_reading_preferences.py
+      - line: 2
+        kind: positive
+        test: test_switch_to_sans_font
+        file: acceptance/reading-preferences/test_reading_preferences.py
+      - line: 3
+        kind: negative
+        test: test_switch_to_sans_font
+        file: acceptance/reading-preferences/test_reading_preferences.py
+      - line: 4
+        kind: positive
+        test: test_switch_to_sans_font
+        file: acceptance/reading-preferences/test_reading_preferences.py
+  AC-reading-preferences-016:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_return_to_serif_font
+        file: acceptance/reading-preferences/test_reading_preferences.py
+      - line: 2
+        kind: positive
+        test: test_return_to_serif_font
+        file: acceptance/reading-preferences/test_reading_preferences.py
+  AC-reading-preferences-017:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_font_survives_reload_and_other_article
+        file: acceptance/reading-preferences/test_reading_preferences.py
+      - line: 2
+        kind: positive
+        test: test_font_survives_reload_and_other_article
+        file: acceptance/reading-preferences/test_reading_preferences.py
+  AC-reading-preferences-018:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_enlarge_text_on_phone
+        file: acceptance/reading-preferences/test_reading_preferences.py

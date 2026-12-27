@@ -7,6 +7,7 @@ Makaleler listede birbirine benziyor ve ana sayfa düz bir liste olarak açılı
 ## Ne değişiyor
 
 - Her makalenin başlığından desen, ilk etiketinden renk alan bir kapağı olur. Kapak bütün makale kartlarında ve makale sayfasında görünür.
+- Profil ve okuma listesi satırlarında kapak küçük karedir: geniş ekranda solda, telefonda sağda.
 - Ana sayfa sekmelerinin ilk sayfası bir manşet, üç kart ve ardından liste olarak açılır.
 - Manşet, o sayfadaki en çok beğenilen makaledir; beğeni eşitse yenisi seçilir. Öteki makaleler sekmenin sırasını korur.
 - Ana sayfadaki `conduit` banner'ı kalkar.
@@ -17,11 +18,12 @@ Makaleleri okuyan ziyaretçiler ve oturumlu kullanıcılar.
 
 ## Kapsam dışı
 
-- Makale sayfasının yeni yerleşimi (başlık bandı, içindekiler, işlemler menüsü)
-- Editörde kapak önizlemesi
+- Makale sayfasının bugünkü yerleşimini kapak eklemek dışında değiştirmek
+- Editördeki mevcut kapak önizlemesinin görünümünü değiştirmek
+- Profil başlığındaki yazar desenini değiştirmek
 - Yeni menü, telefon alt çubuğu, yazı tipleri ve site renkleri
 - Kullanıcının kapak yüklemesi ya da seçmesi
-- Profil başlığındaki yazar deseni ve makale sonundaki "sıradaki yazı" manşeti
+- Makale sonundaki "sıradaki yazı" bölümüne kapak ya da manşet
 
 ## Kısıtlar
 
@@ -39,30 +41,38 @@ Yalnızca `conduit-web`. Gereken `title` ve `tagList` alanları API cevabında z
 
 ### Mevcut durum
 
-- Makale kartında avatar, yazar, tarih, başlık, açıklama ve etiketler var; kapak yok: `conduit-web:src/HomePage.tsx:44`
-- Ana sayfa yeşil `.banner` ile açılıyor: `conduit-web:src/HomePage.tsx:258`
-- Bütün kartlar aynı biçimde alt alta listeleniyor: `conduit-web:src/HomePage.tsx:190`
-- Ana sayfa sayfa başına 50 makale gösteriyor: `conduit-web:src/HomePage.tsx:20`
-- Kartlar API sırasıyla gösteriliyor; `Genel Akış` ve `Akışım` en yeniden eskiyedir, beğeni sırayı etkilemiyor: `conduit-api:src/conduit/repositories/articles.py:128`
-- `En Beğenilenler` favori sayısına, eşitlikte yeniliğe göre sıralanıyor: `conduit-api:src/conduit/repositories/articles.py:135`
-- Favorilemek karttaki sayıyı günceller, listeyi yeniden sıralamaz: `conduit-web:src/HomePage.tsx:149`
-- Makale sayfasının `.banner` alanında başlık ve yazar bilgisi var, kapak yok: `conduit-web:src/ArticlePage.tsx:143`
+- Makale kartında avatar, yazar, tarih, başlık, açıklama ve etiketler var; kapak yok: `conduit-web:src/HomePage.tsx:70`
+- Ana sayfa `.banner` ile açılıyor: `conduit-web:src/HomePage.tsx:280`
+- Bütün kartlar aynı biçimde alt alta listeleniyor: `conduit-web:src/HomePage.tsx:210`
+- Ana sayfa sayfa başına 50 makale gösteriyor: `conduit-web:src/HomePage.tsx:21`
+- `Genel Akış` ve `Akışım` en yeniden eskiyedir, beğeni sırayı etkilemez: `conduit-api:src/conduit/repositories/articles.py:141`
+- `En Beğenilenler` favori sayısına, eşitlikte yeniliğe göre sıralanıyor: `conduit-api:src/conduit/repositories/articles.py:160`
+- Favorilemek karttaki sayıyı günceller, listeyi yeniden sıralamaz: `conduit-web:src/HomePage.tsx:163`
+- Kapak bileşeni var ve yalnızca editörde kullanılıyor: `conduit-web:src/Cover.tsx:11`, `conduit-web:src/EditorPage.tsx:152`
+- Editör kapağı etiketsizken `#0d5c3a` zeminlidir: AC-editor-001
+- Makale sayfasının `.banner` alanında başlık, açıklama ve yazar bilgisi var, kapak yok: `conduit-web:src/ArticlePage.tsx:203`
+- Profil ve okuma listesi satırlarında yazar satırı başlığın altındadır: `conduit-web:src/ReadingListPage.tsx:21`, AC-member-pages-012
+- Profil sayfasındaki `.cover` stilleri sayfanın tamamına uygulanıyor: `conduit-web:public/styles.css:1626`
 - API `tagList` alanını döndürüyor: `conduit-api:src/conduit/api/articles.py:29`
 - Etiketler gönderilen sırayla, tekrarsız saklanıyor: `conduit-api:src/conduit/services/validation.py:185`
 - Ana sayfa banner metnini isteyen senaryo: AC-localization-002
 - Koyu temada ana sayfa banner'ını ölçen senaryo: AC-theme-008
+- Ana sayfada `.banner` zeminini ölçen okuma ayarı senaryosu: AC-reading-preferences-012
 
 ### Değişecekler ve eklenecekler
 
-- Yeni kapak bileşeni; bütün listelerde ve makale sayfasında kullanılır.
+- Var olan kapak bileşeni bütün listelerde ve makale sayfasında da kullanılır.
+- Profil ve okuma listesi satırlarına küçük kare kapak eklenir.
 - Ana sayfaya manşet ve üç kart yerleşimi eklenir.
 - `Genel Akış` ve `Akışım` ilk sayfasında en çok beğenilen makale sırasından çıkıp en üste alınır; ilk kart artık en yeni makale olmayabilir.
 - Ana sayfa banner'ı ve sloganı kaldırılır.
+- Koyu temada manşet, koyu zemin yerine kendi kapak rengini gösterir.
 
 ### Etkilenen mevcut acceptance example'ler
 
 - AC-localization-002
 - AC-theme-008
+- AC-reading-preferences-012
 
 ### Protected rule'lar
 
@@ -74,3 +84,4 @@ Yok
 - `Ana sayfada Global Feed`: bugün `/` kartları en yeniden eskiye sıralar → bu işten sonra ilk sayfada en çok beğenilen makale en üste alınır, kalanlar en yeniden eskiye durur
 - `Kişisel akış sayfası`: bugün `Akışım` kartları en yeniden eskiye sıralar → bu işten sonra ilk sayfada en çok beğenilen makale en üste alınır, kalanlar en yeniden eskiye durur
 - `AC-theme-008`: bugün koyu temada `.banner` zemini ve metni de ölçülür → bu işten sonra ana sayfada banner olmadığı için ölçülmez
+- `AC-reading-preferences-012`: bugün ana sayfada `.banner` zemininin de kâğıt renginde olmadığı ölçülür → bu işten sonra ana sayfada banner olmadığı için ölçülmez

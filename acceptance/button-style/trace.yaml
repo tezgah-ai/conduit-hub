@@ -1,0 +1,27 @@
+schema: factory/trace@1
+scenarios:
+  AC-button-style-001:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_home_page_buttons, file: acceptance/button-style/test_button_style.py}
+      - {line: 2, kind: positive, test: test_home_page_buttons, file: acceptance/button-style/test_button_style.py}
+      - {line: 3, kind: positive, test: test_home_page_buttons, file: acceptance/button-style/test_button_style.py}
+  AC-button-style-002:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_article_and_comment_buttons, file: acceptance/button-style/test_button_style.py}
+      - {line: 2, kind: positive, test: test_article_and_comment_buttons, file: acceptance/button-style/test_button_style.py}
+  AC-button-style-003:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_author_pages_buttons, file: acceptance/button-style/test_button_style.py}
+      - {line: 2, kind: positive, test: test_author_pages_buttons, file: acceptance/button-style/test_button_style.py}
+  AC-button-style-004:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_author_article_page_on_phone, file: acceptance/button-style/test_button_style.py}
+      - {line: 2, kind: positive, test: test_author_article_page_on_phone, file: acceptance/button-style/test_button_style.py}
+  AC-button-style-005:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_save_and_cancel_are_apart, file: acceptance/button-style/test_button_style.py}

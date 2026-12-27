@@ -169,3 +169,27 @@ scenarios:
     then:
       - {line: 1, kind: positive, test: test_change_case_of_own_username, file: acceptance/settings/test_settings.py}
       - {line: 2, kind: positive, test: test_change_case_of_own_username, file: acceptance/settings/test_settings.py}
+  AC-settings-031:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_section_headings, file: acceptance/settings/test_settings.py}
+      - {line: 2, kind: positive, test: test_section_headings, file: acceptance/settings/test_settings.py}
+  AC-settings-032:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_wide_screen_heading_is_on_the_left, file: acceptance/settings/test_settings.py}
+  AC-settings-033:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_narrow_screen_heading_is_on_top, file: acceptance/settings/test_settings.py}
+      - {line: 2, kind: positive, test: test_narrow_screen_heading_is_on_top, file: acceptance/settings/test_settings.py}
+  AC-settings-034:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_wide_screen_save_button_does_not_overlap, file: acceptance/settings/test_settings.py}
+      - {line: 2, kind: positive, test: test_wide_screen_save_button_does_not_overlap, file: acceptance/settings/test_settings.py}
+  AC-settings-035:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_narrow_screen_save_button_does_not_overlap, file: acceptance/settings/test_settings.py}
+      - {line: 2, kind: negative, test: test_narrow_screen_save_button_does_not_overlap, file: acceptance/settings/test_settings.py}

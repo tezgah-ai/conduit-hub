@@ -73,6 +73,15 @@ Web uygulaması, manşet dışındaki makaleleri sekmenin sırasıyla göstermel
 - **THEN** `.lead-article` başlığı `GET /api/articles?sort=favorites&limit=50&offset=0` cevabındaki ilk makalenin başlığı olur
 - **AND** sayfada üç `.card-article` vardır
 
+### Requirement: Manşet kendi kapak rengini taşır
+Web uygulaması, `.lead-article` zeminini o makalenin kapak renginde göstermeli (SHALL); manşetteki yazıların bu zemine WCAG kontrast oranı iki temada da en az 4.5 olmalıdır (MUST).
+
+#### Scenario: AC-magazine-home-017 Manşet iki temada da kapak rengindedir
+- **GIVEN** en az bir yayımlanmış makale vardır
+- **WHEN** ziyaretçi `/` adresini önce açık, sonra koyu temada açar
+- **THEN** iki temada da `.lead-article` görünen zemini içindeki `.cover` zemin rengiyle aynıdır
+- **AND** iki temada da manşetin başlığı, açıklaması ve yazar adının görünen zemine kontrast oranı en az `4.5` olur
+
 ### Requirement: Düz liste gösterilen sayfalar
 Web uygulaması, ana sayfa sekmelerinin ikinci ve sonraki sayfalarında, etiket sayfasında ve arama sonuçlarında makaleleri `.lead-article` ve `.card-article` olmadan düz liste olarak göstermelidir (SHALL).
 

@@ -1,0 +1,24 @@
+schema: factory/trace@1
+scenarios:
+  AC-brand-mark-001:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_mark_is_left_of_text, file: acceptance/brand-mark/test_brand_mark.py}
+      - {line: 2, kind: positive, test: test_mark_is_left_of_text, file: acceptance/brand-mark/test_brand_mark.py}
+      - {line: 3, kind: positive, test: test_mark_is_left_of_text, file: acceptance/brand-mark/test_brand_mark.py}
+      - {line: 4, kind: positive, test: test_mark_is_left_of_text, file: acceptance/brand-mark/test_brand_mark.py}
+  AC-brand-mark-002:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_clicking_mark_opens_home, file: acceptance/brand-mark/test_brand_mark.py}
+  AC-brand-mark-003:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_mark_is_visible_on_phone, file: acceptance/brand-mark/test_brand_mark.py}
+      - {line: 2, kind: positive, test: test_mark_is_visible_on_phone, file: acceptance/brand-mark/test_brand_mark.py}
+  AC-brand-mark-004:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_mark_colors_in_both_themes, file: acceptance/brand-mark/test_brand_mark.py}
+      - {line: 2, kind: positive, test: test_mark_colors_in_both_themes, file: acceptance/brand-mark/test_brand_mark.py}
+      - {line: 3, kind: positive, test: test_mark_colors_in_both_themes, file: acceptance/brand-mark/test_brand_mark.py}

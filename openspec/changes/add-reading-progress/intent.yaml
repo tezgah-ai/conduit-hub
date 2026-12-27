@@ -1,0 +1,10 @@
+schema: factory/intent@1
+work_item: WI-01MAWJMD2MQG3XECPYWRD575CG
+issue: 248
+change_id: add-reading-progress
+repos: [conduit-api, conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []

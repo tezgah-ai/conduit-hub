@@ -1,0 +1,10 @@
+schema: factory/intent@1
+work_item: WI-01MAWJMCDVE8ZJDP7JKVKHCA18
+issue: 249
+change_id: restyle-editor-and-settings
+repos: [conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []

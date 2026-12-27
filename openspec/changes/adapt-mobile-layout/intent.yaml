@@ -1,0 +1,14 @@
+schema: factory/intent@1
+work_item: WI-01MAWJMF2Z9YDWQSMJ7M84XNRY
+issue: 245
+change_id: adapt-mobile-layout
+repos: [conduit-web]
+constraints: []
+criteria:
+  - id: SC-1
+    method: manual
+    description: 360 px genişlikte web uygulamasının sayfaları gezildiğinde yana kayan sayfa sayısı
+    threshold: "0"
+behavior_changes: []
+nondeterministic: []
+open_questions: []

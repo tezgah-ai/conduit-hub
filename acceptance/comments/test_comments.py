@@ -959,6 +959,10 @@ def _open_button(page):
     return page.get_by_role("button", name="Yorumları Aç")
 
 
+def _open_menu(page):
+    page.get_by_role("button", name="Diğer işlemler").click()
+
+
 def _closed_notice(page):
     return page.locator(".article-page").get_by_text(CLOSED_TEXT)
 
@@ -967,13 +971,15 @@ def test_author_closes_comments_from_page(page, api, record_property):
     record_property("wi", "AC-comments-058")
     _, token, article = _author_with_article(api)
     _open_with_token(page, token, f"/article/{article['slug']}")
-    expect(_close_button(page).first).to_be_visible()
     expect(page.locator(COMMENT_INPUT)).to_be_visible()
+    _open_menu(page)
+    expect(_close_button(page).first).to_be_visible()
     _mark_page(page)
     _close_button(page).first.click()
     expect(_closed_notice(page).first).to_be_visible()  # AC-comments-058/1
     assert _page_mark(page) == 1, "sayfa yenilendi"
     expect(page.locator(COMMENT_INPUT)).to_have_count(0)  # AC-comments-058/2
+    _open_menu(page)
     expect(_open_button(page).first).to_be_visible()  # AC-comments-058/3
     expect(_close_button(page)).to_have_count(0)
     assert _comments_closed(api, article["slug"]) is True  # AC-comments-058/4
@@ -984,8 +990,9 @@ def test_author_opens_comments_from_page(page, api, record_property):
     _, token, article = _author_with_article(api)
     _close_comments(api, token, article["slug"])
     _open_with_token(page, token, f"/article/{article['slug']}")
-    expect(_open_button(page).first).to_be_visible()
     expect(_closed_notice(page).first).to_be_visible()
+    _open_menu(page)
+    expect(_open_button(page).first).to_be_visible()
     _mark_page(page)
     _open_button(page).first.click()
     expect(page.locator(COMMENT_INPUT)).to_be_visible()  # AC-comments-059/1
@@ -1017,6 +1024,7 @@ def test_others_see_no_lock_buttons(page, api, record_property):
 
     # Kontrol adımı: aynı makalede yazar düğmeyi görür; "bulunmaz" satırları boş yere geçmez.
     _open_with_token(page, author_token, path)
+    _open_menu(page)
     expect(_close_button(page).first).to_be_visible()
 
     assert close_counts == [0, 0]  # AC-comments-060/1
