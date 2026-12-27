@@ -1,0 +1,107 @@
+## Purpose
+
+Giriş yapmış kullanıcının sitede kendisiyle ilgili tutulan verileri API ve `/settings` sayfası üzerinden tek bir JSON dosyası olarak almasını tanımlar.
+
+## ADDED Requirements
+
+### Requirement: Hesap bilgilerini ve yazılanları dışa aktarma
+Sistem, geçerli token'lı `GET /api/user/export` isteğine 200 ile `exportedAt`, `user` (`username`, `email`, `bio`, `image`), `articles` ve `comments` alanlarını döndürmelidir (SHALL). `articles` taslaklar dahil kullanıcının bütün makalelerini, `comments` gizlenenler dahil bütün yorumlarını içermelidir (MUST). Şifre, şifre özeti ve token bulunmamalıdır (MUST NOT).
+
+#### Scenario: AC-data-export-001 Hesap bilgileri
+- **GIVEN** `bio` ve `image` değerleri dolu yeni bir kullanıcı vardır
+- **WHEN** istemci kullanıcının token'ı ile `GET /api/user/export` çağırır
+- **THEN** HTTP status 200 döner
+- **AND** `user` alanı yalnızca kullanıcının `username`, `email`, `bio` ve `image` değerlerini içeren bir nesnedir
+- **AND** `exportedAt` alanı ISO 8601 biçiminde bir zamandır
+- **AND** cevap metninde kullanıcının şifresi geçmez
+- **AND** cevap metninde kullanıcının token'ı geçmez
+
+#### Scenario: AC-data-export-002 Taslak ve zamanlanmış makaleler dahil
+- **GIVEN** kullanıcının etiketli bir yayımlanmış makalesi, bir taslağı ve ileri tarihe zamanlanmış bir makalesi vardır
+- **WHEN** kullanıcı `GET /api/user/export` çağırır
+- **THEN** `articles` alanında bu üç makale bulunur
+- **AND** her makalede `slug`, `title`, `description`, `body`, `tagList`, `draft`, `publishAt`, `commentsClosed`, `createdAt` ve `updatedAt` alanları o makalenin değerleridir
+
+#### Scenario: AC-data-export-003 Gizlenen yorum dahil
+- **GIVEN** kullanıcı başka bir yazarın makalesine iki yorum yazmış ve yazar birini gizlemiştir
+- **WHEN** kullanıcı `GET /api/user/export` çağırır
+- **THEN** `comments` alanında iki yorum da bulunur
+- **AND** her yorumda `id`, `body`, `createdAt`, `updatedAt`, `editedAt` ve `hidden` alanları o yorumun değerleridir
+- **AND** her yorumun `article` alanı `{"slug": <slug>, "title": <title>}` olur
+
+### Requirement: Etkileşimleri dışa aktarma
+Aynı cevap `favorites` ve `readArticles` (`{slug, title}`), `following` ve `followers` (username), `notifications` (`type`, `actor`, `article`, `createdAt`, `read`) ile `pinnedArticle` (`{slug, title}` ya da `null`) alanlarını içermelidir (SHALL). Listeler sayfalanmadan bütün kayıtları taşımalı (MUST), dışa aktarma bildirimleri okunmuş yapmamalıdır (MUST NOT).
+
+#### Scenario: AC-data-export-004 Favoriler ve takipler
+- **GIVEN** yeni bir kullanıcı `ali`, `veli` kullanıcısının makalesini favorilemiş ve `veli` kullanıcısını takip etmiştir, `ayse` de `ali` kullanıcısını takip etmiştir
+- **WHEN** `ali` `GET /api/user/export` çağırır
+- **THEN** `favorites` alanı yalnızca `{"slug": <slug>, "title": <title>}` öğesini içerir
+- **AND** `following` alanı `["<veli>"]` olur
+- **AND** `followers` alanı `["<ayse>"]` olur
+
+#### Scenario: AC-data-export-005 Bildirimler okunmamış kalır
+- **GIVEN** yeni bir kullanıcının makalesine başka bir kullanıcı yorum yazmıştır
+- **WHEN** kullanıcı `GET /api/user/export` çağırır
+- **THEN** `notifications` alanında `type` değeri `comment`, `actor` değeri yorumu yazanın username'i, `read` değeri `false` olan tek öğe bulunur
+- **AND** bu öğenin `article` alanı `{"slug": <slug>, "title": <title>}` olur
+- **AND** sonraki `GET /api/notifications` cevabında `unreadCount` alanı `1` olur
+
+#### Scenario: AC-data-export-006 Okunan ve sabitlenen makale
+- **GIVEN** kullanıcı başka bir yazarın makalesi için `POST /api/articles/:slug/reads` çağırmış ve kendi makalelerinden birini profiline sabitlemiştir
+- **WHEN** kullanıcı `GET /api/user/export` çağırır
+- **THEN** `readArticles` alanı yalnızca okunan makalenin `slug` ve `title` değerlerini içerir
+- **AND** `pinnedArticle` alanı sabitlenen makalenin `slug` ve `title` değerleridir
+
+#### Scenario: AC-data-export-007 Hiç verisi olmayan kullanıcı
+- **GIVEN** yeni kayıt olmuş bir kullanıcı vardır
+- **WHEN** kullanıcı `GET /api/user/export` çağırır
+- **THEN** HTTP status 200 döner
+- **AND** `articles`, `comments`, `favorites`, `following`, `followers`, `notifications` ve `readArticles` alanları `[]` olur
+- **AND** `pinnedArticle` alanı `null` olur
+
+#### Scenario: AC-data-export-008 Listeler kesilmez
+- **GIVEN** kullanıcının 21 makalesi vardır
+- **WHEN** kullanıcı `GET /api/user/export` çağırır
+- **THEN** `articles` alanında 21 öğe bulunur
+
+### Requirement: Dışa aktarma yalnızca sahibine aittir
+Sistem, `GET /api/user/export` isteğinde token yoksa ya da geçersizse veya hesabı silinmişse 401 döndürmelidir (SHALL). Cevap başkalarının e-postasını, taslaklarını, makale gövdelerini ve yorum metinlerini içermemelidir (MUST NOT).
+
+#### Scenario: AC-data-export-009 Başkasının içeriği bulunmaz
+- **GIVEN** `veli` kullanıcısının bir taslağı ve yayımlanmış bir makalesi vardır, `ali` bu makaleyi favorilemiş ve `veli` de `ali` kullanıcısının makalesine yorum yazmıştır
+- **WHEN** `ali` `GET /api/user/export` çağırır
+- **THEN** cevap metninde `veli` kullanıcısının e-postası geçmez
+- **AND** cevap metninde `veli` kullanıcısının taslağının başlığı geçmez
+- **AND** cevap metninde `veli` kullanıcısının makale gövdesi geçmez
+- **AND** cevap metninde `veli` kullanıcısının yorum metni geçmez
+
+#### Scenario: AC-data-export-010 Token'sız ve geçersiz token'lı istek
+- **GIVEN** API çalışıyor
+- **WHEN** istemci `GET /api/user/export` isteğini önce `Authorization` header'ı olmadan, sonra `Authorization: Token abc.def.ghi` ile gönderir
+- **THEN** iki cevapta da HTTP status 401 döner
+- **AND** ilk gövde `{"errors": {"token": ["is missing"]}}` olur
+- **AND** ikinci gövde `{"errors": {"token": ["is invalid"]}}` olur
+
+#### Scenario: AC-data-export-011 Silinen hesabın token'ı
+- **GIVEN** kullanıcı hesabını silmiştir
+- **WHEN** istemci eski token ile `GET /api/user/export` çağırır
+- **THEN** HTTP status 401 döner
+- **AND** gövde `{"errors": {"token": ["is invalid"]}}` olur
+
+### Requirement: Ayarlar sayfasından veri indirme
+Web uygulaması, `/settings` sayfasında `Verilerimi İndir` butonu sunmalı ve basılınca dışa aktarma cevabını `conduit-verilerim.json` adlı dosya olarak indirmelidir (SHALL). İstek başarısızsa dosya inmemeli ve `.error-messages` listesinde `İstek tamamlanamadı` görünmelidir (MUST).
+
+#### Scenario: AC-data-export-012 Dosyayı indirme
+- **GIVEN** makalesi olan `jake` kullanıcısı `/settings` sayfasındadır
+- **WHEN** `Verilerimi İndir` butonuna basar
+- **THEN** `conduit-verilerim.json` adlı bir dosya iner
+- **AND** dosya, `user.username` değeri `jake` olan geçerli bir JSON'dur
+- **AND** dosyanın `articles` alanında makalenin başlığı bulunur
+- **AND** adres `/settings` olarak kalır
+
+#### Scenario: AC-data-export-013 İndirme başarısız olur
+- **GIVEN** kullanıcı `/settings` sayfasındadır ve `GET /api/user/export` isteği 500 döner
+- **WHEN** `Verilerimi İndir` butonuna basar
+- **THEN** `.error-messages` listesinde `İstek tamamlanamadı` görünür
+- **AND** dosya inmez
+- **AND** `Verilerimi İndir` butonu yeniden basılabilir durumdadır
