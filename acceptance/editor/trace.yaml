@@ -1,0 +1,50 @@
+schema: factory/trace@1
+scenarios:
+  AC-editor-001:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_new_article_shows_cover, file: acceptance/editor/test_editor.py}
+      - {line: 2, kind: positive, test: test_new_article_shows_cover, file: acceptance/editor/test_editor.py}
+      - {line: 3, kind: positive, test: test_new_article_shows_cover, file: acceptance/editor/test_editor.py}
+      - {line: 4, kind: positive, test: test_new_article_shows_cover, file: acceptance/editor/test_editor.py}
+  AC-editor-002:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_pattern_follows_title, file: acceptance/editor/test_editor.py}
+      - {line: 2, kind: positive, test: test_pattern_follows_title, file: acceptance/editor/test_editor.py}
+  AC-editor-003:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_same_title_gives_same_cover, file: acceptance/editor/test_editor.py}
+  AC-editor-004:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_cover_stays_with_empty_title, file: acceptance/editor/test_editor.py}
+      - {line: 2, kind: positive, test: test_cover_stays_with_empty_title, file: acceptance/editor/test_editor.py}
+  AC-editor-005:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_first_tag_sets_color, file: acceptance/editor/test_editor.py}
+  AC-editor-006:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_removing_first_tag_uses_next_tag_color, file: acceptance/editor/test_editor.py}
+      - {line: 2, kind: positive, test: test_removing_first_tag_uses_next_tag_color, file: acceptance/editor/test_editor.py}
+  AC-editor-007:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_wide_screen_buttons_are_apart, file: acceptance/editor/test_editor.py}
+      - {line: 2, kind: positive, test: test_wide_screen_buttons_are_apart, file: acceptance/editor/test_editor.py}
+      - {line: 3, kind: positive, test: test_wide_screen_buttons_are_apart, file: acceptance/editor/test_editor.py}
+      - {line: 4, kind: positive, test: test_wide_screen_buttons_are_apart, file: acceptance/editor/test_editor.py}
+  AC-editor-008:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_narrow_screen_buttons_do_not_touch, file: acceptance/editor/test_editor.py}
+      - {line: 2, kind: positive, test: test_narrow_screen_buttons_do_not_touch, file: acceptance/editor/test_editor.py}
+      - {line: 3, kind: positive, test: test_narrow_screen_buttons_do_not_touch, file: acceptance/editor/test_editor.py}
+  AC-editor-009:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_long_body_keeps_buttons_reachable, file: acceptance/editor/test_editor.py}
+      - {line: 2, kind: positive, test: test_long_body_keeps_buttons_reachable, file: acceptance/editor/test_editor.py}
