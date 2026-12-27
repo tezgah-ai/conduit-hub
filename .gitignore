@@ -1,7 +1,0 @@
-.factory-deploy/
-.sources/
-reports/
-__pycache__/
-*.pyc
-.pytest_cache/
-.venv/
