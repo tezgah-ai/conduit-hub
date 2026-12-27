@@ -111,12 +111,12 @@ Sistem, `GET /api/tags` isteğine oturum istemeden 200 ile mevcut makalelerde ku
 - **THEN** `tags` dizisinde bu üç etiketin birbirine göre sırası `b-<benzersiz>`, `a-<benzersiz>`, `c-<benzersiz>` olur
 
 ### Requirement: Ana sayfada Global Feed
-Web uygulaması, `/` adresinde oturum istemeden `.feed-toggle` içinde etkin `Global Feed` sekmesini, en yeniden eskiye `.article-preview` kartlarını ve `.sidebar` içinde API'den gelen etiketleri göstermelidir (SHALL). Kart yazarın avatarını ve username'ini, tarihi, başlığı, açıklamayı ve etiketleri göstermeli, `.preview-link` makale sayfasını açmalıdır (MUST).
+Web uygulaması, `/` adresinde oturum istemeden `.feed-toggle` içinde etkin `Genel Akış` sekmesini, en yeniden eskiye `.article-preview` kartlarını ve `.sidebar` içinde API'den gelen etiketleri göstermelidir (SHALL). Kart yazarın avatarını ve username'ini, tarihi, başlığı, açıklamayı ve etiketleri göstermeli, `.preview-link` makale sayfasını açmalıdır (MUST).
 
 #### Scenario: AC-article-list-017 Ana sayfa makaleleri ve etiketleri gösterir
 - **GIVEN** az önce yayımlanmış, yeni `t` etiketli bir makale vardır
 - **WHEN** oturumsuz ziyaretçi `/` adresini açar
-- **THEN** `.feed-toggle` içinde `Global Feed` linki `active` class'ını taşır
+- **THEN** `.feed-toggle` içinde `Genel Akış` linki `active` class'ını taşır
 - **AND** makalenin `.article-preview` kartında başlığı, açıklaması, yazarın username'i ve `t` etiketi görünür
 - **AND** `.sidebar` içindeki `.tag-list` `GET /api/tags` cevabındaki etiketleri, her birini `tagCounts` değeriyle `<etiket> (<sayı>)` biçiminde gösterir
 
@@ -221,14 +221,14 @@ Sistem, `GET /api/articles` isteğinde `sort=favorites` gönderildiğinde makale
 - **AND** `articles` alanındaki başlıklar sırasıyla `B`, `A` olur
 
 ### Requirement: Most Favorited sekmesi
-Web uygulaması, ana sayfada herkese `.feed-toggle` içinde `/?feed=popular` adresini açan `Most Favorited` sekmesini göstermelidir (SHALL). Bu adreste sekme etkin olmalı, makaleler beğeni sırasıyla sayfa başına 50 gösterilmelidir (MUST). Sonraki sayfaların adresi `/?feed=popular&page=N` olmalıdır (MUST).
+Web uygulaması, ana sayfada herkese `.feed-toggle` içinde `/?feed=popular` adresini açan `En Beğenilenler` sekmesini göstermelidir (SHALL). Bu adreste sekme etkin olmalı, makaleler beğeni sırasıyla sayfa başına 50 gösterilmelidir (MUST). Sonraki sayfaların adresi `/?feed=popular&page=N` olmalıdır (MUST).
 
 #### Scenario: AC-article-list-033 Ziyaretçi en çok beğenilenleri açar
 - **GIVEN** yayımlanmış makaleler vardır ve oturumsuz ziyaretçi `/` sayfasındadır
-- **WHEN** `.feed-toggle` içindeki `Most Favorited` linkine tıklar
+- **WHEN** `.feed-toggle` içindeki `En Beğenilenler` linkine tıklar
 - **THEN** adres `/?feed=popular` olur
-- **AND** `Most Favorited` linki `active` class'ını taşır
-- **AND** `Global Feed` linki `active` class'ını taşımaz
+- **AND** `En Beğenilenler` linki `active` class'ını taşır
+- **AND** `Genel Akış` linki `active` class'ını taşımaz
 - **AND** kartlar `GET /api/articles?sort=favorites&limit=50&offset=0` cevabındaki makaleleri aynı sırayla gösterir
 
 #### Scenario: AC-article-list-034 En çok beğenilenlerde ikinci sayfa
