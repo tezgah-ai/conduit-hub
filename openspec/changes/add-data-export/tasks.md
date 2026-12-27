@@ -5,6 +5,7 @@
 - [ ] 1.3 Toplamadan önce yayın zamanı gelen taslakları öteki makale okumaları gibi yayımla; bildirimleri okunmuş yapma, okuma sayma
 - [ ] 1.4 Kayıt sayısı arttıkça sorgu sayısı artmasın; istek sürerken hesap ya da ilişkili makale silinirse sunucu hatası dönmesin
 - [ ] 1.5 Unit test'leri ekle: içerik alanları, başkasının verisinin sızmaması, zamanı gelen taslağın yayımlanmış görünmesi, eşzamanlı silme
+- [ ] 1.6 Cevaba token sahibinin okuma listesini `readLaterArticles` (`{slug, title}`) alanıyla, en son kaydedilen başta olacak şekilde sayfalamadan ekle; unit test'ini yaz
 
 ## conduit-web
 
