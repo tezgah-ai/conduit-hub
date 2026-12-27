@@ -7,7 +7,7 @@ constraints: []
 criteria:
   - id: SC-1
     method: manual
-    description: Oturumsuz ziyaretçi ana sayfayı ilk kez açtığında indirilen JavaScript'in sıkıştırılmış toplam boyutu, bu işten hemen önceki sürüme göre azalır.
+    description: Oturumsuz ziyaretçi ana sayfayı ilk kez açtığında makale listesi görünmeden önce indirilmesi gereken JavaScript'in sıkıştırılmış toplam boyutu, bu işten hemen önceki sürüme göre azalır. Arkadan inen kod sayılmaz.
     threshold: en az %20 azalma
 behavior_changes: []
 nondeterministic: []
