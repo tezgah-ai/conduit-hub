@@ -1,18 +1,19 @@
 ## Purpose
-Makale okuyan kişinin yazı boyutunu ve sayfa zeminini seçmesini, bu seçimlerin tarayıcıda saklanıp uygulanmasını tanımlar.
+Makale okuyan kişinin yazı boyutunu, yazı tipini ve sayfa zeminini seçmesini, bu seçimlerin tarayıcıda saklanıp makale sayfasında uygulanmasını tanımlar.
 
 ## ADDED Requirements
 
 ### Requirement: Okuma ayarları paneli
-Makale sayfası herkese `Okuma ayarları` butonu göstermelidir (SHALL). Buton, `Yazı boyutu` ve `Zemin` gruplarını içeren paneli açıp kapatmalıdır (MUST). Her grupta geçerli seçimin butonu `aria-pressed="true"` olmalıdır (MUST).
+Makale sayfası herkese `Okuma ayarları` butonu göstermelidir (SHALL). Buton, `Yazı boyutu`, `Yazı tipi` ve `Zemin` gruplarını içeren paneli açıp kapatmalıdır (MUST). Her grupta geçerli seçimin butonu `aria-pressed="true"` olmalıdır (MUST).
 
 #### Scenario: AC-reading-preferences-001 Ziyaretçi paneli açar
 - **GIVEN** oturumsuz ziyaretçi, saklı seçimi olmayan ve cihaz tercihi `light` olan tarayıcıda bir makale sayfasındadır
 - **WHEN** `Okuma ayarları` butonuna basar
 - **THEN** butonun `aria-expanded` değeri `true` olur
 - **AND** `Yazı boyutu` grubunda `Küçük`, `Normal`, `Büyük`, `En büyük` butonları görünür
+- **AND** `Yazı tipi` grubunda `Tırnaklı`, `Düz` butonları görünür
 - **AND** `Zemin` grubunda `Beyaz`, `Kâğıt`, `Gece` butonları görünür
-- **AND** `Normal` ve `Beyaz` butonlarının `aria-pressed` değeri `true` olur
+- **AND** `Normal`, `Tırnaklı` ve `Beyaz` butonlarının `aria-pressed` değeri `true` olur
 
 #### Scenario: AC-reading-preferences-002 Panel kapatılır
 - **GIVEN** okuma ayarları paneli açıktır
@@ -43,8 +44,25 @@ Web uygulaması makale gövdesindeki paragraf, liste, başlık ve kod yazısın�
 - **THEN** gövde paragrafının hesaplanan `font-size` değeri `19.2px` olur
 - **AND** `Normal` butonunun `aria-pressed` değeri `true` olur
 
+### Requirement: Makale yazı tipi
+Web uygulaması, `Düz` seçiliyken makale gövdesindeki paragraf ve listeleri tırnaksız (`sans-serif`), `Tırnaklı` seçiliyken gövde paragraflarını tırnaklı (`serif`) yazı tipiyle göstermelidir (SHALL). Seçim yoksa `Tırnaklı` geçerli olmalıdır (MUST). Makale başlığı ve yorumlar etkilenmemelidir (MUST NOT).
+
+#### Scenario: AC-reading-preferences-015 Düz yazı tipine geçme
+- **GIVEN** gövdesinde bir paragraf ve bir liste olan, yorumlu bir makalede panel açıktır
+- **WHEN** ziyaretçi `Düz` butonuna basar
+- **THEN** gövde paragrafının hesaplanan `font-family` değerindeki son ad `sans-serif` olur
+- **AND** liste öğesinin hesaplanan `font-family` değerindeki son ad `sans-serif` olur
+- **AND** makale başlığının ve yorum metninin `font-family` değerleri basmadan önceki değerleridir
+- **AND** `Düz` butonunun `aria-pressed` değeri `true` olur
+
+#### Scenario: AC-reading-preferences-016 Tırnaklıya dönme
+- **GIVEN** ziyaretçi makale sayfasında `Düz` butonuna basmıştır ve panel açıktır
+- **WHEN** `Tırnaklı` butonuna basar
+- **THEN** gövde paragrafının hesaplanan `font-family` değerindeki son ad `serif` olur
+- **AND** `Tırnaklı` butonunun `aria-pressed` değeri `true` olur
+
 ### Requirement: Zemin seçimi
-`Zemin` grubu görünümü değiştirmelidir (SHALL): `Beyaz` açık temayı, `Kâğıt` açık temayı `#f6efdf` zeminle, `Gece` koyu temayı göstermelidir. Seçim tema seçimini de saklamalıdır (MUST). Kâğıt zeminde sayfa, kart ve form zeminleri beyaz olmamalı, makale metni en az 4.5 kontrastla okunmalıdır (MUST).
+`Zemin` grubu görünümü değiştirmelidir (SHALL): `Beyaz` açık temayı, `Kâğıt` açık temayı makale sayfasında `#f6efdf` zeminle, `Gece` koyu temayı göstermelidir. Seçim tema seçimini de saklamalıdır (MUST). Kâğıt zeminde sayfa, kart ve form zeminleri beyaz olmamalı, metin en az 4.5 kontrastla okunmalıdır (MUST).
 
 #### Scenario: AC-reading-preferences-006 Kâğıt zemini açma
 - **GIVEN** giriş yapmış kullanıcı açık temada, yorumu olan bir makalede paneli açmıştır
@@ -83,8 +101,24 @@ Web uygulaması makale gövdesindeki paragraf, liste, başlık ve kod yazısın�
 - **AND** `body` için görünen zemin `rgb(246, 239, 223)` olur
 - **AND** `.theme-toggle` butonunun `aria-pressed` değeri `false` olur
 
+### Requirement: Kâğıt zemin yalnızca makale sayfasındadır
+Web uygulaması kâğıt zemini yalnızca makale sayfasında (`/article/<slug>`) uygulamalıdır (SHALL). Ana sayfa ve öteki sayfalar, kâğıt seçili olsa da bugünkü zeminleriyle görünmelidir (MUST).
+
+#### Scenario: AC-reading-preferences-012 Ana sayfaya dönünce zemin beyazdır
+- **GIVEN** açık temada ziyaretçi bir makalede `Kâğıt` butonuna basmıştır
+- **WHEN** navbar'daki `Ana Sayfa` linkine tıklar
+- **THEN** `body`, `.navbar`, `.banner` ve `footer` için görünen zemin `rgb(246, 239, 223)` olmaz
+- **AND** `body` öğesinin hesaplanan `background-color` değeri `rgb(255, 255, 255)` olur
+- **AND** `localStorage`'daki `paper` değeri `on` olur
+
+#### Scenario: AC-reading-preferences-014 Öteki sayfadan sonra açılan makale kâğıttır
+- **GIVEN** `localStorage`'da `paper` değeri `on`, `theme` değeri `light` olarak durmaktadır
+- **WHEN** ziyaretçi önce `/login` adresini, sonra bir makale sayfasını açar
+- **THEN** `/login` sayfasında `body` öğesinin hesaplanan `background-color` değeri `rgb(255, 255, 255)` olur
+- **AND** makale sayfasında `body` için görünen zemin `rgb(246, 239, 223)` olur
+
 ### Requirement: Okuma ayarlarının saklanması
-Web uygulaması yazı boyutunu `localStorage`'da `reading-size` (`small`, `normal`, `large`, `xlarge`), kâğıt zemini `paper` (`on`, `off`) anahtarında saklamalıdır (SHALL). Seçimler sayfa yenilense de geçerli kalmalı, tanınmayan değer `Normal` ve kâğıtsız sayılmalıdır (MUST).
+Web uygulaması yazı boyutunu `localStorage`'da `reading-size` (`small`, `normal`, `large`, `xlarge`), yazı tipini `reading-font` (`serif`, `sans`), kâğıt zemini `paper` (`on`, `off`) anahtarında saklamalıdır (SHALL). Seçimler sayfa yenilense de geçerli kalmalı, tanınmayan değer `Normal`, `Tırnaklı` ve kâğıtsız sayılmalıdır (MUST).
 
 #### Scenario: AC-reading-preferences-011 Yazı boyutu yenilemede ve başka makalede korunur
 - **GIVEN** ziyaretçi bir makalede `Büyük` butonuna basmıştır
@@ -92,14 +126,15 @@ Web uygulaması yazı boyutunu `localStorage`'da `reading-size` (`small`, `norma
 - **THEN** o makalenin gövde paragrafının `font-size` değeri `21.2px` olur
 - **AND** `localStorage`'daki `reading-size` değeri `large` olur
 
-#### Scenario: AC-reading-preferences-012 Kâğıt zemin öteki sayfalarda da geçerlidir
-- **GIVEN** ziyaretçi bir makalede `Kâğıt` butonuna basmıştır
-- **WHEN** `/` adresini açar
-- **THEN** `body`, `.navbar`, `.banner` ve `footer` için görünen zemin `rgb(246, 239, 223)` olur
-- **AND** `localStorage`'daki `paper` değeri `on` olur
+#### Scenario: AC-reading-preferences-017 Yazı tipi yenilemede ve başka makalede korunur
+- **GIVEN** ziyaretçi bir makalede `Düz` butonuna basmıştır
+- **WHEN** sayfayı yeniler ve ardından başka bir makalenin adresini açar
+- **THEN** o makalenin gövde paragrafının `font-family` değerindeki son ad `sans-serif` olur
+- **AND** `localStorage`'daki `reading-font` değeri `sans` olur
 
 #### Scenario: AC-reading-preferences-013 Tanınmayan saklı değerler
-- **GIVEN** cihaz tercihi `light` olan tarayıcıda `reading-size` değeri `dev`, `paper` değeri `mavi` olarak durmaktadır
+- **GIVEN** cihaz tercihi `light` olan tarayıcıda `reading-size` değeri `dev`, `reading-font` değeri `el-yazisi`, `paper` değeri `mavi` olarak durmaktadır
 - **WHEN** ziyaretçi bir makale sayfası açar
 - **THEN** gövde paragrafının `font-size` değeri `19.2px` olur
+- **AND** gövde paragrafının `font-family` değerindeki son ad `serif` olur
 - **AND** `body` öğesinin hesaplanan `background-color` değeri `rgb(255, 255, 255)` olur
