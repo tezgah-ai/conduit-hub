@@ -171,3 +171,33 @@ scenarios:
         kind: negative
         test: test_toolbar_and_panel_are_not_white_on_paper
         file: acceptance/article-layout/test_article_layout.py
+  AC-article-layout-018:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_toolbar_buttons_shape
+        file: acceptance/article-layout/test_article_layout.py
+      - line: 2
+        kind: positive
+        test: test_toolbar_buttons_shape
+        file: acceptance/article-layout/test_article_layout.py
+      - line: 3
+        kind: positive
+        test: test_toolbar_buttons_shape
+        file: acceptance/article-layout/test_article_layout.py
+  AC-article-layout-019:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_delete_dialog_buttons_shape
+        file: acceptance/article-layout/test_article_layout.py
+      - line: 2
+        kind: positive
+        test: test_delete_dialog_buttons_shape
+        file: acceptance/article-layout/test_article_layout.py
+      - line: 3
+        kind: positive
+        test: test_delete_dialog_buttons_shape
+        file: acceptance/article-layout/test_article_layout.py

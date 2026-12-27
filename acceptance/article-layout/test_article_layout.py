@@ -34,6 +34,26 @@ element => {
 }
 """
 
+# Görünen butonların kutusu ve en küçük köşe yarıçapı (px).
+_BUTTONS_JS = """
+elements => elements
+    .filter(e => e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden')
+    .map(e => {
+        const rect = e.getBoundingClientRect();
+        const style = getComputedStyle(e);
+        const radius = value => {
+            const first = value.split(' ')[0];
+            return first.endsWith('%') ? parseFloat(first) * rect.height / 100 : parseFloat(first);
+        };
+        return {
+            label: e.getAttribute('aria-label') || e.textContent.trim().slice(0, 30),
+            x: rect.x, y: rect.y, width: rect.width, height: rect.height,
+            radius: Math.min(...[style.borderTopLeftRadius, style.borderTopRightRadius,
+                style.borderBottomRightRadius, style.borderBottomLeftRadius].map(radius)),
+        };
+    })
+"""
+
 
 def _unique(prefix):
     return f"{prefix}-{uuid.uuid4().hex[:10]}"
@@ -132,6 +152,25 @@ def _overlaps(first, second):
         and first["y"] < second["y"] + second["height"]
         and second["y"] < first["y"] + first["height"]
     )
+
+
+def _too_low(buttons):
+    return [(b["label"], b["height"]) for b in buttons if b["height"] < 43.99]
+
+
+def _not_pill(buttons):
+    return [(b["label"], b["radius"], b["height"]) for b in buttons if b["radius"] < b["height"] / 2 - 0.5]
+
+
+def _too_close(buttons):
+    """Yatayda da dikeyde de 8 px'ten az boşluk bırakan (ya da kesişen) buton çiftleri."""
+    close = []
+    for first, second in itertools.combinations(buttons, 2):
+        horizontal = max(second["x"] - first["x"] - first["width"], first["x"] - second["x"] - second["width"])
+        vertical = max(second["y"] - first["y"] - first["height"], first["y"] - second["y"] - second["height"])
+        if horizontal < 7.5 and vertical < 7.5:
+            close.append((first["label"], second["label"], horizontal, vertical))
+    return close
 
 
 def _settled_background(page, locator):
@@ -288,6 +327,48 @@ def test_toolbar_and_panel_are_not_white_on_paper(page, api, record_property):
     for group in groups:
         expect(group).to_be_visible()
     assert WHITE_PIXEL not in [_settled_background(page, group) for group in groups]  # AC-article-layout-017/2
+
+
+# Çubuk ve onay penceresi butonlarının biçimi
+
+
+def test_toolbar_buttons_shape(page, api, record_property):
+    record_property("wi", "AC-article-layout-018")
+    username, token, article = _published_article(api)
+    path = f"/article/{article['slug']}"
+    low, square, close = [], [], []
+    # Önce oturumsuz ziyaretçi, sonra yazar.
+    for role in ("ziyaretçi", "yazar"):
+        if role == "yazar":
+            _open_as(page, username, token, path)
+        for width, height in ((360, 740), (1280, 720)):
+            _set_width(page, width, height)
+            page.goto(path)
+            _wait_for_article(page)
+            names = ["Linki Kopyala", "Okuma ayarları"] + (["Diğer işlemler"] if role == "yazar" else [])
+            for name in names:
+                expect(_toolbar(page).get_by_role("button", name=name)).to_be_visible()
+            buttons = _toolbar(page).locator("button, .btn").evaluate_all(_BUTTONS_JS)
+            low += [(role, width, *problem) for problem in _too_low(buttons)]
+            square += [(role, width, *problem) for problem in _not_pill(buttons)]
+            close += [(role, width, *problem) for problem in _too_close(buttons)]
+    assert low == []  # AC-article-layout-018/1
+    assert square == []  # AC-article-layout-018/2
+    assert close == []  # AC-article-layout-018/3
+
+
+def test_delete_dialog_buttons_shape(page, api, record_property):
+    record_property("wi", "AC-article-layout-019")
+    _set_width(page, 360, 740)
+    _open_delete_dialog(page, api)
+    buttons = []
+    for name in ("Vazgeç", "Makaleyi Sil"):
+        button = _dialog(page).get_by_role("button", name=name)
+        expect(button).to_be_visible()
+        buttons += button.evaluate_all(_BUTTONS_JS)
+    assert _too_low(buttons) == []  # AC-article-layout-019/1
+    assert _not_pill(buttons) == []  # AC-article-layout-019/2
+    assert _too_close(buttons) == []  # AC-article-layout-019/3
 
 
 # Yazar menüsü
