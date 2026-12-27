@@ -514,8 +514,12 @@ def test_visitor_opens_most_favorited(page, api, base_url, record_property):
 def test_most_favorited_second_page(page, api, base_url, record_property):
     record_property("wi", "AC-article-list-034")
     _, token = _register(api)
-    _create_articles(api, token, 51)
+    oldest = _create_articles(api, token, 51)[0]
+    _favorite(api, oldest, 1)
+    newest_second_page = _list(api, "limit=50&offset=50")["articles"]
     second_page = _list(api, "sort=favorites&limit=50&offset=50")["articles"]
+    # Ön koşul: iki sıra aynı olsaydı beğeniye göre sıralamayan bir sayfa da testi geçerdi.
+    assert _slugs(second_page) != _slugs(newest_second_page), "ön koşul: iki sıranın ikinci sayfası aynı"
     page.goto("/?feed=popular")
     _click_page(page, 2)
     expect(page).to_have_url(_url(base_url, "/?feed=popular&page=2"))  # AC-article-list-034/1
