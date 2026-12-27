@@ -144,7 +144,8 @@ Web uygulaması, `/profile/:username` adresinde oturum istemeden `.profile-page`
 #### Scenario: AC-profiles-020 Resmi olmayan yazarın profili
 - **GIVEN** `image` değeri `null` olan bir yazar vardır
 - **WHEN** ziyaretçi `/profile/<yazar>` adresini açar
-- **THEN** `.user-img` öğesinin `src` değeri `default-avatar.svg` içerir
+- **THEN** `.user-img` öğesinin `src` değeri `data:image/svg+xml` ile başlar
+- **AND** bu SVG'nin `<text>` metni yazarın username'inin büyük harfli ilk karakteridir
 
 #### Scenario: AC-profiles-021 Makalesi olmayan yazar
 - **GIVEN** hiç makalesi olmayan bir kullanıcı vardır
