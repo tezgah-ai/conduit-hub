@@ -1,0 +1,14 @@
+schema: factory/intent@1
+work_item: WI-01MAWNPHAHJ6GAGB8NZ8R528QG
+issue: 281
+change_id: speed-up-first-load
+repos: [conduit-web]
+constraints: []
+criteria:
+  - id: SC-1
+    method: manual
+    description: Oturumsuz ziyaretçi ana sayfayı ilk kez açtığında indirilen JavaScript'in sıkıştırılmış toplam boyutu, bu işten hemen önceki sürüme göre azalır.
+    threshold: en az %20 azalma
+behavior_changes: []
+nondeterministic: []
+open_questions: []
