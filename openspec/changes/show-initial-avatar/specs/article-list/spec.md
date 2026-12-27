@@ -8,7 +8,7 @@ Web uygulaması, `/` adresinde oturum istemeden `.feed-toggle` içinde etkin `Gl
 - **WHEN** oturumsuz ziyaretçi `/` adresini açar
 - **THEN** `.feed-toggle` içinde `Global Feed` linki `active` class'ını taşır
 - **AND** makalenin `.article-preview` kartında başlığı, açıklaması, yazarın username'i ve `t` etiketi görünür
-- **AND** `.sidebar` içindeki `.tag-list` `GET /api/tags` cevabındaki etiketleri gösterir
+- **AND** `.sidebar` içindeki `.tag-list` `GET /api/tags` cevabındaki etiketleri, her birini `tagCounts` değeriyle `<etiket> (<sayı>)` biçiminde gösterir
 
 #### Scenario: AC-article-list-018 Kart makale sayfasını açar
 - **GIVEN** ziyaretçi `/` sayfasında bir makale kartı görmektedir

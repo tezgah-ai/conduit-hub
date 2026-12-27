@@ -1,0 +1,11 @@
+schema: factory/intent@1
+work_item: WI-01MATDCNBH04VS6M6AVZDMHDQD
+issue: 148
+change_id: add-tag-counts
+repos: [conduit-api, conduit-web]
+constraints: []
+criteria: []
+behavior_changes:
+  - {scenario: AC-article-list-017, kind: modified}
+nondeterministic: []
+open_questions: []

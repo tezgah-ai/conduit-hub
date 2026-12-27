@@ -1,7 +1,7 @@
 ## MODIFIED Requirements
 
 ### Requirement: Profil sayfası
-Web uygulaması, `/profile/:username` adresinde oturum istemeden `.profile-page` içinde `.user-info` bölümünde yazarın avatarını (`.user-img`), username'ini ve `bio` değerini, altında etkin `My Articles` sekmesini ve yalnızca o yazarın makalelerini en yeniden eskiye `.article-preview` kartlarıyla göstermelidir (SHALL). Olmayan kullanıcı için `Profile not found`, profil alınamazsa `İstek tamamlanamadı` metni gösterilmelidir (MUST).
+Web uygulaması, `/profile/:username` adresinde oturum istemeden `.profile-page` içinde `.user-info` bölümünde avatarı (`.user-img`), username'i ve `bio` değerini, altında etkin `My Articles` sekmesini ve yalnızca o yazarın `.article-preview` kartlarını, sabit makale üstte, kalanı en yeniden eskiye göstermelidir (SHALL). Olmayan kullanıcıda `Profile not found`, profil alınamazsa `İstek tamamlanamadı` görünmelidir (MUST).
 
 #### Scenario: AC-profiles-019 Ziyaretçi profili ve makaleleri görür
 - **GIVEN** `bio` değeri dolu bir yazarın bir makalesi ve başka bir yazarın bir makalesi vardır

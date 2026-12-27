@@ -36,8 +36,8 @@ Yalnızca `conduit-web`. API değişmez.
 
 ### Mevcut durum
 
-- Makale kartı, fotoğraf yoksa `/default-avatar.svg` gösterir: `conduit-web:src/HomePage.tsx:43`
-- Makale sayfasındaki yazar avatarı aynı resmi gösterir: `conduit-web:src/ArticlePage.tsx:104`
+- Makale kartı, fotoğraf yoksa `/default-avatar.svg` gösterir: `conduit-web:src/HomePage.tsx:46`
+- Makale sayfasındaki yazar avatarı aynı resmi gösterir: `conduit-web:src/ArticlePage.tsx:118`
 - Yorum formu ve yorumlar aynı resmi gösterir: `conduit-web:src/Comments.tsx:27`
 - Navbar aynı resmi gösterir: `conduit-web:src/Navbar.tsx:62`
 - Profil sayfası aynı resmi gösterir: `conduit-web:src/ProfilePage.tsx:67`
