@@ -159,3 +159,10 @@ scenarios:
         kind: negative
         test: test_non_author_sees_no_read_count
         file: acceptance/read-counts/test_read_counts.py
+  AC-read-counts-018:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_author_sees_zero_readers
+        file: acceptance/read-counts/test_read_counts.py
