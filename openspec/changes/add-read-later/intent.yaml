@@ -1,0 +1,10 @@
+schema: factory/intent@1
+work_item: WI-01MAW21AC9PFYF0STEXJGP0EEB
+issue: 189
+change_id: add-read-later
+repos: [conduit-api, conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
