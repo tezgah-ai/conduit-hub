@@ -7,6 +7,7 @@ Telefonda menü tek satıra sığmıyor ve sayfa sağa sola kayıyor. `docs/desi
 ## Ne değişiyor
 
 - 900 px'ten dar ekranda sayfa linkleri ekranın altındaki sabit çubuğa iner. Marka, `Ayarlar` ve `Koyu tema` üstte kalır.
+- Alttaki menüde profil linkinde username yerine `Profil` yazar. 900 px ve üstündeki üst menüde username kalır.
 - Makale sayfasında ve editörde alt çubuk hiç görünmez.
 - Öteki sayfalarda alt çubuk aşağı kaydırınca gizlenir, yukarı kaydırınca geri gelir.
 - Hiçbir sayfa 360 px ve üstünde yana kaymaz.
@@ -47,6 +48,7 @@ Yok
 
 - Menü bütün linkleri ve tema butonunu her genişlikte tek bir listede gösterir: `conduit-web:src/Navbar.tsx:18`
 - Aynı menü makale ve editör dahil her sayfada üstte çizilir; telefonda da bu sayfalarda bütün sayfa linkleri menüdedir: `conduit-web:src/App.tsx:76`
+- Profil linkinde her genişlikte username yazar: `conduit-web:src/Navbar.tsx:76`
 - Menü kaydırma yönüne tepki vermez: `conduit-web:src/Navbar.tsx:9`
 - Menü listesi satır kırmayan bir flex satırıdır ve dar ekran için kuralı yoktur: `conduit-web:public/styles.css:811`
 - Stil dosyası `Source Sans Pro` ve `Lora` adlarını yazar: `conduit-web:public/styles.css:78`
@@ -60,6 +62,7 @@ Yok
 ### Değişecekler ve eklenecekler
 
 - Menü tek DOM olarak kalır; dar ekranda sayfa linkleri alta yerleşir. Linklere simge eklenir, `Ayarlar` ve `Koyu tema` simge olarak görünür; erişilebilir adları değişmez.
+- Mevcut davranış değişir: 900 px'ten dar ekranda profil linkinin yazısı ve erişilebilir adı username yerine `Profil` olur.
 - Mevcut davranış değişir: telefonda makale ve editör sayfalarında sayfa linkleri artık menüde görünmez. Başka sayfaya marka linkiyle geçilir.
 - Telefonda öteki sayfalarda alt çubuk kaydırma yönüne göre gizlenir ve geri gelir.
 - Uzun içerik için satır kırma, resim genişliği sınırı ve kod bloğu kaydırması eklenir.
