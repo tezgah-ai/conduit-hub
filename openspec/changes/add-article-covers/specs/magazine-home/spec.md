@@ -1,0 +1,87 @@
+## Purpose
+
+Ana sayfadaki akış sekmelerinin ilk sayfasının dergi gibi açılmasını tanımlar: bir manşet, üç kart ve ardından liste.
+
+## ADDED Requirements
+
+### Requirement: Manşet, üç kart ve liste
+Web uygulaması, ana sayfa sekmelerinin (`Genel Akış`, `Akışım`, `En Beğenilenler`) ilk sayfasında sıradaki ilk makaleyi `.lead-article`, toplam en az dört makale varsa sonraki üçünü `.card-article` olarak göstermelidir (SHALL). Kalanlar bu iki class'ı taşımamalıdır (MUST). Hepsi `.article-preview` olmalıdır (MUST).
+
+#### Scenario: AC-magazine-home-001 Genel Akış dergi gibi açılır
+- **GIVEN** en az beş yayımlanmış makale vardır
+- **WHEN** ziyaretçi `/` adresini açar
+- **THEN** yalnızca ilk `.article-preview` `.lead-article` class'ını taşır
+- **AND** yalnızca ikinci, üçüncü ve dördüncü `.article-preview` `.card-article` class'ını taşır
+
+#### Scenario: AC-magazine-home-002 Sıra korunur
+- **GIVEN** kullanıcının takip ettiği yeni bir yazar sırayla `A`, `B`, `C`, `D`, `E` makalelerini yayımlamıştır
+- **WHEN** kullanıcı `/?feed=following` adresini açar
+- **THEN** `.lead-article` başlığı `E` olur
+- **AND** `.card-article` başlıkları sırasıyla `D`, `C`, `B` olur
+- **AND** iki class'ı da taşımayan tek `.article-preview` kartının başlığı `A` olur
+
+#### Scenario: AC-magazine-home-003 Tek makale yalnızca manşettir
+- **GIVEN** kullanıcının takip ettiği yeni bir yazarın tek makalesi vardır
+- **WHEN** kullanıcı `/?feed=following` adresini açar
+- **THEN** sayfadaki tek `.article-preview` `.lead-article` class'ını taşır
+
+#### Scenario: AC-magazine-home-004 Üç kartı dolduramayan liste
+- **GIVEN** kullanıcının takip ettiği yeni bir yazar sırayla `A`, `B`, `C` makalelerini yayımlamıştır
+- **WHEN** kullanıcı `/?feed=following` adresini açar
+- **THEN** `.lead-article` başlığı `C` olur
+- **AND** sayfada `.card-article` öğesi bulunmaz
+- **AND** manşetten sonraki kartların başlıkları sırasıyla `B`, `A` olur
+
+#### Scenario: AC-magazine-home-005 Tam dört makale
+- **GIVEN** kullanıcının takip ettiği yeni bir yazarın dört makalesi vardır
+- **WHEN** kullanıcı `/?feed=following` adresini açar
+- **THEN** sayfada bir `.lead-article` ve üç `.card-article` vardır
+- **AND** sayfada başka `.article-preview` öğesi bulunmaz
+
+#### Scenario: AC-magazine-home-006 En Beğenilenlerde manşet
+- **GIVEN** en az dört yayımlanmış makale vardır
+- **WHEN** ziyaretçi `/?feed=popular` adresini açar
+- **THEN** `.lead-article` başlığı `GET /api/articles?sort=favorites&limit=50&offset=0` cevabındaki ilk makalenin başlığı olur
+- **AND** sayfada üç `.card-article` vardır
+
+### Requirement: Düz liste gösterilen sayfalar
+Web uygulaması, ana sayfa sekmelerinin ikinci ve sonraki sayfalarında, etiket sayfasında ve arama sonuçlarında makaleleri `.lead-article` ve `.card-article` olmadan düz liste olarak göstermelidir (SHALL).
+
+#### Scenario: AC-magazine-home-007 İkinci sayfada manşet yok
+- **GIVEN** en az 55 yayımlanmış makale vardır
+- **WHEN** ziyaretçi `/?page=2` adresini açar
+- **THEN** sayfada `.article-preview` kartları görünür
+- **AND** sayfada `.lead-article` ve `.card-article` öğesi bulunmaz
+
+#### Scenario: AC-magazine-home-008 Etiket sayfasında ve aramada manşet yok
+- **GIVEN** yeni `t` etiketli, başlıklarında aynı benzersiz sözcük geçen beş makale vardır
+- **WHEN** ziyaretçi `/tag/<t>` adresini, sonra `/?q=<sözcük>` adresini açar
+- **THEN** iki sayfada da beş `.article-preview` kartı görünür
+- **AND** iki sayfada da `.lead-article` ve `.card-article` öğesi bulunmaz
+
+### Requirement: Dergi yerleşimi
+Web uygulaması, akış sekmelerinin altında önce manşeti, onun altında kartları, onların altında listeyi göstermeli (SHALL); geniş ekranda üç kart yan yana, dar ekranda alt alta olmalıdır (MUST). Ana sayfada `.banner` bulunmamalıdır (MUST NOT).
+
+#### Scenario: AC-magazine-home-009 Geniş ekranda yerleşim
+- **GIVEN** tarayıcı genişliği 1280 px'tir ve en az beş yayımlanmış makale vardır
+- **WHEN** ziyaretçi `/` adresini açar
+- **THEN** `.lead-article` `.feed-toggle` öğesinin altında ve üç `.card-article` kartının üstündedir
+- **AND** üç `.card-article` kartının üst kenarı aynı hizadadır ve kartlar birbirine binmez
+- **AND** listenin ilk kartı üç kartın altındadır
+- **AND** `.lead-article` başlığının yazı boyutu listenin ilk kartının başlığından büyüktür
+
+#### Scenario: AC-magazine-home-010 Dar ekranda yerleşim
+- **GIVEN** tarayıcı genişliği 375 px'tir ve en az beş yayımlanmış makale vardır
+- **WHEN** ziyaretçi `/` adresini açar
+- **THEN** üç `.card-article` kartı alt alta durur
+- **AND** `.lead-article` ve `.card-article` öğelerinin sağ kenarı 375 px'i aşmaz
+
+#### Scenario: AC-magazine-home-011 Ana sayfada banner yok
+- **GIVEN** yayımlanmış makaleler vardır
+- **WHEN** ziyaretçi `/` adresini açar
+- **THEN** sayfada `.home-page .banner` öğesi bulunmaz
+
+#### Scenario: AC-magazine-home-012 Manşet makaleyi açar
+- **GIVEN** en az beş yayımlanmış makale vardır ve ziyaretçi `/` sayfasındadır
+- **WHEN** `.lead-article` içindeki `.preview-link` linkine tıklar
+- **THEN** adres manşetteki makalenin `/article/<slug>` adresi olur
