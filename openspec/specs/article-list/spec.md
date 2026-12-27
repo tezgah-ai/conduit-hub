@@ -232,7 +232,7 @@ Web uygulaması, ana sayfada herkese `.feed-toggle` içinde `/?feed=popular` adr
 - **AND** kartlar `GET /api/articles?sort=favorites&limit=50&offset=0` cevabındaki makaleleri aynı sırayla gösterir
 
 #### Scenario: AC-article-list-034 En çok beğenilenlerde ikinci sayfa
-- **GIVEN** en az 51 makale vardır ve ziyaretçi `/?feed=popular` sayfasındadır
+- **GIVEN** yeni bir kullanıcı sırayla 51 makale yayımlamış ve yalnızca ilki (en eskisi) bir kez favorilenmiştir, `GET /api/articles?limit=50&offset=50` ile `GET /api/articles?sort=favorites&limit=50&offset=50` cevaplarındaki makale sıraları birbirinden farklıdır ve ziyaretçi `/?feed=popular` sayfasındadır
 - **WHEN** `.pagination` içinde `2` düğmesine tıklar
 - **THEN** adres `/?feed=popular&page=2` olur
 - **AND** kartlar `GET /api/articles?sort=favorites&limit=50&offset=50` cevabındaki makaleleri aynı sırayla gösterir

@@ -1,0 +1,127 @@
+schema: factory/trace@1
+scenarios:
+  AC-read-later-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_save_article, file: acceptance/read-later/test_read_later.py}
+      - {line: 2, kind: positive, test: test_save_article, file: acceptance/read-later/test_read_later.py}
+      - {line: 3, kind: negative, test: test_save_article, file: acceptance/read-later/test_read_later.py}
+      - {line: 4, kind: negative, test: test_save_article, file: acceptance/read-later/test_read_later.py}
+      - {line: 5, kind: negative, test: test_save_article, file: acceptance/read-later/test_read_later.py}
+      - {line: 6, kind: positive, test: test_save_article, file: acceptance/read-later/test_read_later.py}
+  AC-read-later-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_save_article_twice, file: acceptance/read-later/test_read_later.py}
+      - {line: 2, kind: positive, test: test_save_article_twice, file: acceptance/read-later/test_read_later.py}
+      - {line: 3, kind: positive, test: test_save_article_twice, file: acceptance/read-later/test_read_later.py}
+  AC-read-later-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_remove_article, file: acceptance/read-later/test_read_later.py}
+      - {line: 2, kind: positive, test: test_remove_article, file: acceptance/read-later/test_read_later.py}
+      - {line: 3, kind: positive, test: test_remove_article, file: acceptance/read-later/test_read_later.py}
+  AC-read-later-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_remove_article_not_in_list, file: acceptance/read-later/test_read_later.py}
+      - {line: 2, kind: positive, test: test_remove_article_not_in_list, file: acceptance/read-later/test_read_later.py}
+  AC-read-later-005:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_save_sends_no_notification, file: acceptance/read-later/test_read_later.py}
+  AC-read-later-006:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_requests_without_token, file: acceptance/read-later/test_read_later.py}
+      - {line: 2, kind: positive, test: test_requests_without_token, file: acceptance/read-later/test_read_later.py}
+  AC-read-later-007:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_save_with_invalid_token, file: acceptance/read-later/test_read_later.py}
+      - {line: 2, kind: positive, test: test_save_with_invalid_token, file: acceptance/read-later/test_read_later.py}
+  AC-read-later-008:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_save_missing_article_and_draft, file: acceptance/read-later/test_read_later.py}
+      - {line: 2, kind: positive, test: test_save_missing_article_and_draft, file: acceptance/read-later/test_read_later.py}
+  AC-read-later-009:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_others_cannot_see_saved_state, file: acceptance/read-later/test_read_later.py}
+      - {line: 2, kind: negative, test: test_others_cannot_see_saved_state, file: acceptance/read-later/test_read_later.py}
+  AC-read-later-010:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_each_user_gets_own_list, file: acceptance/read-later/test_read_later.py}
+      - {line: 2, kind: negative, test: test_each_user_gets_own_list, file: acceptance/read-later/test_read_later.py}
+  AC-read-later-011:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_list_without_token, file: acceptance/read-later/test_read_later.py}
+      - {line: 2, kind: positive, test: test_list_without_token, file: acceptance/read-later/test_read_later.py}
+  AC-read-later-012:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_list_is_in_save_order, file: acceptance/read-later/test_read_later.py}
+      - {line: 2, kind: positive, test: test_list_is_in_save_order, file: acceptance/read-later/test_read_later.py}
+      - {line: 3, kind: positive, test: test_list_is_in_save_order, file: acceptance/read-later/test_read_later.py}
+      - {line: 4, kind: positive, test: test_list_is_in_save_order, file: acceptance/read-later/test_read_later.py}
+      - {line: 5, kind: negative, test: test_list_is_in_save_order, file: acceptance/read-later/test_read_later.py}
+  AC-read-later-013:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_list_is_paginated, file: acceptance/read-later/test_read_later.py}
+      - {line: 2, kind: positive, test: test_list_is_paginated, file: acceptance/read-later/test_read_later.py}
+  AC-read-later-014:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_list_with_invalid_limit_and_offset, file: acceptance/read-later/test_read_later.py}
+      - {line: 2, kind: positive, test: test_list_with_invalid_limit_and_offset, file: acceptance/read-later/test_read_later.py}
+  AC-read-later-015:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_deleted_article_leaves_list, file: acceptance/read-later/test_read_later.py}
+      - {line: 2, kind: negative, test: test_deleted_article_leaves_list, file: acceptance/read-later/test_read_later.py}
+  AC-read-later-016:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_save_from_article_page, file: acceptance/read-later/test_read_later.py}
+      - {line: 2, kind: positive, test: test_save_from_article_page, file: acceptance/read-later/test_read_later.py}
+  AC-read-later-017:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_remove_from_article_page, file: acceptance/read-later/test_read_later.py}
+      - {line: 2, kind: positive, test: test_remove_from_article_page, file: acceptance/read-later/test_read_later.py}
+  AC-read-later-018:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_visitor_save_goes_to_login, file: acceptance/read-later/test_read_later.py}
+  AC-read-later-019:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_save_request_fails, file: acceptance/read-later/test_read_later.py}
+      - {line: 2, kind: positive, test: test_save_request_fails, file: acceptance/read-later/test_read_later.py}
+  AC-read-later-020:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_author_sees_no_save_button, file: acceptance/read-later/test_read_later.py}
+  AC-read-later-021:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_reading_list_from_navbar, file: acceptance/read-later/test_read_later.py}
+      - {line: 2, kind: positive, test: test_reading_list_from_navbar, file: acceptance/read-later/test_read_later.py}
+  AC-read-later-022:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_empty_reading_list, file: acceptance/read-later/test_read_later.py}
+  AC-read-later-023:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_visitor_opens_reading_list, file: acceptance/read-later/test_read_later.py}
+      - {line: 2, kind: negative, test: test_visitor_opens_reading_list, file: acceptance/read-later/test_read_later.py}
+  AC-read-later-024:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_reading_list_second_page, file: acceptance/read-later/test_read_later.py}
+      - {line: 2, kind: positive, test: test_reading_list_second_page, file: acceptance/read-later/test_read_later.py}

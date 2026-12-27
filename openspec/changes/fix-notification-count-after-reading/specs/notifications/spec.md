@@ -9,27 +9,27 @@ Web uygulaması, `/notifications` sayfası açılınca bütün bildirimleri okun
 - **THEN** sayfada `.notification-count` öğesi bulunmaz
 - **AND** kullanıcının token'ı ile `GET /api/notifications` cevabında `unreadCount` alanı `0` olur
 
-#### Scenario: AC-notifications-048 Cevap gelmeden sayfadan ayrılma
+#### Scenario: AC-notifications-057 Cevap gelmeden sayfadan ayrılma
 - **GIVEN** iki okunmamış bildirimi olan kullanıcı `/` sayfasındadır ve `POST /api/notifications/read` isteği birkaç saniye geciktirilmektedir
 - **WHEN** `Bildirimler` linkine tıklar, cevap gelmeden `Ana Sayfa` linkine tıklar ve ardından cevap gelir
 - **THEN** `.notification-count` öğesi sayfa yeniden yüklenmeden ve başka bir sayfaya geçilmeden kaybolur
 - **AND** adres `/` olarak kalır
 
-#### Scenario: AC-notifications-049 Sonu eğik çizgili adres
+#### Scenario: AC-notifications-058 Sonu eğik çizgili adres
 - **GIVEN** yeni bir kullanıcının iki okunmamış bildirimi vardır
 - **WHEN** kullanıcı `/notifications/` adresini açar
 - **THEN** sayfada iki `.notification-item` öğesi görünür
 - **AND** kullanıcının token'ı ile `GET /api/notifications` cevabında `unreadCount` alanı `0` olur
 - **AND** sayfada `.notification-count` öğesi bulunmaz
 
-#### Scenario: AC-notifications-050 Büyük harfli adres
+#### Scenario: AC-notifications-059 Büyük harfli adres
 - **GIVEN** yeni bir kullanıcının iki okunmamış bildirimi vardır
 - **WHEN** kullanıcı `/Notifications` adresini açar
 - **THEN** sayfada iki `.notification-item` öğesi görünür
 - **AND** kullanıcının token'ı ile `GET /api/notifications` cevabında `unreadCount` alanı `0` olur
 - **AND** sayfada `.notification-count` öğesi bulunmaz
 
-#### Scenario: AC-notifications-051 Okunmuş yapma başarısız
+#### Scenario: AC-notifications-060 Okunmuş yapma başarısız
 - **GIVEN** iki okunmamış bildirimi olan kullanıcı `/` sayfasındadır ve `POST /api/notifications/read` isteği 500 döner
 - **WHEN** `Bildirimler` linkine tıklar
 - **THEN** sayfada iki `.notification-item` öğesi görünür

@@ -42,7 +42,7 @@ Yok
 - Cevap gelmeden başka sayfaya geçilirse başarılı cevap yok sayılıyor. `conduit-web:src/useUnreadCount.ts:22`
 - Yeni sayfada sayı ayrıca sorgulanıyor; bu sorgu okunmuş yapma tamamlanmadan cevaplanırsa eski sayı bir sonraki sayfa değişimine kadar kalıyor. `conduit-web:src/useUnreadCount.ts:24`
 - `/notifications/` ya da `/Notifications` adresinde liste açılıyor ama adres tam eşleşmediği için bildirimler okunmuş yapılmıyor. `conduit-web:src/useUnreadCount.ts:20`
-- Sayfanın route'u `/notifications` olarak tanımlı ve bu yazımları da açıyor. `conduit-web:src/App.tsx:97`
+- Sayfanın route'u `/notifications` olarak tanımlı ve bu yazımları da açıyor. `conduit-web:src/App.tsx:98`
 - Okunmuş yapma başarısız olursa önceki sayı kalıyor. `conduit-web:src/useUnreadCount.ts:22`
 - API `POST /api/notifications/read` ile kullanıcının bütün okunmamış bildirimlerini okunmuş yapıyor. `conduit-api:src/conduit/repositories/notifications.py:67`
 - Kullanıcının yaşadığı durum bu iki nedenden biridir. `[tahmin]`

@@ -7,7 +7,7 @@ Web uygulamasında profil fotoğrafı olmayan kullanıcıların avatarının nas
 ## Requirements
 
 ### Requirement: Fotoğrafsız kullanıcının baş harfli avatarı
-Web uygulaması, `image` değeri `null` olan kullanıcının avatar gösterilen her yerde `img` öğesine username'in ilk karakterini taşıyan bir SVG data URL vermelidir (SHALL). Harf Türkçe kurallarıyla büyütülmeli (`i` → `İ`), harf olmayan karakter olduğu gibi gösterilmelidir (MUST). Fotoğrafı olan kullanıcıda `src`, `image` değeri olmalıdır (MUST).
+Web uygulaması, `image` değeri `null` olan kullanıcının avatar gösterilen her yerde `img` öğesine username'in ilk karakterini taşıyan bir SVG data URL vermelidir (SHALL). Harf Türkçe kurallarıyla büyütülmeli (`i` → `İ`), büyütme birden çok karakter verirse yalnızca ilk code point gösterilmeli, harf olmayan karakter olduğu gibi gösterilmelidir (MUST). Fotoğrafı olan kullanıcıda `src`, `image` değeri olmalıdır (MUST).
 
 #### Scenario: AC-avatars-001 Makale sayfasında yazarın baş harfi
 - **GIVEN** username'i `j` ile başlayan, `image` değeri `null` olan bir yazarın makalesi vardır
@@ -43,3 +43,13 @@ Web uygulaması, `image` değeri `null` olan kullanıcının avatar gösterilen 
 - **GIVEN** `image` değeri dolu olan bir kullanıcı vardır
 - **WHEN** ziyaretçi bu kullanıcının profil sayfasını açar
 - **THEN** `.user-img` öğesinin `src` değeri kullanıcının `image` değeridir
+
+#### Scenario: AC-avatars-007 ß ile başlayan username
+- **GIVEN** username'i `ß-<benzersiz>` olan ve `image` değeri `null` olan bir kullanıcı vardır
+- **WHEN** ziyaretçi bu kullanıcının profil sayfasını açar
+- **THEN** `.user-img` resminin SVG `<text>` metni `S` olur
+
+#### Scenario: AC-avatars-008 Bitişik harfle başlayan username
+- **GIVEN** username'i `ﬁ-<benzersiz>` (ilk karakter U+FB01) olan ve `image` değeri `null` olan bir kullanıcı vardır
+- **WHEN** ziyaretçi bu kullanıcının profil sayfasını açar
+- **THEN** `.user-img` resminin SVG `<text>` metni `F` olur
