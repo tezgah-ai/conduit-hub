@@ -1,0 +1,80 @@
+schema: factory/trace@1
+scenarios:
+  AC-article-covers-001:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_card_has_cover, file: acceptance/article-covers/test_article_covers.py}
+      - {line: 2, kind: positive, test: test_card_has_cover, file: acceptance/article-covers/test_article_covers.py}
+      - {line: 3, kind: negative, test: test_card_has_cover, file: acceptance/article-covers/test_article_covers.py}
+  AC-article-covers-002:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_same_article_has_same_cover_everywhere, file: acceptance/article-covers/test_article_covers.py}
+      - {line: 2, kind: positive, test: test_same_article_has_same_cover_everywhere, file: acceptance/article-covers/test_article_covers.py}
+      - {line: 3, kind: positive, test: test_same_article_has_same_cover_everywhere, file: acceptance/article-covers/test_article_covers.py}
+  AC-article-covers-003:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_every_list_has_covers, file: acceptance/article-covers/test_article_covers.py}
+  AC-article-covers-004:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_same_title_and_first_tag_give_same_cover, file: acceptance/article-covers/test_article_covers.py}
+      - {line: 2, kind: positive, test: test_same_title_and_first_tag_give_same_cover, file: acceptance/article-covers/test_article_covers.py}
+  AC-article-covers-005:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_same_tag_different_titles, file: acceptance/article-covers/test_article_covers.py}
+      - {line: 2, kind: positive, test: test_same_tag_different_titles, file: acceptance/article-covers/test_article_covers.py}
+  AC-article-covers-006:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_first_tag_decides_color, file: acceptance/article-covers/test_article_covers.py}
+      - {line: 2, kind: positive, test: test_first_tag_decides_color, file: acceptance/article-covers/test_article_covers.py}
+      - {line: 3, kind: positive, test: test_first_tag_decides_color, file: acceptance/article-covers/test_article_covers.py}
+  AC-article-covers-007:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_untagged_articles, file: acceptance/article-covers/test_article_covers.py}
+      - {line: 2, kind: positive, test: test_untagged_articles, file: acceptance/article-covers/test_article_covers.py}
+  AC-article-covers-008:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_title_change_changes_art, file: acceptance/article-covers/test_article_covers.py}
+      - {line: 2, kind: positive, test: test_title_change_changes_art, file: acceptance/article-covers/test_article_covers.py}
+  AC-article-covers-009:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_cover_does_not_collide_with_banner_content, file: acceptance/article-covers/test_article_covers.py}
+      - {line: 2, kind: negative, test: test_cover_does_not_collide_with_banner_content, file: acceptance/article-covers/test_article_covers.py}
+  AC-article-covers-010:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_cover_is_on_the_left_on_wide_screen, file: acceptance/article-covers/test_article_covers.py}
+      - {line: 2, kind: positive, test: test_cover_is_on_the_left_on_wide_screen, file: acceptance/article-covers/test_article_covers.py}
+      - {line: 3, kind: positive, test: test_cover_is_on_the_left_on_wide_screen, file: acceptance/article-covers/test_article_covers.py}
+  AC-article-covers-011:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_cover_is_on_the_right_on_phone, file: acceptance/article-covers/test_article_covers.py}
+      - {line: 2, kind: positive, test: test_cover_is_on_the_right_on_phone, file: acceptance/article-covers/test_article_covers.py}
+      - {line: 3, kind: positive, test: test_cover_is_on_the_right_on_phone, file: acceptance/article-covers/test_article_covers.py}
+      - {line: 4, kind: positive, test: test_cover_is_on_the_right_on_phone, file: acceptance/article-covers/test_article_covers.py}
+  AC-article-covers-012:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_banner_has_cover_color_in_both_themes, file: acceptance/article-covers/test_article_covers.py}
+      - {line: 2, kind: positive, test: test_banner_has_cover_color_in_both_themes, file: acceptance/article-covers/test_article_covers.py}
+      - {line: 3, kind: positive, test: test_banner_has_cover_color_in_both_themes, file: acceptance/article-covers/test_article_covers.py}
+      - {line: 4, kind: positive, test: test_banner_has_cover_color_in_both_themes, file: acceptance/article-covers/test_article_covers.py}
+  AC-article-covers-013:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_author_banner_texts_are_readable, file: acceptance/article-covers/test_article_covers.py}
+      - {line: 2, kind: positive, test: test_author_banner_texts_are_readable, file: acceptance/article-covers/test_article_covers.py}
+      - {line: 3, kind: positive, test: test_author_banner_texts_are_readable, file: acceptance/article-covers/test_article_covers.py}
+      - {line: 4, kind: positive, test: test_author_banner_texts_are_readable, file: acceptance/article-covers/test_article_covers.py}
+  AC-article-covers-014:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_banner_buttons_are_readable_on_hover_and_focus, file: acceptance/article-covers/test_article_covers.py}

@@ -1,0 +1,90 @@
+schema: factory/trace@1
+scenarios:
+  AC-magazine-home-001:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_global_feed_opens_like_a_magazine, file: acceptance/magazine-home/test_magazine_home.py}
+      - {line: 2, kind: positive, test: test_global_feed_opens_like_a_magazine, file: acceptance/magazine-home/test_magazine_home.py}
+  AC-magazine-home-002:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_order_is_kept_without_favorites, file: acceptance/magazine-home/test_magazine_home.py}
+      - {line: 2, kind: positive, test: test_order_is_kept_without_favorites, file: acceptance/magazine-home/test_magazine_home.py}
+      - {line: 3, kind: positive, test: test_order_is_kept_without_favorites, file: acceptance/magazine-home/test_magazine_home.py}
+  AC-magazine-home-003:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_single_article_is_only_lead, file: acceptance/magazine-home/test_magazine_home.py}
+  AC-magazine-home-004:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_list_too_short_for_three_cards, file: acceptance/magazine-home/test_magazine_home.py}
+      - {line: 2, kind: negative, test: test_list_too_short_for_three_cards, file: acceptance/magazine-home/test_magazine_home.py}
+      - {line: 3, kind: positive, test: test_list_too_short_for_three_cards, file: acceptance/magazine-home/test_magazine_home.py}
+  AC-magazine-home-005:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_exactly_four_articles, file: acceptance/magazine-home/test_magazine_home.py}
+      - {line: 2, kind: negative, test: test_exactly_four_articles, file: acceptance/magazine-home/test_magazine_home.py}
+  AC-magazine-home-006:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_popular_feed_has_lead, file: acceptance/magazine-home/test_magazine_home.py}
+      - {line: 2, kind: positive, test: test_popular_feed_has_lead, file: acceptance/magazine-home/test_magazine_home.py}
+  AC-magazine-home-007:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_second_page_has_no_lead, file: acceptance/magazine-home/test_magazine_home.py}
+      - {line: 2, kind: negative, test: test_second_page_has_no_lead, file: acceptance/magazine-home/test_magazine_home.py}
+  AC-magazine-home-008:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_tag_page_and_search_have_no_lead, file: acceptance/magazine-home/test_magazine_home.py}
+      - {line: 2, kind: negative, test: test_tag_page_and_search_have_no_lead, file: acceptance/magazine-home/test_magazine_home.py}
+  AC-magazine-home-009:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_layout_on_wide_screen, file: acceptance/magazine-home/test_magazine_home.py}
+      - {line: 2, kind: positive, test: test_layout_on_wide_screen, file: acceptance/magazine-home/test_magazine_home.py}
+      - {line: 3, kind: positive, test: test_layout_on_wide_screen, file: acceptance/magazine-home/test_magazine_home.py}
+      - {line: 4, kind: positive, test: test_layout_on_wide_screen, file: acceptance/magazine-home/test_magazine_home.py}
+  AC-magazine-home-010:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_layout_on_narrow_screen, file: acceptance/magazine-home/test_magazine_home.py}
+      - {line: 2, kind: positive, test: test_layout_on_narrow_screen, file: acceptance/magazine-home/test_magazine_home.py}
+  AC-magazine-home-011:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_home_page_has_no_banner, file: acceptance/magazine-home/test_magazine_home.py}
+  AC-magazine-home-012:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_lead_opens_article, file: acceptance/magazine-home/test_magazine_home.py}
+  AC-magazine-home-013:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_most_favorited_is_lead, file: acceptance/magazine-home/test_magazine_home.py}
+      - {line: 2, kind: positive, test: test_most_favorited_is_lead, file: acceptance/magazine-home/test_magazine_home.py}
+      - {line: 3, kind: positive, test: test_most_favorited_is_lead, file: acceptance/magazine-home/test_magazine_home.py}
+  AC-magazine-home-014:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_newer_wins_a_tie, file: acceptance/magazine-home/test_magazine_home.py}
+      - {line: 2, kind: positive, test: test_newer_wins_a_tie, file: acceptance/magazine-home/test_magazine_home.py}
+  AC-magazine-home-015:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_lead_comes_from_first_page_only, file: acceptance/magazine-home/test_magazine_home.py}
+      - {line: 2, kind: negative, test: test_lead_comes_from_first_page_only, file: acceptance/magazine-home/test_magazine_home.py}
+  AC-magazine-home-016:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_favoriting_does_not_move_lead, file: acceptance/magazine-home/test_magazine_home.py}
+      - {line: 2, kind: positive, test: test_favoriting_does_not_move_lead, file: acceptance/magazine-home/test_magazine_home.py}
+      - {line: 3, kind: positive, test: test_favoriting_does_not_move_lead, file: acceptance/magazine-home/test_magazine_home.py}
+  AC-magazine-home-017:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_lead_has_cover_color_in_both_themes, file: acceptance/magazine-home/test_magazine_home.py}
+      - {line: 2, kind: positive, test: test_lead_has_cover_color_in_both_themes, file: acceptance/magazine-home/test_magazine_home.py}

@@ -77,10 +77,9 @@ def test_home_page_texts(page, api, record_property):
     _, token = _register(api)
     article = _create_article(api, token)
     page.goto("/")
-    expect(page.locator(".banner")).to_contain_text("Bilginizi paylaşabileceğiniz bir yer.")  # AC-localization-002/1
-    expect(page.locator(".sidebar")).to_contain_text("Popüler Etiketler")  # AC-localization-002/2
+    expect(page.locator(".sidebar")).to_contain_text("Popüler Etiketler")  # AC-localization-002/1
     card = page.locator(".article-preview").filter(has_text=article["title"])
-    expect(card.get_by_text("Devamını oku...")).to_be_visible()  # AC-localization-002/3
+    expect(card.get_by_text("Devamını oku...")).to_be_visible()  # AC-localization-002/2
 
 
 def test_empty_article_list(page, record_property):
