@@ -77,7 +77,7 @@ def _search_input(page):
 
 
 def _global_feed(page):
-    return page.locator(".feed-toggle").get_by_role("link", name="Global Feed")
+    return page.locator(".feed-toggle").get_by_role("link", name="Genel Akış")
 
 
 def _open_with_token(page, token, path):
@@ -264,7 +264,7 @@ def test_search_from_your_feed(page, api, record_property):
     article = _create_article(api, author_token, title=f"Baslik {u}")
     _, token = _register(api)
     _open_with_token(page, token, "/?feed=following")
-    your_feed = page.locator(".feed-toggle").get_by_role("link", name="Your Feed")
+    your_feed = page.locator(".feed-toggle").get_by_role("link", name="Akışım")
     expect(your_feed).to_have_class(ACTIVE)
     _search_input(page).fill(u)
     expect(_card(page, article)).to_be_visible()  # AC-article-search-015/1

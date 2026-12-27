@@ -18,8 +18,8 @@ INVALID_TOKEN = "abc.def.ghi"
 MISSING_ID = 2147483647
 COMMENT_CARDS = ".card:not(.comment-form)"
 COMMENT_BODIES = ".card:not(.comment-form) .card-block"
-COMMENT_INPUT = 'textarea[placeholder="Write a comment..."]'
-EDITED_LABEL = re.compile(r"\bEdited\b")
+COMMENT_INPUT = 'textarea[placeholder="Yorum yazın..."]'
+EDITED_LABEL = re.compile(r"\bDüzenlendi\b")
 
 
 def _register(api):
@@ -89,7 +89,7 @@ def _page_mark(page):
 
 
 def _post_button(page):
-    return page.get_by_role("button", name="Post Comment")
+    return page.get_by_role("button", name="Yorum Gönder")
 
 
 # Yorum ekleme
@@ -390,7 +390,7 @@ def test_empty_comment_shows_api_error(page, api, record_property):
     expect(_post_button(page)).to_be_visible()
     _post_button(page).click()
     errors = page.locator(".error-messages li")
-    expect(errors.filter(has_text=re.compile(r"^\s*body can't be blank\s*$"))).to_be_visible()  # AC-comments-022/1
+    expect(errors.filter(has_text=re.compile(r"^\s*Metin boş bırakılamaz\s*$"))).to_be_visible()  # AC-comments-022/1
     expect(page.locator(COMMENT_CARDS)).to_have_count(0)  # AC-comments-022/2
 
 
@@ -674,10 +674,10 @@ def _button(locator, name):
 
 
 def _open_editor(page, scene):
-    """Yorum sahibi olarak makale sayfasını açıp `Edit` düğmesine basar -> yorum kartı."""
+    """Yorum sahibi olarak makale sayfasını açıp `Düzenle` düğmesine basar -> yorum kartı."""
     _open_with_token(page, scene["owner_token"], f"/article/{scene['slug']}")
     card = page.locator(COMMENT_CARDS)
-    edit = _button(card, "Edit")
+    edit = _button(card, "Düzenle")
     expect(edit).to_be_visible()
     _mark_page(page)
     edit.click()
@@ -689,7 +689,7 @@ def test_edit_button_only_for_owner(page, api, record_property):
     scene = _comment_scene(api)
     path = f"/article/{scene['slug']}"
     card = page.locator(COMMENT_CARDS)
-    edit = _button(card, "Edit")
+    edit = _button(card, "Düzenle")
 
     _open_with_token(page, scene["owner_token"], path)
     expect(edit).to_be_visible()  # AC-comments-039/1
@@ -713,7 +713,7 @@ def test_edit_and_save_in_place(page, api, record_property):
     card = _open_editor(page, scene)
     textarea = card.locator("textarea")
     textarea.fill("düzeltilmiş metin")
-    _button(card, "Save").click()
+    _button(card, "Kaydet").click()
     # Önce editörün kapanması beklenir: açıkken `textarea` içeriği de kartın metnine karışabilir.
     expect(textarea).to_have_count(0)  # AC-comments-040/2
     expect(page.locator(COMMENT_BODIES)).to_contain_text("düzeltilmiş metin")  # AC-comments-040/1
@@ -729,7 +729,7 @@ def test_cancel_edit(page, api, record_property):
     textarea = card.locator("textarea")
     expect(textarea).to_have_value("ilk metin")
     textarea.fill("vazgeçilen değişiklik")
-    _button(card, "Cancel").click()
+    _button(card, "Vazgeç").click()
     # Önce editörün kapanması beklenir: açıkken `textarea` içeriği de kartın metnine karışabilir.
     expect(textarea).to_have_count(0)
     expect(page.locator(COMMENT_BODIES)).to_contain_text("ilk metin")  # AC-comments-041/1
@@ -743,12 +743,12 @@ def test_save_blank_text_shows_api_error(page, api, record_property):
     card = _open_editor(page, scene)
     textarea = card.locator("textarea")
     textarea.fill("")
-    _button(card, "Save").click()
+    _button(card, "Kaydet").click()
     errors = page.locator(".error-messages li")
-    expect(errors.filter(has_text=re.compile(r"^\s*body can't be blank\s*$"))).to_be_visible()  # AC-comments-042/1
-    # `textarea`, `Save` ve `Cancel` aynı kartta birlikte aranır.
-    editor = card.filter(has=page.locator("textarea")).filter(has=_button(page, "Save"))
-    expect(editor.filter(has=_button(page, "Cancel"))).to_be_visible()  # AC-comments-042/2
+    expect(errors.filter(has_text=re.compile(r"^\s*Metin boş bırakılamaz\s*$"))).to_be_visible()  # AC-comments-042/1
+    # `textarea`, `Kaydet` ve `Vazgeç` aynı kartta birlikte aranır.
+    editor = card.filter(has=page.locator("textarea")).filter(has=_button(page, "Kaydet"))
+    expect(editor.filter(has=_button(page, "Vazgeç"))).to_be_visible()  # AC-comments-042/2
     assert _listed_body(api, scene["slug"], scene["comment"]["id"]) == "ilk metin"  # AC-comments-042/3
 
 
@@ -948,15 +948,15 @@ def test_new_article_is_open(api, record_property):
 # Makale sayfasından yorumları kapatma
 
 
-CLOSED_TEXT = "Comments are closed"
+CLOSED_TEXT = "Yorumlar kapalı"
 
 
 def _close_button(page):
-    return page.get_by_role("button", name="Close Comments")
+    return page.get_by_role("button", name="Yorumları Kapat")
 
 
 def _open_button(page):
-    return page.get_by_role("button", name="Open Comments")
+    return page.get_by_role("button", name="Yorumları Aç")
 
 
 def _closed_notice(page):
@@ -1058,6 +1058,6 @@ def test_comment_after_closed_while_page_open(page, api, record_property):
     comment_input.fill("geç kaldım")
     _post_button(page).click()
     errors = page.locator(".error-messages li")
-    expect(errors.filter(has_text=re.compile(r"^\s*comments closed\s*$"))).to_be_visible()  # AC-comments-062/1
+    expect(errors.filter(has_text=re.compile(r"^\s*Yorumlar kapalı\s*$"))).to_be_visible()  # AC-comments-062/1
     expect(comment_input).to_have_value("geç kaldım")  # AC-comments-062/2
     assert "geç kaldım" not in [c["body"] for c in _comments(api, article["slug"])]  # AC-comments-062/3

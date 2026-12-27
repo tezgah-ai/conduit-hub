@@ -71,10 +71,10 @@ def _error(page, message):
 def _sign_in(page, api):
     """Yeni bir kullanıcıyı kaydedip giriş formundan giriş yaptırır."""
     user, _ = _register(api)
-    _open_form(page, "/login", "Sign in")
+    _open_form(page, "/login", "Giriş Yap")
     page.fill('input[name="email"]', user["email"])
     page.fill('input[name="password"]', user["password"])
-    page.get_by_role("button", name="Sign in", exact=True).click()
+    page.get_by_role("button", name="Giriş Yap", exact=True).click()
     expect(_nav_link(page, f"/profile/{user['username']}", user["username"])).to_be_visible()
     return user
 
@@ -385,11 +385,11 @@ def test_current_user_with_other_scheme(page, api, record_property):
 def test_register_through_form(page, base_url, record_property):
     record_property("wi", "AC-auth-019")
     new = _new_user()
-    _open_form(page, "/register", "Sign up")
+    _open_form(page, "/register", "Kayıt Ol")
     page.fill('input[name="username"]', new["username"])
     page.fill('input[name="email"]', new["email"])
     page.fill('input[name="password"]', new["password"])
-    page.get_by_role("button", name="Sign up", exact=True).click()
+    page.get_by_role("button", name="Kayıt Ol", exact=True).click()
     expect(page).to_have_url(base_url.rstrip("/") + "/")  # AC-auth-019/1
     expect(page.locator(".navbar")).to_contain_text(new["username"])  # AC-auth-019/2
     assert _stored_token(page)  # AC-auth-019/3
@@ -398,10 +398,10 @@ def test_register_through_form(page, base_url, record_property):
 def test_login_through_form(page, api, base_url, record_property):
     record_property("wi", "AC-auth-020")
     existing, _ = _register(api)
-    _open_form(page, "/login", "Sign in")
+    _open_form(page, "/login", "Giriş Yap")
     page.fill('input[name="email"]', existing["email"])
     page.fill('input[name="password"]', existing["password"])
-    page.get_by_role("button", name="Sign in", exact=True).click()
+    page.get_by_role("button", name="Giriş Yap", exact=True).click()
     expect(page).to_have_url(base_url.rstrip("/") + "/")  # AC-auth-020/1
     expect(page.locator(".navbar")).to_contain_text(existing["username"])  # AC-auth-020/2
     assert _stored_token(page)  # AC-auth-020/3
@@ -410,32 +410,32 @@ def test_login_through_form(page, api, base_url, record_property):
 def test_register_form_shows_taken_email(page, api, base_url, record_property):
     record_property("wi", "AC-auth-021")
     existing, _ = _register(api)
-    _open_form(page, "/register", "Sign up")
+    _open_form(page, "/register", "Kayıt Ol")
     page.fill('input[name="username"]', _new_user()["username"])
     page.fill('input[name="email"]', existing["email"])
     page.fill('input[name="password"]', PASSWORD)
-    page.get_by_role("button", name="Sign up", exact=True).click()
-    expect(_error(page, "email has already been taken")).to_be_visible()  # AC-auth-021/1
+    page.get_by_role("button", name="Kayıt Ol", exact=True).click()
+    expect(_error(page, "E-posta zaten kullanılıyor")).to_be_visible()  # AC-auth-021/1
     expect(page).to_have_url(base_url.rstrip("/") + "/register")  # AC-auth-021/2
 
 
 def test_empty_register_form_shows_errors(page, record_property):
     record_property("wi", "AC-auth-022")
-    _open_form(page, "/register", "Sign up")
-    page.get_by_role("button", name="Sign up", exact=True).click()
-    expect(_error(page, "username can't be blank")).to_be_visible()  # AC-auth-022/1
-    expect(_error(page, "email can't be blank")).to_be_visible()  # AC-auth-022/2
-    expect(_error(page, "password can't be blank")).to_be_visible()  # AC-auth-022/3
+    _open_form(page, "/register", "Kayıt Ol")
+    page.get_by_role("button", name="Kayıt Ol", exact=True).click()
+    expect(_error(page, "Kullanıcı adı boş bırakılamaz")).to_be_visible()  # AC-auth-022/1
+    expect(_error(page, "E-posta boş bırakılamaz")).to_be_visible()  # AC-auth-022/2
+    expect(_error(page, "Şifre boş bırakılamaz")).to_be_visible()  # AC-auth-022/3
 
 
 def test_login_form_shows_wrong_password(page, api, base_url, record_property):
     record_property("wi", "AC-auth-023")
     existing, _ = _register(api)
-    _open_form(page, "/login", "Sign in")
+    _open_form(page, "/login", "Giriş Yap")
     page.fill('input[name="email"]', existing["email"])
     page.fill('input[name="password"]', "wrong-password")
-    page.get_by_role("button", name="Sign in", exact=True).click()
-    expect(_error(page, "credentials invalid")).to_be_visible()  # AC-auth-023/1
+    page.get_by_role("button", name="Giriş Yap", exact=True).click()
+    expect(_error(page, "E-posta ya da şifre hatalı")).to_be_visible()  # AC-auth-023/1
     expect(page).to_have_url(base_url.rstrip("/") + "/login")  # AC-auth-023/2
     assert _stored_token(page) is None  # AC-auth-023/3
 
@@ -446,9 +446,9 @@ def test_login_form_shows_wrong_password(page, api, base_url, record_property):
 def test_navbar_without_session(page, record_property):
     record_property("wi", "AC-auth-024")
     page.goto("/")
-    expect(_nav_link(page, "/login", "Sign in")).to_be_visible()  # AC-auth-024/1
-    expect(_nav_link(page, "/register", "Sign up")).to_be_visible()  # AC-auth-024/2
-    expect(page.locator(".navbar").get_by_role("link", name="Home", exact=True)).to_be_visible()  # AC-auth-024/3
+    expect(_nav_link(page, "/login", "Giriş Yap")).to_be_visible()  # AC-auth-024/1
+    expect(_nav_link(page, "/register", "Kayıt Ol")).to_be_visible()  # AC-auth-024/2
+    expect(page.locator(".navbar").get_by_role("link", name="Ana Sayfa", exact=True)).to_be_visible()  # AC-auth-024/3
 
 
 def test_navbar_with_session(page, api, record_property):
@@ -456,8 +456,8 @@ def test_navbar_with_session(page, api, record_property):
     user = _sign_in(page, api)
     page.goto("/")
     expect(_nav_link(page, f"/profile/{user['username']}", user["username"])).to_be_visible()  # AC-auth-025/1
-    expect(page.locator(".navbar").get_by_role("link", name="Sign in", exact=True)).to_have_count(0)  # AC-auth-025/2
-    expect(page.locator(".navbar").get_by_role("link", name="Sign up", exact=True)).to_have_count(0)  # AC-auth-025/3
+    expect(page.locator(".navbar").get_by_role("link", name="Giriş Yap", exact=True)).to_have_count(0)  # AC-auth-025/2
+    expect(page.locator(".navbar").get_by_role("link", name="Kayıt Ol", exact=True)).to_have_count(0)  # AC-auth-025/3
 
 
 # Kalıcı oturum
@@ -474,7 +474,7 @@ def test_session_survives_reload(page, api, record_property):
 def test_invalid_token_is_removed_on_load(page, record_property):
     record_property("wi", "AC-auth-027")
     _open_home_with_token(page, "abc.def.ghi")
-    expect(_nav_link(page, "/login", "Sign in")).to_be_visible()  # AC-auth-027/1
+    expect(_nav_link(page, "/login", "Giriş Yap")).to_be_visible()  # AC-auth-027/1
     state = _auth_state(page, "unauthenticated")
     assert _stored_token(page) is None  # AC-auth-027/2
     assert state == "unauthenticated"  # AC-auth-027/3

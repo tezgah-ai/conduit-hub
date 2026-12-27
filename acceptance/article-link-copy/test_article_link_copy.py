@@ -11,7 +11,7 @@ from playwright.sync_api import expect
 PASSWORD = "jakejake"
 # Kopyalamadan önce panoya yazılır; böylece panonun gerçekten değiştiği anlaşılır.
 SENTINEL = "pano-henuz-degismedi"
-COPY_BUTTON_TEXT = re.compile(r"^\s*(Copy Link|Link Copied)\s*$")
+COPY_BUTTON_TEXT = re.compile(r"^\s*(Linki Kopyala|Link Kopyalandı)\s*$")
 
 
 def _unique(prefix):
@@ -59,14 +59,14 @@ def _article_url(page, slug):
 
 
 def _copy_button(page):
-    """`.article-meta` içindeki buton; metni `Link Copied` olduğunda da aynı elemanı bulur."""
+    """`.article-meta` içindeki buton; metni `Link Kopyalandı` olduğunda da aynı elemanı bulur."""
     return page.locator(".article-page .article-meta button").filter(has_text=COPY_BUTTON_TEXT).first
 
 
 def _click_copy_link(page):
-    """Panoya izin verir, panoya işaret metni yazar ve `Copy Link` butonuna basar."""
+    """Panoya izin verir, panoya işaret metni yazar ve `Linki Kopyala` butonuna basar."""
     button = _copy_button(page)
-    expect(button).to_have_text("Copy Link")
+    expect(button).to_have_text("Linki Kopyala")
     page.context.grant_permissions(["clipboard-read", "clipboard-write"])
     page.evaluate("text => navigator.clipboard.writeText(text)", SENTINEL)
     button.click()
@@ -129,8 +129,8 @@ def test_button_shows_link_copied(page, api, record_property):
     _, _, article = _published_article(api)
     page.goto(f"/article/{article['slug']}")
     _click_copy_link(page)
-    expect(_copy_button(page)).to_have_text("Link Copied")  # AC-article-link-copy-005/1
-    expect(_copy_button(page)).to_have_text("Copy Link", timeout=5000)  # AC-article-link-copy-005/2
+    expect(_copy_button(page)).to_have_text("Link Kopyalandı")  # AC-article-link-copy-005/1
+    expect(_copy_button(page)).to_have_text("Linki Kopyala", timeout=5000)  # AC-article-link-copy-005/2
 
 
 def test_draft_page_has_no_copy_link(page, api, record_property):
@@ -146,4 +146,4 @@ def test_draft_page_has_no_copy_link(page, api, record_property):
     expect(page.locator(".navbar")).to_contain_text(username)
     # "Bulunmaz" satırından önce sayfanın istekleri bitmiş olmalı.
     page.wait_for_load_state("networkidle")
-    expect(page.get_by_role("button", name="Copy Link")).to_have_count(0)  # AC-article-link-copy-006/1
+    expect(page.get_by_role("button", name="Linki Kopyala")).to_have_count(0)  # AC-article-link-copy-006/1

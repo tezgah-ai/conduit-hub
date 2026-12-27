@@ -282,7 +282,7 @@ def test_home_shows_articles_and_tags(page, api, record_property):
     username, token = _register(api)
     article = _create_article(api, token, tagList=[tag])
     page.goto("/")
-    global_feed = page.locator(".feed-toggle").get_by_role("link", name="Global Feed")
+    global_feed = page.locator(".feed-toggle").get_by_role("link", name="Genel Akış")
     expect(global_feed).to_have_class(ACTIVE)  # AC-article-list-017/1
     card = _card(page, article)
     for text in (article["title"], article["description"], username, tag):
@@ -504,10 +504,10 @@ def test_visitor_opens_most_favorited(page, api, base_url, record_property):
     _create_articles(api, token, 10)
     popular = _list(api, "sort=favorites&limit=50&offset=0")["articles"]
     page.goto("/")
-    _feed_tab(page, "Most Favorited").click()
+    _feed_tab(page, "En Beğenilenler").click()
     expect(page).to_have_url(_url(base_url, "/?feed=popular"))  # AC-article-list-033/1
-    expect(_feed_tab(page, "Most Favorited")).to_have_class(ACTIVE)  # AC-article-list-033/2
-    expect(_feed_tab(page, "Global Feed")).not_to_have_class(ACTIVE)  # AC-article-list-033/3
+    expect(_feed_tab(page, "En Beğenilenler")).to_have_class(ACTIVE)  # AC-article-list-033/2
+    expect(_feed_tab(page, "Genel Akış")).not_to_have_class(ACTIVE)  # AC-article-list-033/3
     expect(_cards(page)).to_have_text(_ordered_card_texts(popular))  # AC-article-list-033/4
 
 

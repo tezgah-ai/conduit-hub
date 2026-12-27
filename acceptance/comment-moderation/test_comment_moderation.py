@@ -12,8 +12,8 @@ INVALID_TOKEN = "abc.def.ghi"
 MISSING_ID = 2147483647
 COMMENT_CARDS = ".card:not(.comment-form)"
 COMMENT_BODIES = ".card:not(.comment-form) .card-block"
-HIDDEN_LABEL = re.compile(r"\bHidden\b")
-MODERATION_BUTTON = re.compile(r"^\s*(Hide|Unhide)\s*$")
+HIDDEN_LABEL = re.compile(r"\bGizli\b")
+MODERATION_BUTTON = re.compile(r"^\s*(Gizle|Göster)\s*$")
 FORBIDDEN = {"errors": {"comment": ["forbidden"]}}
 COMMENT_NOT_FOUND = {"errors": {"comment": ["not found"]}}
 TOKEN_MISSING = {"errors": {"token": ["is missing"]}}
@@ -317,7 +317,7 @@ def test_author_hides_comment_from_page(page, api, record_property):
     comment_id = scene["comment"]["id"]
     _open_with_token(page, scene["author_token"], f"/article/{scene['slug']}")
     card = page.locator(COMMENT_CARDS)
-    hide = _button(card, "Hide")
+    hide = _button(card, "Gizle")
     expect(hide).to_be_visible()
     _mark_page(page)
     with page.expect_response(
@@ -326,7 +326,7 @@ def test_author_hides_comment_from_page(page, api, record_property):
         hide.click()
     expect(card.get_by_text(HIDDEN_LABEL).first).to_be_visible()  # AC-comment-moderation-018/1
     assert _page_mark(page) == 1, "sayfa yenilendi"
-    expect(_button(card, "Unhide")).to_be_visible()  # AC-comment-moderation-018/2
+    expect(_button(card, "Göster")).to_be_visible()  # AC-comment-moderation-018/2
     expect(hide).to_have_count(0)
     assert comment_id not in _ids(_comments(api, scene["slug"]))  # AC-comment-moderation-018/3
 
@@ -337,7 +337,7 @@ def test_author_unhides_comment_from_page(page, api, record_property):
     comment_id = scene["comment"]["id"]
     _open_with_token(page, scene["author_token"], f"/article/{scene['slug']}")
     card = page.locator(COMMENT_CARDS)
-    unhide = _button(card, "Unhide")
+    unhide = _button(card, "Göster")
     expect(unhide).to_be_visible()
     expect(card.get_by_text(HIDDEN_LABEL).first).to_be_visible()
     _mark_page(page)
@@ -347,7 +347,7 @@ def test_author_unhides_comment_from_page(page, api, record_property):
         unhide.click()
     expect(card.get_by_text(HIDDEN_LABEL)).to_have_count(0)  # AC-comment-moderation-019/1
     assert _page_mark(page) == 1, "sayfa yenilendi"
-    expect(_button(card, "Hide")).to_be_visible()  # AC-comment-moderation-019/2
+    expect(_button(card, "Gizle")).to_be_visible()  # AC-comment-moderation-019/2
     expect(unhide).to_have_count(0)
     assert comment_id in _ids(_comments(api, scene["slug"]))  # AC-comment-moderation-019/3
 
@@ -380,10 +380,10 @@ def test_hide_deleted_comment_shows_api_error(page, api, record_property):
     scene = _scene(api)
     comment_id = scene["comment"]["id"]
     _open_with_token(page, scene["author_token"], f"/article/{scene['slug']}")
-    hide = _button(page.locator(COMMENT_CARDS), "Hide")
+    hide = _button(page.locator(COMMENT_CARDS), "Gizle")
     expect(hide).to_be_visible()
     status, body = api.delete(f"{_path(scene['slug'])}/{comment_id}", token=scene["owner_token"])
     assert status == 204, f"ön koşul: yorum silinemedi ({status}, {body})"
     hide.click()
     errors = page.locator(".error-messages li")
-    expect(errors.filter(has_text=re.compile(r"^\s*comment not found\s*$"))).to_be_visible()  # AC-comment-moderation-022/1
+    expect(errors.filter(has_text=re.compile(r"^\s*Yorum bulunamadı\s*$"))).to_be_visible()  # AC-comment-moderation-022/1

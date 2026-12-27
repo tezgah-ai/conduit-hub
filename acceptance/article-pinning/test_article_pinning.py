@@ -10,9 +10,9 @@ import uuid
 from playwright.sync_api import expect
 
 PASSWORD = "jakejake"
-# Büyük/küçük harfe duyarlıdır: `Pin Article`, `Unpin Article` ile eşleşmez.
-PIN_BUTTON = re.compile(r"Pin Article\s*$")
-UNPIN_BUTTON = re.compile(r"Unpin Article\s*$")
+# Düğmedeki ikon karakteri ada karışabileceği için yalnızca metnin sonu eşleştirilir.
+PIN_BUTTON = re.compile(r"Makaleyi Sabitle\s*$")
+UNPIN_BUTTON = re.compile(r"Sabitlemeyi Kaldır\s*$")
 
 
 def _unique(prefix):
@@ -316,10 +316,10 @@ def test_visitor_sees_pinned_article_on_top(page, api, record_property):
     _pin(api, token, first["slug"])
     page.goto(f"/profile/{author}")
     expect(_cards(page).first).to_contain_text(first["title"])  # AC-article-pinning-018/1
-    expect(_card(page, first).get_by_text("Pinned", exact=True)).to_be_visible()  # AC-article-pinning-018/2
+    expect(_card(page, first).get_by_text("Sabitlendi", exact=True)).to_be_visible()  # AC-article-pinning-018/2
     # Kontrol adımı: `B` kartı yüklenmeden "bulunmaz" satırı boş yere geçerdi.
     expect(_card(page, second)).to_be_visible()
-    expect(_card(page, second).get_by_text("Pinned", exact=True)).to_have_count(0)  # AC-article-pinning-018/3
+    expect(_card(page, second).get_by_text("Sabitlendi", exact=True)).to_have_count(0)  # AC-article-pinning-018/3
 
 
 def test_tag_page_has_no_pinned_mark(page, api, record_property):
@@ -333,4 +333,4 @@ def test_tag_page_has_no_pinned_mark(page, api, record_property):
     expect(_cards(page).first).to_contain_text(second["title"])  # AC-article-pinning-019/1
     # Kontrol adımı: sabit makalenin kartı da yüklenmiş olmalı.
     expect(_card(page, first)).to_be_visible()
-    expect(page.get_by_text("Pinned", exact=True)).to_have_count(0)  # AC-article-pinning-019/2
+    expect(page.get_by_text("Sabitlendi", exact=True)).to_have_count(0)  # AC-article-pinning-019/2

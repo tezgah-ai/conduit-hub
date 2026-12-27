@@ -133,7 +133,7 @@ def _is_read_response(response):
 
 
 def _notifications_link(page):
-    return page.locator(".navbar a").filter(has_text="Notifications")
+    return page.locator(".navbar a").filter(has_text="Bildirimler")
 
 
 def _items(page):
@@ -443,7 +443,7 @@ def test_count_updates_on_navigation(page, api, record_property):
     _, other_token = _register(api)
     _follow(api, other_token, username)
     page.evaluate("() => { window.__noReload = 1 }")
-    page.locator(".navbar a.nav-link").filter(has_text=_exact("Home")).click()
+    page.locator(".navbar a.nav-link").filter(has_text=_exact("Ana Sayfa")).click()
     expect(page.locator(".notification-count")).to_have_text("1")  # AC-notifications-026/1
     assert page.evaluate("() => window.__noReload") == 1, "sayfa yenilendi"
 
@@ -456,7 +456,7 @@ def test_visitor_navbar_has_no_link(page, api, record_property):
     expect(_notifications_link(page)).to_be_visible()
     page.evaluate("() => localStorage.removeItem('jwtToken')")
     page.goto("/")
-    expect(page.locator(".navbar")).to_contain_text("Sign in")
+    expect(page.locator(".navbar")).to_contain_text("Giriş Yap")
     expect(_notifications_link(page)).to_have_count(0)  # AC-notifications-027/1
 
 
@@ -472,9 +472,9 @@ def test_page_lists_notifications(page, api, record_property):
     _favorite(api, ali_token, article["slug"])
     _open_with_token(page, author_token, "/notifications")
     items = _items(page)
-    expect(items.nth(0)).to_have_text(f"{ali} favorited {article['title']}")  # AC-notifications-028/1
-    expect(items.nth(1)).to_have_text(f"{ali} commented on {article['title']}")  # AC-notifications-028/2
-    expect(items.nth(2)).to_have_text(f"{ali} started following you")  # AC-notifications-028/3
+    expect(items.nth(0)).to_have_text(f"{ali}, {article['title']} makalesini favorilerine ekledi")  # AC-notifications-028/1
+    expect(items.nth(1)).to_have_text(f"{ali}, {article['title']} makalesine yorum yaptı")  # AC-notifications-028/2
+    expect(items.nth(2)).to_have_text(f"{ali} sizi takip etmeye başladı")  # AC-notifications-028/3
 
 
 def test_opening_page_marks_read(page, api, record_property):
@@ -521,7 +521,7 @@ def test_second_page(page, api, base_url, record_property):
     _open_with_token(page, token, "/notifications")
     page.locator(".pagination .page-item").get_by_text("2", exact=True).click()
     expect(page).to_have_url(_url(base_url, "/notifications?page=2"))  # AC-notifications-032/1
-    expect(_items(page)).to_have_text([f"{oldest} started following you"])  # AC-notifications-032/2
+    expect(_items(page)).to_have_text([f"{oldest} sizi takip etmeye başladı"])  # AC-notifications-032/2
     expect(_items(page)).to_be_visible()
     expect(_page_item(page, 2)).to_have_class(ACTIVE)  # AC-notifications-032/3
 
