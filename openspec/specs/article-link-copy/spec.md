@@ -7,7 +7,7 @@ Okuyan kişinin bir makalenin adresini, başkasına gönderebilmek için makale 
 ## Requirements
 
 ### Requirement: Makale linkini kopyalama
-Web uygulaması, yayımlanmış makalenin sayfasında `.article-meta` içinde herkese `Linki Kopyala` butonu göstermelidir (SHALL). Butona basılınca panoya sitenin adresi ile makalenin güncel `/article/<slug>` yolundan oluşan tam adres yazılmalı, sorgu ve `#` parçası eklenmemelidir (MUST).
+Web uygulaması, yayımlanmış makalenin sayfasında `İşlemler` araç çubuğunda herkese `Linki Kopyala` butonu göstermelidir (SHALL). Butona basılınca panoya sitenin adresi ile makalenin güncel `/article/<slug>` yolundan oluşan tam adres yazılmalı, sorgu ve `#` parçası eklenmemelidir (MUST).
 
 #### Scenario: AC-article-link-copy-001 Oturumsuz ziyaretçi linki kopyalar
 - **GIVEN** yayımlanmış bir makale vardır ve ziyaretçi `/article/<slug>` sayfasındadır
