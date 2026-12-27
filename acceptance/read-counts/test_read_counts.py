@@ -276,7 +276,7 @@ def test_author_sees_read_count(page, api, record_property):
     _record_read(api, article["slug"], token=reader_token)
     _record_read(api, article["slug"], reader_id=_reader_id())
     _open_as(page, author, author_token, f"/article/{article['slug']}")
-    expect(_read_count_element(page)).to_have_text("2 readers")  # AC-read-counts-015/1
+    expect(_read_count_element(page)).to_have_text("2 okuyucu")  # AC-read-counts-015/1
 
 
 def test_author_sees_single_reader(page, api, record_property):
@@ -284,7 +284,7 @@ def test_author_sees_single_reader(page, api, record_property):
     author, author_token, article = _published_article(api)
     _record_read(api, article["slug"], reader_id=_reader_id())
     _open_as(page, author, author_token, f"/article/{article['slug']}")
-    expect(_read_count_element(page)).to_have_text("1 reader")  # AC-read-counts-016/1
+    expect(_read_count_element(page)).to_have_text("1 okuyucu")  # AC-read-counts-016/1
 
 
 def test_non_author_sees_no_read_count(page, api, record_property):
@@ -300,3 +300,10 @@ def test_non_author_sees_no_read_count(page, api, record_property):
     # "Bulunmaz" satırından önce sayfanın istekleri bitmiş olmalı.
     page.wait_for_load_state("networkidle")
     expect(page.locator(".read-count")).to_have_count(0)  # AC-read-counts-017/1
+
+
+def test_author_sees_zero_readers(page, api, record_property):
+    record_property("wi", "AC-read-counts-018")
+    author, author_token, article = _published_article(api)
+    _open_as(page, author, author_token, f"/article/{article['slug']}")
+    expect(_read_count_element(page)).to_have_text("0 okuyucu")  # AC-read-counts-018/1
