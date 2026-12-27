@@ -1,0 +1,94 @@
+schema: factory/trace@1
+scenarios:
+  AC-responsive-layout-001:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_phone_menu_of_logged_in_user, file: acceptance/responsive-layout/test_responsive_layout.py}
+      - {line: 2, kind: positive, test: test_phone_menu_of_logged_in_user, file: acceptance/responsive-layout/test_responsive_layout.py}
+      - {line: 3, kind: positive, test: test_phone_menu_of_logged_in_user, file: acceptance/responsive-layout/test_responsive_layout.py}
+      - {line: 4, kind: positive, test: test_phone_menu_of_logged_in_user, file: acceptance/responsive-layout/test_responsive_layout.py}
+  AC-responsive-layout-002:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_phone_menu_of_visitor, file: acceptance/responsive-layout/test_responsive_layout.py}
+      - {line: 2, kind: positive, test: test_phone_menu_of_visitor, file: acceptance/responsive-layout/test_responsive_layout.py}
+  AC-responsive-layout-003:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_menu_hides_on_scroll_down, file: acceptance/responsive-layout/test_responsive_layout.py}
+  AC-responsive-layout-004:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_menu_moves_at_900px, file: acceptance/responsive-layout/test_responsive_layout.py}
+      - {line: 2, kind: positive, test: test_menu_moves_at_900px, file: acceptance/responsive-layout/test_responsive_layout.py}
+      - {line: 3, kind: positive, test: test_menu_moves_at_900px, file: acceptance/responsive-layout/test_responsive_layout.py}
+  AC-responsive-layout-005:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_unread_count_in_bottom_menu, file: acceptance/responsive-layout/test_responsive_layout.py}
+  AC-responsive-layout-006:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_very_long_username_does_not_overflow, file: acceptance/responsive-layout/test_responsive_layout.py}
+      - {line: 2, kind: positive, test: test_very_long_username_does_not_overflow, file: acceptance/responsive-layout/test_responsive_layout.py}
+  AC-responsive-layout-007:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_long_words_on_home_and_tag_page, file: acceptance/responsive-layout/test_responsive_layout.py}
+      - {line: 2, kind: positive, test: test_long_words_on_home_and_tag_page, file: acceptance/responsive-layout/test_responsive_layout.py}
+  AC-responsive-layout-008:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_long_content_on_article_page, file: acceptance/responsive-layout/test_responsive_layout.py}
+      - {line: 2, kind: positive, test: test_long_content_on_article_page, file: acceptance/responsive-layout/test_responsive_layout.py}
+      - {line: 3, kind: positive, test: test_long_content_on_article_page, file: acceptance/responsive-layout/test_responsive_layout.py}
+  AC-responsive-layout-009:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_author_buttons_fit_phone, file: acceptance/responsive-layout/test_responsive_layout.py}
+      - {line: 2, kind: negative, test: test_author_buttons_fit_phone, file: acceptance/responsive-layout/test_responsive_layout.py}
+  AC-responsive-layout-010:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_other_pages_fit_phone, file: acceptance/responsive-layout/test_responsive_layout.py}
+      - {line: 2, kind: positive, test: test_other_pages_fit_phone, file: acceptance/responsive-layout/test_responsive_layout.py}
+  AC-responsive-layout-011:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_buttons_at_page_end_are_not_covered, file: acceptance/responsive-layout/test_responsive_layout.py}
+      - {line: 2, kind: positive, test: test_buttons_at_page_end_are_not_covered, file: acceptance/responsive-layout/test_responsive_layout.py}
+  AC-responsive-layout-012:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_menu_returns_on_scroll_up, file: acceptance/responsive-layout/test_responsive_layout.py}
+  AC-responsive-layout-013:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_no_bottom_menu_while_reading, file: acceptance/responsive-layout/test_responsive_layout.py}
+      - {line: 2, kind: positive, test: test_no_bottom_menu_while_reading, file: acceptance/responsive-layout/test_responsive_layout.py}
+  AC-responsive-layout-014:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_no_bottom_menu_while_writing, file: acceptance/responsive-layout/test_responsive_layout.py}
+  AC-responsive-layout-015:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_wide_article_and_editor_keep_top_menu, file: acceptance/responsive-layout/test_responsive_layout.py}
+  AC-responsive-layout-016:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_brand_leads_home_from_article, file: acceptance/responsive-layout/test_responsive_layout.py}
+      - {line: 2, kind: positive, test: test_brand_leads_home_from_article, file: acceptance/responsive-layout/test_responsive_layout.py}
+  AC-responsive-layout-017:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_menu_is_visible_on_new_page, file: acceptance/responsive-layout/test_responsive_layout.py}
+  AC-responsive-layout-018:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_keyboard_focus_brings_menu_back, file: acceptance/responsive-layout/test_responsive_layout.py}
+  AC-responsive-layout-019:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_menu_does_not_cover_short_page, file: acceptance/responsive-layout/test_responsive_layout.py}
+      - {line: 2, kind: positive, test: test_menu_does_not_cover_short_page, file: acceptance/responsive-layout/test_responsive_layout.py}
