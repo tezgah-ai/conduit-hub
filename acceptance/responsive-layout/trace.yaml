@@ -92,3 +92,9 @@ scenarios:
     then:
       - {line: 1, kind: positive, test: test_menu_does_not_cover_short_page, file: acceptance/responsive-layout/test_responsive_layout.py}
       - {line: 2, kind: positive, test: test_menu_does_not_cover_short_page, file: acceptance/responsive-layout/test_responsive_layout.py}
+  AC-responsive-layout-020:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_phone_profile_link_says_profil, file: acceptance/responsive-layout/test_responsive_layout.py}
+      - {line: 2, kind: positive, test: test_phone_profile_link_says_profil, file: acceptance/responsive-layout/test_responsive_layout.py}
+      - {line: 3, kind: positive, test: test_phone_profile_link_says_profil, file: acceptance/responsive-layout/test_responsive_layout.py}

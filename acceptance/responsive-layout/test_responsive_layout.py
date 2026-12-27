@@ -160,13 +160,13 @@ def _brand(page):
 
 
 def _page_links(username):
-    """Oturumlu kullanıcının sayfa linkleri: ad -> href."""
+    """Oturumlu kullanıcının dar ekrandaki sayfa linkleri: ad -> href."""
     return {
         "Ana Sayfa": "/",
         "Okuma Listesi": "/reading-list",
         "Yeni Makale": "/editor",
         "Bildirimler": "/notifications",
-        username: f"/profile/{username}",
+        "Profil": f"/profile/{username}",
     }
 
 
@@ -371,6 +371,34 @@ def test_very_long_username_does_not_overflow(page, api, record_property):
         outside[width] = _eventually(page, read, lambda problems: not problems)
     assert overflow == {PHONE: 0, BREAKPOINT: 0}  # AC-responsive-layout-006/1
     assert outside == {PHONE: [], BREAKPOINT: []}  # AC-responsive-layout-006/2
+
+
+# Alt menüde profil linkinin adı Profil'dir
+
+
+def test_phone_profile_link_says_profil(page, api, base_url, record_property):
+    record_property("wi", "AC-responsive-layout-020")
+    username, token = _register(api, f"uzunkullaniciadi{uuid.uuid4().hex[:8]}")
+    href = f"/profile/{username}"
+    _size(page)
+    _log_in(page, token)
+    _open(page, "/")
+    expect(_link(page, href)).to_have_count(1)
+
+    def written(locator, text):
+        return locator.evaluate(_LABEL_JS, text)["written"]
+
+    navbar = page.locator(".navbar")
+    assert not _eventually(page, lambda: written(navbar, username), lambda shown: not shown)  # AC-responsive-layout-020/1
+    navbar.get_by_role("link", name="Profil", exact=True).click()
+    expect(page).to_have_url(base_url.rstrip("/") + href)  # AC-responsive-layout-020/2
+    _size(page, BREAKPOINT)
+    wide = _eventually(
+        page,
+        lambda: (written(_link(page, href), username), written(_link(page, href), "Profil")),
+        lambda value: value == (True, False),
+    )
+    assert wide == (True, False)  # AC-responsive-layout-020/3
 
 
 # Makale ve editör sayfalarında alt menü yoktur
