@@ -1,0 +1,153 @@
+schema: factory/trace@1
+scenarios:
+  AC-page-loading-001:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_article_opens_without_new_script
+        file: acceptance/page-loading/test_page_loading.py
+      - line: 2
+        kind: positive
+        test: test_article_opens_without_new_script
+        file: acceptance/page-loading/test_page_loading.py
+      - line: 3
+        kind: negative
+        test: test_article_opens_without_new_script
+        file: acceptance/page-loading/test_page_loading.py
+  AC-page-loading-002:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_login_script_is_downloaded_on_open
+        file: acceptance/page-loading/test_page_loading.py
+      - line: 2
+        kind: positive
+        test: test_login_script_is_downloaded_on_open
+        file: acceptance/page-loading/test_page_loading.py
+  AC-page-loading-003:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_editor_script_is_downloaded_on_open
+        file: acceptance/page-loading/test_page_loading.py
+      - line: 2
+        kind: positive
+        test: test_editor_script_is_downloaded_on_open
+        file: acceptance/page-loading/test_page_loading.py
+  AC-page-loading-004:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_settings_script_is_downloaded_on_open
+        file: acceptance/page-loading/test_page_loading.py
+      - line: 2
+        kind: positive
+        test: test_settings_script_is_downloaded_on_open
+        file: acceptance/page-loading/test_page_loading.py
+  AC-page-loading-005:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_article_address_opens_directly
+        file: acceptance/page-loading/test_page_loading.py
+      - line: 2
+        kind: positive
+        test: test_article_address_opens_directly
+        file: acceptance/page-loading/test_page_loading.py
+  AC-page-loading-006:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_loading_text_while_waiting_for_script
+        file: acceptance/page-loading/test_page_loading.py
+      - line: 2
+        kind: positive
+        test: test_loading_text_while_waiting_for_script
+        file: acceptance/page-loading/test_page_loading.py
+      - line: 3
+        kind: positive
+        test: test_loading_text_while_waiting_for_script
+        file: acceptance/page-loading/test_page_loading.py
+  AC-page-loading-007:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_error_when_script_cannot_be_loaded
+        file: acceptance/page-loading/test_page_loading.py
+      - line: 2
+        kind: positive
+        test: test_error_when_script_cannot_be_loaded
+        file: acceptance/page-loading/test_page_loading.py
+      - line: 3
+        kind: positive
+        test: test_error_when_script_cannot_be_loaded
+        file: acceptance/page-loading/test_page_loading.py
+  AC-page-loading-008:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_retry_opens_page
+        file: acceptance/page-loading/test_page_loading.py
+  AC-page-loading-009:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_home_is_reachable_after_error
+        file: acceptance/page-loading/test_page_loading.py
+      - line: 2
+        kind: negative
+        test: test_home_is_reachable_after_error
+        file: acceptance/page-loading/test_page_loading.py
+  AC-page-loading-010:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_article_opens_from_tag_page_without_new_script
+        file: acceptance/page-loading/test_page_loading.py
+      - line: 2
+        kind: negative
+        test: test_article_opens_from_tag_page_without_new_script
+        file: acceptance/page-loading/test_page_loading.py
+  AC-page-loading-011:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_loading_text_when_clicked_before_download_ends
+        file: acceptance/page-loading/test_page_loading.py
+      - line: 2
+        kind: positive
+        test: test_loading_text_when_clicked_before_download_ends
+        file: acceptance/page-loading/test_page_loading.py
+  AC-page-loading-012:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_failed_background_download_keeps_home
+        file: acceptance/page-loading/test_page_loading.py
+      - line: 2
+        kind: negative
+        test: test_failed_background_download_keeps_home
+        file: acceptance/page-loading/test_page_loading.py
+  AC-page-loading-013:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_article_opens_after_connection_recovers
+        file: acceptance/page-loading/test_page_loading.py
+      - line: 2
+        kind: positive
+        test: test_article_opens_after_connection_recovers
+        file: acceptance/page-loading/test_page_loading.py
