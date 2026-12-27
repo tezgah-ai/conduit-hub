@@ -1,10 +1,10 @@
 ## Purpose
-Web uygulamasının dar ve geniş ekranda menüyü nereye koyduğunu ve sayfaların yana kaymadan ekrana oturmasını tanımlar.
+Web uygulamasının dar ve geniş ekranda menüyü nereye koyduğunu, telefonda alt menünün ne zaman göründüğünü ve sayfaların yana kaymadan ekrana oturmasını tanımlar.
 
 ## ADDED Requirements
 
 ### Requirement: Dar ekranda sayfa linkleri alttaki menüdedir
-Web uygulaması, 900 px'ten dar ekranda sayfa linklerini ekranın altına sabit bir çubukta göstermeli, 900 px ve üstünde üstte göstermelidir (SHALL). Marka, `Ayarlar` linki ve `Koyu tema` butonu her genişlikte üstte kalmalıdır (MUST). Her link ve buton sayfada bir kez bulunmalıdır (MUST).
+Web uygulaması, 900 px'ten dar ekranda sayfa linklerini ekranın altına sabit bir çubukta, 900 px ve üstünde üstte göstermelidir (SHALL). Marka, `Ayarlar` linki ve `Koyu tema` butonu her genişlikte üstte kalmalıdır (MUST). Her link ve buton sayfada en çok bir kez bulunmalıdır (MUST). Alt çubuğun gizlendiği durumlar ayrı gereksinimlerdedir.
 
 #### Scenario: AC-responsive-layout-001 Telefonda oturumlu kullanıcının menüsü
 - **GIVEN** kullanıcı giriş yapmıştır ve ekran 360x740 px'tir
@@ -19,12 +19,6 @@ Web uygulaması, 900 px'ten dar ekranda sayfa linklerini ekranın altına sabit 
 - **WHEN** ziyaretçi `/` adresini açar
 - **THEN** `Ana Sayfa`, `Giriş Yap` ve `Kayıt Ol` linkleri ekranın alt kenarına bitişik tek bir sırada, tamamen ekranın içinde görünür
 - **AND** `.navbar-brand` ve `Koyu tema` butonu ekranın üst kısmında görünür
-
-#### Scenario: AC-responsive-layout-003 Alt menü kaydırınca yerinde kalır ve içeriği örtmez
-- **GIVEN** ekran 360x740 px'tir ve ana sayfada ekrandan uzun bir makale listesi vardır
-- **WHEN** ziyaretçi sayfanın en altına kaydırır
-- **THEN** `Ana Sayfa` linki ekranın alt kenarındaki çubukta görünmeye devam eder
-- **AND** `footer` içindeki `API` metninin alt kenarı alt çubuğun üst kenarından yukarıdadır
 
 #### Scenario: AC-responsive-layout-004 Menünün yeri 900 px'te değişir
 - **GIVEN** kullanıcı giriş yapmıştır ve `/` sayfasındadır
@@ -43,6 +37,60 @@ Web uygulaması, 900 px'ten dar ekranda sayfa linklerini ekranın altına sabit 
 - **WHEN** `/` adresini sırayla 360 px ve 900 px genişlikte açar
 - **THEN** iki genişlikte de `document.documentElement.scrollWidth` değeri `clientWidth` değerini aşmaz
 - **AND** iki genişlikte de menüdeki her link ve `Koyu tema` butonu yatayda tamamen ekranın içindedir
+
+### Requirement: Makale ve editör sayfalarında alt menü yoktur
+900 px'ten dar ekranda `/article/<slug>`, `/editor` ve `/editor/<slug>` sayfalarında alttaki menü, hangi yöne kaydırılırsa kaydırılsın görünmemelidir (MUST NOT). Marka, `Ayarlar` linki ve `Koyu tema` butonu bu sayfalarda da üstte kalmalıdır (MUST).
+
+#### Scenario: AC-responsive-layout-013 Telefonda makale okurken menü yoktur
+- **GIVEN** giriş yapmış kullanıcı ve ekrandan uzun bir makale vardır, ekran 360x740 px'tir
+- **WHEN** makale sayfasını açar, 600 px aşağı ve ardından 100 px yukarı kaydırır
+- **THEN** açılışta ve her iki kaydırmadan sonra `.navbar` içindeki `Ana Sayfa`, `Okuma Listesi`, `Yeni Makale`, `Bildirimler` ve username linkleri ekranda görünmez
+- **AND** sayfa en üstteyken `.navbar-brand`, `Ayarlar` linki ve `Koyu tema` butonu görünür
+
+#### Scenario: AC-responsive-layout-014 Telefonda yazı yazarken menü yoktur
+- **GIVEN** giriş yapmış kullanıcının bir makalesi vardır ve ekran 360x740 px'tir
+- **WHEN** `/editor` ve `/editor/<slug>` adreslerini açar, her birinde en alta ve ardından 100 px yukarı kaydırır
+- **THEN** iki sayfada da hiçbir anda `.navbar` içindeki `Ana Sayfa`, `Okuma Listesi`, `Yeni Makale`, `Bildirimler` ve username linkleri ekranda görünmez
+
+#### Scenario: AC-responsive-layout-015 Geniş ekranda makale ve editörde menü üsttedir
+- **GIVEN** giriş yapmış kullanıcı ve bir makale vardır, ekran 900 px genişliktedir
+- **WHEN** makale sayfasını ve `/editor` adresini açar
+- **THEN** iki sayfada da `Ana Sayfa` linki ekranın üst kısmında görünür
+
+#### Scenario: AC-responsive-layout-016 Makaleden markayla ana sayfaya dönüş
+- **GIVEN** ziyaretçi 360x740 px ekranda bir makale sayfasındadır
+- **WHEN** `.navbar-brand` linkine basar
+- **THEN** adres `/` olur
+- **AND** `Ana Sayfa` linki ekranın alt kenarındaki çubukta görünür
+
+### Requirement: Alt menü aşağı kaydırınca gizlenir
+Web uygulaması, 900 px'ten dar ekranda alt menüsü olan sayfalarda menüyü sayfa aşağı kaydırılınca gizlemeli, yukarı kaydırılınca geri getirmelidir (SHALL). Sayfanın en üstünde, yeni sayfaya geçince ve menüdeki bir link klavye odağı alınca menü görünür olmalıdır (MUST).
+
+#### Scenario: AC-responsive-layout-003 Aşağı kaydırınca menü gizlenir
+- **GIVEN** ekran 360x740 px'tir ve ana sayfada ekrandan uzun bir makale listesi vardır
+- **WHEN** ziyaretçi 600 px aşağı kaydırır
+- **THEN** `.navbar` içindeki `Ana Sayfa` linki ekranda görünmez
+
+#### Scenario: AC-responsive-layout-012 Yukarı kaydırınca menü geri gelir
+- **GIVEN** ziyaretçi 360x740 px ekranda ana sayfada 600 px aşağı kaydırmıştır ve alt menü gizlidir
+- **WHEN** 100 px yukarı kaydırır
+- **THEN** `Ana Sayfa` linki ekranın alt kenarındaki çubukta görünür
+
+#### Scenario: AC-responsive-layout-017 Yeni sayfaya geçince menü görünür
+- **GIVEN** 360x740 px ekranda ana sayfa aşağı kaydırılmıştır ve alt menü gizlidir
+- **WHEN** ziyaretçi ekrandaki bir makale kartında yazarın adına basar
+- **THEN** yazarın profil sayfasında `Ana Sayfa` linki ekranın alt kenarındaki çubukta görünür
+
+#### Scenario: AC-responsive-layout-018 Klavye odağı gizli menüyü getirir
+- **GIVEN** 360x740 px ekranda ana sayfa aşağı kaydırılmıştır ve alt menü gizlidir
+- **WHEN** klavye odağı `.navbar` içindeki `Ana Sayfa` linkine geçer
+- **THEN** `Ana Sayfa` linki ekranın alt kenarındaki çubukta görünür
+
+#### Scenario: AC-responsive-layout-019 Kısa sayfada alt menü içeriği örtmez
+- **GIVEN** hiç bildirimi olmayan giriş yapmış kullanıcı vardır ve ekran 360x740 px'tir
+- **WHEN** `/notifications` adresini açar
+- **THEN** alt menü ekranın alt kenarında görünür
+- **AND** `footer` içindeki `API` metninin alt kenarı alt menünün üst kenarından yukarıdadır
 
 ### Requirement: Sayfalar yana kaymadan ekrana oturur
 Web uygulaması, 360 px ve daha geniş ekranda hiçbir sayfayı yana kaydırmamalıdır (MUST NOT). Uzun kelime, adres, etiket ve resim de dahil içerik ekranın içinde kalmalıdır (SHALL). Kod bloğunun uzun satırı yalnızca bloğun içinde kaydırılmalıdır (MUST).
@@ -72,8 +120,8 @@ Web uygulaması, 360 px ve daha geniş ekranda hiçbir sayfayı yana kaydırmama
 - **THEN** her sayfada `document.documentElement.scrollWidth` değeri `clientWidth` değerini aşmaz
 - **AND** her sayfada görünen bütün form alanları ve butonlar yatayda tamamen ekranın içindedir
 
-#### Scenario: AC-responsive-layout-011 Alt menü form butonlarını örtmez
+#### Scenario: AC-responsive-layout-011 Sayfa sonundaki form butonları örtülmez
 - **GIVEN** kullanıcı giriş yapmıştır ve ekran 360x740 px'tir
 - **WHEN** `/editor` ve `/settings` sayfalarında en alta kaydırır
-- **THEN** `/editor` sayfasında `Makaleyi Yayımla` butonunun alt kenarı alt menünün üst kenarından yukarıdadır
-- **AND** `/settings` sayfasında `Hesabı Sil` butonunun alt kenarı alt menünün üst kenarından yukarıdadır
+- **THEN** `/editor` sayfasında `Makaleyi Yayımla` butonu başka bir öğenin altında kalmadan tıklanabilir
+- **AND** `/settings` sayfasında `Hesabı Sil` butonu başka bir öğenin altında kalmadan tıklanabilir
