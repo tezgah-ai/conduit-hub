@@ -27,7 +27,7 @@ Sistem, bir makale ilk kez yayımlandığında yazarın o andaki her takipçisin
 - **AND** ikinci cevapta `notifications[0].type` alanı `article` olur
 
 ### Requirement: Zamanlanmış makale bildirimi
-Sistem, zamanlanmış makalenin yayın zamanı geldiğinde, başka bir istek gerekmeden takipçinin bildirim listesinde `article` bildirimini göstermelidir (SHALL). Bildirimin `createdAt` değeri yayın zamanı olmalıdır (MUST). Yayın zamanından sonra gelen takibi bırakma ya da engelleme bu bildirimi önlememelidir (MUST NOT).
+Sistem, zamanlanmış makalenin yayın zamanı geldiğinde, başka bir istek gerekmeden `article` bildirimini takipçinin bildirim listesinde ve veri dışa aktarmasında göstermelidir (SHALL). Bildirimin `createdAt` değeri yayın zamanı olmalıdır (MUST). Yayın zamanından sonra gelen takibi bırakma ya da engelleme bu bildirimi önlememelidir (MUST NOT).
 
 #### Scenario: AC-notifications-064 Zamanı gelen makale bildirilir
 - **GIVEN** yeni bir kullanıcı yeni bir yazarı takip etmektedir ve yazar birkaç saniye sonrasına bir makale zamanlamıştır
@@ -41,6 +41,13 @@ Sistem, zamanlanmış makalenin yayın zamanı geldiğinde, başka bir istek ger
 - **WHEN** yayın zamanı geçince arada başka istek olmadan yazar `ali` kullanıcısını engeller, `ayse` yazarı engeller ve ikisi `GET /api/notifications` çağırır
 - **THEN** `ali` kullanıcısının cevabında `notificationsCount` alanı `1` ve `notifications[0].type` alanı `article` olur
 - **AND** `ayse` kullanıcısının cevabında `notificationsCount` alanı `1` ve `notifications[0].type` alanı `article` olur
+
+#### Scenario: AC-notifications-072 Dışa aktarma zamanı gelen makalenin bildirimini taşır
+- **GIVEN** yeni bir kullanıcı yeni bir yazarı takip etmektedir ve yazar birkaç saniye sonrasına bir makale zamanlamıştır
+- **WHEN** yayın zamanı geçince takipçi arada başka istek olmadan `GET /api/user/export` çağırır
+- **THEN** `notifications` alanında `type` değeri `article`, `actor` değeri yazarın username'i, `read` değeri `false` olan tek öğe bulunur
+- **AND** bu öğenin `article` alanı `{"slug": <slug>, "title": <title>}` olur
+- **AND** bu öğenin `createdAt` alanı seçilen yayın zamanıdır
 
 ### Requirement: Yeni makale bildiriminin kalıcılığı
 Sistem, yayımlanmış makale güncellendiğinde yeni bildirim oluşturmamalı ve mevcut olanı okunmamış yapmamalıdır (MUST NOT). Yayımdan sonra takip edene geçmiş makaleler bildirilmemelidir (MUST NOT). Takibi bırakma `article` bildirimlerini silmemeli (MUST NOT), makalenin silinmesi silmelidir (SHALL).

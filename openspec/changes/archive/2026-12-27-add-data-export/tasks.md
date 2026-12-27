@@ -6,6 +6,8 @@
 - [ ] 1.4 Kayıt sayısı arttıkça sorgu sayısı artmasın; istek sürerken hesap ya da ilişkili makale silinirse sunucu hatası dönmesin
 - [ ] 1.5 Unit test'leri ekle: içerik alanları, başkasının verisinin sızmaması, zamanı gelen taslağın yayımlanmış görünmesi, eşzamanlı silme
 - [ ] 1.6 Cevaba token sahibinin okuma listesini `readLaterArticles` (`{slug, title}`) alanıyla, en son kaydedilen başta olacak şekilde sayfalamadan ekle; unit test'ini yaz
+- [ ] 1.7 Cevaba token sahibinin engellediği kullanıcıların username listesini `blockedUsers` alanıyla, username sırasıyla ve sayfalamadan ekle; token sahibini engelleyenleri ekleme; unit test'ini yaz
+- [ ] 1.8 `comments` listesindeki her yoruma `parentId` alanını ekle (cevapta üst yorumun `id` değeri, doğrudan makaleye yazılan yorumda `null`); unit test'ini yaz
 
 ## conduit-web
 

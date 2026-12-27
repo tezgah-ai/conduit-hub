@@ -1,8 +1,10 @@
+# data-export Specification
+
 ## Purpose
 
 Giriş yapmış kullanıcının sitede kendisiyle ilgili tutulan verileri API ve `/settings` sayfası üzerinden tek bir JSON dosyası olarak almasını tanımlar.
 
-## ADDED Requirements
+## Requirements
 
 ### Requirement: Hesap bilgilerini ve yazılanları dışa aktarma
 Sistem, geçerli token'lı `GET /api/user/export` isteğine 200 ile `exportedAt`, `user` (`username`, `email`, `bio`, `image`), `articles` ve `comments` alanlarını döndürmelidir (SHALL). `articles` taslaklar dahil kullanıcının bütün makalelerini, `comments` gizlenenler dahil bütün yorumlarını içermelidir (MUST). Şifre, şifre özeti ve token bulunmamalıdır (MUST NOT).
@@ -23,14 +25,16 @@ Sistem, geçerli token'lı `GET /api/user/export` isteğine 200 ile `exportedAt`
 - **AND** her makalede `slug`, `title`, `description`, `body`, `tagList`, `draft`, `publishAt`, `commentsClosed`, `createdAt` ve `updatedAt` alanları o makalenin değerleridir
 
 #### Scenario: AC-data-export-003 Gizlenen yorum dahil
-- **GIVEN** kullanıcı başka bir yazarın makalesine iki yorum yazmış ve yazar birini gizlemiştir
+- **GIVEN** kullanıcı başka bir yazarın makalesine bir yorum ve bu yoruma bir cevap yazmış, yazar da ilk yorumu gizlemiştir
 - **WHEN** kullanıcı `GET /api/user/export` çağırır
 - **THEN** `comments` alanında iki yorum da bulunur
 - **AND** her yorumda `id`, `body`, `createdAt`, `updatedAt`, `editedAt` ve `hidden` alanları o yorumun değerleridir
 - **AND** her yorumun `article` alanı `{"slug": <slug>, "title": <title>}` olur
+- **AND** cevabın `parentId` alanı ilk yorumun `id` değeridir
+- **AND** ilk yorumun `parentId` alanı `null` olur
 
 ### Requirement: Etkileşimleri dışa aktarma
-Aynı cevap `favorites`, `readArticles` ve `readLaterArticles` (`{slug, title}`), `following` ve `followers` (username), `notifications` (`type`, `actor`, `article`, `createdAt`, `read`) ile `pinnedArticle` (`{slug, title}` ya da `null`) alanlarını içermelidir (SHALL). Listeler sayfalanmadan bütün kayıtları taşımalı (MUST), dışa aktarma bildirimleri okunmuş yapmamalıdır (MUST NOT).
+Aynı cevap `favorites`, `readArticles` ve `readLaterArticles` (`{slug, title}`), `following`, `followers` ve `blockedUsers` (username), `notifications` (`type`, `actor`, `article`, `createdAt`, `read`) ile `pinnedArticle` (`{slug, title}` ya da `null`) alanlarını içermelidir (SHALL). Listeler sayfalanmadan bütün kayıtları taşımalı (MUST), dışa aktarma bildirimleri okunmuş yapmamalıdır (MUST NOT).
 
 #### Scenario: AC-data-export-004 Favoriler ve takipler
 - **GIVEN** yeni bir kullanıcı `ali`, `veli` kullanıcısının makalesini favorilemiş ve `veli` kullanıcısını takip etmiştir, `ayse` de `ali` kullanıcısını takip etmiştir
@@ -56,7 +60,7 @@ Aynı cevap `favorites`, `readArticles` ve `readLaterArticles` (`{slug, title}`)
 - **GIVEN** yeni kayıt olmuş bir kullanıcı vardır
 - **WHEN** kullanıcı `GET /api/user/export` çağırır
 - **THEN** HTTP status 200 döner
-- **AND** `articles`, `comments`, `favorites`, `following`, `followers`, `notifications`, `readArticles` ve `readLaterArticles` alanları `[]` olur
+- **AND** `articles`, `comments`, `favorites`, `following`, `followers`, `blockedUsers`, `notifications`, `readArticles` ve `readLaterArticles` alanları `[]` olur
 - **AND** `pinnedArticle` alanı `null` olur
 
 #### Scenario: AC-data-export-008 Listeler kesilmez
@@ -68,6 +72,12 @@ Aynı cevap `favorites`, `readArticles` ve `readLaterArticles` (`{slug, title}`)
 - **GIVEN** yeni bir kullanıcı okuma listesine sırayla `A` ve `B` makalelerini eklemiş, başka bir kullanıcı da `C` makalesini eklemiştir
 - **WHEN** ilk kullanıcı `GET /api/user/export` çağırır
 - **THEN** `readLaterArticles` alanı sırasıyla `B` ve `A` makalelerinin `{"slug": <slug>, "title": <title>}` öğelerinden oluşur
+
+#### Scenario: AC-data-export-015 Engellenen kullanıcılar
+- **GIVEN** yeni `ali` kullanıcısı `veli` kullanıcısını, yeni `ayse` kullanıcısı da `ali` kullanıcısını engellemiştir
+- **WHEN** `ali` `GET /api/user/export` çağırır
+- **THEN** `blockedUsers` alanı `["<veli>"]` olur
+- **AND** cevap metninde `ayse` kullanıcısının username'i geçmez
 
 ### Requirement: Dışa aktarma yalnızca sahibine aittir
 Sistem, `GET /api/user/export` isteğinde token yoksa ya da geçersizse veya hesabı silinmişse 401 döndürmelidir (SHALL). Cevap başkalarının e-postasını, taslaklarını, makale gövdelerini ve yorum metinlerini içermemelidir (MUST NOT).

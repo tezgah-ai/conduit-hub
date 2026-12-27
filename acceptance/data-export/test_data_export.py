@@ -1,0 +1,362 @@
+"""data-export capability acceptance test'leri (black-box).
+
+Senaryolardaki `ali`, `veli`, `ayse` ve `jake` kullanıcıları her testte benzersiz bir son ekle üretilir;
+testler birbirinin verisine dayanmaz.
+"""
+import json
+import re
+import uuid
+from datetime import datetime
+from pathlib import Path
+
+from playwright.sync_api import expect
+
+EXPORT_PATH = "/api/user/export"
+FILE_NAME = "conduit-verilerim.json"
+BUTTON_NAME = "Verilerimi İndir"
+INVALID_TOKEN = "abc.def.ghi"
+TOKEN_INVALID = {"errors": {"token": ["is invalid"]}}
+TOKEN_MISSING = {"errors": {"token": ["is missing"]}}
+FAR_FUTURE = "2099-01-15T12:30:00Z"
+ARTICLE_FIELDS = (
+    "slug",
+    "title",
+    "description",
+    "body",
+    "tagList",
+    "draft",
+    "publishAt",
+    "commentsClosed",
+    "createdAt",
+    "updatedAt",
+)
+COMMENT_FIELDS = ("id", "body", "createdAt", "updatedAt", "editedAt", "hidden")
+TIME_FIELDS = ("publishAt", "createdAt", "updatedAt", "editedAt")
+
+
+# API yardımcıları
+
+
+def _unique(prefix):
+    return f"{prefix}-{uuid.uuid4().hex[:10]}"
+
+
+def _register(api, prefix="jake"):
+    """Yeni bir kullanıcı kaydeder -> (gönderilen bilgiler, token)."""
+    username = _unique(prefix)
+    user = {"username": username, "email": f"{username}@jake.jake", "password": _unique("sifre")}
+    status, body = api.post("/api/users", {"user": user})
+    assert status == 201, f"ön koşul: kayıt başarısız ({status}, {body})"
+    return user, body["user"]["token"]
+
+
+def _create_article(api, token, **overrides):
+    fields = {"title": _unique("Makale"), "description": "Ever wonder how?", "body": _unique("govde")}
+    fields.update(overrides)
+    status, body = api.post("/api/articles", {"article": fields}, token=token)
+    assert status == 201, f"ön koşul: makale oluşturulamadı ({status}, {body})"
+    return body["article"]
+
+
+def _comment(api, token, slug):
+    status, body = api.post(f"/api/articles/{slug}/comments", {"comment": {"body": _unique("yorum")}}, token=token)
+    assert status == 201, f"ön koşul: yorum oluşturulamadı ({status}, {body})"
+    return body["comment"]
+
+
+def _favorite(api, token, slug):
+    status, body = api.post(f"/api/articles/{slug}/favorite", token=token)
+    assert status == 200, f"ön koşul: favorilenemedi ({status}, {body})"
+
+
+def _follow(api, token, username):
+    status, body = api.post(f"/api/profiles/{username}/follow", token=token)
+    assert status == 200, f"ön koşul: takip edilemedi ({status}, {body})"
+
+
+def _block(api, token, username):
+    status, body = api.post(f"/api/profiles/{username}/block", token=token)
+    assert status == 200, f"ön koşul: engellenemedi ({status}, {body})"
+
+
+def _export(api, token):
+    """Ön koşul: dışa aktarma 200 döner -> gövde."""
+    status, body = api.get(EXPORT_PATH, token=token)
+    assert status == 200, f"GET {EXPORT_PATH} başarısız ({status}, {body})"
+    return body
+
+
+def _text(body):
+    """Cevap gövdesinin tamamı, içinde arama yapılacak metin olarak."""
+    return json.dumps(body, ensure_ascii=False)
+
+
+def _ref(article):
+    return {"slug": article["slug"], "title": article["title"]}
+
+
+def _instant(value):
+    """ISO 8601 metni -> datetime; metin değilse ya da okunamıyorsa `None`."""
+    if not isinstance(value, str) or "T" not in value:
+        return None
+    try:
+        return datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+
+
+def _values(item, fields):
+    """Karşılaştırılacak alanlar; eksik alan "alan yok" olur, zamanlar an olarak karşılaştırılır."""
+    values = {}
+    for field in fields:
+        value = item.get(field, "alan yok")
+        if field in TIME_FIELDS and _instant(value) is not None:
+            value = _instant(value)
+        values[field] = value
+    return values
+
+
+# Tarayıcı yardımcıları
+
+
+def _url(base_url, path):
+    return base_url.rstrip("/") + path
+
+
+def _open_settings(page, token, user):
+    """Token'ı localStorage'a yazıp `/settings` sayfasını açar ve form dolana kadar bekler."""
+    page.goto("/")
+    page.evaluate("token => localStorage.setItem('jwtToken', token)", token)
+    page.goto("/settings")
+    expect(page.locator('input[name="username"]')).to_have_value(user["username"])
+
+
+def _download_button(page):
+    button = page.get_by_role("button", name=BUTTON_NAME)
+    expect(button).to_be_visible()
+    return button
+
+
+# Hesap bilgilerini ve yazılanları dışa aktarma
+
+
+def test_export_account_fields(api, record_property):
+    record_property("wi", "AC-data-export-001")
+    user, token = _register(api)
+    profile = {"bio": "I work at statefarm", "image": f"https://example.com/{user['username']}.png"}
+    status, body = api.put("/api/user", {"user": profile}, token=token)
+    assert status == 200, f"ön koşul: bio ve image yazılamadı ({status}, {body})"
+    status, body = api.get(EXPORT_PATH, token=token)
+    assert status == 200  # AC-data-export-001/1
+    assert body["user"] == {"username": user["username"], "email": user["email"], **profile}  # AC-data-export-001/2
+    assert _instant(body.get("exportedAt")) is not None  # AC-data-export-001/3
+    text = _text(body)
+    assert user["password"] not in text  # AC-data-export-001/4
+    assert token not in text  # AC-data-export-001/5
+
+
+def test_export_includes_drafts_and_scheduled_articles(api, record_property):
+    record_property("wi", "AC-data-export-002")
+    _, token = _register(api)
+    published = _create_article(api, token, tagList=[_unique("etiket")])
+    draft = _create_article(api, token, draft=True)
+    scheduled = _create_article(api, token, publishAt=FAR_FUTURE)
+    assert draft.get("draft") is True, f"ön koşul: makale taslak olarak oluşmadı ({draft})"
+    assert scheduled.get("publishAt") is not None, f"ön koşul: makale zamanlanmadı ({scheduled})"
+    created = {article["slug"]: article for article in (published, draft, scheduled)}
+    exported = _export(api, token)["articles"]
+    assert sorted(article["slug"] for article in exported) == sorted(created)  # AC-data-export-002/1
+    assert {a["slug"]: _values(a, ARTICLE_FIELDS) for a in exported} == {slug: _values(a, ARTICLE_FIELDS) for slug, a in created.items()}  # AC-data-export-002/2
+
+
+def test_export_includes_hidden_comment(api, record_property):
+    record_property("wi", "AC-data-export-003")
+    _, author_token = _register(api, "yazar")
+    _, token = _register(api)
+    article = _create_article(api, author_token)
+    path = f"/api/articles/{article['slug']}/comments"
+    first = _comment(api, token, article["slug"])
+    status, body = api.post(f"{path}/{first['id']}/replies", {"comment": {"body": _unique("cevap")}}, token=token)
+    assert status == 201, f"ön koşul: cevap oluşturulamadı ({status}, {body})"
+    second = body["comment"]
+    status, body = api.post(f"{path}/{first['id']}/hide", token=author_token)
+    assert status == 200, f"ön koşul: yorum gizlenemedi ({status}, {body})"
+    status, body = api.get(path, token=token)
+    assert status == 200, f"ön koşul: yorumlar okunamadı ({status}, {body})"
+    current = {comment["id"]: comment for comment in body["comments"]}
+    assert [current[first["id"]]["hidden"], current[second["id"]]["hidden"]] == [True, False], "ön koşul: gizlilik"
+    exported = _export(api, token)["comments"]
+    assert sorted(comment["id"] for comment in exported) == sorted([first["id"], second["id"]])  # AC-data-export-003/1
+    assert {c["id"]: _values(c, COMMENT_FIELDS) for c in exported} == {i: _values(c, COMMENT_FIELDS) for i, c in current.items()}  # AC-data-export-003/2
+    assert [comment.get("article") for comment in exported] == [_ref(article)] * 2  # AC-data-export-003/3
+    parents = {comment["id"]: comment.get("parentId", "alan yok") for comment in exported}
+    assert parents[second["id"]] == first["id"]  # AC-data-export-003/4
+    assert parents[first["id"]] is None  # AC-data-export-003/5
+
+
+# Etkileşimleri dışa aktarma
+
+
+def test_export_favorites_and_follows(api, record_property):
+    record_property("wi", "AC-data-export-004")
+    ali, ali_token = _register(api, "ali")
+    veli, veli_token = _register(api, "veli")
+    ayse, ayse_token = _register(api, "ayse")
+    article = _create_article(api, veli_token)
+    _favorite(api, ali_token, article["slug"])
+    _follow(api, ali_token, veli["username"])
+    _follow(api, ayse_token, ali["username"])
+    body = _export(api, ali_token)
+    assert body["favorites"] == [_ref(article)]  # AC-data-export-004/1
+    assert body["following"] == [veli["username"]]  # AC-data-export-004/2
+    assert body["followers"] == [ayse["username"]]  # AC-data-export-004/3
+
+
+def test_export_keeps_notifications_unread(api, record_property):
+    record_property("wi", "AC-data-export-005")
+    _, token = _register(api)
+    commenter, commenter_token = _register(api, "okur")
+    article = _create_article(api, token)
+    _comment(api, commenter_token, article["slug"])
+    notifications = _export(api, token)["notifications"]
+    summary = [(n.get("type"), n.get("actor"), n.get("read")) for n in notifications]
+    assert summary == [("comment", commenter["username"], False)]  # AC-data-export-005/1
+    assert notifications[0].get("article") == _ref(article)  # AC-data-export-005/2
+    status, body = api.get("/api/notifications", token=token)
+    assert status == 200, f"GET /api/notifications başarısız ({status}, {body})"
+    assert body["unreadCount"] == 1  # AC-data-export-005/3
+
+
+def test_export_read_and_pinned_articles(api, record_property):
+    record_property("wi", "AC-data-export-006")
+    _, author_token = _register(api, "yazar")
+    _, token = _register(api)
+    read = _create_article(api, author_token)
+    pinned = _create_article(api, token)
+    _create_article(api, token)
+    status, body = api.post(f"/api/articles/{read['slug']}/reads", token=token)
+    assert status == 204, f"ön koşul: okuma kaydedilemedi ({status}, {body})"
+    status, body = api.post(f"/api/articles/{pinned['slug']}/pin", token=token)
+    assert status == 200, f"ön koşul: makale sabitlenemedi ({status}, {body})"
+    exported = _export(api, token)
+    assert exported["readArticles"] == [_ref(read)]  # AC-data-export-006/1
+    assert exported["pinnedArticle"] == _ref(pinned)  # AC-data-export-006/2
+
+
+def test_export_of_new_user(api, record_property):
+    record_property("wi", "AC-data-export-007")
+    _, token = _register(api)
+    status, body = api.get(EXPORT_PATH, token=token)
+    assert status == 200  # AC-data-export-007/1
+    lists = ("articles", "comments", "favorites", "following", "followers", "blockedUsers", "notifications", "readArticles", "readLaterArticles")
+    assert {name: body.get(name) for name in lists} == {name: [] for name in lists}  # AC-data-export-007/2
+    assert body.get("pinnedArticle", "alan yok") is None  # AC-data-export-007/3
+
+
+def test_export_lists_are_not_truncated(api, record_property):
+    record_property("wi", "AC-data-export-008")
+    _, token = _register(api)
+    for _number in range(21):
+        _create_article(api, token)
+    assert len(_export(api, token)["articles"]) == 21  # AC-data-export-008/1
+
+
+def test_export_reading_list(api, record_property):
+    record_property("wi", "AC-data-export-014")
+    _, author_token = _register(api, "yazar")
+    _, token = _register(api)
+    _, other_token = _register(api, "okur")
+    # B, A'dan önce yayımlanır: beklenen sıra yayımlanma zamanına değil kaydetme sırasına dayanır.
+    b = _create_article(api, author_token, title=_unique("B"))
+    a = _create_article(api, author_token, title=_unique("A"))
+    c = _create_article(api, author_token, title=_unique("C"))
+    for saver_token, article in ((token, a), (token, b), (other_token, c)):
+        status, body = api.post(f"/api/articles/{article['slug']}/read-later", token=saver_token)
+        assert status == 200, f"ön koşul: okuma listesine eklenemedi ({status}, {body})"
+    assert _export(api, token).get("readLaterArticles") == [_ref(b), _ref(a)]  # AC-data-export-014/1
+
+
+def test_export_blocked_users(api, record_property):
+    record_property("wi", "AC-data-export-015")
+    ali, ali_token = _register(api, "ali")
+    veli, _ = _register(api, "veli")
+    ayse, ayse_token = _register(api, "ayse")
+    _block(api, ali_token, veli["username"])
+    _block(api, ayse_token, ali["username"])
+    body = _export(api, ali_token)
+    assert body.get("blockedUsers") == [veli["username"]]  # AC-data-export-015/1
+    assert ayse["username"] not in _text(body)  # AC-data-export-015/2
+
+
+# Dışa aktarma yalnızca sahibine aittir
+
+
+def test_export_has_no_content_of_others(api, record_property):
+    record_property("wi", "AC-data-export-009")
+    _, ali_token = _register(api, "ali")
+    veli, veli_token = _register(api, "veli")
+    draft = _create_article(api, veli_token, draft=True)
+    assert draft.get("draft") is True, f"ön koşul: makale taslak olarak oluşmadı ({draft})"
+    published = _create_article(api, veli_token)
+    own = _create_article(api, ali_token)
+    _favorite(api, ali_token, published["slug"])
+    comment = _comment(api, veli_token, own["slug"])
+    text = _text(_export(api, ali_token))
+    assert veli["email"] not in text  # AC-data-export-009/1
+    assert draft["title"] not in text  # AC-data-export-009/2
+    assert published["body"] not in text  # AC-data-export-009/3
+    assert comment["body"] not in text  # AC-data-export-009/4
+
+
+def test_export_without_valid_token(api, record_property):
+    record_property("wi", "AC-data-export-010")
+    missing_status, missing_body = api.get(EXPORT_PATH)
+    invalid_status, invalid_body = api.get(EXPORT_PATH, token=INVALID_TOKEN)
+    assert [missing_status, invalid_status] == [401, 401]  # AC-data-export-010/1
+    assert missing_body == TOKEN_MISSING  # AC-data-export-010/2
+    assert invalid_body == TOKEN_INVALID  # AC-data-export-010/3
+
+
+def test_export_with_token_of_deleted_account(api, record_property):
+    record_property("wi", "AC-data-export-011")
+    user, token = _register(api)
+    status, body = api.call("DELETE", "/api/user", {"user": {"password": user["password"]}}, token)
+    assert status == 204, f"ön koşul: hesap silinemedi ({status}, {body})"
+    status, body = api.get(EXPORT_PATH, token=token)
+    assert status == 401  # AC-data-export-011/1
+    assert body == TOKEN_INVALID  # AC-data-export-011/2
+
+
+# Ayarlar sayfasından veri indirme
+
+
+def test_download_from_settings(page, api, base_url, record_property):
+    record_property("wi", "AC-data-export-012")
+    user, token = _register(api)
+    article = _create_article(api, token)
+    _open_settings(page, token, user)
+    button = _download_button(page)
+    with page.expect_download() as info:
+        button.click()
+    download = info.value
+    assert download.suggested_filename == FILE_NAME  # AC-data-export-012/1
+    data = json.loads(Path(download.path()).read_text(encoding="utf-8"))
+    assert data["user"]["username"] == user["username"]  # AC-data-export-012/2
+    assert article["title"] in [exported["title"] for exported in data["articles"]]  # AC-data-export-012/3
+    expect(page).to_have_url(_url(base_url, "/settings"))  # AC-data-export-012/4
+
+
+def test_download_failure(page, api, record_property):
+    record_property("wi", "AC-data-export-013")
+    user, token = _register(api)
+    page.route(f"**{EXPORT_PATH}", lambda route: route.fulfill(status=500, body="error"))
+    _open_settings(page, token, user)
+    button = _download_button(page)
+    downloads = []
+    page.on("download", downloads.append)
+    button.click()
+    error = page.locator(".error-messages li").filter(has_text=re.compile(r"^\s*İstek tamamlanamadı\s*$"))
+    expect(error).to_be_visible()  # AC-data-export-013/1
+    page.wait_for_timeout(1000)  # geç başlayan bir indirme de yakalansın
+    assert downloads == []  # AC-data-export-013/2
+    expect(button).to_be_enabled()  # AC-data-export-013/3
