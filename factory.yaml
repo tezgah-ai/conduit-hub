@@ -29,7 +29,7 @@ deploy:
   adapter: deploy/adapter.py
   environments: [preview, test]
 budgets:
-  work_item_usd: 10
+  work_item_usd: 25
   project_usd: 300
 paths:
   human: []
