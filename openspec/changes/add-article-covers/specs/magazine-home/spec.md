@@ -4,8 +4,37 @@ Ana sayfadaki akış sekmelerinin ilk sayfasının dergi gibi açılmasını tan
 
 ## ADDED Requirements
 
+### Requirement: Manşet sayfadaki en çok beğenilen makaledir
+Web uygulaması, ana sayfa sekmelerinin (`Genel Akış`, `Akışım`, `En Beğenilenler`) ilk sayfasında, o sayfadaki makalelerden `favoritesCount` değeri en büyük olanı `.lead-article` olarak en üstte göstermelidir (SHALL). Eşitlikte `createdAt` değeri en yeni olan seçilmelidir (MUST). Sayfadaki favori işlemi, liste yeniden yüklenmeden manşeti değiştirmemelidir (MUST NOT).
+
+#### Scenario: AC-magazine-home-013 En çok beğenilen manşet olur
+- **GIVEN** kullanıcının takip ettiği yeni bir yazar sırayla `A`, `B`, `C`, `D`, `E` makalelerini yayımlamıştır; `B` iki, `D` bir kez favorilenmiştir
+- **WHEN** kullanıcı `/?feed=following` adresini açar
+- **THEN** `.lead-article` başlığı `B` olur
+- **AND** `.card-article` başlıkları sırasıyla `E`, `D`, `C` olur
+- **AND** iki class'ı da taşımayan tek `.article-preview` kartının başlığı `A` olur
+
+#### Scenario: AC-magazine-home-014 Beğeni eşitse yenisi manşet olur
+- **GIVEN** kullanıcının takip ettiği yeni bir yazar sırayla `A`, `B`, `C`, `D`, `E` makalelerini yayımlamıştır; `B` ve `D` birer kez favorilenmiştir
+- **WHEN** kullanıcı `/?feed=following` adresini açar
+- **THEN** `.lead-article` başlığı `D` olur
+- **AND** `.card-article` başlıkları sırasıyla `E`, `C`, `B` olur
+
+#### Scenario: AC-magazine-home-015 Manşet yalnızca ilk sayfadan seçilir
+- **GIVEN** kullanıcının takip ettiği yeni bir yazar sırayla 51 makale yayımlamış ve yalnızca ilki (en eskisi) favorilenmiştir
+- **WHEN** kullanıcı `/?feed=following` adresini açar
+- **THEN** `.lead-article` başlığı en son yayımlanan makalenin başlığı olur
+- **AND** sayfada en eski makalenin kartı bulunmaz
+
+#### Scenario: AC-magazine-home-016 Favorilemek manşeti hemen değiştirmez
+- **GIVEN** kullanıcının takip ettiği yeni bir yazar sırayla `A`, `B`, `C`, `D`, `E` makalelerini yayımlamıştır, hiçbiri favorilenmemiştir ve kullanıcı `/?feed=following` sayfasındadır
+- **WHEN** `A` kartındaki favori düğmesine basar
+- **THEN** `A` kartındaki favori sayısı `1` olur
+- **AND** `.lead-article` başlığı `E` olarak kalır
+- **AND** sayfa yenilendikten sonra `.lead-article` başlığı `A` olur
+
 ### Requirement: Manşet, üç kart ve liste
-Web uygulaması, ana sayfa sekmelerinin (`Genel Akış`, `Akışım`, `En Beğenilenler`) ilk sayfasında sıradaki ilk makaleyi `.lead-article`, toplam en az dört makale varsa sonraki üçünü `.card-article` olarak göstermelidir (SHALL). Kalanlar bu iki class'ı taşımamalıdır (MUST). Hepsi `.article-preview` olmalıdır (MUST).
+Web uygulaması, manşet dışındaki makaleleri sekmenin sırasıyla göstermeli; sayfada toplam en az dört makale varsa bunların ilk üçünü `.card-article` yapmalıdır (SHALL). Kalanlar `.lead-article` ve `.card-article` class'larını taşımamalıdır (MUST). Manşet dahil hepsi `.article-preview` olmalıdır (MUST).
 
 #### Scenario: AC-magazine-home-001 Genel Akış dergi gibi açılır
 - **GIVEN** en az beş yayımlanmış makale vardır
@@ -13,8 +42,8 @@ Web uygulaması, ana sayfa sekmelerinin (`Genel Akış`, `Akışım`, `En Beğen
 - **THEN** yalnızca ilk `.article-preview` `.lead-article` class'ını taşır
 - **AND** yalnızca ikinci, üçüncü ve dördüncü `.article-preview` `.card-article` class'ını taşır
 
-#### Scenario: AC-magazine-home-002 Sıra korunur
-- **GIVEN** kullanıcının takip ettiği yeni bir yazar sırayla `A`, `B`, `C`, `D`, `E` makalelerini yayımlamıştır
+#### Scenario: AC-magazine-home-002 Beğeni yoksa sıra korunur
+- **GIVEN** kullanıcının takip ettiği yeni bir yazar sırayla `A`, `B`, `C`, `D`, `E` makalelerini yayımlamıştır ve hiçbiri favorilenmemiştir
 - **WHEN** kullanıcı `/?feed=following` adresini açar
 - **THEN** `.lead-article` başlığı `E` olur
 - **AND** `.card-article` başlıkları sırasıyla `D`, `C`, `B` olur
@@ -26,7 +55,7 @@ Web uygulaması, ana sayfa sekmelerinin (`Genel Akış`, `Akışım`, `En Beğen
 - **THEN** sayfadaki tek `.article-preview` `.lead-article` class'ını taşır
 
 #### Scenario: AC-magazine-home-004 Üç kartı dolduramayan liste
-- **GIVEN** kullanıcının takip ettiği yeni bir yazar sırayla `A`, `B`, `C` makalelerini yayımlamıştır
+- **GIVEN** kullanıcının takip ettiği yeni bir yazar sırayla `A`, `B`, `C` makalelerini yayımlamıştır ve hiçbiri favorilenmemiştir
 - **WHEN** kullanıcı `/?feed=following` adresini açar
 - **THEN** `.lead-article` başlığı `C` olur
 - **AND** sayfada `.card-article` öğesi bulunmaz
