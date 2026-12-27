@@ -19,7 +19,7 @@ Conduit'in arayüz tasarımı. [kanal.html](kanal.html) tarayıcıda açılan, t
 
 | Ekran | Yerleşim |
 | :-- | :-- |
-| Menü | Geniş ekranda üstte. 760 px altında sayfa linkleri altta sabit çubuktadır; menü sayfada bir kez bulunur |
+| Menü | Geniş ekranda üstte. 900 px altında sayfa linkleri altta sabit çubuktadır; menü sayfada bir kez bulunur |
 | Akış | Bir manşet, üç kart, sonra küçük kapaklı satırlar |
 | Makale | Renkli başlık bandı, ortada metin; geniş ekranda solda içindekiler, sağda işlemler; telefonda işlemler altta |
 | Editör | Kapak, başlık ve etiket yazıldıkça değişir |
