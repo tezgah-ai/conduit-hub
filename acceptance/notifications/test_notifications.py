@@ -767,6 +767,9 @@ def test_leaving_before_response_still_updates_count(page, api, base_url, record
             held.append(route)
 
     page.route(READ_URL, _delay)
+    # API her cevapta yeni token üretir; aynı saniyede üretilenler aynı metindir. Gerçek kullanıcıda saklanan token ile
+    # `GET /api/user`'ın döndürdüğü token farklıdır: test bu durum oluşmadan başlamaz, yoksa hatayı ara sıra kaçırır.
+    assert _wait_until(page, lambda: api.get("/api/user", token=token)[1]["user"]["token"] != token), "ön koşul: token yenilenmedi"
     _open_with_token(page, token, "/")
     expect(page.locator(".notification-count")).to_have_text("2")
     page.evaluate("() => { window.__noReload = 1 }")
