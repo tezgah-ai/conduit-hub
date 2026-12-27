@@ -1,0 +1,10 @@
+schema: factory/intent@1
+work_item: WI-01MAWKQHHXXZXQA58WYHRA8SRH
+issue: 264
+change_id: add-cover-toggle
+repos: [conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
