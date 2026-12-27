@@ -1,32 +1,44 @@
+# theme Specification
+
 ## Purpose
-Web uygulamasının açık ve koyu temasını, kullanıcının tema seçimini ve bu seçimin tarayıcıda saklanmasını tanımlar.
 
-## ADDED Requirements
+Web uygulamasının açık ve koyu temasını, cihazın renk tercihine uymasını, kullanıcının tema seçimini ve bu seçimin tarayıcıda saklanmasını tanımlar.
 
-### Requirement: Varsayılan açık tema
-Web uygulaması, saklanan tema seçimi `dark` değilse açık temayı göstermelidir (SHALL). İşletim sisteminin ya da tarayıcının renk tercihi temayı değiştirmemelidir (MUST NOT).
+## Requirements
 
-#### Scenario: AC-theme-001 İlk ziyaret açık temadır
-- **GIVEN** `localStorage`'da `theme` anahtarı yoktur
+### Requirement: Cihaz tercihine uyan varsayılan tema
+Web uygulaması, saklanan tema seçimi `dark` ya da `light` değilse `prefers-color-scheme` tercihine uymalıdır (SHALL): tercih `dark` ise koyu, değilse açık temayı göstermelidir. Tercih sayfa açıkken değişirse tema da değişmelidir (MUST). Tercihe uymak `theme` anahtarına değer yazmamalıdır (MUST NOT).
+
+#### Scenario: AC-theme-001 Açık tercihli cihazda ilk ziyaret açık temadır
+- **GIVEN** tarayıcının `prefers-color-scheme` değeri `light` ve `localStorage`'da `theme` anahtarı yoktur
 - **WHEN** ziyaretçi `/` adresini açar
 - **THEN** `html` öğesinin `data-theme` değeri `light` olur
 - **AND** `body` öğesinin hesaplanan `background-color` değeri `rgb(255, 255, 255)` olur
 - **AND** navbar'da erişilebilir adı `Koyu tema` olan `.theme-toggle` butonu görünür
 - **AND** butonun `aria-pressed` değeri `false` olur
 
-#### Scenario: AC-theme-002 Tarayıcının koyu tercihi izlenmez
-- **GIVEN** tarayıcının `prefers-color-scheme` değeri `dark` ve `localStorage`'da `theme` anahtarı yoktur
-- **WHEN** ziyaretçi `/` adresini açar
-- **THEN** `html` öğesinin `data-theme` değeri `light` olur
-
 #### Scenario: AC-theme-003 Tanınmayan saklı değer
-- **GIVEN** `localStorage`'daki `theme` değeri `mavi` olarak durmaktadır
+- **GIVEN** tarayıcının `prefers-color-scheme` değeri `light` ve `localStorage`'daki `theme` değeri `mavi` olarak durmaktadır
 - **WHEN** ziyaretçi `/` adresini açar
 - **THEN** `html` öğesinin `data-theme` değeri `light` olur
 - **AND** `.theme-toggle` butonunun `aria-pressed` değeri `false` olur
 
+#### Scenario: AC-theme-010 Koyu tercihli cihazda ilk ziyaret koyu temadır
+- **GIVEN** tarayıcının `prefers-color-scheme` değeri `dark` ve `localStorage`'da `theme` anahtarı yoktur
+- **WHEN** ziyaretçi `/` adresini açar
+- **THEN** `html` öğesinin `data-theme` değeri `dark` olur
+- **AND** `body` zemininin WCAG göreli parlaklığı `0.2` değerinden küçük olur
+- **AND** `.theme-toggle` butonunun `aria-pressed` değeri `true` olur
+- **AND** `localStorage`'da `theme` anahtarı bulunmaz
+
+#### Scenario: AC-theme-012 Açık sayfa cihaz tercihindeki değişikliği izler
+- **GIVEN** `localStorage`'da `theme` anahtarı yoktur ve ziyaretçi `/` sayfasını `prefers-color-scheme` değeri `light` iken açmıştır
+- **WHEN** tarayıcının `prefers-color-scheme` değeri `dark` olur
+- **THEN** sayfa yenilenmeden `html` öğesinin `data-theme` değeri `dark` olur
+- **AND** `.theme-toggle` butonunun `aria-pressed` değeri `true` olur
+
 ### Requirement: Temayı değiştirme ve saklama
-Web uygulaması, navbar'daki `Koyu tema` butonuyla açık ve koyu tema arasında geçiş yapmalı (SHALL) ve seçimi `localStorage`'da `theme` anahtarında `dark` ya da `light` olarak saklamalıdır (MUST). Saklanan seçim sayfa yenilense, sayfa değişse ya da oturum kapansa da geçerli kalmalıdır (MUST).
+Web uygulaması, navbar'daki `Koyu tema` butonuyla açık ve koyu tema arasında geçiş yapmalı (SHALL) ve seçimi `localStorage`'da `theme` anahtarında `dark` ya da `light` olarak saklamalıdır (MUST). Saklanan seçim cihaz tercihinden önce gelmeli; sayfa yenilense, sayfa değişse ya da oturum kapansa da geçerli kalmalıdır (MUST).
 
 #### Scenario: AC-theme-004 Koyu temayı açma
 - **GIVEN** ziyaretçi `/` sayfasında açık temadadır
@@ -55,6 +67,13 @@ Web uygulaması, navbar'daki `Koyu tema` butonuyla açık ve koyu tema arasında
 - **WHEN** `Çıkış Yap` butonuna basar
 - **THEN** `html` öğesinin `data-theme` değeri `dark` olur
 - **AND** `localStorage`'daki `theme` değeri `dark` olur
+
+#### Scenario: AC-theme-011 Butonla seçilen açık tema koyu cihaz tercihinden önce gelir
+- **GIVEN** tarayıcının `prefers-color-scheme` değeri `dark`, `localStorage`'da `theme` anahtarı yoktur ve ziyaretçi `/` sayfasındadır
+- **WHEN** `Koyu tema` butonuna basar ve sayfayı yeniler
+- **THEN** `html` öğesinin `data-theme` değeri `light` olur
+- **AND** `.theme-toggle` butonunun `aria-pressed` değeri `false` olur
+- **AND** `localStorage`'daki `theme` değeri `light` olur
 
 ### Requirement: Koyu temada okunabilirlik
 Koyu temada web uygulaması, sayfa, kart ve form zeminlerini koyu göstermeli (SHALL); metinlerin kendi zeminine WCAG kontrast oranı en az 4.5 olmalıdır (MUST).

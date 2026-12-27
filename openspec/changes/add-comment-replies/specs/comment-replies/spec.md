@@ -17,7 +17,7 @@ Sistem, geçerli token taşıyan `POST /api/articles/:slug/comments/:id/replies`
 - **AND** `GET /api/articles/:slug/comments` cevabında bu cevap aynı `parentId` değeriyle bulunur
 
 ### Requirement: Cevap ekleme kontrolleri
-Sistem, cevap isteğinde sırasıyla token yoksa ya da geçersizse 401, makale yoksa ya da taslaksa 404, makale yorumlara kapalıysa 403, o makalede isteği yapanın görebildiği bu `id` ile yorum yoksa 404, yorum zaten bir cevapsa 422, `body` hatalıysa 422 döndürmeli ve yorum oluşturmamalıdır (SHALL). `body` kuralları yorum eklemeyle aynı olmalıdır (MUST).
+Sistem, cevap isteğinde sırasıyla token yoksa ya da geçersizse 401, makale yoksa ya da taslaksa 404, makale yorumlara kapalıysa ya da makalenin yazarı isteği yapanı engellediyse 403, o makalede isteği yapanın görebildiği bu `id` ile yorum yoksa 404, yorum zaten bir cevapsa 422, `body` hatalıysa 422 döndürmeli ve yorum oluşturmamalıdır (SHALL). `body` kuralları yorum eklemeyle aynı olmalıdır (MUST).
 
 #### Scenario: AC-comment-replies-002 Oturumsuz cevap
 - **GIVEN** bir makalede bir yorum vardır
@@ -87,7 +87,7 @@ Bir yorum silindiğinde sistem cevaplarını silmemeli (MUST NOT), `parentId` de
 - **AND** `comments` dizisinde gizli yorum bulunmaz
 
 ### Requirement: Cevap bildirimi
-Sistem, başkasının yorumuna cevap yazıldığında yorumun sahibine `reply` türünde bildirim oluşturmalıdır (SHALL). Yorum sahibi makalenin yazarıysa yalnızca `comment` bildirimi oluşmalıdır (MUST). `reply` alan kullanıcıya aynı cevap için `mention` oluşmamalı, bu kullanıcı 10 etiket sınırına sayılmamalıdır (MUST NOT). Cevap silinince bildirimi de silinmelidir (MUST).
+Sistem, başkasının yorumuna cevap yazıldığında yorumun sahibine `reply` türünde bildirim oluşturmalıdır (SHALL). Engel kuralları bunun istisnasıdır. Yorum sahibi makalenin yazarıysa yalnızca `comment` bildirimi oluşmalıdır (MUST). `reply` alan kullanıcıya aynı cevap için `mention` oluşmamalı, bu kullanıcı 10 etiket sınırına sayılmamalıdır (MUST NOT). Cevap silinince bildirimi de silinmelidir (MUST).
 
 #### Scenario: AC-comment-replies-012 Yorum sahibine cevap bildirimi
 - **GIVEN** üçüncü bir yazarın makalesinde yeni `ali` kullanıcısının yorumu vardır
@@ -174,3 +174,37 @@ Web uygulaması, `reply` bildirimini `/notifications` sayfasında `<username>, <
 - **WHEN** `ali` `/notifications` adresini açıp `.notification-item` içindeki linke tıklar
 - **THEN** tıklanan linkin metni `<username>, <title> makalesinde yorumunuza cevap verdi` olur
 - **AND** adres `/article/<slug>` olur
+
+### Requirement: Engellenen kullanıcının cevapları
+Sistem, makale yazarının engellediği kullanıcının o makaledeki cevap isteğine 403 ve `{"errors": {"comments": ["blocked"]}}` döndürmeli, cevap oluşturmamalıdır (SHALL). Yorum sahibinin engellediği kullanıcının cevabı ona bildirim üretmemelidir (MUST NOT). Web uygulaması reddedilen cevapta `Bu makaleye yorum yapamazsınız` göstermeli ve metni korumalıdır (MUST).
+
+#### Scenario: AC-comment-replies-024 Makale yazarının engellediği kullanıcı cevap yazamaz
+- **GIVEN** yeni `ali` kullanıcısının makalesinde kendi yorumu vardır ve `ali`, `veli` kullanıcısını engellemiştir
+- **WHEN** `veli` bu yoruma önce `x`, sonra boş `body` ile cevap gönderir
+- **THEN** iki istek de HTTP status 403 döner
+- **AND** iki cevabın gövdesi `{"errors": {"comments": ["blocked"]}}` olur
+- **AND** yorum listesinde yalnızca `ali` kullanıcısının yorumu bulunur
+- **AND** `ali` kullanıcısının `GET /api/notifications` cevabında `notificationsCount` alanı `0` olur
+
+#### Scenario: AC-comment-replies-025 Yorum sahibinin engellediği kullanıcının cevabı bildirilmez
+- **GIVEN** üçüncü bir yazarın makalesinde yeni `ali` kullanıcısının yorumu vardır ve `ali`, `veli` kullanıcısını engellemiştir
+- **WHEN** `veli` bu yoruma `@<ali> haklısın` metinli cevap gönderir
+- **THEN** HTTP status 201 döner
+- **AND** `ali` kullanıcısının `GET /api/notifications` cevabında `notificationsCount` alanı `0` olur
+
+#### Scenario: AC-comment-replies-026 Sayfadan cevap reddedilir
+- **GIVEN** makale yazarının engellediği kullanıcı, yorumu olan makale sayfasındadır
+- **WHEN** `Cevapla` düğmesine basar, cevap alanına `merhaba` yazıp `Cevabı Gönder` düğmesine basar
+- **THEN** `.error-messages` listesinde `Bu makaleye yorum yapamazsınız` görünür
+- **AND** cevap alanında `merhaba` metni durur
+- **AND** sayfada `.comment-reply` kartı bulunmaz
+
+### Requirement: Koyu temada cevaplar
+Koyu temada web uygulaması, cevap kartını ve cevap alanını koyu zeminde göstermeli (SHALL); cevap metninin, alana yazılan metnin ve cevap düğmeleri metinlerinin görünen zemine WCAG kontrast oranı en az 4.5 olmalıdır (MUST).
+
+#### Scenario: AC-comment-replies-027 Koyu temada cevap ve cevap formu okunur
+- **GIVEN** koyu tema seçilidir ve oturumlu kullanıcı, cevabı olan bir yorumun bulunduğu makale sayfasındadır
+- **WHEN** `Cevapla` düğmesine basar ve cevap alanına `merhaba` yazar
+- **THEN** `.comment-reply` kartı, kartın `.card-footer` alanı ve cevap alanı için görünen zeminin WCAG göreli parlaklığı `0.2` değerinden küçük olur
+- **AND** cevap metninin ve cevap alanındaki metnin görünen zemine kontrast oranı en az `4.5` olur
+- **AND** `Cevapla`, `Cevabı Gönder` ve `Vazgeç` düğme metinlerinin görünen zemine kontrast oranı en az `4.5` olur

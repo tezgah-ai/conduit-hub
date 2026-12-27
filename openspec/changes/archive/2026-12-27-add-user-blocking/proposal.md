@@ -50,6 +50,7 @@ Yok
 - Bugün yorumdaki `@<username>` etiketi etiketlenene bildirim oluşturuyor. `conduit-api:src/conduit/services/notifications.py:36`
 - Web, başkasının profilinde yalnızca takip düğmesini gösteriyor. `conduit-web:src/ProfilePage.tsx:79`
 - Web'in Türkçe hata tablosunda engelle ilgili bir mesaj yok. `conduit-web:src/api.ts:138`
+- Web'in koyu teması var; profil başlığındaki `.action-btn` düğmeleri rengini temaya göre değişen değişkenden alıyor. `conduit-web:public/styles.css:1508`
 
 ### Değişecekler ve eklenecekler
 
@@ -58,7 +59,7 @@ Yok
 - Engel varken takip isteği bugünkü 200 yerine 403 dönecek.
 - Engellenen kişinin yorum ekleme isteği bugünkü 201 yerine, yorum düzenleme isteği bugünkü 200 yerine 403 dönecek.
 - Engellenen kişinin favorisi ve etiketlemesi bugünkü gibi başarılı olacak, ancak bildirim oluşturmayacak.
-- Profil sayfasına `Engelle` / `Engeli kaldır` düğmesi eklenecek.
+- Profil sayfasına `Engelle` / `Engeli kaldır` düğmesi eklenecek; düğme açık ve koyu temada okunur olacak.
 
 ### Etkilenen mevcut acceptance example'ler
 

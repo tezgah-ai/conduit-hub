@@ -1,0 +1,11 @@
+schema: factory/intent@1
+work_item: WI-01MAW4F9JDRKEXHY7E5Y60R5JZ
+issue: 214
+change_id: fix-popular-feed-findings
+repos: [conduit-web]
+constraints: []
+criteria: []
+behavior_changes:
+  - {scenario: AC-article-list-034, kind: modified}
+nondeterministic: []
+open_questions: []

@@ -9,7 +9,9 @@ Kullanıcı bir yoruma doğrudan cevap yazmak istiyor. Bugün yorumlar tek bir d
 - Oturumlu kullanıcı makale sayfasında bir yorumun `Cevapla` düğmesiyle cevap yazar.
 - Cevaplar üst yorumun altında, girintili ve eskiden yeniye görünür. Cevaplar tek seviyedir; cevaba cevap yazılmaz.
 - Yorumuna cevap gelen kullanıcı bildirim alır.
-- Cevap da bir yorumdur: düzenleme, silme, gizleme, etiketleme, küfür filtresi ve yorum kapatma kuralları ona da uygulanır.
+- Cevap da bir yorumdur: düzenleme, silme, gizleme, etiketleme, küfür filtresi, yorum kapatma ve engelleme kuralları ona da uygulanır.
+- Yorum sahibinin engellediği kullanıcının cevabı ona bildirim göndermez.
+- Cevaplar ve cevap formu koyu temada da okunur.
 
 ## Kullanıcı
 
@@ -46,8 +48,11 @@ Yok
 - Yorumlar en yeniden eskiye düz liste olarak döner: `conduit-api:src/conduit/repositories/comments.py:28`
 - Web her yorumu aynı düzeyde bir kart olarak gösterir: `conduit-web:src/Comments.tsx:191`
 - Yorum, makalenin yazarına `comment` bildirimi üretir; başka bir yorum sahibine bir şey gitmez: `conduit-api:src/conduit/services/notifications.py:29`
-- Bildirim türleri `follow`, `favorite`, `comment` ve `mention` ile sınırlıdır: `conduit-web:src/api.ts:595`
-- Hesap silinince kullanıcının yorumları toplu olarak silinir: `conduit-api:src/conduit/repositories/users.py:75`
+- Bildirim türleri `follow`, `favorite`, `comment` ve `mention` ile sınırlıdır: `conduit-web:src/api.ts:651`
+- Hesap silinince kullanıcının yorumları toplu olarak silinir: `conduit-api:src/conduit/repositories/users.py:85`
+- Makale yazarının engellediği kullanıcının yorumu 403 ile reddedilir: `conduit-api:src/conduit/services/comments.py:31`
+- Engel hatasının Türkçe cümlesi web'de vardır: `conduit-web:src/api.ts:141`
+- Koyu tema kart ve form alanı zeminlerini ortak kurallarla boyar: `conduit-web:public/styles.css:1578`
 
 ### Değişecekler ve eklenecekler
 
