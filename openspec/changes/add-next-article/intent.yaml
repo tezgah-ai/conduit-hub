@@ -1,0 +1,10 @@
+schema: factory/intent@1
+work_item: WI-01MAWKQGWQGCHX8TP7EYDRX336
+issue: 265
+change_id: add-next-article
+repos: [conduit-api, conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
