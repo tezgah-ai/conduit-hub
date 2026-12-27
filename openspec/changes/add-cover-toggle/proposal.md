@@ -1,25 +1,28 @@
-# Makale kapaklarını kapatabilme
+# Makale kapaklarını hesaptan kapatabilme
 
 ## Neden
 
-Renkli makale kapakları bazı okuyucuların dikkatini dağıtıyor. İsteyen kapakları kapatıp yalnızca yazıları görebilmek istiyor.
+Renkli makale kapakları bazı okuyucuların dikkatini dağıtıyor. İsteyen kapakları kapatıp yalnızca yazıları görebilmek istiyor ve bu seçimin bütün cihazlarında geçerli olmasını bekliyor.
 
 ## Ne değişiyor
 
-- Üstteki menüye, `Koyu tema` gibi açılıp kapanan bir `Kapakları gizle` butonu gelir.
-- Açıkken listelerde ve makale sayfasında kapaklar görünmez ve yer kaplamaz; yazılar kalır.
-- Seçim tarayıcıda saklanır. Seçim yapmayan kişi kapakları görmeye devam eder.
+- Ayarlar sayfasına `Kapakları gizle` onay kutusu gelir; `Ayarları Kaydet` ile kaydedilir. Menüye bir şey eklenmez.
+- Seçim hesapta saklanır: telefonda kapatan kişi bilgisayarda da kapaksız görür.
+- Seçim açıkken listelerde ve makale sayfasında kapaklar görünmez ve yer kaplamaz; yazılar kalır.
+- Verilerini indiren kullanıcı bu tercihi dosyada görür.
 
 Kapaklar ürüne #246 ile geliyor; bu iş ondan sonra yapılır.
 
 ## Kullanıcı
 
-Makaleleri okuyan herkes. Oturum açmak gerekmez.
+Makale okuyan, giriş yapmış kullanıcı.
 
 ## Kapsam dışı
 
-- Editördeki kapak önizlemesini gizlemek.
-- Seçimi hesaba kaydetmek ve cihazlar arasında taşımak.
+- Giriş yapmamış ziyaretçi için kapakları kapatma.
+- Menüye buton ya da link eklemek.
+- Editördeki kapak önizlemesini ve profil başlığındaki deseni gizlemek.
+- Açık duran başka bir sekmeyi ya da cihazı, sayfa yenilenmeden güncellemek.
 - Tek tek makale ya da liste için ayrı kapak seçimi.
 - Ana sayfanın manşet, kart ve liste düzenini ya da sırasını değiştirmek.
 - Yazar avatarlarını, makale içindeki resimleri ve tema renklerini gizlemek.
@@ -36,21 +39,27 @@ Yok
 
 ### Etkilenen repolar ve sıra
 
-- `conduit-web`: tek etkilenen repo. API değişmez.
+1. `conduit-api`: tercihi kullanıcı hesabında saklar, User cevabında ve veri dışa aktarmada döndürür.
+2. `conduit-web`: ayarlar sayfasındaki onay kutusu ve kapakların gizlenmesi.
 
 ### Mevcut durum
 
+- Kullanıcı hesabında tercih alanı yoktur: `conduit-api:src/conduit/models/user.py:7`
+- User cevabı `username`, `email`, `bio`, `image` ve `token` alanlarından oluşur: `conduit-api:src/conduit/api/users.py:16`
+- `PUT /api/user` tanımadığı alanı yok sayar; bugün `{"user": {"hideCovers": true}}` ve `{"user": {"hideCovers": "x"}}` 200 döner, bir şey değişmez: `conduit-api:src/conduit/services/validation.py:140`
+- Ayarlar formunda onay kutusu yoktur: `conduit-web:src/SettingsPage.tsx:105`
+- Web uygulaması kayıtlı token ile açılışta kullanıcıyı API'den okur: `conduit-web:src/session.ts:30`
+- Dışa aktarma cevabında tercih alanı yoktur: `conduit-api:src/conduit/api/exports.py:60`
 - Bugün makale kartında kapak yoktur: `conduit-web:src/HomePage.tsx:45`
 - Bugün makale sayfasının üst bandında kapak yoktur: `conduit-web:src/ArticlePage.tsx:143`
-- Menüde herkese açık tek görünüm seçimi `Koyu tema` butonudur: `conduit-web:src/Navbar.tsx:81`
-- Tema seçimi tarayıcıda saklanır, tanınmayan değer yok sayılır: `conduit-web:src/theme.ts:9`
-- Saklanan tema seçimi sayfa değişse ve oturum kapansa da geçerlidir: AC-theme-007
 
 ### Değişecekler ve eklenecekler
 
-- Menüye `Kapakları gizle` butonu eklenir.
-- Seçim açıkken makale kapakları bütün sayfalarda gizlenir.
-- Seçim yapılmadığı sürece görünüm değişmez.
+- User cevabına `hideCovers` (`true`/`false`, varsayılan `false`) alanı eklenir.
+- `PUT /api/user` `hideCovers` alanını kabul eder ve saklar. Bugün yok sayılan boolean olmayan değer 422 alır.
+- `GET /api/user/export` cevabına `hideCovers` alanı eklenir; `user` nesnesi aynı kalır.
+- Ayarlar formuna `Kapakları gizle` onay kutusu eklenir.
+- Tercihi açık kullanıcıda makale kapakları gizlenir. Diğer herkeste görünüm değişmez.
 
 ### Etkilenen mevcut acceptance example'ler
 
@@ -62,4 +71,5 @@ Yok
 
 ## Davranış değişiklikleri
 
-Yok
+- `Kullanıcı bilgilerini güncelleme`: bugün `PUT /api/user` isteğindeki `hideCovers` yok sayılır → bu işten sonra saklanır ve User cevabında döner.
+- `Güncellemede alan doğrulaması`: bugün boolean olmayan `hideCovers` değeri yok sayılır ve 200 döner → bu işten sonra 422 `is invalid` döner.

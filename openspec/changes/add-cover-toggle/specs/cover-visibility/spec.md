@@ -1,71 +1,101 @@
 ## Purpose
-Makale okuyan kişinin makale kapaklarını gizleyip yeniden gösterebilmesini ve bu seçimin tarayıcıda saklanmasını tanımlar.
+Giriş yapmış kullanıcının makale kapaklarını ayarlar sayfasından gizleyip yeniden gösterebilmesini ve bu tercihin hesapta saklanmasını tanımlar.
 
 ## ADDED Requirements
 
-### Requirement: Kapakları gizleme butonu
-Web uygulaması, navbar'da herkese `Kapakları gizle` adlı bir aç-kapa butonu (`.cover-toggle`) göstermelidir (SHALL). Seçim yoksa buton basılı olmamalı ve kapaklar görünmelidir (MUST). Butona her basış seçimi tersine çevirmelidir (MUST).
+### Requirement: Kapak tercihinin hesapta saklanması
+Sistem her hesap için `hideCovers` tercihini saklamalı ve User döndüren cevaplarda `true` ya da `false` olarak vermelidir (SHALL). Yeni hesapta değer `false` olmalıdır (MUST). Gönderilmeyen tercih değişmemeli, boolean olmayan değer 422 almalı ve hiçbir alanı değiştirmemelidir (MUST).
 
-#### Scenario: AC-cover-visibility-001 Seçim yapmayan ziyaretçi kapakları görür
-- **GIVEN** yeni bir yazarın bir makalesi vardır ve `localStorage`'da `covers` anahtarı yoktur
-- **WHEN** ziyaretçi yazarın `/profile/<username>` adresini açar
-- **THEN** navbar'da erişilebilir adı `Kapakları gizle` olan `.cover-toggle` butonu görünür
-- **AND** butonun `aria-pressed` değeri `false` olur
-- **AND** makale kartındaki `.cover` öğesi görünür
+#### Scenario: AC-cover-visibility-001 Yeni hesapta tercih kapalıdır
+- **GIVEN** API çalışıyor
+- **WHEN** istemci `POST /api/users` ile yeni bir hesap açar
+- **THEN** `user.hideCovers` alanı `false` olur
+- **AND** dönen token ile `GET /api/user` cevabında `user.hideCovers` alanı `false` olur
 
-#### Scenario: AC-cover-visibility-002 Kapakları gizleme
-- **GIVEN** ziyaretçi, açıklaması ve etiketi olan bir makalenin kartını yazarın profil sayfasında kapağıyla görmektedir
-- **WHEN** `Kapakları gizle` butonuna basar
-- **THEN** butonun `aria-pressed` değeri `true` olur
-- **AND** sayfadaki hiçbir `.cover` öğesinin görünen kutusu yoktur
-- **AND** kartta başlık, açıklama, yazarın username'i ve etiket görünür
+#### Scenario: AC-cover-visibility-002 Tercih hesaba kaydedilir
+- **GIVEN** kullanıcı giriş yapmıştır
+- **WHEN** istemci `PUT /api/user` isteğini `{"user": {"hideCovers": true}}` gövdesiyle gönderir
+- **THEN** HTTP status 200 döner
+- **AND** `user.hideCovers` alanı `true` olur
+- **AND** aynı hesapla yapılan yeni bir `POST /api/users/login` cevabında `user.hideCovers` alanı `true` olur
 
-#### Scenario: AC-cover-visibility-003 Kapakları yeniden gösterme
-- **GIVEN** ziyaretçi yazarın profil sayfasında kapakları gizlemiştir
-- **WHEN** `Kapakları gizle` butonuna bir kez daha basar
-- **THEN** butonun `aria-pressed` değeri `false` olur
-- **AND** makale kartındaki `.cover` öğesi görünür
-- **AND** `localStorage`'daki `covers` değeri `shown` olur
+#### Scenario: AC-cover-visibility-003 Gönderilmeyen tercih korunur
+- **GIVEN** kullanıcının `hideCovers` değeri `true` olarak durmaktadır
+- **WHEN** istemci `PUT /api/user` isteğini `{"user": {"bio": "yeni"}}` gövdesiyle gönderir
+- **THEN** HTTP status 200 döner
+- **AND** `user.hideCovers` alanı `true` kalır
 
-### Requirement: Gizlenen kapaklar hiçbir okuma sayfasında görünmez
-Kapaklar gizliyken web uygulaması makale listelerinde ve makale sayfasında hiçbir `.cover` öğesine görünen bir kutu vermemelidir (MUST NOT). Kartların ve makalenin yazıları görünmeye devam etmelidir (SHALL).
+#### Scenario: AC-cover-visibility-004 Boolean olmayan değer reddedilir
+- **GIVEN** `bio` ve `hideCovers` değerleri sırasıyla `null` ve `false` olan bir kullanıcı vardır
+- **WHEN** istemci `PUT /api/user` isteğini önce `hideCovers` değeri `"true"`, sonra `null` olacak ve `bio` değeri `yeni` olacak şekilde gönderir
+- **THEN** iki cevapta da HTTP status 422 döner
+- **AND** iki gövde de `{"errors": {"hideCovers": ["is invalid"]}}` olur
+- **AND** `GET /api/user` cevabında `bio` değeri `null`, `hideCovers` değeri `false` kalır
 
-#### Scenario: AC-cover-visibility-004 Makale sayfası
-- **GIVEN** ziyaretçi `Kapakları gizle` butonuna basmıştır
-- **WHEN** bir makalenin `/article/<slug>` adresini açar
-- **THEN** sayfadaki hiçbir `.cover` öğesinin görünen kutusu yoktur
-- **AND** makalenin başlığı ve gövdesi görünür
+### Requirement: Ayarlar sayfasında kapak tercihi
+`/settings` formu, `Kapakları gizle` etiketli `input[name="hideCovers"]` onay kutusunu hesaptaki değerle açmalı ve `Ayarları Kaydet` ile kaydetmelidir (SHALL). Navbar'a kapak için bir öğe eklenmemelidir (MUST NOT).
 
-#### Scenario: AC-cover-visibility-005 Ana sayfa, etiket sayfası ve arama
-- **GIVEN** etiketli bir makale vardır ve ziyaretçi `Kapakları gizle` butonuna basmıştır
+#### Scenario: AC-cover-visibility-005 Onay kutusu
+- **GIVEN** yeni kayıt olmuş kullanıcı giriş yapmıştır
+- **WHEN** `/settings` adresini açar
+- **THEN** erişilebilir adı `Kapakları gizle` olan `input[name="hideCovers"]` onay kutusu işaretsiz görünür
+- **AND** navbar'da `Kapakları gizle` metni ya da adı taşıyan bir öğe bulunmaz
+
+#### Scenario: AC-cover-visibility-006 Formdan kapatma
+- **GIVEN** kullanıcı `/settings` sayfasındadır
+- **WHEN** `Kapakları gizle` kutusunu işaretleyip `Ayarları Kaydet` butonuna basar
+- **THEN** adres `/settings` olarak kalır
+- **AND** `GET /api/user` cevabında `user.hideCovers` alanı `true` olur
+- **AND** sayfa yenilendiğinde kutu işaretli görünür
+
+#### Scenario: AC-cover-visibility-007 Formdan yeniden açma
+- **GIVEN** kapakları gizlemiş kullanıcı `/settings` sayfasındadır
+- **WHEN** kutunun işaretini kaldırıp `Ayarları Kaydet` butonuna basar ve navbar'dan bir makalesi olan kendi profiline geçer
+- **THEN** makale kartındaki `.cover` öğesi görünür
+- **AND** `GET /api/user` cevabında `user.hideCovers` alanı `false` olur
+
+### Requirement: Gizlenen kapaklar okuma sayfalarında görünmez
+`hideCovers` değeri `true` olan oturumda web uygulaması, `.article-preview` kartlarındaki ve makale sayfasının `.banner` alanındaki `.cover` öğelerine görünen bir kutu vermemelidir (MUST NOT). Kartların ve makalenin yazıları görünmeye devam etmelidir (SHALL).
+
+#### Scenario: AC-cover-visibility-008 Profil ve makale sayfası
+- **GIVEN** kapakları gizlemiş kullanıcının açıklaması ve etiketi olan bir makalesi vardır
+- **WHEN** kullanıcı kendi profilini, sonra makalenin `/article/<slug>` adresini açar
+- **THEN** kartta başlık, açıklama, yazarın username'i ve etiket görünür
+- **AND** kartta görünen kutusu olan `.cover` öğesi yoktur
+- **AND** makale sayfasında başlık ve gövde görünür
+- **AND** `.article-page .banner` içinde görünen kutusu olan `.cover` öğesi yoktur
+
+#### Scenario: AC-cover-visibility-009 Ana sayfa, etiket sayfası ve arama
+- **GIVEN** etiketli bir makale vardır ve giriş yapmış kullanıcı kapakları gizlemiştir
 - **WHEN** sırayla `/`, makalenin `/tag/<etiket>` adresini ve başlığını arayan `/?q=<başlık>` adresini açar
-- **THEN** üç sayfada da hiçbir `.cover` öğesinin görünen kutusu yoktur
-- **AND** üç sayfada da `.article-preview` kartları görünür
+- **THEN** üç sayfada da `.article-preview` kartları görünür
+- **AND** üç sayfada da görünen kutusu olan `.cover` öğesi yoktur
 
-#### Scenario: AC-cover-visibility-006 Okuma listesi ve taslaklar
-- **GIVEN** giriş yapmış kullanıcının okuma listesinde bir makale ve bir taslağı vardır, kullanıcı `Kapakları gizle` butonuna basmıştır
+#### Scenario: AC-cover-visibility-010 Okuma listesi ve taslaklar
+- **GIVEN** kapakları gizlemiş kullanıcının okuma listesinde bir makale ve bir taslağı vardır
 - **WHEN** okuma listesini ve taslaklar listesini açar
-- **THEN** iki sayfada da hiçbir `.cover` öğesinin görünen kutusu yoktur
-- **AND** iki sayfada da makalenin başlığı görünür
+- **THEN** iki sayfada da makalenin başlığı görünür
+- **AND** iki sayfada da görünen kutusu olan `.cover` öğesi yoktur
 
-### Requirement: Kapak seçiminin saklanması
-Web uygulaması kapak seçimini `localStorage`'da `covers` anahtarında `hidden` ya da `shown` olarak saklamalıdır (SHALL). Seçim sayfa yenilense ve oturum kapansa da geçerli kalmalıdır (MUST). Tanınmayan değer `shown` sayılmalıdır (MUST).
+### Requirement: Kapak tercihi hesabı izler
+Web uygulaması tercihi oturumdaki hesaptan almalıdır (SHALL): giriş yapılınca ve sayfa yüklenince hesaptaki değer uygulanmalıdır (MUST). Oturumsuz ziyaretçi ve tercihi kapalı kullanıcılar kapakları görmelidir (MUST).
 
-#### Scenario: AC-cover-visibility-007 Seçim yenilemede korunur
-- **GIVEN** ziyaretçi bir makale sayfasında `Kapakları gizle` butonuna basmıştır
-- **WHEN** sayfayı yeniler
-- **THEN** `.cover-toggle` butonunun `aria-pressed` değeri `true` olur
-- **AND** sayfadaki hiçbir `.cover` öğesinin görünen kutusu yoktur
-- **AND** `localStorage`'daki `covers` değeri `hidden` olur
+#### Scenario: AC-cover-visibility-011 Başka cihazda da geçerlidir
+- **GIVEN** bir makalesi olan kullanıcı iki ayrı tarayıcıda giriş yapmıştır ve ikisinde de kendi profilinde kapağı görmektedir
+- **WHEN** birinci tarayıcıda `/settings` sayfasından kapakları gizler ve ikinci tarayıcıda sayfayı yeniler
+- **THEN** ikinci tarayıcıda makale kartında görünen kutusu olan `.cover` öğesi yoktur
 
-#### Scenario: AC-cover-visibility-008 Çıkış yapınca seçim korunur
-- **GIVEN** giriş yapmış kullanıcı kapakları gizlemiştir ve `/settings` sayfasındadır
-- **WHEN** `Çıkış Yap` butonuna basar
-- **THEN** `.cover-toggle` butonunun `aria-pressed` değeri `true` olur
-- **AND** `localStorage`'daki `covers` değeri `hidden` olur
+#### Scenario: AC-cover-visibility-012 Giriş yapınca tercih uygulanır
+- **GIVEN** bir makalesi olan kullanıcının `hideCovers` değeri `true` olarak durmaktadır ve tarayıcıda oturum yoktur
+- **WHEN** `/login` formundan giriş yapıp sayfayı yenilemeden kendi profiline geçer
+- **THEN** makale kartında görünen kutusu olan `.cover` öğesi yoktur
 
-#### Scenario: AC-cover-visibility-009 Tanınmayan saklı değer
-- **GIVEN** bir yazarın makalesi vardır ve `localStorage`'daki `covers` değeri `mavi` olarak durmaktadır
-- **WHEN** ziyaretçi yazarın `/profile/<username>` adresini açar
-- **THEN** `.cover-toggle` butonunun `aria-pressed` değeri `false` olur
-- **AND** makale kartındaki `.cover` öğesi görünür
+#### Scenario: AC-cover-visibility-013 Tercih başkalarını etkilemez
+- **GIVEN** bir makalesi olan yazarın `hideCovers` değeri `true` olarak durmaktadır
+- **WHEN** oturumsuz bir ziyaretçi ve tercihi kapalı başka bir kullanıcı yazarın profilini açar
+- **THEN** ikisinde de makale kartındaki `.cover` öğesi görünür
+
+#### Scenario: AC-cover-visibility-014 Çıkış yapınca kapaklar geri gelir
+- **GIVEN** bir makalesi olan ve kapakları gizlemiş kullanıcı `/settings` sayfasındadır
+- **WHEN** `Çıkış Yap` butonuna basar ve ardından kendi eski profil adresini açar
+- **THEN** makale kartındaki `.cover` öğesi görünür
