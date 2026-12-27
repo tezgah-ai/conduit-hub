@@ -433,3 +433,105 @@ def test_unverifiable_session_stays_on_settings(page, api, base_url, record_prop
     expect(page).to_have_url(_url(base_url, "/settings"))  # AC-settings-025/1
     expect(page.locator('input[name="email"]')).to_have_count(0)  # AC-settings-025/2
     assert _stored_token(page) == token  # AC-settings-025/3
+
+
+# Ayarlar sayfasının bölümleri
+
+WIDE = {"width": 1280, "height": 720}
+NARROW = {"width": 360, "height": 740}
+SECTION_BUTTONS = ("Ayarları Kaydet", "Verilerimi İndir", "Çıkış Yap", "Hesabı Sil")
+# Ölçümlerde alt piksel yuvarlama payı.
+EPSILON = 0.01
+
+
+def _open_settings_at(page, api, viewport):
+    """Verilen pencere boyutunda, yeni bir kullanıcıyla `/settings` sayfasını açar."""
+    user, token = _register(api)
+    page.set_viewport_size(viewport)
+    _open_settings(page, token, user)
+
+
+def _box(locator):
+    expect(locator).to_be_visible()
+    return locator.bounding_box()
+
+
+def _heading(page, name):
+    return page.get_by_role("heading", level=2, name=name, exact=True)
+
+
+def _button(page, name):
+    return page.get_by_role("button", name=name, exact=True)
+
+
+def test_section_headings(page, api, record_property):
+    record_property("wi", "AC-settings-031")
+    _open_settings_at(page, api, WIDE)
+    expect(page.locator("h2")).to_have_text(["Profil", "Verileriniz", "Oturum", "Hesabı sil"])  # AC-settings-031/1
+    # Görünür `h2` başlıkları ve dört buton, belgedeki sıralarıyla.
+    order = page.locator("h2, button").evaluate_all(
+        """(elements, buttons) => elements
+            .filter(el => el.getClientRects().length > 0)
+            .map(el => ({ tag: el.tagName, text: el.textContent.trim() }))
+            .filter(item => item.tag === 'H2' || buttons.includes(item.text))
+            .map(item => item.text)""",
+        list(SECTION_BUTTONS),
+    )
+    assert order == ["Profil", "Ayarları Kaydet", "Verileriniz", "Verilerimi İndir", "Oturum", "Çıkış Yap", "Hesabı sil", "Hesabı Sil"]  # AC-settings-031/2
+
+
+def test_wide_screen_heading_is_on_the_left(page, api, record_property):
+    record_property("wi", "AC-settings-032")
+    _open_settings_at(page, api, WIDE)
+    heading = _box(_heading(page, "Profil"))
+    field = _box(page.locator('input[name="username"]'))
+    assert heading["x"] + heading["width"] <= field["x"] + EPSILON  # AC-settings-032/1
+
+
+def test_narrow_screen_heading_is_on_top(page, api, record_property):
+    record_property("wi", "AC-settings-033")
+    _open_settings_at(page, api, NARROW)
+    heading = _box(_heading(page, "Profil"))
+    field = _box(page.locator('input[name="image"]'))
+    assert heading["y"] + heading["height"] <= field["y"] + EPSILON  # AC-settings-033/1
+    # Navbar dışındaki görünür form alanları ve butonlardan ekrana sığmayanlar.
+    outside = page.locator("input, textarea, button").evaluate_all(
+        """(elements, width) => elements
+            .filter(el => !el.closest('nav') && el.getClientRects().length > 0)
+            .filter(el => {
+                const box = el.getBoundingClientRect();
+                return box.left < -0.01 || box.right > width + 0.01;
+            })
+            .map(el => el.outerHTML.slice(0, 80))""",
+        NARROW["width"],
+    )
+    assert outside == []  # AC-settings-033/2
+
+
+# Ayarlar butonları bölümlere binmez
+
+
+def test_wide_screen_save_button_does_not_overlap(page, api, record_property):
+    record_property("wi", "AC-settings-034")
+    _open_settings_at(page, api, WIDE)
+    heading = _box(_heading(page, "Verileriniz"))
+    save = _box(_button(page, "Ayarları Kaydet"))
+    assert save["y"] + save["height"] <= heading["y"] - 16 + EPSILON  # AC-settings-034/1
+    heights = {name: _box(_button(page, name))["height"] for name in SECTION_BUTTONS}
+    assert min(heights.values()) >= 44 - EPSILON, heights  # AC-settings-034/2
+
+
+def test_narrow_screen_save_button_does_not_overlap(page, api, record_property):
+    record_property("wi", "AC-settings-035")
+    _open_settings_at(page, api, NARROW)
+    heading = _box(_heading(page, "Verileriniz"))
+    save = _box(_button(page, "Ayarları Kaydet"))
+    assert save["y"] + save["height"] <= heading["y"] - 16 + EPSILON  # AC-settings-035/1
+    field = _box(page.locator('input[name="password"]'))
+    apart = (
+        save["x"] + save["width"] <= field["x"] + EPSILON
+        or field["x"] + field["width"] <= save["x"] + EPSILON
+        or save["y"] + save["height"] <= field["y"] + EPSILON
+        or field["y"] + field["height"] <= save["y"] + EPSILON
+    )
+    assert apart, (save, field)  # AC-settings-035/2
