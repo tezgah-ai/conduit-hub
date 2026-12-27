@@ -316,7 +316,7 @@ Sistem, yeni bir yorumun metninde `@<username>` ile etiketlenen kayıtlı kullan
 - **AND** `ali` kullanıcısının `GET /api/notifications` cevabında `notificationsCount` alanı `0` olur
 
 ### Requirement: Etiket bildiriminin sınırları
-Sistem, bir yorum için aynı kullanıcıya en çok bir bildirim oluşturmalı ve yorumu yazana etiket bildirimi oluşturmamalıdır (MUST). Makalenin yazarı etiketlendiğinde yalnızca `comment` bildirimi oluşmalıdır (MUST). Metinde geçiş sırasıyla en çok 10 farklı kullanıcıya etiket bildirimi oluşmalıdır (SHALL). Yorumu yazan ve makalenin yazarı bu sayıya girmez.
+Sistem, bir yorum için aynı kullanıcıya en çok bir bildirim oluşturmalı ve yorumu yazana etiket bildirimi oluşturmamalıdır (MUST). Makalenin yazarı etiketlendiğinde yalnızca `comment` bildirimi oluşmalıdır (MUST). Metinde geçiş sırasıyla en çok 10 farklı kullanıcıya etiket bildirimi oluşmalıdır (SHALL). Yorumu yazan ve makalenin yazarı bu sayıya girmez. Öndeki eşleşmeyen etiketler sonrakileri düşürmemelidir (MUST NOT).
 
 #### Scenario: AC-notifications-040 Aynı yorumda tekrarlanan etiket
 - **GIVEN** yazarın yayımlanmış bir makalesi ve `ali` kullanıcısı vardır
@@ -340,6 +340,12 @@ Sistem, bir yorum için aynı kullanıcıya en çok bir bildirim oluşturmalı v
 - **THEN** HTTP status 201 döner
 - **AND** ilk 10 kullanıcının her birinin `notificationsCount` değeri `1` olur
 - **AND** on birinci kullanıcının `notificationsCount` değeri `0` olur
+
+#### Scenario: AC-notifications-071 Çok sayıda eşleşmeyen etiketten sonraki etiket
+- **GIVEN** yazarın yayımlanmış bir makalesi ve `ali` kullanıcısı vardır
+- **WHEN** üçüncü bir kullanıcı, boşlukla ayrılmış 110 farklı eşleşmeyen etiketin (`@x1` … `@x110`, her birinin hemen ardında 97 nokta) sonunda `@<ali>` geçen bir yorum yazar
+- **THEN** HTTP status 201 döner
+- **AND** `ali` kullanıcısının `GET /api/notifications` cevabında `notificationsCount` alanı `1` olur
 
 ### Requirement: Etiket bildiriminin yorum değişikliğinde durumu
 Sistem, yorum düzenlenirken eklenen etiket için bildirim oluşturmamalıdır (MUST NOT). Yorum silindiğinde o yorumun etiket bildirimleri silinmelidir (SHALL).
