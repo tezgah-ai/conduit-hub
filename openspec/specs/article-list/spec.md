@@ -129,7 +129,7 @@ Web uygulaması, `/` adresinde oturum istemeden `.feed-toggle` içinde etkin `Gl
 #### Scenario: AC-article-list-019 Resmi olmayan yazarın avatarı
 - **GIVEN** `image` değeri `null` olan bir yazarın az önce yayımlanmış bir makalesi vardır
 - **WHEN** ziyaretçi `/` adresini açar
-- **THEN** makale kartındaki `.article-meta img` öğesinin `src` değeri `default-avatar.svg` içerir
+- **THEN** makale kartındaki `.article-meta img` öğesinin `src` değeri `data:image/svg+xml` ile başlar ve SVG'nin `<text>` metni yazarın username'inin büyük harfli ilk karakteridir
 
 ### Requirement: Ana sayfada sayfalama
 Web uygulaması, listede sayfa başına 50 makale göstermeli ve `articlesCount` 50'den büyükse `.pagination` içinde her sayfa için bir `.page-item` sunmalıdır (SHALL). Etkin sayfanın `.page-item` öğesi `active` class'ını taşımalıdır (MUST). `page` parametresi yoksa ya da pozitif tam sayı değilse ilk sayfa gösterilmelidir (MUST).
