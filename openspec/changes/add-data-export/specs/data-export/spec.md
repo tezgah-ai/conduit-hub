@@ -23,11 +23,13 @@ Sistem, geçerli token'lı `GET /api/user/export` isteğine 200 ile `exportedAt`
 - **AND** her makalede `slug`, `title`, `description`, `body`, `tagList`, `draft`, `publishAt`, `commentsClosed`, `createdAt` ve `updatedAt` alanları o makalenin değerleridir
 
 #### Scenario: AC-data-export-003 Gizlenen yorum dahil
-- **GIVEN** kullanıcı başka bir yazarın makalesine iki yorum yazmış ve yazar birini gizlemiştir
+- **GIVEN** kullanıcı başka bir yazarın makalesine bir yorum ve bu yoruma bir cevap yazmış, yazar da ilk yorumu gizlemiştir
 - **WHEN** kullanıcı `GET /api/user/export` çağırır
 - **THEN** `comments` alanında iki yorum da bulunur
 - **AND** her yorumda `id`, `body`, `createdAt`, `updatedAt`, `editedAt` ve `hidden` alanları o yorumun değerleridir
 - **AND** her yorumun `article` alanı `{"slug": <slug>, "title": <title>}` olur
+- **AND** cevabın `parentId` alanı ilk yorumun `id` değeridir
+- **AND** ilk yorumun `parentId` alanı `null` olur
 
 ### Requirement: Etkileşimleri dışa aktarma
 Aynı cevap `favorites`, `readArticles` ve `readLaterArticles` (`{slug, title}`), `following`, `followers` ve `blockedUsers` (username), `notifications` (`type`, `actor`, `article`, `createdAt`, `read`) ile `pinnedArticle` (`{slug, title}` ya da `null`) alanlarını içermelidir (SHALL). Listeler sayfalanmadan bütün kayıtları taşımalı (MUST), dışa aktarma bildirimleri okunmuş yapmamalıdır (MUST NOT).
