@@ -8,8 +8,9 @@ Bir yazıyı bitiren okuyucu, okuyacak başka bir yazı bulmak için ana sayfaya
 
 - Yayımlanmış makalenin sayfasında, gövde ve etiketlerin altında, yorumlardan önce `Sıradaki yazı` bölümü çıkar.
 - Bölümde bir makalenin başlığı, açıklaması ve yazarı görünür; başlığa basınca o makale en üstten açılır.
-- Sıradaki yazı, okunandan hemen önce yayımlanmış makaledir. En eski makalede en yeni makaleye dönülür.
-- Sitede başka yayımlanmış makale yoksa bölüm görünmez.
+- Sıradaki yazı, okunanla ortak etiketi olan en yeni yazıdır. Böyle bir yazı yoksa sitedeki en yeni öteki yazıdır.
+- Oturumlu okuyucuya kendi yazdığı makale önerilmez.
+- Önerilecek makale kalmazsa bölüm görünmez.
 
 ## Kullanıcı
 
@@ -17,9 +18,11 @@ Makale okuyan ziyaretçi ve oturumlu kullanıcı.
 
 ## Kapsam dışı
 
-- Etikete, yazara, takibe, beğeniye ya da okuma geçmişine göre öneri.
+- Yazara, takibe, beğeniye ya da okuma geçmişine göre öneri.
+- Ortak etiket sayısına göre sıralama.
 - Birden çok öneri ya da öneri listesi.
-- Okunmuş makaleleri ve kullanıcının kendi makalelerini atlamak.
+- Daha önce okunmuş makaleleri atlamak.
+- Oturumu kapalı ziyaretçinin kendi yazılarını tanımak.
 - "Önceki yazı" bağlantısı.
 - Sayfa sonuna gelince sıradaki makaleyi kendiliğinden açmak ya da altına eklemek.
 
@@ -41,9 +44,11 @@ Yok
 ### Mevcut durum
 
 - Makale sayfasında etiketlerden sonra doğrudan yorumlar gelir, başka bir makaleye öneri yoktur: `conduit-web:src/ArticlePage.tsx:266`
-- API'de bir makalenin komşusunu döndüren endpoint yoktur; tek makale okuması yalnızca istenen makaleyi döndürür: `conduit-api:src/conduit/api/articles.py:154`
+- API'de bir makale için öneri döndüren endpoint yoktur; tek makale okuması yalnızca istenen makaleyi döndürür: `conduit-api:src/conduit/api/articles.py:154`
+- Listedeki `tag` süzgeci etiketi birebir karşılaştırır: `conduit-api:src/conduit/repositories/articles.py:93`
 - Listeler en yeniden eskiye, zamanı aynı olanlarda `id` sırasıyla dizilir: `conduit-api:src/conduit/repositories/articles.py:134`
 - Genel liste taslakları içermez: `conduit-api:src/conduit/repositories/articles.py:91`
+- Oturum istemeyen okumalar geçersiz token'ı oturumsuz sayar: `conduit-api:src/conduit/services/users.py:108`
 - Makale sayfası her `slug` için baştan kurulur: `conduit-web:src/App.tsx:33`
 
 ### Değişecekler ve eklenecekler
