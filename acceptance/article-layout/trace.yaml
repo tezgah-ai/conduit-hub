@@ -153,3 +153,21 @@ scenarios:
         kind: negative
         test: test_article_without_headings
         file: acceptance/article-layout/test_article_layout.py
+  AC-article-layout-016:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_reading_settings_panel_fits_on_screen
+        file: acceptance/article-layout/test_article_layout.py
+  AC-article-layout-017:
+    level: ui
+    then:
+      - line: 1
+        kind: negative
+        test: test_toolbar_and_panel_are_not_white_on_paper
+        file: acceptance/article-layout/test_article_layout.py
+      - line: 2
+        kind: negative
+        test: test_toolbar_and_panel_are_not_white_on_paper
+        file: acceptance/article-layout/test_article_layout.py

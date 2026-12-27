@@ -11,6 +11,28 @@ PASSWORD = "jakejake"
 PARAGRAPH = "Kanallar birbirine bağlanır ve su yolunu bulur. " * 12
 # Her iki yönde kaydırma gerektirecek kadar uzun gövde.
 LONG_BODY = "\n\n".join([PARAGRAPH] * 30)
+WHITE_PIXEL = [255, 255, 255]
+
+# Öğenin zeminini ata zeminleri ve saydamlıkla birlikte canvas'ta üst üste boyayıp rengi okur.
+_BACKGROUND_JS = """
+element => {
+    const context = Object.assign(document.createElement('canvas'), { width: 1, height: 1 })
+        .getContext('2d', { willReadFrequently: true });
+    const chain = [];
+    for (let node = element; node; node = node.parentElement) chain.unshift(node);
+    context.fillStyle = '#ffffff';
+    context.fillRect(0, 0, 1, 1);
+    let opacity = 1;
+    for (const node of chain) {
+        const style = getComputedStyle(node);
+        opacity *= Number(style.opacity);
+        context.globalAlpha = opacity;
+        context.fillStyle = style.backgroundColor;
+        context.fillRect(0, 0, 1, 1);
+    }
+    return Array.from(context.getImageData(0, 0, 1, 1).data).slice(0, 3);
+}
+"""
 
 
 def _unique(prefix):
@@ -112,6 +134,17 @@ def _overlaps(first, second):
     )
 
 
+def _settled_background(page, locator):
+    """Öğenin görünen zemini (ata zeminleriyle üst üste); renk geçişi için beyazsa en çok 5 sn bekler."""
+    color = locator.evaluate(_BACKGROUND_JS)
+    for _ in range(50):
+        if color != WHITE_PIXEL:
+            break
+        page.wait_for_timeout(100)
+        color = locator.evaluate(_BACKGROUND_JS)
+    return color
+
+
 def _open_delete_dialog(page, api):
     """Yazar kendi makalesinde menüden `Makaleyi Sil` seçer -> slug."""
     username, token, article = _published_article(api)
@@ -175,7 +208,7 @@ def test_actions_at_the_bottom_on_narrow_screen(page, api, record_property):
     expect(_toolbar(page)).to_be_visible()
     box = _toolbar(page).bounding_box()
     assert abs(box["y"] + box["height"] - 844) <= 1  # AC-article-layout-004/1
-    for name in ("Favorilere Ekle", "Sonra Oku", "Linki Kopyala"):
+    for name in ("Favorilere Ekle", "Sonra Oku", "Linki Kopyala", "Okuma ayarları"):
         expect(_toolbar(page).get_by_role("button", name=name)).to_be_visible()  # AC-article-layout-004/2
 
 
@@ -198,6 +231,7 @@ def test_buttons_do_not_touch(page, api, record_property):
     elements = {
         "Makaleyi Düzenle": page.locator(".banner").get_by_role("link", name="Makaleyi Düzenle"),
         "Linki Kopyala": _toolbar(page).get_by_role("button", name="Linki Kopyala"),
+        "Okuma ayarları": _toolbar(page).get_by_role("button", name="Okuma ayarları"),
         "Diğer işlemler": _toolbar(page).get_by_role("button", name="Diğer işlemler"),
     }
     overlapping, short = [], []
@@ -213,6 +247,47 @@ def test_buttons_do_not_touch(page, api, record_property):
         short += [(width, name, box["height"]) for name, box in boxes.items() if box["height"] < 43.99]
     assert overlapping == []  # AC-article-layout-006/1
     assert short == []  # AC-article-layout-006/2
+
+
+def test_reading_settings_panel_fits_on_screen(page, api, record_property):
+    record_property("wi", "AC-article-layout-016")
+    _, _, article = _published_article(api, body=LONG_BODY)
+    groups = {
+        "Yazı boyutu": ("Küçük", "Normal", "Büyük", "En büyük"),
+        "Yazı tipi": ("Tırnaklı", "Düz"),
+        "Zemin": ("Beyaz", "Kâğıt", "Gece"),
+    }
+    for width, height in ((360, 740), (1280, 720)):
+        _set_width(page, width, height)
+        page.goto(f"/article/{article['slug']}")
+        _wait_for_article(page)
+        page.get_by_role("button", name="Okuma ayarları", exact=True).click()
+        for group, names in groups.items():
+            for name in names:
+                button = page.get_by_role("group", name=group, exact=True).get_by_role(
+                    "button", name=name, exact=True
+                )
+                expect(button).to_be_in_viewport(ratio=0.99)  # AC-article-layout-016/1
+
+
+def test_toolbar_and_panel_are_not_white_on_paper(page, api, record_property):
+    record_property("wi", "AC-article-layout-017")
+    _, _, article = _published_article(api, body=LONG_BODY)
+    page.emulate_media(color_scheme="light")
+    _set_width(page, 390, 844)
+    page.goto(f"/article/{article['slug']}")
+    _wait_for_article(page)
+    page.get_by_role("button", name="Okuma ayarları", exact=True).click()
+    paper = page.get_by_role("button", name="Kâğıt", exact=True)
+    paper.click()
+    expect(paper).to_have_attribute("aria-pressed", "true")
+    expect(_toolbar(page)).to_be_visible()
+    assert _settled_background(page, _toolbar(page)) != WHITE_PIXEL  # AC-article-layout-017/1
+    # Panelin görünen zemini, içindeki grupların arkasında görünen renktir.
+    groups = [page.get_by_role("group", name=name, exact=True) for name in ("Yazı boyutu", "Yazı tipi", "Zemin")]
+    for group in groups:
+        expect(group).to_be_visible()
+    assert WHITE_PIXEL not in [_settled_background(page, group) for group in groups]  # AC-article-layout-017/2
 
 
 # Yazar menüsü
