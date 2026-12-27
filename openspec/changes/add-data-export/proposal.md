@@ -7,7 +7,7 @@ Kullanıcı, sitede kendisiyle ilgili tutulan her şeyin bir kopyasını almak i
 ## Ne değişiyor
 
 - Ayarlar sayfasına `Verilerimi İndir` butonu gelir; basınca `conduit-verilerim.json` dosyası iner.
-- Dosyada hesap bilgileri, taslaklar dahil makaleler, gizlenenler dahil yorumlar, favoriler, takip edilenler, takipçiler, bildirimler, oturumluyken okunan makaleler ve sabitlenen makale bulunur.
+- Dosyada hesap bilgileri, taslaklar dahil makaleler, gizlenenler dahil yorumlar, favoriler, takip edilenler, takipçiler, bildirimler, okuma listesi, oturumluyken okunan makaleler ve sabitlenen makale bulunur.
 - Başkalarına ait bilgi olarak yalnızca kullanıcı adları ile makale başlığı ve `slug`'ı yer alır.
 
 ## Kullanıcı
@@ -44,6 +44,7 @@ Yok
 - Kullanıcıya ait endpoint'ler okuma, güncelleme ve silmedir; dışa aktarma yoktur: `conduit-api:src/conduit/api/users.py:42`
 - Kullanıcı kaydında `username`, `email`, `password_hash`, `bio` ve `image` tutulur: `conduit-api:src/conduit/models/user.py:11`
 - Oturumlu okuyucunun okuduğu makaleler kullanıcı kimliğiyle saklanır: `conduit-api:src/conduit/models/read.py:21`
+- Okuma listesi kişiye özeldir ve en son kaydedilen başta, sayfalı listelenir: `conduit-api:src/conduit/repositories/articles.py:111`
 - Bildirim listesi sayfalıdır ve her kayıtta tür, eylemi yapan, makale, zaman ve okunma bilgisi vardır: `conduit-api:src/conduit/api/notifications.py:14`
 - Yayın zamanı gelen taslaklar arka plan işiyle değil, makale okuyan sorgudan önce yayımlanır: `conduit-api:src/conduit/repositories/articles.py:13`
 - Yayımlanmış makale taslağa çevrilemez: AC-drafts-031
