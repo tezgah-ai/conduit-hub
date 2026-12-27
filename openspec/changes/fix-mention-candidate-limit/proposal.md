@@ -39,9 +39,9 @@ Yok
 - Aday ad sınırı 10.000'dir: `conduit-api:src/conduit/services/mentions.py:14`
 - Toplam aday bu sayıya ulaşınca metnin kalanı işlenmez. Bugün böyle bir yorum 201 döner ve sınırdan sonra etiketlenen kullanıcı bildirim almaz: `conduit-api:src/conduit/services/mentions.py:69`
 - Adaylar zaten yaklaşık 1.000 adlık gruplar hâlinde üretilir: `conduit-api:src/conduit/services/mentions.py:71`
-- Her grup için kullanıcılar ayrı sorguyla aranır ve 10 alıcı bulununca durulur: `conduit-api:src/conduit/services/notifications.py:44`
+- Her grup için kullanıcılar ve yazanı engelleyenler ayrı sorgularla aranır, 10 alıcı bulununca durulur: `conduit-api:src/conduit/services/notifications.py:60`
 - Yorum metninin uzunluk sınırı yoktur; sınır yalnızca `username` ve `email` alanlarına uygulanır: `conduit-api:src/conduit/services/validation.py:15`
-- Onaylı gereksinim metindeki sırayla en çok 10 kullanıcı ister, aday ad sınırından söz etmez: `openspec/specs/notifications/spec.md:293`
+- Onaylı gereksinim metindeki sırayla en çok 10 kullanıcı ister, aday ad sınırından söz etmez: `openspec/specs/notifications/spec.md:319`
 
 ### Değişecekler ve eklenecekler
 

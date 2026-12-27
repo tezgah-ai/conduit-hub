@@ -7,7 +7,8 @@ Kullanıcı, sitede kendisiyle ilgili tutulan her şeyin bir kopyasını almak i
 ## Ne değişiyor
 
 - Ayarlar sayfasına `Verilerimi İndir` butonu gelir; basınca `conduit-verilerim.json` dosyası iner.
-- Dosyada hesap bilgileri, taslaklar dahil makaleler, gizlenenler dahil yorumlar, favoriler, takip edilenler, takipçiler, bildirimler, okuma listesi, oturumluyken okunan makaleler ve sabitlenen makale bulunur.
+- Dosyada hesap bilgileri, taslaklar dahil makaleler, gizlenenler dahil yorumlar, favoriler, takip edilenler, takipçiler, engellenen kullanıcılar, bildirimler, okuma listesi, oturumluyken okunan makaleler ve sabitlenen makale bulunur.
+- Cevap olarak yazılmış yorumlarda üst yorumun `id` değeri `parentId` alanında yer alır.
 - Başkalarına ait bilgi olarak yalnızca kullanıcı adları ile makale başlığı ve `slug`'ı yer alır.
 
 ## Kullanıcı
@@ -17,6 +18,7 @@ Kendi verisinin kopyasını isteyen, giriş yapmış kullanıcı.
 ## Kapsam dışı
 
 - Başkalarının kullanıcının makalelerine yazdığı yorumlar ve başkalarının makale metinleri.
+- Kullanıcıyı kimin engellediği; engel karşı tarafa görünmez.
 - Şifre özeti, token'lar, şifre yenileme kayıtları ve makalelerin eski `slug`'ları gibi teknik kayıtlar.
 - Oturumsuzken yapılan okumalar; bunlar hesaba bağlı değildir.
 - Profil resminin kendisi (yalnızca adresi yer alır).
@@ -48,6 +50,9 @@ Yok
 - Bildirim listesi sayfalıdır ve her kayıtta tür, eylemi yapan, makale, zaman ve okunma bilgisi vardır: `conduit-api:src/conduit/api/notifications.py:14`
 - Yayın zamanı gelen taslaklar arka plan işiyle değil, makale okuyan sorgudan önce yayımlanır: `conduit-api:src/conduit/repositories/articles.py:13`
 - Yayımlanmış makale taslağa çevrilemez: AC-drafts-031
+- Engellemeler engelleyen ve engellenen kullanıcı kimliğiyle saklanır: `conduit-api:src/conduit/models/block.py:13`
+- Engel, engellenen kullanıcıya görünmez: AC-blocking-005
+- Yorumlara cevap yazılabilir ve yorum cevaplarında `parentId` alanı döner: `conduit-api:src/conduit/api/comments.py:23`
 - Ayarlar sayfasında kaydetme, çıkış ve hesap silme vardır; indirme yoktur: `conduit-web:src/SettingsPage.tsx:141`
 
 ### Değişecekler ve eklenecekler

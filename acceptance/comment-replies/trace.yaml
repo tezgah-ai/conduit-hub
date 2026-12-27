@@ -1,0 +1,150 @@
+schema: factory/trace@1
+scenarios:
+  AC-comment-replies-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_reply_to_comment, file: acceptance/comment-replies/test_comment_replies.py}
+      - {line: 2, kind: positive, test: test_reply_to_comment, file: acceptance/comment-replies/test_comment_replies.py}
+      - {line: 3, kind: positive, test: test_reply_to_comment, file: acceptance/comment-replies/test_comment_replies.py}
+      - {line: 4, kind: positive, test: test_reply_to_comment, file: acceptance/comment-replies/test_comment_replies.py}
+      - {line: 5, kind: positive, test: test_reply_to_comment, file: acceptance/comment-replies/test_comment_replies.py}
+  AC-comment-replies-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_reply_without_token, file: acceptance/comment-replies/test_comment_replies.py}
+      - {line: 2, kind: positive, test: test_reply_without_token, file: acceptance/comment-replies/test_comment_replies.py}
+  AC-comment-replies-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_reply_to_missing_or_foreign_comment, file: acceptance/comment-replies/test_comment_replies.py}
+      - {line: 2, kind: positive, test: test_reply_to_missing_or_foreign_comment, file: acceptance/comment-replies/test_comment_replies.py}
+  AC-comment-replies-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_reply_to_reply, file: acceptance/comment-replies/test_comment_replies.py}
+      - {line: 2, kind: positive, test: test_reply_to_reply, file: acceptance/comment-replies/test_comment_replies.py}
+  AC-comment-replies-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_blank_reply, file: acceptance/comment-replies/test_comment_replies.py}
+      - {line: 2, kind: positive, test: test_blank_reply, file: acceptance/comment-replies/test_comment_replies.py}
+      - {line: 3, kind: negative, test: test_blank_reply, file: acceptance/comment-replies/test_comment_replies.py}
+  AC-comment-replies-006:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_reply_on_closed_article, file: acceptance/comment-replies/test_comment_replies.py}
+      - {line: 2, kind: positive, test: test_reply_on_closed_article, file: acceptance/comment-replies/test_comment_replies.py}
+  AC-comment-replies-007:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_reply_to_invisible_hidden_comment, file: acceptance/comment-replies/test_comment_replies.py}
+      - {line: 2, kind: positive, test: test_reply_to_invisible_hidden_comment, file: acceptance/comment-replies/test_comment_replies.py}
+  AC-comment-replies-008:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_article_comment_has_null_parent, file: acceptance/comment-replies/test_comment_replies.py}
+  AC-comment-replies-009:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_delete_replied_comment, file: acceptance/comment-replies/test_comment_replies.py}
+      - {line: 2, kind: positive, test: test_delete_replied_comment, file: acceptance/comment-replies/test_comment_replies.py}
+      - {line: 3, kind: positive, test: test_delete_replied_comment, file: acceptance/comment-replies/test_comment_replies.py}
+  AC-comment-replies-010:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_reply_remains_after_account_deletion, file: acceptance/comment-replies/test_comment_replies.py}
+      - {line: 2, kind: positive, test: test_reply_remains_after_account_deletion, file: acceptance/comment-replies/test_comment_replies.py}
+  AC-comment-replies-011:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_reply_of_hidden_comment_stays_visible, file: acceptance/comment-replies/test_comment_replies.py}
+      - {line: 2, kind: negative, test: test_reply_of_hidden_comment_stays_visible, file: acceptance/comment-replies/test_comment_replies.py}
+  AC-comment-replies-012:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_comment_owner_gets_reply_notification, file: acceptance/comment-replies/test_comment_replies.py}
+      - {line: 2, kind: positive, test: test_comment_owner_gets_reply_notification, file: acceptance/comment-replies/test_comment_replies.py}
+      - {line: 3, kind: positive, test: test_comment_owner_gets_reply_notification, file: acceptance/comment-replies/test_comment_replies.py}
+      - {line: 4, kind: positive, test: test_comment_owner_gets_reply_notification, file: acceptance/comment-replies/test_comment_replies.py}
+  AC-comment-replies-013:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_mentioned_comment_owner_gets_only_reply_notification, file: acceptance/comment-replies/test_comment_replies.py}
+      - {line: 2, kind: positive, test: test_mentioned_comment_owner_gets_only_reply_notification, file: acceptance/comment-replies/test_comment_replies.py}
+  AC-comment-replies-014:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_reply_to_article_author_and_to_own_comment, file: acceptance/comment-replies/test_comment_replies.py}
+      - {line: 2, kind: positive, test: test_reply_to_article_author_and_to_own_comment, file: acceptance/comment-replies/test_comment_replies.py}
+      - {line: 3, kind: negative, test: test_reply_to_article_author_and_to_own_comment, file: acceptance/comment-replies/test_comment_replies.py}
+  AC-comment-replies-015:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_deleting_reply_removes_notification, file: acceptance/comment-replies/test_comment_replies.py}
+  AC-comment-replies-016:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_visitor_sees_replies_under_parent, file: acceptance/comment-replies/test_comment_replies.py}
+      - {line: 2, kind: positive, test: test_visitor_sees_replies_under_parent, file: acceptance/comment-replies/test_comment_replies.py}
+      - {line: 3, kind: positive, test: test_visitor_sees_replies_under_parent, file: acceptance/comment-replies/test_comment_replies.py}
+  AC-comment-replies-017:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_reply_of_hidden_comment_is_top_level_on_page, file: acceptance/comment-replies/test_comment_replies.py}
+      - {line: 2, kind: negative, test: test_reply_of_hidden_comment_is_top_level_on_page, file: acceptance/comment-replies/test_comment_replies.py}
+  AC-comment-replies-018:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_reply_from_page, file: acceptance/comment-replies/test_comment_replies.py}
+      - {line: 2, kind: negative, test: test_reply_from_page, file: acceptance/comment-replies/test_comment_replies.py}
+      - {line: 3, kind: positive, test: test_reply_from_page, file: acceptance/comment-replies/test_comment_replies.py}
+  AC-comment-replies-019:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_blank_reply_and_cancel_on_page, file: acceptance/comment-replies/test_comment_replies.py}
+      - {line: 2, kind: negative, test: test_blank_reply_and_cancel_on_page, file: acceptance/comment-replies/test_comment_replies.py}
+      - {line: 3, kind: negative, test: test_blank_reply_and_cancel_on_page, file: acceptance/comment-replies/test_comment_replies.py}
+  AC-comment-replies-020:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_no_reply_button_for_visitor_and_on_reply, file: acceptance/comment-replies/test_comment_replies.py}
+      - {line: 2, kind: negative, test: test_no_reply_button_for_visitor_and_on_reply, file: acceptance/comment-replies/test_comment_replies.py}
+  AC-comment-replies-021:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_no_reply_button_on_closed_article, file: acceptance/comment-replies/test_comment_replies.py}
+  AC-comment-replies-022:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_delete_parent_from_page, file: acceptance/comment-replies/test_comment_replies.py}
+      - {line: 2, kind: positive, test: test_delete_parent_from_page, file: acceptance/comment-replies/test_comment_replies.py}
+      - {line: 3, kind: negative, test: test_delete_parent_from_page, file: acceptance/comment-replies/test_comment_replies.py}
+  AC-comment-replies-023:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_reply_notification_links_to_article, file: acceptance/comment-replies/test_comment_replies.py}
+      - {line: 2, kind: positive, test: test_reply_notification_links_to_article, file: acceptance/comment-replies/test_comment_replies.py}
+  AC-comment-replies-024:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_blocked_by_article_author_cannot_reply, file: acceptance/comment-replies/test_comment_replies.py}
+      - {line: 2, kind: positive, test: test_blocked_by_article_author_cannot_reply, file: acceptance/comment-replies/test_comment_replies.py}
+      - {line: 3, kind: negative, test: test_blocked_by_article_author_cannot_reply, file: acceptance/comment-replies/test_comment_replies.py}
+      - {line: 4, kind: negative, test: test_blocked_by_article_author_cannot_reply, file: acceptance/comment-replies/test_comment_replies.py}
+  AC-comment-replies-025:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_reply_from_user_blocked_by_comment_owner_is_not_notified, file: acceptance/comment-replies/test_comment_replies.py}
+      - {line: 2, kind: negative, test: test_reply_from_user_blocked_by_comment_owner_is_not_notified, file: acceptance/comment-replies/test_comment_replies.py}
+  AC-comment-replies-026:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_reply_rejected_on_page, file: acceptance/comment-replies/test_comment_replies.py}
+      - {line: 2, kind: positive, test: test_reply_rejected_on_page, file: acceptance/comment-replies/test_comment_replies.py}
+      - {line: 3, kind: negative, test: test_reply_rejected_on_page, file: acceptance/comment-replies/test_comment_replies.py}
+  AC-comment-replies-027:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_dark_reply_and_form_are_readable, file: acceptance/comment-replies/test_comment_replies.py}
+      - {line: 2, kind: positive, test: test_dark_reply_and_form_are_readable, file: acceptance/comment-replies/test_comment_replies.py}
+      - {line: 3, kind: positive, test: test_dark_reply_and_form_are_readable, file: acceptance/comment-replies/test_comment_replies.py}

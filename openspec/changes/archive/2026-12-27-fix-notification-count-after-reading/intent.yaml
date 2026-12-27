@@ -1,0 +1,10 @@
+schema: factory/intent@1
+work_item: WI-01MAW2T2QJ161KQBHMFV3WMEMK
+issue: 203
+change_id: fix-notification-count-after-reading
+repos: [conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []

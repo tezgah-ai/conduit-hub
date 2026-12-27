@@ -236,3 +236,25 @@ scenarios:
     then:
       - {line: 1, kind: positive, test: test_mention_item_links_to_article, file: acceptance/notifications/test_notifications.py}
       - {line: 2, kind: positive, test: test_mention_item_links_to_article, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-057:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_leaving_before_response_still_updates_count, file: acceptance/notifications/test_notifications.py}
+      - {line: 2, kind: positive, test: test_leaving_before_response_still_updates_count, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-058:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_trailing_slash_address_marks_read, file: acceptance/notifications/test_notifications.py}
+      - {line: 2, kind: positive, test: test_trailing_slash_address_marks_read, file: acceptance/notifications/test_notifications.py}
+      - {line: 3, kind: negative, test: test_trailing_slash_address_marks_read, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-059:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_uppercase_address_marks_read, file: acceptance/notifications/test_notifications.py}
+      - {line: 2, kind: positive, test: test_uppercase_address_marks_read, file: acceptance/notifications/test_notifications.py}
+      - {line: 3, kind: negative, test: test_uppercase_address_marks_read, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-060:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_failed_mark_read_keeps_count, file: acceptance/notifications/test_notifications.py}
+      - {line: 2, kind: positive, test: test_failed_mark_read_keeps_count, file: acceptance/notifications/test_notifications.py}
