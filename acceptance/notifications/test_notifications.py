@@ -521,7 +521,7 @@ def test_second_page(page, api, base_url, record_property):
     _open_with_token(page, token, "/notifications")
     page.locator(".pagination .page-item").get_by_text("2", exact=True).click()
     expect(page).to_have_url(_url(base_url, "/notifications?page=2"))  # AC-notifications-032/1
-    expect(_items(page)).to_have_text([f"{oldest} started following you"])  # AC-notifications-032/2
+    expect(_items(page)).to_have_text([f"{oldest} sizi takip etmeye başladı"])  # AC-notifications-032/2
     expect(_items(page)).to_be_visible()
     expect(_page_item(page, 2)).to_have_class(ACTIVE)  # AC-notifications-032/3
 
