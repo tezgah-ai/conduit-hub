@@ -108,7 +108,7 @@ scenarios:
   AC-settings-019:
     level: ui
     then:
-      - {line: 1, kind: positive, test: test_removed_image_shows_default_avatar, file: acceptance/settings/test_settings.py}
+      - {line: 1, kind: positive, test: test_removed_image_shows_initial_avatar, file: acceptance/settings/test_settings.py}
   AC-settings-020:
     level: ui
     then:

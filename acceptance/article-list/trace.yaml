@@ -90,7 +90,7 @@ scenarios:
   AC-article-list-019:
     level: ui
     then:
-      - {line: 1, kind: positive, test: test_default_avatar_on_card, file: acceptance/article-list/test_article_list.py}
+      - {line: 1, kind: positive, test: test_initial_avatar_on_card, file: acceptance/article-list/test_article_list.py}
   AC-article-list-020:
     level: ui
     then:

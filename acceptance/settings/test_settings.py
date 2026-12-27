@@ -2,8 +2,11 @@
 
 Senaryolardaki `jake` kullanıcısı her testte benzersiz bir son ekle üretilir; testler birbirinin verisine dayanmaz.
 """
+import base64
 import re
 import uuid
+from urllib.parse import unquote_to_bytes
+from xml.etree import ElementTree
 
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 from playwright.sync_api import expect
@@ -348,13 +351,23 @@ def test_form_shows_api_error(page, api, base_url, record_property):
     expect(page.locator(".navbar")).to_contain_text(user["username"])  # AC-settings-018/3
 
 
-def test_removed_image_shows_default_avatar(page, api, record_property):
+def _svg_text(img):
+    """`img` öğesinin SVG data URL'indeki `<text>` metni; `src` bir SVG data URL olana kadar bekler."""
+    expect(img).to_have_attribute("src", re.compile(r"^data:image/svg\+xml"))
+    header, data = img.get_attribute("src").split(",", 1)
+    raw = base64.b64decode(data) if header.endswith(";base64") else unquote_to_bytes(data)
+    texts = [el for el in ElementTree.fromstring(raw).iter() if el.tag.rsplit("}", 1)[-1] == "text"]
+    assert len(texts) == 1, f"SVG'de tek bir <text> öğesi bekleniyordu: {raw!r}"
+    return "".join(texts[0].itertext()).strip()
+
+
+def test_removed_image_shows_initial_avatar(page, api, record_property):
     record_property("wi", "AC-settings-019")
     user, token = _register_with_profile(api)
     _open_settings(page, token, user)
     page.fill('input[name="image"]', "")
     _save(page)
-    expect(page.locator(".navbar .user-pic")).to_have_attribute("src", re.compile(r"default-avatar\.svg"))  # AC-settings-019/1
+    assert _svg_text(page.locator(".navbar .user-pic")) == user["username"][0].upper()  # AC-settings-019/1
 
 
 # Navbar'da ayarlar linki
