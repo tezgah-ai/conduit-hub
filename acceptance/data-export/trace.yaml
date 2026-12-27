@@ -77,3 +77,7 @@ scenarios:
       - {line: 1, kind: positive, test: test_download_failure, file: acceptance/data-export/test_data_export.py}
       - {line: 2, kind: negative, test: test_download_failure, file: acceptance/data-export/test_data_export.py}
       - {line: 3, kind: positive, test: test_download_failure, file: acceptance/data-export/test_data_export.py}
+  AC-data-export-014:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_export_reading_list, file: acceptance/data-export/test_data_export.py}

@@ -238,7 +238,7 @@ def test_export_of_new_user(api, record_property):
     _, token = _register(api)
     status, body = api.get(EXPORT_PATH, token=token)
     assert status == 200  # AC-data-export-007/1
-    lists = ("articles", "comments", "favorites", "following", "followers", "notifications", "readArticles")
+    lists = ("articles", "comments", "favorites", "following", "followers", "notifications", "readArticles", "readLaterArticles")
     assert {name: body.get(name) for name in lists} == {name: [] for name in lists}  # AC-data-export-007/2
     assert body.get("pinnedArticle", "alan yok") is None  # AC-data-export-007/3
 
@@ -249,6 +249,21 @@ def test_export_lists_are_not_truncated(api, record_property):
     for _number in range(21):
         _create_article(api, token)
     assert len(_export(api, token)["articles"]) == 21  # AC-data-export-008/1
+
+
+def test_export_reading_list(api, record_property):
+    record_property("wi", "AC-data-export-014")
+    _, author_token = _register(api, "yazar")
+    _, token = _register(api)
+    _, other_token = _register(api, "okur")
+    # B, A'dan önce yayımlanır: beklenen sıra yayımlanma zamanına değil kaydetme sırasına dayanır.
+    b = _create_article(api, author_token, title=_unique("B"))
+    a = _create_article(api, author_token, title=_unique("A"))
+    c = _create_article(api, author_token, title=_unique("C"))
+    for saver_token, article in ((token, a), (token, b), (other_token, c)):
+        status, body = api.post(f"/api/articles/{article['slug']}/read-later", token=saver_token)
+        assert status == 200, f"ön koşul: okuma listesine eklenemedi ({status}, {body})"
+    assert _export(api, token).get("readLaterArticles") == [_ref(b), _ref(a)]  # AC-data-export-014/1
 
 
 # Dışa aktarma yalnızca sahibine aittir
