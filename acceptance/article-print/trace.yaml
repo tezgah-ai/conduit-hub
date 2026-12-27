@@ -1,0 +1,99 @@
+schema: factory/trace@1
+scenarios:
+  AC-article-print-001:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_visitor_print
+        file: acceptance/article-print/test_article_print.py
+      - line: 2
+        kind: negative
+        test: test_visitor_print
+        file: acceptance/article-print/test_article_print.py
+      - line: 3
+        kind: negative
+        test: test_visitor_print
+        file: acceptance/article-print/test_article_print.py
+      - line: 4
+        kind: negative
+        test: test_visitor_print
+        file: acceptance/article-print/test_article_print.py
+      - line: 5
+        kind: negative
+        test: test_visitor_print
+        file: acceptance/article-print/test_article_print.py
+      - line: 6
+        kind: negative
+        test: test_visitor_print
+        file: acceptance/article-print/test_article_print.py
+  AC-article-print-002:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_author_print
+        file: acceptance/article-print/test_article_print.py
+      - line: 2
+        kind: negative
+        test: test_author_print
+        file: acceptance/article-print/test_article_print.py
+      - line: 3
+        kind: negative
+        test: test_author_print
+        file: acceptance/article-print/test_article_print.py
+  AC-article-print-003:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_scheduled_draft_print
+        file: acceptance/article-print/test_article_print.py
+      - line: 2
+        kind: negative
+        test: test_scheduled_draft_print
+        file: acceptance/article-print/test_article_print.py
+  AC-article-print-004:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_screen_view_is_unchanged
+        file: acceptance/article-print/test_article_print.py
+      - line: 2
+        kind: positive
+        test: test_screen_view_is_unchanged
+        file: acceptance/article-print/test_article_print.py
+  AC-article-print-005:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_print_in_dark_theme
+        file: acceptance/article-print/test_article_print.py
+      - line: 2
+        kind: positive
+        test: test_print_in_dark_theme
+        file: acceptance/article-print/test_article_print.py
+      - line: 3
+        kind: positive
+        test: test_print_in_dark_theme
+        file: acceptance/article-print/test_article_print.py
+  AC-article-print-006:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_print_with_paper_background
+        file: acceptance/article-print/test_article_print.py
+  AC-article-print-007:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_long_code_line_wraps
+        file: acceptance/article-print/test_article_print.py
+      - line: 2
+        kind: positive
+        test: test_long_code_line_wraps
+        file: acceptance/article-print/test_article_print.py
