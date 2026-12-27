@@ -9,6 +9,7 @@ Telefonda yarım bırakılan yazıya bilgisayarda kaldığı yerden devam edilem
 - Oturumlu kullanıcının her makalede ulaştığı en ileri yer, hesabına yüzde olarak kaydedilir.
 - Makale yeniden açıldığında (aynı ya da başka cihazda) sayfa kendiliğinden kaymaz; üstte sitenin ortak buton biçiminde `Kaldığın yerden devam et` butonu çıkar, basılınca o yere gider.
 - Kullanıcı baştan okumaya başlarsa buton kaybolur.
+- 1100 px'ten dar ekranda ilerleme ve butonun gittiği yer, ekranın alt kenarına göre değil sabit `İşlemler` çubuğunun üst kenarına göre hesaplanır.
 - Okuma listesindeki kartlarda, yazar satırından sonra `%40 okundu` ya da `Okundu` görünür.
 - Bu kayıt veri dışa aktarmaya girer; makale ya da hesap silinince silinir.
 
@@ -43,8 +44,9 @@ Yok
 
 - Article cevabında ilerleme alanı yok; kullanıcıya özel alanlar `favorited` ve `readLater`: `conduit-api:src/conduit/api/articles.py:16`
 - Okuma yalnızca "okudu" olarak sayılır, ne kadarının okunduğu tutulmaz: `conduit-api:src/conduit/api/articles.py:164`
-- Makale sayfası açılınca kaydırma konumu geri getirilmez: `conduit-web:src/ArticlePage.tsx:41`
-- Makale gövdesi `.article-content` içindedir; etiketler ve yorumlar ondan sonra gelir: `conduit-web:src/ArticlePage.tsx:261`
+- Makale sayfası açılınca kaydırma konumu geri getirilmez: `conduit-web:src/ArticlePage.tsx:99`
+- Makale gövdesi `.article-content` içindedir; etiketler ve yorumlar ondan sonra gelir: `conduit-web:src/ArticlePage.tsx:310`
+- 1100 px altında `İşlemler` çubuğu ekranın alt kenarına sabittir ve alt kısmı örter: `conduit-web:public/styles.css:2383`, AC-article-layout-004
 - Okuma listesi ana sayfayla aynı kartı kullanır, kartta ilerleme yok: `conduit-web:src/ReadingListPage.tsx:17`, `conduit-web:src/HomePage.tsx:39`
 - Dışa aktarma kullanıcının okuduğu ve kaydettiği makaleleri içerir: `conduit-api:src/conduit/services/exports.py:34`
 - Her işlem butonu (`.btn`) hap biçiminde, en az 44 px ve 700 kalınlıktadır: `openspec/specs/button-style/spec.md`
