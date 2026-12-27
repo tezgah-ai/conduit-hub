@@ -103,7 +103,7 @@ Web uygulaması, yayımlanmış makalede oturumlu kullanıcının ekranın alt k
 - **THEN** tarayıcı `/progress` ile biten bir adrese istek göndermez
 
 ### Requirement: Kaldığı yerden devam butonu
-`readingProgress` 1-99 ise ve o nokta açılışta ekranın altında kalıyorsa web uygulaması makalenin üstünde `Kaldığın yerden devam et` butonu göstermelidir (SHALL). Sayfa kendiliğinden kaydırılmamalıdır (MUST NOT). Buton, o noktayı ekranın alt kenarına getirmelidir (MUST). Butona basılınca ya da sayfa başından ekran yüksekliğinin yarısından fazla inilince buton kalkmalıdır (MUST).
+`readingProgress` 1-99 ise ve o nokta açılışta ekranın altında kalıyorsa web uygulaması makalenin üstünde `Kaldığın yerden devam et` butonu göstermelidir (SHALL). Sayfa kendiliğinden kaydırılmamalıdır (MUST NOT). Buton, o noktayı ekranın alt kenarına getirmelidir (MUST). Butona basılınca ya da sayfa başından ekran yüksekliğinin yarısından fazla inilince buton kalkmalıdır (MUST). Buton bir `.btn` olmalıdır (MUST).
 
 #### Scenario: AC-reading-progress-016 Başka cihazda buton çıkar, sayfa kaymaz
 - **GIVEN** kullanıcı telefon boyutlu ekranda uzun bir makalenin yarısına kadar okumuştur
@@ -139,14 +139,23 @@ Web uygulaması, yayımlanmış makalede oturumlu kullanıcının ekranın alt k
 - **WHEN** kullanıcı makaleyi açar ve 5 saniye bekler
 - **THEN** sayfada `Kaldığın yerden devam et` butonu bulunmaz
 
+#### Scenario: AC-reading-progress-024 Devam butonu sitenin buton biçimindedir
+- **GIVEN** kullanıcının çok uzun bir makaledeki ilerlemesi `50` değeridir
+- **WHEN** kullanıcı makale sayfasını açar
+- **THEN** `Kaldığın yerden devam et` butonu `.btn` class'ını taşır
+- **AND** butonun yüksekliği en az 44 px'tir
+- **AND** butonun `border-radius` değeri yüksekliğinin yarısından küçük değildir
+- **AND** butonun `font-weight` değeri `700` olur
+
 ### Requirement: Okuma listesinde ilerleme
-Web uygulaması, `/reading-list` kartlarında `.reading-progress` öğesinde `readingProgress` 1-99 ise `%<N> okundu`, `100` ise `Okundu` göstermelidir (SHALL). Değer `0` ise bu öğe bulunmamalıdır (MUST NOT).
+Web uygulaması, `/reading-list` kartlarında `.reading-progress` öğesinde `readingProgress` 1-99 ise `%<N> okundu`, `100` ise `Okundu` göstermelidir (SHALL). Değer `0` ise bu öğe bulunmamalıdır (MUST NOT). Öğe, kartta yazar satırından sonra durmalıdır (MUST).
 
 #### Scenario: AC-reading-progress-018 Yarım ve bitmiş yazılar
 - **GIVEN** okuma listesindeki `A` makalesinin ilerlemesi `40`, `B` makalesinin ilerlemesi `100` değeridir
 - **WHEN** kullanıcı `/reading-list` adresini açar
 - **THEN** `A` kartındaki `.reading-progress` metni `%40 okundu` olur
 - **AND** `B` kartındaki `.reading-progress` metni `Okundu` olur
+- **AND** iki kartta da `.reading-progress` öğesinin üst kenarı yazar satırının (`.article-meta`) alt kenarından yukarıda değildir
 
 #### Scenario: AC-reading-progress-019 Hiç okunmamış yazı
 - **GIVEN** okuma listesinde ilerlemesi olmayan bir makale vardır
