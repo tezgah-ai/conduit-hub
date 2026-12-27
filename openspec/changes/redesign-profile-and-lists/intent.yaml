@@ -1,0 +1,10 @@
+schema: factory/intent@1
+work_item: WI-01MAWKQKTZZTYMH7Z7ZN33W0GN
+issue: 261
+change_id: redesign-profile-and-lists
+repos: [conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
