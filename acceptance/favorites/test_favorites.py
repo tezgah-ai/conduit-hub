@@ -537,8 +537,8 @@ def test_author_sees_no_favorite_button(page, api, record_property):
     page.goto(path)
     expect(_favorite_button(page).first).to_be_visible()
     _open_as(page, author, token, path)
-    # Kontrol adımı: yazara özel düğme görünene kadar beklenir.
-    expect(page.get_by_role("button", name="Makaleyi Sil").first).to_be_visible()
+    # Kontrol adımı: yazara özel link görünene kadar beklenir.
+    expect(page.get_by_role("link", name="Makaleyi Düzenle").first).to_be_visible()
     expect(page.get_by_role("button", name=FAVORITE_NAME)).to_have_count(0)  # AC-favorites-030/1
     expect(page.get_by_role("button", name=UNFAVORITE_NAME)).to_have_count(0)  # AC-favorites-030/2
 

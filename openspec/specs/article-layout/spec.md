@@ -1,11 +1,13 @@
+# article-layout Specification
+
 ## Purpose
 
 Makale sayfasının okuma yerleşimini, işlem çubuğunu, yazar menüsünü, silme onayını ve içindekiler listesini tanımlar.
 
-## ADDED Requirements
+## Requirements
 
 ### Requirement: Okuma kolonu ve metin ölçüsü
-Web uygulaması, makale sayfasında gövdeyi en çok 660 px genişliğinde, ortalanmış bir kolonda göstermelidir (SHALL). Gövde paragrafı 900 px ve üstü genişlikte 20 px, altında 18 px, satır yüksekliği yazı boyutunun 1,62 katı olmalıdır (MUST). Başlığın altında makalenin açıklaması görünmelidir (MUST).
+Web uygulaması, makale sayfasında gövdeyi en çok 660 px genişliğinde, ortalanmış bir kolonda göstermelidir (SHALL). Gövde paragrafı, yazı boyutu `Normal` iken 900 px ve üstü genişlikte 20 px, altında 18 px olmalıdır (MUST). Satır yüksekliği her kademede yazı boyutunun 1,62 katı olmalıdır (MUST). Başlığın altında makalenin açıklaması görünmelidir (MUST).
 
 #### Scenario: AC-article-layout-001 Geniş ekranda okuma kolonu
 - **GIVEN** uzun paragraflı bir makale vardır ve görünüm genişliği 1280 px'tir
@@ -22,7 +24,7 @@ Web uygulaması, makale sayfasında gövdeyi en çok 660 px genişliğinde, orta
 - **AND** `.article-page` öğesinin `scrollWidth` değeri 390'ı aşmaz
 
 ### Requirement: İşlem çubuğu
-Web uygulaması, favori, okuma listesi, link kopyalama ve yazar menüsü düğmelerini `İşlemler` adlı bir araç çubuğunda göstermelidir (SHALL). Çubuk 1100 px ve üstünde okuma kolonunun sağında, altında ekranın alt kenarında olmalı ve sayfa kaydırılınca görünür kalmalıdır (MUST). Düğmeler simgeli olabilir; erişilebilir adları değişmemelidir (MUST NOT).
+Web uygulaması, favori, okuma listesi, link kopyalama, okuma ayarları ve yazar menüsü düğmelerini `İşlemler` adlı bir araç çubuğunda göstermelidir (SHALL). Çubuk 1100 px ve üstünde okuma kolonunun sağında, altında ekranın alt kenarında olmalı ve sayfa kaydırılınca görünür kalmalıdır (MUST). Düğmeler simgeli olabilir; erişilebilir adları değişmemelidir (MUST NOT).
 
 #### Scenario: AC-article-layout-003 Geniş ekranda işlemler sağda
 - **GIVEN** uzun gövdeli bir makale vardır ve görünüm 1280 px genişliğindedir
@@ -34,7 +36,7 @@ Web uygulaması, favori, okuma listesi, link kopyalama ve yazar menüsü düğme
 - **GIVEN** uzun gövdeli bir makale vardır ve görünüm 390 px genişliğindedir
 - **WHEN** ziyaretçi makale sayfasını açıp sayfanın ortasına kaydırır
 - **THEN** `İşlemler` araç çubuğunun alt kenarı görünümün alt kenarındadır
-- **AND** çubukta `Favorilere Ekle`, `Sonra Oku` ve `Linki Kopyala` adlı düğmeler görünür
+- **AND** çubukta `Favorilere Ekle`, `Sonra Oku`, `Linki Kopyala` ve `Okuma ayarları` adlı düğmeler görünür
 
 #### Scenario: AC-article-layout-005 Alt çubuk içeriği örtmez
 - **GIVEN** görünüm 390 px genişliğindedir ve ziyaretçi uzun gövdeli bir makalenin sayfasındadır
@@ -44,8 +46,36 @@ Web uygulaması, favori, okuma listesi, link kopyalama ve yazar menüsü düğme
 #### Scenario: AC-article-layout-006 Butonlar birbirine değmez
 - **GIVEN** yazar kendi yayımlanmış makalesinin sayfasındadır
 - **WHEN** sayfa 360 px ve 1280 px genişlikte ayrı ayrı gösterilir
-- **THEN** `.banner` ve `İşlemler` çubuğundaki `Makaleyi Düzenle`, `Linki Kopyala` ve `Diğer işlemler` öğelerinin kutuları kesişmez
-- **AND** bu üç öğenin her birinin yüksekliği en az 44 px'tir
+- **THEN** `.banner` ve `İşlemler` çubuğundaki `Makaleyi Düzenle`, `Linki Kopyala`, `Okuma ayarları` ve `Diğer işlemler` öğelerinin kutuları kesişmez
+- **AND** bu dört öğenin her birinin yüksekliği en az 44 px'tir
+
+#### Scenario: AC-article-layout-016 Okuma ayarları paneli ekrana sığar
+- **GIVEN** uzun gövdeli bir makale vardır
+- **WHEN** ziyaretçi makale sayfasını 360x740 px ve 1280x720 px görünümde ayrı ayrı açıp `Okuma ayarları` düğmesine basar
+- **THEN** `Yazı boyutu`, `Yazı tipi` ve `Zemin` gruplarındaki bütün butonlar görünüm alanının içindedir
+
+#### Scenario: AC-article-layout-017 Kâğıt zeminde çubuk beyaz kalmaz
+- **GIVEN** açık temada, 390 px genişlikte bir ziyaretçi makale sayfasında `Okuma ayarları` panelini açmıştır
+- **WHEN** `Kâğıt` butonuna basar
+- **THEN** `İşlemler` çubuğunun görünen zemini `rgb(255, 255, 255)` olmaz
+- **AND** açık panelin görünen zemini `rgb(255, 255, 255)` olmaz
+
+### Requirement: Çubuk ve onay penceresi butonlarının biçimi
+Web uygulaması, `İşlemler` çubuğunun ve silme onay penceresinin butonlarını hap biçiminde (köşe yarıçapı yüksekliğin en az yarısı), en az 44 px yüksekliğinde ve aralarında en az 8 px boşlukla göstermelidir (SHALL). Açılır menü öğeleri ve okuma ayarlarının seçenek butonları bu kuralın dışındadır.
+
+#### Scenario: AC-article-layout-018 İşlem çubuğunun butonları
+- **GIVEN** yayımlanmış bir makale vardır
+- **WHEN** yazarı ve oturumsuz ziyaretçi makale sayfasını 360x740 px ve 1280x720 px görünümde ayrı ayrı açar
+- **THEN** `İşlemler` çubuğunda görünen her butonun yüksekliği en az 44 px'tir
+- **AND** her birinin `border-radius` değeri yüksekliğinin yarısından küçük değildir
+- **AND** çubuktaki her iki buton arasında yatayda ya da dikeyde en az 8 px boşluk vardır
+
+#### Scenario: AC-article-layout-019 Onay penceresinin butonları
+- **GIVEN** görünüm 360x740 px'tir ve yazar makalesinin sayfasındadır
+- **WHEN** menüden `Makaleyi Sil` seçerek onay penceresini açar
+- **THEN** penceredeki `Vazgeç` ve `Makaleyi Sil` butonlarının yüksekliği en az 44 px'tir
+- **AND** iki butonun `border-radius` değeri yüksekliğinin yarısından küçük değildir
+- **AND** iki buton arasında yatayda ya da dikeyde en az 8 px boşluk vardır
 
 ### Requirement: Yazar menüsü
 Web uygulaması, `İşlemler` çubuğunda yalnızca makalenin yazarına `Diğer işlemler` düğmesini göstermelidir (SHALL). Sabitleme, yorum kapatma ve silme düğmeleri yalnızca bu düğmeyle açılan menüde görünmelidir (MUST). Menü seçim yapılınca, `Escape` tuşuyla ve dışına tıklanınca kapanmalıdır (MUST).

@@ -346,8 +346,8 @@ def test_author_sees_no_save_button(page, api, record_property):
     page.goto(path)
     expect(_save_button(page).first).to_be_visible()
     _open_as(page, author, token, path)
-    # Kontrol adımı: yazara özel düğme görünene ve sayfanın istekleri bitene kadar beklenir.
-    expect(page.get_by_role("button", name="Makaleyi Sil").first).to_be_visible()
+    # Kontrol adımı: yazara özel link görünene ve sayfanın istekleri bitene kadar beklenir.
+    expect(page.get_by_role("link", name="Makaleyi Düzenle").first).to_be_visible()
     page.wait_for_load_state("networkidle")
     expect(page.get_by_role("button", name=SAVE_BUTTON)).to_have_count(0)  # AC-read-later-020/1
 

@@ -13,5 +13,10 @@ behavior_changes:
   - {scenario: AC-comments-058, kind: modified}
   - {scenario: AC-comments-059, kind: modified}
   - {scenario: AC-localization-013, kind: modified}
+  - {scenario: AC-reading-preferences-003, kind: modified}
+  - {scenario: AC-reading-preferences-004, kind: modified}
+  - {scenario: AC-reading-preferences-005, kind: modified}
+  - {scenario: AC-reading-preferences-011, kind: modified}
+  - {scenario: AC-reading-preferences-013, kind: modified}
 nondeterministic: []
 open_questions: []
