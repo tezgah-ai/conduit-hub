@@ -15,7 +15,9 @@ RESUME_BUTTON = re.compile(r"Kaldığın yerden devam et\s*$")
 DESKTOP = {"width": 1280, "height": 720}
 PHONE = {"width": 390, "height": 844}
 PARAGRAPH_COUNT = 81
-MIDDLE_PARAGRAPH = 40
+# Çift sayıda paragrafta gövdenin ortası iki paragrafın arasına düşer; ortadaki paragraf o noktanın hemen üstündekidir.
+LINE_PARAGRAPH_COUNT = 200
+MIDDLE_LINE_PARAGRAPH = LINE_PARAGRAPH_COUNT // 2 - 1
 TOKEN_MISSING = {"errors": {"token": ["is missing"]}}
 ARTICLE_NOT_FOUND = {"errors": {"article": ["not found"]}}
 PROGRESS_INVALID = {"errors": {"progress": ["is invalid"]}}
@@ -67,6 +69,11 @@ def _long_body():
 
 def _long_article(api):
     return _new_article(api, body=_long_body())
+
+
+def _line_body():
+    """Tek satırlık paragraflardan oluşan çok uzun gövde."""
+    return "\n\n".join(_marker(number) for number in range(LINE_PARAGRAPH_COUNT))
 
 
 def _progress_path(slug):
@@ -126,6 +133,25 @@ def _scroll_body_to_bottom_edge(page, fraction, extra=0):
             window.scrollTo({top, behavior: 'instant'});
         }""",
         [fraction, extra],
+    )
+
+
+def _toolbar_top(page):
+    """Dar ekranda alta sabit `İşlemler` çubuğunun üst kenarı."""
+    toolbar = page.get_by_role("toolbar", name="İşlemler")
+    expect(toolbar).to_be_visible()
+    return toolbar.bounding_box()["y"]
+
+
+def _scroll_body_to_toolbar(page, fraction, extra=0):
+    """Gövdenin `fraction` oranındaki noktasını `İşlemler` çubuğunun üst kenarına (`extra` px yukarısına) getirir."""
+    page.evaluate(
+        """([fraction, edge, extra]) => {
+            const rect = document.querySelector('.article-content').getBoundingClientRect();
+            const top = rect.top + window.scrollY + rect.height * fraction - edge + extra;
+            window.scrollTo({top, behavior: 'instant'});
+        }""",
+        [fraction, _toolbar_top(page), extra],
     )
 
 
@@ -278,9 +304,10 @@ def test_half_read_article(page, api, record_property):
     record_property("wi", "AC-reading-progress-011")
     article = _long_article(api)
     username, token = _register(api)
+    page.set_viewport_size(PHONE)
     _sign_in(page, username, token)
     _open_article(page, article)
-    _scroll_body_to_bottom_edge(page, 0.5)
+    _scroll_body_to_toolbar(page, 0.5)
     page.wait_for_timeout(5000)
     seen = _seen(api, article["slug"], token)
     assert seen is not None and 45 <= seen <= 55, f"readingProgress: {seen}"  # AC-reading-progress-011/1
@@ -294,9 +321,11 @@ def test_fully_read_article(page, api, record_property):
         comment = {"comment": {"body": _unique("yorum")}}
         status, body = api.post(f"/api/articles/{article['slug']}/comments", comment, token=token)
         assert status == 201, f"ön koşul: yorum oluşturulamadı ({status}, {body})"
+    page.set_viewport_size(PHONE)
     _sign_in(page, username, token)
     _open_article(page, article)
-    _scroll_body_to_bottom_edge(page, 1, extra=20)
+    # 2 px'lik pay yalnızca alt piksel yuvarlaması içindir.
+    _scroll_body_to_toolbar(page, 1, extra=2)
     page.wait_for_timeout(5000)
     assert _seen(api, article["slug"], token) == 100  # AC-reading-progress-012/1
 
@@ -380,12 +409,20 @@ def test_finished_article_has_no_resume_button(page, api, record_property):
 
 def test_resume_button_goes_to_last_position(page, api, record_property):
     record_property("wi", "AC-reading-progress-020")
-    _open_with_resume_button(page, api)
-    middle = _paragraph(page, MIDDLE_PARAGRAPH)
+    article = _new_article(api, body=_line_body())
+    username, token = _register(api)
+    _send(api, token, article["slug"], 50)
+    page.set_viewport_size(PHONE)
+    _sign_in(page, username, token)
+    _open_article(page, article)
+    expect(_resume_button(page)).to_be_visible()
+    middle = _paragraph(page, MIDDLE_LINE_PARAGRAPH)
     # Kontrol adımı: ortadaki paragraf açılışta ekranda değildir; yoksa sonraki satır boş yere geçerdi.
     expect(middle).not_to_be_in_viewport()
     _resume_button(page).click()
-    expect(middle).to_be_in_viewport()  # AC-reading-progress-020/1
+    page.wait_for_timeout(2000)  # yumuşak kaydırma kullanılırsa bitsin
+    box, edge = middle.bounding_box(), _toolbar_top(page)
+    assert box["y"] >= 0 and box["y"] + box["height"] <= edge + 0.5, f"paragraf: {box}, çubuk: {edge}"  # AC-reading-progress-020/1
     expect(_resume_button(page)).to_have_count(0)  # AC-reading-progress-020/2
 
 
