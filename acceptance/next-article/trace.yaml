@@ -1,0 +1,189 @@
+schema: factory/trace@1
+scenarios:
+  AC-next-article-001:
+    level: api
+    then:
+      - line: 1
+        kind: positive
+        test: test_older_article_with_same_tag
+        file: acceptance/next-article/test_next_article.py
+      - line: 2
+        kind: positive
+        test: test_older_article_with_same_tag
+        file: acceptance/next-article/test_next_article.py
+      - line: 3
+        kind: positive
+        test: test_older_article_with_same_tag
+        file: acceptance/next-article/test_next_article.py
+  AC-next-article-002:
+    level: api
+    then:
+      - line: 1
+        kind: positive
+        test: test_one_common_tag_is_enough
+        file: acceptance/next-article/test_next_article.py
+  AC-next-article-003:
+    level: api
+    then:
+      - line: 1
+        kind: positive
+        test: test_draft_is_not_selected
+        file: acceptance/next-article/test_next_article.py
+  AC-next-article-004:
+    level: api
+    then:
+      - line: 1
+        kind: positive
+        test: test_request_with_old_slug
+        file: acceptance/next-article/test_next_article.py
+  AC-next-article-005:
+    level: api
+    then:
+      - line: 1
+        kind: positive
+        test: test_newest_article_when_no_article_shares_tag
+        file: acceptance/next-article/test_next_article.py
+  AC-next-article-006:
+    level: api
+    then:
+      - line: 1
+        kind: positive
+        test: test_newest_article_has_no_tags
+        file: acceptance/next-article/test_next_article.py
+  AC-next-article-007:
+    level: api
+    then:
+      - line: 1
+        kind: positive
+        test: test_own_article_with_same_tag_is_not_suggested
+        file: acceptance/next-article/test_next_article.py
+      - line: 2
+        kind: positive
+        test: test_own_article_with_same_tag_is_not_suggested
+        file: acceptance/next-article/test_next_article.py
+  AC-next-article-008:
+    level: api
+    then:
+      - line: 1
+        kind: positive
+        test: test_own_newest_article_is_skipped
+        file: acceptance/next-article/test_next_article.py
+  AC-next-article-009:
+    level: api
+    then:
+      - line: 1
+        kind: positive
+        test: test_missing_article_and_draft
+        file: acceptance/next-article/test_next_article.py
+      - line: 2
+        kind: positive
+        test: test_missing_article_and_draft
+        file: acceptance/next-article/test_next_article.py
+  AC-next-article-010:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_suggestion_below_article
+        file: acceptance/next-article/test_next_article.py
+      - line: 2
+        kind: positive
+        test: test_suggestion_below_article
+        file: acceptance/next-article/test_next_article.py
+  AC-next-article-011:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_own_article_is_not_suggested_on_page
+        file: acceptance/next-article/test_next_article.py
+  AC-next-article-012:
+    level: ui
+    then:
+      - line: 1
+        kind: negative
+        test: test_draft_page_has_no_suggestion
+        file: acceptance/next-article/test_next_article.py
+  AC-next-article-013:
+    level: ui
+    then:
+      - line: 1
+        kind: negative
+        test: test_long_title_fits_phone
+        file: acceptance/next-article/test_next_article.py
+  AC-next-article-014:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_next_article_opens_at_top
+        file: acceptance/next-article/test_next_article.py
+      - line: 2
+        kind: positive
+        test: test_next_article_opens_at_top
+        file: acceptance/next-article/test_next_article.py
+      - line: 3
+        kind: positive
+        test: test_next_article_opens_at_top
+        file: acceptance/next-article/test_next_article.py
+  AC-next-article-015:
+    level: api
+    then:
+      - line: 1
+        kind: positive
+        test: test_goes_to_older_articles_in_order
+        file: acceptance/next-article/test_next_article.py
+      - line: 2
+        kind: positive
+        test: test_goes_to_older_articles_in_order
+        file: acceptance/next-article/test_next_article.py
+  AC-next-article-016:
+    level: api
+    then:
+      - line: 1
+        kind: positive
+        test: test_newest_article_when_tag_is_exhausted
+        file: acceptance/next-article/test_next_article.py
+  AC-next-article-017:
+    level: api
+    then:
+      - line: 1
+        kind: positive
+        test: test_previous_newest_article_is_skipped
+        file: acceptance/next-article/test_next_article.py
+  AC-next-article-018:
+    level: api
+    then:
+      - line: 1
+        kind: positive
+        test: test_previous_article_with_same_tag_is_skipped
+        file: acceptance/next-article/test_next_article.py
+  AC-next-article-019:
+    level: api
+    then:
+      - line: 1
+        kind: positive
+        test: test_unknown_previous_is_ignored
+        file: acceptance/next-article/test_next_article.py
+      - line: 2
+        kind: positive
+        test: test_unknown_previous_is_ignored
+        file: acceptance/next-article/test_next_article.py
+  AC-next-article-020:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_no_back_and_forth_between_two_articles
+        file: acceptance/next-article/test_next_article.py
+  AC-next-article-021:
+    level: ui
+    then:
+      - line: 1
+        kind: negative
+        test: test_suggestion_on_paper_background
+        file: acceptance/next-article/test_next_article.py
+      - line: 2
+        kind: positive
+        test: test_suggestion_on_paper_background
+        file: acceptance/next-article/test_next_article.py
