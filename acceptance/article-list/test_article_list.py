@@ -376,7 +376,8 @@ def test_select_tag_from_sidebar(page, api, base_url, record_property):
     _, token = _register(api)
     article = _create_article(api, token, tagList=[tag])
     page.goto("/")
-    page.locator(".sidebar").get_by_text(tag, exact=True).click()
+    # Link metni yazı sayısını da taşır (AC-article-list-040); etiket benzersiz olduğu için adıyla seçilir.
+    page.locator(".sidebar .tag-pill").filter(has_text=tag).click()
     expect(page).to_have_url(_url(base_url, f"/tag/{tag}"))  # AC-article-list-025/1
     expect(_card(page, article)).to_be_visible()  # AC-article-list-025/2
 
