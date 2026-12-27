@@ -154,6 +154,15 @@ Web uygulaması, oturumlu kullanıcıya başkasının profilinde duruma göre `E
 - **THEN** sayfada `İstek tamamlanamadı` metni görünür
 - **AND** `Engelle: <username>` düğmesi görünür
 
+### Requirement: Koyu temada engelleme düğmesi
+Koyu temada web uygulaması, `Engelle: {username}` ve `Engeli kaldır: {username}` düğmelerinin metnini okunur göstermelidir (SHALL): metnin görünen zemine WCAG kontrast oranı en az 4.5 olmalıdır (MUST).
+
+#### Scenario: AC-blocking-024 Koyu temada engelleme düğmeleri okunur
+- **GIVEN** tarayıcıda koyu tema seçilidir ve `ali` giriş yapmıştır; `veli` kullanıcısını engellemiş, `ayse` kullanıcısını engellememiştir
+- **WHEN** `ali` `veli` ve `ayse` profillerini açar
+- **THEN** `Engeli kaldır: <veli>` düğmesinin metninin görünen zemine kontrast oranı en az `4.5` olur
+- **AND** `Engelle: <ayse>` düğmesinin metninin görünen zemine kontrast oranı en az `4.5` olur
+
 ### Requirement: Engellenen kullanıcıya yorum hatası
 Web uygulaması, engel nedeniyle reddedilen yorum ekleme ve düzenleme isteklerinde `.error-messages` listesinde `Bu makaleye yorum yapamazsınız` göstermeli ve yazılan metni korumalıdır (SHALL).
 
