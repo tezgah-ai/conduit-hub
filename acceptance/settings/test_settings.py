@@ -70,9 +70,9 @@ def _open_settings(page, token, user):
 
 
 def _save(page):
-    """`Update Settings` butonuna basar ve `PUT /api/user` cevabını bekler."""
+    """`Ayarları Kaydet` butonuna basar ve `PUT /api/user` cevabını bekler."""
     with page.expect_response(lambda r: r.url.endswith("/api/user") and r.request.method == "PUT"):
-        page.get_by_role("button", name="Update Settings").click()
+        page.get_by_role("button", name="Ayarları Kaydet").click()
 
 
 def _navbar_link(page, name):
@@ -344,7 +344,7 @@ def test_form_shows_api_error(page, api, base_url, record_property):
     page.fill('input[name="username"]', other["username"])
     _save(page)
     error = page.locator(".error-messages li").filter(
-        has_text=re.compile(r"^\s*username has already been taken\s*$")
+        has_text=re.compile(r"^\s*Kullanıcı adı zaten kullanılıyor\s*$")
     )
     expect(error).to_be_visible()  # AC-settings-018/1
     expect(page).to_have_url(_url(base_url, "/settings"))  # AC-settings-018/2
@@ -377,7 +377,7 @@ def test_navbar_settings_link(page, api, base_url, record_property):
     record_property("wi", "AC-settings-020")
     _, token = _register(api)
     _open_with_token(page, token, "/")
-    _navbar_link(page, "Settings").click()
+    _navbar_link(page, "Ayarlar").click()
     expect(page).to_have_url(_url(base_url, "/settings"))  # AC-settings-020/1
 
 
@@ -388,13 +388,13 @@ def test_logout(page, api, base_url, record_property):
     record_property("wi", "AC-settings-021")
     user, token = _register(api)
     _open_settings(page, token, user)
-    page.get_by_role("button", name="Or click here to logout").click()
+    page.get_by_role("button", name="Çıkış Yap").click()
     expect(page).to_have_url(_url(base_url, "/"))  # AC-settings-021/1
     state = _auth_state(page, "unauthenticated")
     assert _stored_token(page) is None  # AC-settings-021/2
     assert state == "unauthenticated"  # AC-settings-021/3
-    expect(_navbar_link(page, "Sign in")).to_be_visible()  # AC-settings-021/4
-    expect(_navbar_link(page, "Settings")).to_have_count(0)  # AC-settings-021/5
+    expect(_navbar_link(page, "Giriş Yap")).to_be_visible()  # AC-settings-021/4
+    expect(_navbar_link(page, "Ayarlar")).to_have_count(0)  # AC-settings-021/5
 
 
 # Ayarlar sayfasına erişim

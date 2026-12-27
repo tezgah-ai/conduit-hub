@@ -98,11 +98,11 @@ def _log_out(page):
 
 
 def _your_feed(page):
-    return page.locator(".feed-toggle").get_by_role("link", name="Your Feed")
+    return page.locator(".feed-toggle").get_by_role("link", name="Akışım")
 
 
 def _global_feed(page):
-    return page.locator(".feed-toggle").get_by_role("link", name="Global Feed")
+    return page.locator(".feed-toggle").get_by_role("link", name="Genel Akış")
 
 
 def _cards(page):

@@ -83,12 +83,12 @@ def _open_as(page, username, token, path):
 
 
 def _follow_button(page, username):
-    # Büyük/küçük harfe duyarlıdır: `Unfollow` ile eşleşmez. Düğmedeki ikon karakteri ada karışabilir.
-    return page.get_by_role("button", name=re.compile(rf"Follow {re.escape(username)}\s*$"))
+    # `Takibi bırak:` ile eşleşmez. Düğmedeki ikon karakteri ada karışabilir.
+    return page.get_by_role("button", name=re.compile(rf"Takip et: {re.escape(username)}\s*$"))
 
 
 def _unfollow_button(page, username):
-    return page.get_by_role("button", name=re.compile(rf"Unfollow {re.escape(username)}\s*$"))
+    return page.get_by_role("button", name=re.compile(rf"Takibi bırak: {re.escape(username)}\s*$"))
 
 
 def _click_and_wait(page, button, method):
@@ -320,7 +320,7 @@ def test_visitor_sees_profile_and_articles(page, api, record_property):
     user_info = page.locator(".user-info")
     expect(user_info.get_by_text(author, exact=True).first).to_be_visible()  # AC-profiles-019/1
     expect(user_info.get_by_text(bio)).to_be_visible()  # AC-profiles-019/2
-    tab = page.locator(".profile-page").get_by_role("link", name="My Articles")
+    tab = page.locator(".profile-page").get_by_role("link", name="Makaleler", exact=True)
     expect(tab).to_have_class(ACTIVE)  # AC-profiles-019/3
     expect(_cards(page)).to_have_text(_card_texts([article]))  # AC-profiles-019/4
 
@@ -354,7 +354,7 @@ def test_author_without_articles(page, api, record_property):
 def test_missing_profile_page(page, record_property):
     record_property("wi", "AC-profiles-022")
     page.goto(f"/profile/{_unique('nobody')}")
-    expect(page.get_by_text("Profile not found")).to_be_visible()  # AC-profiles-022/1
+    expect(page.get_by_text("Profil bulunamadı")).to_be_visible()  # AC-profiles-022/1
 
 
 def test_profile_request_fails(page, api, record_property):
@@ -430,7 +430,7 @@ def test_own_profile(page, api, record_property):
     record_property("wi", "AC-profiles-029")
     username, token = _register(api)
     _open_as(page, username, token, f"/profile/{username}")
-    link = page.get_by_role("link", name="Edit Profile Settings")
+    link = page.get_by_role("link", name="Profil Ayarlarını Düzenle")
     expect(link).to_have_attribute("href", re.compile(r"/settings$"))  # AC-profiles-029/1
     expect(_follow_button(page, username)).to_have_count(0)  # AC-profiles-029/2
 
@@ -496,7 +496,7 @@ def test_author_sees_no_follow_button(page, api, record_property):
     expect(_follow_button(page, author).first).to_be_visible()
     _open_as(page, author, token, path)
     # Kontrol adımı: yazara özel düğme görünene kadar beklenir.
-    expect(page.get_by_role("button", name="Delete Article").first).to_be_visible()
+    expect(page.get_by_role("button", name="Makaleyi Sil").first).to_be_visible()
     expect(_follow_button(page, author)).to_have_count(0)  # AC-profiles-034/1
 
 
@@ -584,7 +584,7 @@ def test_user_sees_own_followers_count(page, api, record_property):
     _add_followers(api, username, 2)
     _open_as(page, username, token, f"/profile/{username}")
     expect(_followers_count(page)).to_be_visible()
-    expect(_followers_count(page)).to_have_text("Followers: 2")  # AC-profiles-041/1
+    expect(_followers_count(page)).to_have_text("Takipçi: 2")  # AC-profiles-041/1
 
 
 def test_visitor_sees_followers_count(page, api, record_property):
@@ -592,7 +592,7 @@ def test_visitor_sees_followers_count(page, api, record_property):
     author, _ = _register(api)
     page.goto(f"/profile/{author}")
     expect(_followers_count(page)).to_be_visible()
-    expect(_followers_count(page)).to_have_text("Followers: 0")  # AC-profiles-042/1
+    expect(_followers_count(page)).to_have_text("Takipçi: 0")  # AC-profiles-042/1
 
 
 def test_followers_count_updates_after_follow(page, api, record_property):
@@ -601,9 +601,9 @@ def test_followers_count_updates_after_follow(page, api, record_property):
     username, token = _register(api)
     _open_as(page, username, token, f"/profile/{author}")
     # Ön koşul: düğmeye basmadan önce sayfa takipçisiz durumu gösterir.
-    expect(_followers_count(page)).to_have_text("Followers: 0")
+    expect(_followers_count(page)).to_have_text("Takipçi: 0")
     _click_and_wait(page, _follow_button(page, author), "POST")
-    expect(_followers_count(page)).to_have_text("Followers: 1")  # AC-profiles-043/1
+    expect(_followers_count(page)).to_have_text("Takipçi: 1")  # AC-profiles-043/1
 
 
 def test_followers_count_updates_after_unfollow(page, api, record_property):
@@ -613,6 +613,6 @@ def test_followers_count_updates_after_unfollow(page, api, record_property):
     _follow(api, token, author)
     _open_as(page, username, token, f"/profile/{author}")
     # Ön koşul: düğmeye basmadan önce sayfa tek takipçiyi gösterir.
-    expect(_followers_count(page)).to_have_text("Followers: 1")
+    expect(_followers_count(page)).to_have_text("Takipçi: 1")
     _click_and_wait(page, _unfollow_button(page, author), "DELETE")
-    expect(_followers_count(page)).to_have_text("Followers: 0")  # AC-profiles-044/1
+    expect(_followers_count(page)).to_have_text("Takipçi: 0")  # AC-profiles-044/1

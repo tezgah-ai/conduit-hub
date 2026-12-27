@@ -15,7 +15,7 @@ PUBLISH_AT_INVALID = {"errors": {"publishAt": ["is invalid"]}}
 # Sabit ileri zaman: `Europe/Istanbul` saatiyle 15:30'dur.
 FAR_UTC = "2099-01-15T12:30:00Z"
 FAR_LOCAL = "2099-01-15T15:30"
-FAR_LABEL = "Scheduled for 2099-01-15 15:30"
+FAR_LABEL = "Zamanlandı: 2099-01-15 15:30"
 SOON_SECONDS = 8
 CLOCK_SKEW = timedelta(seconds=60)
 
@@ -154,15 +154,15 @@ def _publish_at_input(page):
 
 
 def _schedule_button(page):
-    return page.get_by_role("button", name="Schedule Article")
+    return page.get_by_role("button", name="Makaleyi Zamanla")
 
 
 def _publish_button(page):
-    return page.get_by_role("button", name="Publish Article")
+    return page.get_by_role("button", name="Makaleyi Yayımla")
 
 
 def _save_draft_button(page):
-    return page.get_by_role("button", name="Save Draft")
+    return page.get_by_role("button", name="Taslak Kaydet")
 
 
 def _fill_publish_at(page, value):
@@ -186,7 +186,7 @@ def _click_and_wait_update(page, button, slug):
 
 
 def _publish_at_error(page):
-    return page.locator(".error-messages li").filter(has_text=re.compile(r"^\s*publishAt is invalid\s*$"))
+    return page.locator(".error-messages li").filter(has_text=re.compile(r"^\s*Yayın zamanı geçersiz\s*$"))
 
 
 def _card(page, article):
@@ -525,7 +525,7 @@ def test_drafts_tab_shows_publish_time(page, api, record_property):
     _open_with_token(page, token, f"/profile/{username}/drafts")
     expect(_card(page, scheduled)).to_contain_text(FAR_LABEL)  # AC-scheduled-publishing-025/1
     expect(_card(page, draft)).to_be_visible()
-    expect(_card(page, draft)).not_to_contain_text("Scheduled for")  # AC-scheduled-publishing-025/2
+    expect(_card(page, draft)).not_to_contain_text("Zamanlandı:")  # AC-scheduled-publishing-025/2
 
 
 @istanbul

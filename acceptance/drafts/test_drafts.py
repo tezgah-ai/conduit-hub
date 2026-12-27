@@ -12,8 +12,8 @@ from playwright.sync_api import expect
 PASSWORD = "jakejake"
 INVALID_TOKEN = "abc.def.ghi"
 ACTIVE = re.compile(r"(^|\s)active(\s|$)")
-# Büyük/küçük harfe duyarlıdır: `Favorite Article`, `Unfavorite Article` ile eşleşmez.
-FAVORITE_NAME = re.compile(r"Favorite Article")
+# `Favorilerden Çıkar` ile eşleşmez.
+FAVORITE_NAME = re.compile(r"Favorilere Ekle")
 ARTICLE_NOT_FOUND = {"errors": {"article": ["not found"]}}
 TOKEN_MISSING = {"errors": {"token": ["is missing"]}}
 DRAFT_INVALID = {"errors": {"draft": ["is invalid"]}}
@@ -121,11 +121,11 @@ def _open_edit_editor(page, token, article):
 
 
 def _publish_button(page):
-    return page.get_by_role("button", name="Publish Article")
+    return page.get_by_role("button", name="Makaleyi Yayımla")
 
 
 def _save_draft_button(page):
-    return page.get_by_role("button", name="Save Draft")
+    return page.get_by_role("button", name="Taslak Kaydet")
 
 
 def _click_save_draft(page):
@@ -135,7 +135,7 @@ def _click_save_draft(page):
 
 
 def _draft_mark(page):
-    return page.locator(".article-page").get_by_text("Draft", exact=True)
+    return page.locator(".article-page").get_by_text("Taslak", exact=True)
 
 
 def _article_title(page, article):
@@ -143,7 +143,7 @@ def _article_title(page, article):
 
 
 def _drafts_link(page):
-    return page.get_by_role("link", name="Drafts", exact=True)
+    return page.get_by_role("link", name="Taslaklar", exact=True)
 
 
 def _cards(page):
@@ -563,7 +563,7 @@ def test_save_empty_form_as_draft(page, api, base_url, record_property):
     _, token = _register(api)
     _open_new_editor(page, token)
     _click_save_draft(page)
-    error = page.locator(".error-messages li").filter(has_text=re.compile(r"^\s*title can't be blank\s*$"))
+    error = page.locator(".error-messages li").filter(has_text=re.compile(r"^\s*Başlık boş bırakılamaz\s*$"))
     expect(error).to_be_visible()  # AC-drafts-039/1
     expect(page).to_have_url(_url(base_url, "/editor"))  # AC-drafts-039/2
 
@@ -579,7 +579,7 @@ def test_author_sees_draft_page(page, api, record_property):
     # "Bulunmaz" satırlarından önce sayfanın istekleri bitmiş olmalı.
     page.wait_for_load_state("networkidle")
     page.wait_for_timeout(500)
-    expect(page.locator('textarea[placeholder="Write a comment..."]')).to_have_count(0)  # AC-drafts-040/2
+    expect(page.locator('textarea[placeholder="Yorum yazın..."]')).to_have_count(0)  # AC-drafts-040/2
     expect(page.get_by_role("button", name=FAVORITE_NAME)).to_have_count(0)  # AC-drafts-040/3
     expect(page.locator(".error-messages")).to_have_count(0)  # AC-drafts-040/4
     expect(page.get_by_text("İstek tamamlanamadı")).to_have_count(0)  # AC-drafts-040/5
@@ -595,7 +595,7 @@ def test_others_cannot_open_draft_page(page, api, record_property):
             page.goto(path)
         else:
             _open_as(page, viewer[0], viewer[1], path)
-        expect(page.get_by_text("Article not found").first).to_be_visible()  # AC-drafts-041/1
+        expect(page.get_by_text("Makale bulunamadı").first).to_be_visible()  # AC-drafts-041/1
 
 
 def test_published_article_page_has_no_draft_mark(page, api, record_property):

@@ -15,8 +15,8 @@ NEW_PASSWORD = "newpassword"
 RESET_PATH = "/api/users/password-reset"
 URL = re.compile(r"""https?://[^\s"'<>]+""")
 TOKEN_INVALID = {"errors": {"token": ["is invalid"]}}
-SENT_TEXT = "If an account exists for that email, we sent a reset link."
-RESET_TEXT = "Your password has been reset. Sign in with your new password."
+SENT_TEXT = "Bu e-postaya ait bir hesap varsa yenileme bağlantısı gönderdik."
+RESET_TEXT = "Şifreniz yenilendi. Yeni şifrenizle giriş yapın."
 
 
 def _suffix():
@@ -110,14 +110,14 @@ def _open_forgot_password(page):
 
 
 def _send_button(page):
-    return page.get_by_role("button", name="Send reset link")
+    return page.get_by_role("button", name="Yenileme bağlantısı gönder")
 
 
 def _submit_new_password(page, password):
     field = page.locator('input[name="password"]')
     expect(field).to_be_visible()
     field.fill(password)
-    page.get_by_role("button", name="Reset password").click()
+    page.get_by_role("button", name="Şifreyi yenile").click()
 
 
 # Şifre yenileme bağlantısı isteme
@@ -256,7 +256,7 @@ def test_mails_are_listed_newest_first(api, record_property):
 def test_login_page_links_to_forgot_password(page, base_url, record_property):
     record_property("wi", "AC-password-reset-014")
     page.goto("/login")
-    link = page.get_by_role("link", name="Forgot password?")
+    link = page.get_by_role("link", name="Şifremi unuttum")
     expect(link).to_be_visible()
     link.click()
     expect(page).to_have_url(_url(base_url, "/forgot-password"))  # AC-password-reset-014/1
@@ -290,7 +290,7 @@ def test_invalid_link_shows_error(page, record_property):
     record_property("wi", "AC-password-reset-017")
     page.goto("/reset-password?token=not-a-real-token")
     _submit_new_password(page, NEW_PASSWORD)
-    expect(page.locator(".error-messages")).to_contain_text("token is invalid")  # AC-password-reset-017/1
+    expect(page.locator(".error-messages")).to_contain_text("Şifre yenileme bağlantısı geçersiz ya da süresi dolmuş")  # AC-password-reset-017/1
     assert urlsplit(page.url).path == "/reset-password"  # AC-password-reset-017/2
 
 
@@ -298,4 +298,4 @@ def test_blank_email_form_shows_error(page, record_property):
     record_property("wi", "AC-password-reset-018")
     _open_forgot_password(page)
     _send_button(page).click()
-    expect(page.locator(".error-messages")).to_contain_text("email can't be blank")  # AC-password-reset-018/1
+    expect(page.locator(".error-messages")).to_contain_text("E-posta boş bırakılamaz")  # AC-password-reset-018/1

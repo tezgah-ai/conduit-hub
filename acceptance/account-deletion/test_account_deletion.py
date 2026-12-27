@@ -97,7 +97,7 @@ def _open_settings(page, token, user):
 
 
 def _delete_button(page):
-    button = page.get_by_role("button", name="Delete Account")
+    button = page.get_by_role("button", name="Hesabı Sil")
     expect(button).to_be_visible()
     return button
 
@@ -274,7 +274,7 @@ def test_delete_through_form(page, api, base_url, record_property):
     page.fill('input[name="currentPassword"]', PASSWORD)
     button.click()
     expect(page).to_have_url(_url(base_url, "/"))  # AC-account-deletion-013/1
-    expect(_navbar_link(page, "Sign in")).to_be_visible()  # AC-account-deletion-013/3
+    expect(_navbar_link(page, "Giriş Yap")).to_be_visible()  # AC-account-deletion-013/3
     assert page.evaluate("() => localStorage.getItem('jwtToken')") is None  # AC-account-deletion-013/2
     assert api.get(f"/api/profiles/{user['username']}")[0] == 404  # AC-account-deletion-013/4
 
@@ -286,7 +286,7 @@ def test_form_with_wrong_password(page, api, base_url, record_property):
     button = _delete_button(page)
     page.fill('input[name="currentPassword"]', WRONG_PASSWORD)
     button.click()
-    expect(_error_message(page, "password is invalid")).to_be_visible()  # AC-account-deletion-014/1
+    expect(_error_message(page, "Şifre geçersiz")).to_be_visible()  # AC-account-deletion-014/1
     expect(page).to_have_url(_url(base_url, "/settings"))  # AC-account-deletion-014/2
     expect(_navbar_link(page, user["username"])).to_be_visible()  # AC-account-deletion-014/3
 
@@ -296,5 +296,5 @@ def test_form_with_blank_password(page, api, base_url, record_property):
     user, token = _register(api)
     _open_settings(page, token, user)
     _delete_button(page).click()
-    expect(_error_message(page, "password can't be blank")).to_be_visible()  # AC-account-deletion-015/1
+    expect(_error_message(page, "Şifre boş bırakılamaz")).to_be_visible()  # AC-account-deletion-015/1
     expect(page).to_have_url(_url(base_url, "/settings"))  # AC-account-deletion-015/2

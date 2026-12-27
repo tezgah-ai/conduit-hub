@@ -31,7 +31,7 @@ PROFANE_WORDS = [
     "cunt",
 ]
 COMMENT_CARDS = ".card:not(.comment-form)"
-COMMENT_INPUT = 'textarea[placeholder="Write a comment..."]'
+COMMENT_INPUT = 'textarea[placeholder="Yorum yazın..."]'
 
 
 def _register(api):
@@ -136,8 +136,8 @@ def test_page_shows_profanity_error(page, api, record_property):
     page.goto(f"/article/{slug}")
     comment_input = page.locator(COMMENT_INPUT)
     comment_input.fill("This is shit")
-    page.get_by_role("button", name="Post Comment").click()
+    page.get_by_role("button", name="Yorum Gönder").click()
     errors = page.locator(".error-messages li")
-    expect(errors.filter(has_text=re.compile(r"^\s*body contains profanity\s*$"))).to_be_visible()  # AC-comment-profanity-006/1
+    expect(errors.filter(has_text=re.compile(r"^\s*Metin küfür içeriyor\s*$"))).to_be_visible()  # AC-comment-profanity-006/1
     expect(comment_input).to_have_value("This is shit")  # AC-comment-profanity-006/2
     expect(page.locator(COMMENT_CARDS)).to_have_count(0)  # AC-comment-profanity-006/3

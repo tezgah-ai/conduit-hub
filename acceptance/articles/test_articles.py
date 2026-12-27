@@ -104,7 +104,7 @@ def _fill_required(page, fields):
 
 
 def _add_tag(page, tag):
-    tag_input = page.locator('input[placeholder="Enter tags"]')
+    tag_input = page.locator('input[placeholder="Etiket girin"]')
     tag_input.fill(tag)
     tag_input.press("Enter")
 
@@ -114,11 +114,11 @@ def _tag_pills(page):
 
 
 def _publish(page):
-    page.get_by_role("button", name="Publish Article").click()
+    page.get_by_role("button", name="Makaleyi Yayımla").click()
 
 
 def _publish_new(page):
-    """`Publish Article` butonuna basar ve `POST /api/articles` cevabındaki slug'ı döner."""
+    """`Makaleyi Yayımla` butonuna basar ve `POST /api/articles` cevabındaki slug'ı döner."""
     with page.expect_response(lambda r: r.url.endswith("/api/articles") and r.request.method == "POST") as info:
         _publish(page)
     response = info.value
@@ -131,11 +131,11 @@ def _on_article_page(page, text):
 
 
 def _edit_link(page):
-    return page.get_by_role("link", name="Edit Article")
+    return page.get_by_role("link", name="Makaleyi Düzenle")
 
 
 def _delete_button(page):
-    return page.get_by_role("button", name="Delete Article")
+    return page.get_by_role("button", name="Makaleyi Sil")
 
 
 # Makale oluşturma
@@ -418,7 +418,7 @@ def test_enter_does_not_submit_form(page, api, base_url, record_property):
     _open_new_editor(page, token)
     _add_tag(page, "a")
     expect(page.locator(".tag-list").get_by_text("a", exact=True)).to_be_visible()  # AC-articles-027/1
-    expect(page.locator('input[placeholder="Enter tags"]')).to_have_value("")  # AC-articles-027/2
+    expect(page.locator('input[placeholder="Etiket girin"]')).to_have_value("")  # AC-articles-027/2
     expect(page).to_have_url(_url(base_url, "/editor"))  # AC-articles-027/3
 
 
@@ -431,9 +431,9 @@ def test_empty_form_shows_api_errors(page, api, base_url, record_property):
     _open_new_editor(page, token)
     _publish(page)
     errors = page.locator(".error-messages li")
-    expect(errors.filter(has_text=re.compile(r"^\s*title can't be blank\s*$"))).to_be_visible()  # AC-articles-028/1
-    expect(errors.filter(has_text=re.compile(r"^\s*description can't be blank\s*$"))).to_be_visible()  # AC-articles-028/2
-    expect(errors.filter(has_text=re.compile(r"^\s*body can't be blank\s*$"))).to_be_visible()  # AC-articles-028/3
+    expect(errors.filter(has_text=re.compile(r"^\s*Başlık boş bırakılamaz\s*$"))).to_be_visible()  # AC-articles-028/1
+    expect(errors.filter(has_text=re.compile(r"^\s*Açıklama boş bırakılamaz\s*$"))).to_be_visible()  # AC-articles-028/2
+    expect(errors.filter(has_text=re.compile(r"^\s*Metin boş bırakılamaz\s*$"))).to_be_visible()  # AC-articles-028/3
     expect(page).to_have_url(_url(base_url, "/editor"))  # AC-articles-028/4
 
 
@@ -479,7 +479,7 @@ def test_editor_for_missing_article(page, api, record_property):
     record_property("wi", "AC-articles-032")
     _, token = _register(api)
     _open_with_token(page, token, "/editor/no-such-article")
-    expect(page.get_by_text("Article not found").first).to_be_visible()  # AC-articles-032/1
+    expect(page.get_by_text("Makale bulunamadı").first).to_be_visible()  # AC-articles-032/1
     expect(page.locator('input[name="title"]')).to_have_count(0)  # AC-articles-032/2
 
 
@@ -512,7 +512,7 @@ def test_navbar_new_article_link(page, api, base_url, record_property):
     record_property("wi", "AC-articles-036")
     _, token = _register(api)
     _open_with_token(page, token, "/")
-    page.locator(".navbar").get_by_role("link", name="New Article").click()
+    page.locator(".navbar").get_by_role("link", name="Yeni Makale").click()
     expect(page).to_have_url(_url(base_url, "/editor"))  # AC-articles-036/1
 
 
@@ -562,7 +562,7 @@ def test_javascript_link_is_inert(page, api, record_property):
 def test_missing_article_page(page, record_property):
     record_property("wi", "AC-articles-040")
     page.goto("/article/no-such-article")
-    expect(page.get_by_text("Article not found").first).to_be_visible()  # AC-articles-040/1
+    expect(page.get_by_text("Makale bulunamadı").first).to_be_visible()  # AC-articles-040/1
 
 
 # Makale sayfasında yazar işlemleri
@@ -628,7 +628,7 @@ def _open_timed(page, article):
 
 
 def _click_home(page, start):
-    page.locator(".navbar").get_by_role("link", name="Home", exact=True).click(timeout=_remaining_ms(start))
+    page.locator(".navbar").get_by_role("link", name="Ana Sayfa", exact=True).click(timeout=_remaining_ms(start))
 
 
 def test_repeated_bold_marker_does_not_freeze_page(page, api, base_url, record_property):
@@ -744,32 +744,32 @@ def _reading_time(page, api, body):
 def test_reading_time_of_long_article(page, api, record_property):
     record_property("wi", "AC-articles-053")
     reading_time = _reading_time(page, api, _words(450))
-    expect(reading_time).to_have_text("3 min read")  # AC-articles-053/1
+    expect(reading_time).to_have_text("3 dk okuma")  # AC-articles-053/1
 
 
 def test_reading_time_of_exactly_200_words(page, api, record_property):
     record_property("wi", "AC-articles-054")
     reading_time = _reading_time(page, api, _words(200))
-    expect(reading_time).to_have_text("1 min read")  # AC-articles-054/1
+    expect(reading_time).to_have_text("1 dk okuma")  # AC-articles-054/1
 
 
 def test_reading_time_of_201_words(page, api, record_property):
     record_property("wi", "AC-articles-055")
     reading_time = _reading_time(page, api, _words(201))
-    expect(reading_time).to_have_text("2 min read")  # AC-articles-055/1
+    expect(reading_time).to_have_text("2 dk okuma")  # AC-articles-055/1
 
 
 def test_markdown_markers_are_not_counted_as_words(page, api, record_property):
     record_property("wi", "AC-articles-056")
     body = f"## {_words(100)}\n\n- {_words(50)}\n\n> {_words(50)}"
     reading_time = _reading_time(page, api, body)
-    expect(reading_time).to_have_text("1 min read")  # AC-articles-056/1
+    expect(reading_time).to_have_text("1 dk okuma")  # AC-articles-056/1
 
 
 def test_reading_time_of_body_without_words(page, api, record_property):
     record_property("wi", "AC-articles-057")
     reading_time = _reading_time(page, api, "***")
-    expect(reading_time).to_have_text("1 min read")  # AC-articles-057/1
+    expect(reading_time).to_have_text("1 dk okuma")  # AC-articles-057/1
 
 
 # Başlık değişince slug

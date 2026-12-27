@@ -13,9 +13,9 @@ ACTIVE = re.compile(r"(^|\s)active(\s|$)")
 PRIMARY = re.compile(r"(^|\s)btn-primary(\s|$)")
 OUTLINE = re.compile(r"(^|\s)btn-outline-primary(\s|$)")
 FAVORITE_URL = re.compile(r"/api/articles/[^/?]+/favorite$")
-# Büyük/küçük harfe duyarlıdır: `Favorite Article`, `Unfavorite Article` ile eşleşmez.
-FAVORITE_NAME = re.compile(r"Favorite Article")
-UNFAVORITE_NAME = re.compile(r"Unfavorite Article")
+# İki metin birbirini içermez.
+FAVORITE_NAME = re.compile(r"Favorilere Ekle")
+UNFAVORITE_NAME = re.compile(r"Favorilerden Çıkar")
 ARTICLE_NOT_FOUND = {"errors": {"article": ["not found"]}}
 TOKEN_MISSING = {"errors": {"token": ["is missing"]}}
 
@@ -538,7 +538,7 @@ def test_author_sees_no_favorite_button(page, api, record_property):
     expect(_favorite_button(page).first).to_be_visible()
     _open_as(page, author, token, path)
     # Kontrol adımı: yazara özel düğme görünene kadar beklenir.
-    expect(page.get_by_role("button", name="Delete Article").first).to_be_visible()
+    expect(page.get_by_role("button", name="Makaleyi Sil").first).to_be_visible()
     expect(page.get_by_role("button", name=FAVORITE_NAME)).to_have_count(0)  # AC-favorites-030/1
     expect(page.get_by_role("button", name=UNFAVORITE_NAME)).to_have_count(0)  # AC-favorites-030/2
 
@@ -554,11 +554,11 @@ def test_favorites_tab_on_profile(page, api, base_url, record_property):
     _favorite(api, token, favorited["slug"])
     page.goto(f"/profile/{username}")
     profile = page.locator(".profile-page")
-    favorites_tab = profile.get_by_role("link", name="Favorited Articles")
+    favorites_tab = profile.get_by_role("link", name="Favori Makaleler")
     favorites_tab.click()
     expect(page).to_have_url(_url(base_url, f"/profile/{username}/favorites"))  # AC-favorites-031/1
     expect(favorites_tab).to_have_class(ACTIVE)  # AC-favorites-031/2
-    expect(profile.get_by_role("link", name="My Articles")).not_to_have_class(ACTIVE)  # AC-favorites-031/3
+    expect(profile.get_by_role("link", name="Makaleler", exact=True)).not_to_have_class(ACTIVE)  # AC-favorites-031/3
     user_info = page.locator(".user-info")
     expect(user_info.get_by_text(username, exact=True).first).to_be_visible()  # AC-favorites-031/4
     expect(_cards(page)).to_have_text(_card_texts([favorited]))  # AC-favorites-031/5
@@ -575,7 +575,7 @@ def test_favorites_page_without_favorites(page, api, record_property):
 def test_favorites_page_of_missing_user(page, record_property):
     record_property("wi", "AC-favorites-033")
     page.goto(f"/profile/{_unique('nobody')}/favorites")
-    expect(page.get_by_text("Profile not found")).to_be_visible()  # AC-favorites-033/1
+    expect(page.get_by_text("Profil bulunamadı")).to_be_visible()  # AC-favorites-033/1
 
 
 def test_favorites_second_page(page, api, base_url, record_property):
