@@ -6,7 +6,7 @@ Bir yorumda birine seslenildiğinde o kişinin bundan haberi olmuyor. Makalenin 
 
 ## Ne değişiyor
 
-Yeni bir yorumda `@<username>` yazılınca o kullanıcıya bildirim gider. Bildirim, bildirimler sayfasında görünür, okunmamış sayısına eklenir ve makaleye götürür.
+Yeni bir yorumda `@<username>` yazılınca o kullanıcıya bildirim gider. Bildirim, bildirimler sayfasında görünür, okunmamış sayısına eklenir ve makaleye götürür. Bildirim metni Türkçedir: `<username>, <title> makalesindeki bir yorumda sizden bahsetti`.
 
 ## Kullanıcı
 
