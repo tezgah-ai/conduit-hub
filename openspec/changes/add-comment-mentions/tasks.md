@@ -9,5 +9,5 @@
 ## conduit-web
 
 - [ ] 2.1 `Notification` tipine `mention` türünü ekle.
-- [ ] 2.2 Bildirimler sayfasında `mention` için `<username> mentioned you in a comment on <title>` metnini ve makale linkini göster.
+- [ ] 2.2 Bildirimler sayfasında `mention` için `<username>, <title> makalesindeki bir yorumda sizden bahsetti` metnini ve makale linkini göster.
 - [ ] 2.3 Unit test: `mention` bildiriminin metni ve linki.
