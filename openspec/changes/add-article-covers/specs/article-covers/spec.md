@@ -17,8 +17,8 @@ Web uygulaması, her `.article-preview` kartında ve makale sayfasının `.banne
 #### Scenario: AC-article-covers-002 Aynı makale her yerde aynı kapağı alır
 - **GIVEN** kullanıcının takip ettiği yeni bir yazarın etiketli bir makalesi vardır
 - **WHEN** kullanıcı sırayla `/?feed=following`, `/profile/<yazar>` ve `/article/<slug>` adreslerini açar
-- **THEN** üç sayfadaki `.cover svg` öğelerinin iç işaretlemesi aynıdır
-- **AND** üç sayfadaki `.cover` öğelerinin zemin rengi aynıdır
+- **THEN** makalenin iki listedeki `.article-preview` kartında ve makale sayfasının `.banner` alanında bulunan `.cover svg` öğelerinin iç işaretlemesi aynıdır
+- **AND** bu üç `.cover` öğesinin zemin rengi aynıdır
 - **AND** makale sayfasındaki kapak `.article-page .banner` içindedir
 
 #### Scenario: AC-article-covers-003 Okuma listesi, etiket, arama ve taslak kartları

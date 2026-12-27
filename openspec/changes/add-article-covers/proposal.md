@@ -47,8 +47,8 @@ Yalnızca `conduit-web`. Gereken `title` ve `tagList` alanları API cevabında z
 - Ana sayfa `.banner` ile açılıyor: `conduit-web:src/HomePage.tsx:280`
 - Bütün kartlar aynı biçimde alt alta listeleniyor: `conduit-web:src/HomePage.tsx:210`
 - Ana sayfa sayfa başına 50 makale gösteriyor: `conduit-web:src/HomePage.tsx:21`
-- `Genel Akış` ve `Akışım` en yeniden eskiyedir, beğeni sırayı etkilemez: `conduit-api:src/conduit/repositories/articles.py:141`
-- `En Beğenilenler` favori sayısına, eşitlikte yeniliğe göre sıralanıyor: `conduit-api:src/conduit/repositories/articles.py:160`
+- `Genel Akış` ve `Akışım` en yeniden eskiyedir, beğeni sırayı etkilemez: `conduit-api:src/conduit/repositories/articles.py:159`
+- `En Beğenilenler` favori sayısına, eşitlikte yeniliğe göre sıralanıyor: `conduit-api:src/conduit/repositories/articles.py:162`
 - Favorilemek karttaki sayıyı günceller, listeyi yeniden sıralamaz: `conduit-web:src/HomePage.tsx:163`
 - Kapak bileşeni var ve yalnızca editörde kullanılıyor: `conduit-web:src/Cover.tsx:11`, `conduit-web:src/EditorPage.tsx:152`
 - Editör kapağı etiketsizken `#0d5c3a` zeminlidir: AC-editor-001
