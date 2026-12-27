@@ -31,7 +31,7 @@ Sistem, `GET /api/profiles/:username` isteğine oturum istemeden 200 ile `profil
 - **AND** `profile.following` alanı `false` olur
 
 ### Requirement: Yazarı takip etme ve bırakma
-Sistem, geçerli token taşıyan `POST /api/profiles/:username/follow` isteğiyle yazarı takip etmeli, `DELETE` isteğiyle takibi bırakmalı ve ikisinde de 200 ile güncel Profile döndürmelidir (SHALL). İstekler tekrarlandığında aynı sonucu vermeli ve takip yalnızca istek yapan kullanıcıya ait olmalıdır (MUST). Kullanıcının kendisi için yapılan istek 200 ve `following: false` döndürmeli, takip kaydetmemelidir (MUST).
+Sistem, geçerli token taşıyan `POST /api/profiles/:username/follow` ile yazarı takip etmeli, `DELETE` ile takibi bırakmalı ve ikisinde de 200 ile güncel Profile döndürmelidir (SHALL). Engel varken `POST` bunun istisnasıdır. İstekler tekrarlandığında aynı sonucu vermeli ve takip yalnızca istek yapan kullanıcıya ait olmalıdır (MUST). Kendisi için yapılan istek 200 ve `following: false` döndürmeli, takip kaydetmemelidir (MUST).
 
 #### Scenario: AC-profiles-004 Yazarı takip etme
 - **GIVEN** bir kullanıcı giriş yapmıştır ve takip etmediği bir yazar vardır
@@ -179,7 +179,7 @@ Web uygulaması, profil sayfasında sayfa başına 20 makale göstermeli ve yaza
 - **AND** `2` metinli `.page-item` `active` class'ını taşır
 
 ### Requirement: Profil sayfasında takip düğmesi
-Web uygulaması, başkasının profilinde takip durumuna göre `Takip et: {username}` ya da `Takibi bırak: {username}` düğmesi göstermeli, düğme durumu sayfayı yenilemeden değiştirmelidir (SHALL). Oturumsuz ziyaretçi düğmeyle `/login` adresine gitmelidir (MUST). Kendi profilinde düğme yerine `/settings` adresine giden `Profil Ayarlarını Düzenle` linki görünmelidir (MUST). İstek başarısızsa düğme değişmemeli, `İstek tamamlanamadı` görünmelidir (MUST).
+Web uygulaması, başkasının profilinde duruma göre `Takip et: {username}` ya da `Takibi bırak: {username}` düğmesi göstermeli, sayfa yenilenmeden değiştirmelidir (SHALL). Engellenen profilde düğme olmaz. Oturumsuz tıklama `/login` açmalıdır (MUST). Kendi profilinde yerine `/settings` adresine giden `Profil Ayarlarını Düzenle` linki görünmelidir (MUST). Başarısız istekte düğme değişmemeli, `İstek tamamlanamadı` görünmelidir (MUST).
 
 #### Scenario: AC-profiles-026 Profilden takip etme
 - **GIVEN** oturumlu kullanıcı takip etmediği bir yazarın profilindedir
