@@ -46,6 +46,10 @@ Yalnızca `conduit-web`.
 - Hesap silme uyarısı, alanı ve butonu İngilizce: `conduit-web:src/SettingsPage.tsx:145`
 - Bildirim cümleleri İngilizce: `conduit-web:src/NotificationsPage.tsx:14`
 - Profil sayfasındaki takipçi sayısı `Followers: N` biçiminde: `conduit-web:src/ProfilePage.tsx:70`
+- Sabitleme düğmesi `Pin Article` / `Unpin Article`, kart etiketi `Pinned`: `conduit-web:src/ArticlePage.tsx:174`, `conduit-web:src/HomePage.tsx:71`
+- Link kopyalama butonu `Copy Link` / `Link Copied`, elle kopyalama alanının adı `Article link`: `conduit-web:src/CopyLinkButton.tsx:34`
+- Arama kutusunun placeholder'ı ve erişilebilirlik adı `Search articles`: `conduit-web:src/SearchBox.tsx:50`
+- Uzun arama metninde API `q` alanı için İngilizce hata döndürüyor: `conduit-api:src/conduit/services/validation.py:111`
 - Tarihler `en-US` biçiminde: `conduit-web:src/format.ts:2`
 - Sayfanın dili `en`: `conduit-web:index.html:2`
 - Hata mesajı API'nin alan adı ve İngilizce mesajı birleştirilerek gösteriliyor: `conduit-web:src/api.ts:76`
@@ -64,6 +68,21 @@ Yalnızca `conduit-web`.
 - AC-account-deletion-013
 - AC-account-deletion-014
 - AC-account-deletion-015
+- AC-article-link-copy-001
+- AC-article-link-copy-002
+- AC-article-link-copy-003
+- AC-article-link-copy-004
+- AC-article-link-copy-005
+- AC-article-link-copy-006
+- AC-article-pinning-014
+- AC-article-pinning-015
+- AC-article-pinning-016
+- AC-article-pinning-017
+- AC-article-pinning-018
+- AC-article-pinning-019
+- AC-article-search-011
+- AC-article-search-015
+- AC-article-search-016
 - AC-article-list-017
 - AC-article-list-033
 - AC-articles-025
@@ -183,6 +202,21 @@ Yok
 - `AC-account-deletion-013`: bugün `Delete Account`, `Sign in` → bu işten sonra `Hesabı Sil`, `Giriş Yap`
 - `AC-account-deletion-014`: bugün `password is invalid` → bu işten sonra `Şifre geçersiz`
 - `AC-account-deletion-015`: bugün `password can't be blank` → bu işten sonra `Şifre boş bırakılamaz`
+- `AC-article-link-copy-001`: bugün buton `Copy Link` → bu işten sonra `Linki Kopyala`
+- `AC-article-link-copy-002`: bugün buton `Copy Link` → bu işten sonra `Linki Kopyala`
+- `AC-article-link-copy-003`: bugün buton `Copy Link` → bu işten sonra `Linki Kopyala`
+- `AC-article-link-copy-004`: bugün buton `Copy Link` → bu işten sonra `Linki Kopyala`
+- `AC-article-link-copy-005`: bugün `Copy Link`, `Link Copied` → bu işten sonra `Linki Kopyala`, `Link Kopyalandı`
+- `AC-article-link-copy-006`: bugün aranan `Copy Link` → bu işten sonra `Linki Kopyala`
+- `AC-article-pinning-014`: bugün `Pin Article`, `Unpin Article` → bu işten sonra `Makaleyi Sabitle`, `Sabitlemeyi Kaldır`
+- `AC-article-pinning-015`: bugün `Unpin Article`, `Pin Article` → bu işten sonra `Sabitlemeyi Kaldır`, `Makaleyi Sabitle`
+- `AC-article-pinning-016`: bugün aranan `Pin Article` ve `Unpin Article` → bu işten sonra `Makaleyi Sabitle` ve `Sabitlemeyi Kaldır`
+- `AC-article-pinning-017`: bugün düğme `Pin Article` → bu işten sonra `Makaleyi Sabitle`
+- `AC-article-pinning-018`: bugün kart etiketi `Pinned` → bu işten sonra `Sabitlendi`
+- `AC-article-pinning-019`: bugün aranan `Pinned` → bu işten sonra `Sabitlendi`
+- `AC-article-search-011`: bugün etkin link `Global Feed` → bu işten sonra `Genel Akış`
+- `AC-article-search-015`: bugün etkin link `Global Feed` → bu işten sonra `Genel Akış`
+- `AC-article-search-016`: bugün link `Global Feed` → bu işten sonra `Genel Akış`
 - `AC-article-list-017`: bugün etkin sekme `Global Feed` → bu işten sonra `Genel Akış`
 - `AC-article-list-033`: bugün `Most Favorited`, `Global Feed` → bu işten sonra `En Beğenilenler`, `Genel Akış`
 - `AC-articles-025`: bugün buton `Publish Article` → bu işten sonra `Makaleyi Yayımla`

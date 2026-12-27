@@ -76,6 +76,12 @@ Web uygulaması, sayfanın dilini `tr` olarak bildirmeli ve arayüzün sabit met
 - **THEN** `h1` metni `Bildirimler` olur
 - **AND** `.empty-notifications-message` metni `Henüz bildirim yok.` olur
 
+#### Scenario: AC-localization-016 Arama kutusu metinleri
+- **GIVEN** web uygulaması çalışıyor
+- **WHEN** ziyaretçi `/` adresini açar
+- **THEN** `input[name="q"]` alanının `placeholder` değeri `Makale ara` olur
+- **AND** `input[name="q"]` alanının `aria-label` değeri `Makale ara` olur
+
 ### Requirement: Türkçe tarih biçimi
 Web uygulaması, makale ve yorum tarihlerini gün, Türkçe ay adı ve yıl sırasıyla göstermelidir (SHALL).
 

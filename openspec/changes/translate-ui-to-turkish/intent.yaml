@@ -9,6 +9,21 @@ behavior_changes:
   - {scenario: AC-account-deletion-013, kind: modified}
   - {scenario: AC-account-deletion-014, kind: modified}
   - {scenario: AC-account-deletion-015, kind: modified}
+  - {scenario: AC-article-link-copy-001, kind: modified}
+  - {scenario: AC-article-link-copy-002, kind: modified}
+  - {scenario: AC-article-link-copy-003, kind: modified}
+  - {scenario: AC-article-link-copy-004, kind: modified}
+  - {scenario: AC-article-link-copy-005, kind: modified}
+  - {scenario: AC-article-link-copy-006, kind: modified}
+  - {scenario: AC-article-pinning-014, kind: modified}
+  - {scenario: AC-article-pinning-015, kind: modified}
+  - {scenario: AC-article-pinning-016, kind: modified}
+  - {scenario: AC-article-pinning-017, kind: modified}
+  - {scenario: AC-article-pinning-018, kind: modified}
+  - {scenario: AC-article-pinning-019, kind: modified}
+  - {scenario: AC-article-search-011, kind: modified}
+  - {scenario: AC-article-search-015, kind: modified}
+  - {scenario: AC-article-search-016, kind: modified}
   - {scenario: AC-article-list-017, kind: modified}
   - {scenario: AC-article-list-033, kind: modified}
   - {scenario: AC-articles-025, kind: modified}
