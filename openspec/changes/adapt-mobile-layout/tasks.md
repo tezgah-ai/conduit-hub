@@ -7,6 +7,6 @@
 - [ ] 1.5 900 px altında `/article/:slug`, `/editor` ve `/editor/:slug` sayfalarında alt çubuğu gösterme ve onun için sayfa altında boşluk bırakma
 - [ ] 1.6 Öteki sayfalarda alt çubuğu aşağı kaydırınca ekranın dışına kaydır, yukarı kaydırınca geri getir; sayfa en üstteyken, adres değişince ve çubuktaki bir link odak alınca göster. Birkaç piksellik titremeyi ve iOS'un uçlardaki esnemesini yön değişikliği sayma
 - [ ] 1.7 Alt çubuğu olan sayfalarda çubuk yüksekliği kadar sayfa altı boşluğu bırak; kısa sayfada footer çubuğun altında kalmasın
-- [ ] 1.8 Uzun username'i menüde kısalt
+- [ ] 1.8 900 px altında profil linkinde username yerine `Profil` göster (erişilebilir ad da `Profil`), 900 px ve üstünde username'i göster ve uzunsa kısalt. Link DOM'da tek kalsın
 - [ ] 1.9 Bütün sayfaları 360 px'e oturt: uzun kelime ve adresleri kır, resimleri kapsayıcıya sığdır, kod bloğunu kendi içinde kaydır, makale düğmelerini satır atlat, kart ve etiket satırlarını sığdır. Taşmayı `overflow-x: hidden` ile gizleyerek çözme
-- [ ] 1.10 Unit test'leri ekle: menünün tek kez render edilmesi, link ve buton adlarının korunması, sayfaya göre alt çubuğun gizlenmesi, kaydırma yönü mantığı (titreme ve negatif kaydırma dahil), stil dosyasındaki tema renkleri
+- [ ] 1.10 Unit test'leri ekle: menünün tek kez render edilmesi, link ve buton adlarının korunması, profil linkinin dar ekranda `Profil`, geniş ekranda username olması, sayfaya göre alt çubuğun gizlenmesi, kaydırma yönü mantığı (titreme ve negatif kaydırma dahil), stil dosyasındaki tema renkleri
