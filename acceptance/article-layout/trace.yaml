@@ -1,0 +1,203 @@
+schema: factory/trace@1
+scenarios:
+  AC-article-layout-001:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_reading_column_on_wide_screen
+        file: acceptance/article-layout/test_article_layout.py
+      - line: 2
+        kind: positive
+        test: test_reading_column_on_wide_screen
+        file: acceptance/article-layout/test_article_layout.py
+      - line: 3
+        kind: positive
+        test: test_reading_column_on_wide_screen
+        file: acceptance/article-layout/test_article_layout.py
+      - line: 4
+        kind: positive
+        test: test_reading_column_on_wide_screen
+        file: acceptance/article-layout/test_article_layout.py
+  AC-article-layout-002:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_text_fits_on_phone
+        file: acceptance/article-layout/test_article_layout.py
+      - line: 2
+        kind: negative
+        test: test_text_fits_on_phone
+        file: acceptance/article-layout/test_article_layout.py
+  AC-article-layout-003:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_actions_on_the_right_on_wide_screen
+        file: acceptance/article-layout/test_article_layout.py
+      - line: 2
+        kind: positive
+        test: test_actions_on_the_right_on_wide_screen
+        file: acceptance/article-layout/test_article_layout.py
+  AC-article-layout-004:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_actions_at_the_bottom_on_narrow_screen
+        file: acceptance/article-layout/test_article_layout.py
+      - line: 2
+        kind: positive
+        test: test_actions_at_the_bottom_on_narrow_screen
+        file: acceptance/article-layout/test_article_layout.py
+  AC-article-layout-005:
+    level: ui
+    then:
+      - line: 1
+        kind: negative
+        test: test_bottom_bar_does_not_cover_content
+        file: acceptance/article-layout/test_article_layout.py
+  AC-article-layout-006:
+    level: ui
+    then:
+      - line: 1
+        kind: negative
+        test: test_buttons_do_not_touch
+        file: acceptance/article-layout/test_article_layout.py
+      - line: 2
+        kind: positive
+        test: test_buttons_do_not_touch
+        file: acceptance/article-layout/test_article_layout.py
+  AC-article-layout-007:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_author_opens_menu
+        file: acceptance/article-layout/test_article_layout.py
+      - line: 2
+        kind: positive
+        test: test_author_opens_menu
+        file: acceptance/article-layout/test_article_layout.py
+  AC-article-layout-008:
+    level: ui
+    then:
+      - line: 1
+        kind: negative
+        test: test_menu_closes
+        file: acceptance/article-layout/test_article_layout.py
+  AC-article-layout-009:
+    level: ui
+    then:
+      - line: 1
+        kind: negative
+        test: test_others_see_no_menu
+        file: acceptance/article-layout/test_article_layout.py
+  AC-article-layout-010:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_draft_menu
+        file: acceptance/article-layout/test_article_layout.py
+      - line: 2
+        kind: negative
+        test: test_draft_menu
+        file: acceptance/article-layout/test_article_layout.py
+  AC-article-layout-011:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_cancel_delete
+        file: acceptance/article-layout/test_article_layout.py
+      - line: 2
+        kind: positive
+        test: test_cancel_delete
+        file: acceptance/article-layout/test_article_layout.py
+  AC-article-layout-012:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_cancel_delete_with_escape
+        file: acceptance/article-layout/test_article_layout.py
+      - line: 2
+        kind: positive
+        test: test_cancel_delete_with_escape
+        file: acceptance/article-layout/test_article_layout.py
+  AC-article-layout-013:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_go_to_heading_on_wide_screen
+        file: acceptance/article-layout/test_article_layout.py
+      - line: 2
+        kind: negative
+        test: test_go_to_heading_on_wide_screen
+        file: acceptance/article-layout/test_article_layout.py
+  AC-article-layout-014:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_contents_closed_on_narrow_screen
+        file: acceptance/article-layout/test_article_layout.py
+  AC-article-layout-015:
+    level: ui
+    then:
+      - line: 1
+        kind: negative
+        test: test_article_without_headings
+        file: acceptance/article-layout/test_article_layout.py
+  AC-article-layout-016:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_reading_settings_panel_fits_on_screen
+        file: acceptance/article-layout/test_article_layout.py
+  AC-article-layout-017:
+    level: ui
+    then:
+      - line: 1
+        kind: negative
+        test: test_toolbar_and_panel_are_not_white_on_paper
+        file: acceptance/article-layout/test_article_layout.py
+      - line: 2
+        kind: negative
+        test: test_toolbar_and_panel_are_not_white_on_paper
+        file: acceptance/article-layout/test_article_layout.py
+  AC-article-layout-018:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_toolbar_buttons_shape
+        file: acceptance/article-layout/test_article_layout.py
+      - line: 2
+        kind: positive
+        test: test_toolbar_buttons_shape
+        file: acceptance/article-layout/test_article_layout.py
+      - line: 3
+        kind: positive
+        test: test_toolbar_buttons_shape
+        file: acceptance/article-layout/test_article_layout.py
+  AC-article-layout-019:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_delete_dialog_buttons_shape
+        file: acceptance/article-layout/test_article_layout.py
+      - line: 2
+        kind: positive
+        test: test_delete_dialog_buttons_shape
+        file: acceptance/article-layout/test_article_layout.py
+      - line: 3
+        kind: positive
+        test: test_delete_dialog_buttons_shape
+        file: acceptance/article-layout/test_article_layout.py

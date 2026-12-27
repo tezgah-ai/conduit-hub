@@ -298,7 +298,7 @@ def test_enlarge_text(page, api, record_property):
     _open_article(page, _new_slug(api))
     _open_panel(page)
     _size(page, "Büyük").click()
-    expect(_paragraph(page)).to_have_css("font-size", "21.2px")  # AC-reading-preferences-003/1
+    expect(_paragraph(page)).to_have_css("font-size", "22px")  # AC-reading-preferences-003/1
     expect(_list_item(page)).to_have_css("font-size", "18px")  # AC-reading-preferences-003/2
     expect(_heading(page)).to_have_css("font-size", "34px")  # AC-reading-preferences-003/3
     expect(_size(page, "Büyük")).to_have_attribute("aria-pressed", "true")  # AC-reading-preferences-003/4
@@ -309,7 +309,7 @@ def test_largest_size(page, api, record_property):
     _open_article(page, _new_slug(api))
     _open_panel(page)
     _size(page, "En büyük").click()
-    expect(_paragraph(page)).to_have_css("font-size", "23.2px")  # AC-reading-preferences-004/1
+    expect(_paragraph(page)).to_have_css("font-size", "24px")  # AC-reading-preferences-004/1
     assert _line_height_ratio(_paragraph(page)) >= 1.4  # AC-reading-preferences-004/2
 
 
@@ -318,10 +318,20 @@ def test_small_size_and_back_to_normal(page, api, record_property):
     _open_article(page, _new_slug(api))
     _open_panel(page)
     _size(page, "Küçük").click()
-    expect(_paragraph(page)).to_have_css("font-size", "17.2px")
+    expect(_paragraph(page)).to_have_css("font-size", "18px")
     _size(page, "Normal").click()
-    expect(_paragraph(page)).to_have_css("font-size", "19.2px")  # AC-reading-preferences-005/1
+    expect(_paragraph(page)).to_have_css("font-size", "20px")  # AC-reading-preferences-005/1
     expect(_size(page, "Normal")).to_have_attribute("aria-pressed", "true")  # AC-reading-preferences-005/2
+
+
+def test_enlarge_text_on_phone(page, api, record_property):
+    record_property("wi", "AC-reading-preferences-018")
+    slug = _new_slug(api)
+    page.set_viewport_size({"width": 390, "height": 844})
+    _open_article(page, slug)
+    _open_panel(page)
+    _size(page, "Büyük").click()
+    expect(_paragraph(page)).to_have_css("font-size", "20px")  # AC-reading-preferences-018/1
 
 
 # Makale yazı tipi
@@ -475,7 +485,7 @@ def test_size_survives_reload_and_other_article(page, api, record_property):
     expect(_size(page, "Büyük")).to_have_attribute("aria-pressed", "true")
     page.reload()
     _open_article(page, second)
-    expect(_paragraph(page)).to_have_css("font-size", "21.2px")  # AC-reading-preferences-011/1
+    expect(_paragraph(page)).to_have_css("font-size", "22px")  # AC-reading-preferences-011/1
     assert _stored(page, "reading-size", "large") == "large"  # AC-reading-preferences-011/2
 
 
@@ -498,6 +508,6 @@ def test_unknown_stored_values_are_defaults(page, api, record_property):
     page.emulate_media(color_scheme="light")
     _store(page, reading_size="dev", reading_font="el-yazisi", paper="mavi")
     _open_article(page, slug)
-    expect(_paragraph(page)).to_have_css("font-size", "19.2px")  # AC-reading-preferences-013/1
+    expect(_paragraph(page)).to_have_css("font-size", "20px")  # AC-reading-preferences-013/1
     expect(_paragraph(page)).to_have_css("font-family", SERIF_LAST)  # AC-reading-preferences-013/2
     expect(page.locator("body")).to_have_css("background-color", WHITE)  # AC-reading-preferences-013/3
