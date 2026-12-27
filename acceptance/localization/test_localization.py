@@ -261,8 +261,10 @@ def test_forbidden_error(page, api, record_property):
 
     page.route(re.compile(rf"/api/articles/{re.escape(slug)}$"), forbid_delete)
     _open_as(page, username, token, f"/article/{slug}")
+    page.get_by_role("button", name="Diğer işlemler").click()
     page.get_by_role("button", name="Makaleyi Sil").first.click()
-    error = _errors(page).filter(has_text=_exact("Bu makale için yetkiniz yok"))
+    page.get_by_role("dialog").get_by_role("button", name="Makaleyi Sil").click()
+    error =_errors(page).filter(has_text=_exact("Bu makale için yetkiniz yok"))
     expect(error).to_be_visible()  # AC-localization-013/1
 
 

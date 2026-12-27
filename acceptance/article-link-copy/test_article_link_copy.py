@@ -59,8 +59,8 @@ def _article_url(page, slug):
 
 
 def _copy_button(page):
-    """`.article-meta` içindeki buton; metni `Link Kopyalandı` olduğunda da aynı elemanı bulur."""
-    return page.locator(".article-page .article-meta button").filter(has_text=COPY_BUTTON_TEXT).first
+    """Kopyalama butonu; metni `Link Kopyalandı` olduğunda da aynı elemanı bulur."""
+    return page.locator("button").filter(has_text=COPY_BUTTON_TEXT).first
 
 
 def _click_copy_link(page):
