@@ -1,0 +1,10 @@
+schema: factory/intent@1
+work_item: WI-01MAWNPGGAHP6G61ZHAJBD1MCV
+issue: 282
+change_id: add-reading-line
+repos: [conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
