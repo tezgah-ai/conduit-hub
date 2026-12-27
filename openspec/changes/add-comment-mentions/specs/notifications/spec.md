@@ -66,7 +66,7 @@ Sistem, yorum düzenlenirken eklenen etiket için bildirim oluşturmamalıdır (
 - **AND** `ali` kullanıcısının `GET /api/notifications` cevabında `notificationsCount` alanı `0` olur
 
 ### Requirement: Bildirimler sayfasında etiket bildirimi
-Web uygulaması, `mention` bildirimini `/notifications` sayfasında `<username>, <title> makalesindeki bir yorumda sizden bahsetti` metinli bir `.notification-item` öğesi olarak göstermelidir (SHALL). Öğedeki link `/article/<slug>` adresine gitmelidir (MUST).
+Web uygulaması, `mention` bildirimini `/notifications` sayfasında Türkçe `<username>, <title> makalesindeki bir yorumda sizden bahsetti` metinli bir `.notification-item` öğesi olarak göstermelidir (SHALL). Öğedeki link `/article/<slug>` adresine gitmelidir (MUST).
 
 #### Scenario: AC-notifications-046 Etiket bildirimi makaleye götürür
 - **GIVEN** `ali` kullanıcısı bir yorumda etiketlenmiştir
