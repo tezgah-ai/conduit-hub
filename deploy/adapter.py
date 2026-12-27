@@ -152,7 +152,7 @@ def cmd_deploy(a, st):
     new["pids"]["api"] = start(a.env, "api", [str(api_python()), "-m", "uvicorn", "conduit.main:app", "--host", "127.0.0.1", "--port", str(port["api"])], src["api"], api_env)
     save(a.env, new)
     new["pids"]["web"] = start(a.env, "web", [shutil.which("node") or "node", "node_modules/vite/bin/vite.js", "preview", "--host", "127.0.0.1",
-                                              "--port", str(port["web"]), "--strictPort"], src["web"], {"API_URL": api_url})
+                                              "--port", str(port["web"]), "--strictPort", "--bypass-lock"], src["web"], {"API_URL": api_url})
     save(a.env, new)
     wait_for("API", lambda: get(f"{api_url}/api/health")[0] == 200)
     wait_for("web", lambda: get(f"http://127.0.0.1:{port['web']}/")[0] == 200)
