@@ -41,7 +41,8 @@ def env_kind(env: str) -> str:
 
 
 def ports(env: str) -> dict[str, int]:
-    base = 8100 if env == "test" else 8110
+    part = re.search(r"-p(\d)$", env)   # acceptance parçası (`acceptance.parallel`): yan yana duran preview'lar ayrı port kullanır
+    base = 8100 if env == "test" else 8110 + 10 * (int(part[1]) - 1 if part else 0)
     return {"web": base, "api": base + 1, "db": base + 2}
 
 
