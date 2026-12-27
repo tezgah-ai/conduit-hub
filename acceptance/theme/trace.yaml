@@ -1,0 +1,121 @@
+schema: factory/trace@1
+scenarios:
+  AC-theme-001:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_first_visit_is_light
+        file: acceptance/theme/test_theme.py
+      - line: 2
+        kind: positive
+        test: test_first_visit_is_light
+        file: acceptance/theme/test_theme.py
+      - line: 3
+        kind: positive
+        test: test_first_visit_is_light
+        file: acceptance/theme/test_theme.py
+      - line: 4
+        kind: positive
+        test: test_first_visit_is_light
+        file: acceptance/theme/test_theme.py
+  AC-theme-002:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_browser_dark_preference_is_ignored
+        file: acceptance/theme/test_theme.py
+  AC-theme-003:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_unknown_stored_value_is_light
+        file: acceptance/theme/test_theme.py
+      - line: 2
+        kind: positive
+        test: test_unknown_stored_value_is_light
+        file: acceptance/theme/test_theme.py
+  AC-theme-004:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_turn_dark_theme_on
+        file: acceptance/theme/test_theme.py
+      - line: 2
+        kind: positive
+        test: test_turn_dark_theme_on
+        file: acceptance/theme/test_theme.py
+      - line: 3
+        kind: positive
+        test: test_turn_dark_theme_on
+        file: acceptance/theme/test_theme.py
+      - line: 4
+        kind: positive
+        test: test_turn_dark_theme_on
+        file: acceptance/theme/test_theme.py
+  AC-theme-005:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_return_to_light_theme
+        file: acceptance/theme/test_theme.py
+      - line: 2
+        kind: positive
+        test: test_return_to_light_theme
+        file: acceptance/theme/test_theme.py
+      - line: 3
+        kind: positive
+        test: test_return_to_light_theme
+        file: acceptance/theme/test_theme.py
+      - line: 4
+        kind: positive
+        test: test_return_to_light_theme
+        file: acceptance/theme/test_theme.py
+  AC-theme-006:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_theme_survives_reload_and_navigation
+        file: acceptance/theme/test_theme.py
+      - line: 2
+        kind: positive
+        test: test_theme_survives_reload_and_navigation
+        file: acceptance/theme/test_theme.py
+  AC-theme-007:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_theme_survives_logout
+        file: acceptance/theme/test_theme.py
+      - line: 2
+        kind: positive
+        test: test_theme_survives_logout
+        file: acceptance/theme/test_theme.py
+  AC-theme-008:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_dark_home_page_is_readable
+        file: acceptance/theme/test_theme.py
+      - line: 2
+        kind: positive
+        test: test_dark_home_page_is_readable
+        file: acceptance/theme/test_theme.py
+  AC-theme-009:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_dark_article_page_is_readable
+        file: acceptance/theme/test_theme.py
+      - line: 2
+        kind: positive
+        test: test_dark_article_page_is_readable
+        file: acceptance/theme/test_theme.py
