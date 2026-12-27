@@ -84,6 +84,7 @@ scenarios:
     then:
       - {line: 1, kind: positive, test: test_reading_list_shows_progress, file: acceptance/reading-progress/test_reading_progress.py}
       - {line: 2, kind: positive, test: test_reading_list_shows_progress, file: acceptance/reading-progress/test_reading_progress.py}
+      - {line: 3, kind: positive, test: test_reading_list_shows_progress, file: acceptance/reading-progress/test_reading_progress.py}
   AC-reading-progress-019:
     level: ui
     then:
@@ -106,3 +107,10 @@ scenarios:
     level: ui
     then:
       - {line: 1, kind: negative, test: test_no_resume_button_when_position_is_on_screen, file: acceptance/reading-progress/test_reading_progress.py}
+  AC-reading-progress-024:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_resume_button_has_site_button_style, file: acceptance/reading-progress/test_reading_progress.py}
+      - {line: 2, kind: positive, test: test_resume_button_has_site_button_style, file: acceptance/reading-progress/test_reading_progress.py}
+      - {line: 3, kind: positive, test: test_resume_button_has_site_button_style, file: acceptance/reading-progress/test_reading_progress.py}
+      - {line: 4, kind: positive, test: test_resume_button_has_site_button_style, file: acceptance/reading-progress/test_reading_progress.py}

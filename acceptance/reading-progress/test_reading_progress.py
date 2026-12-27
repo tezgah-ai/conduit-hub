@@ -426,6 +426,32 @@ def test_no_resume_button_when_position_is_on_screen(page, api, record_property)
     expect(_resume_button(page)).to_have_count(0)  # AC-reading-progress-023/1
 
 
+def test_resume_button_has_site_button_style(page, api, record_property):
+    record_property("wi", "AC-reading-progress-024")
+    _open_with_resume_button(page, api)
+    button = _resume_button(page)
+    expect(button).to_have_class(re.compile(r"(^|\s)btn(\s|$)"))  # AC-reading-progress-024/1
+    style = button.evaluate(
+        """element => {
+            const height = element.getBoundingClientRect().height;
+            const style = getComputedStyle(element);
+            const radius = value => {
+                const first = value.split(' ')[0];
+                return first.endsWith('%') ? parseFloat(first) * height / 100 : parseFloat(first);
+            };
+            return {
+                height,
+                radius: Math.min(...[style.borderTopLeftRadius, style.borderTopRightRadius,
+                    style.borderBottomRightRadius, style.borderBottomLeftRadius].map(radius)),
+                weight: style.fontWeight,
+            };
+        }"""
+    )
+    assert style["height"] >= 44, f"yükseklik: {style['height']}"  # AC-reading-progress-024/2
+    assert style["radius"] >= style["height"] / 2 - 0.5, f"yarıçap: {style}"  # AC-reading-progress-024/3
+    assert style["weight"] == "700"  # AC-reading-progress-024/4
+
+
 # Okuma listesinde ilerleme
 
 
@@ -441,6 +467,15 @@ def test_reading_list_shows_progress(page, api, record_property):
     page.goto("/reading-list")
     expect(_card(page, a).locator(".reading-progress")).to_have_text("%40 okundu")  # AC-reading-progress-018/1
     expect(_card(page, b).locator(".reading-progress")).to_have_text("Okundu")  # AC-reading-progress-018/2
+    # İki kenar aynı anda ölçülür; arada yerleşim kayarsa sonuç etkilenmez.
+    gaps = [
+        _card(page, article).evaluate(
+            """card => card.querySelector('.reading-progress').getBoundingClientRect().top
+                - card.querySelector('.article-meta').getBoundingClientRect().bottom"""
+        )
+        for article in (a, b)
+    ]
+    assert all(gap >= -0.5 for gap in gaps), f"yazar satırı ile ilerleme arası: {gaps}"  # AC-reading-progress-018/3
 
 
 def test_reading_list_unread_article(page, api, record_property):
