@@ -637,6 +637,29 @@ def test_undo_of_purged_article(page, api, record_property):
     expect(_error(page, "Makale bulunamadı")).to_be_visible()  # AC-article-trash-031/1
 
 
+def test_undo_error_is_aligned_with_content(page, api, record_property):
+    record_property("wi", "AC-article-trash-035")
+    boxes = {}
+    for width in (900, 1280):
+        page.set_viewport_size({"width": width, "height": 800})
+        _, token, article = _delete_through_ui(page, api)
+        expect(_undo_row(page)).to_be_visible()
+        status, body = _purge(api, token, article["slug"])
+        assert status == 204, f"ön koşul: kalıcı silinemedi ({status}, {body})"
+        _undo_button(page).click()
+        line = _error(page, "Makale bulunamadı")
+        expect(line).to_be_visible()
+        expect(page.locator(".feed-toggle")).to_be_visible()
+        page.wait_for_load_state("networkidle")
+        boxes[width] = (line.bounding_box(), page.locator(".feed-toggle").bounding_box())
+    # Satırın sol ve sağ kenarının `.feed-toggle` kenarlarına uzaklığı (px); 0.5 px yuvarlama payıdır.
+    left = {width: line["x"] - toggle["x"] for width, (line, toggle) in boxes.items()}
+    right = {width: line["x"] + line["width"] - toggle["x"] - toggle["width"] for width, (line, toggle) in boxes.items()}
+    assert all(offset >= -0.5 for offset in left.values()), boxes  # AC-article-trash-035/1
+    assert all(offset <= 48.5 for offset in left.values()), boxes  # AC-article-trash-035/2
+    assert all(offset <= 0.5 for offset in right.values()), boxes  # AC-article-trash-035/3
+
+
 # Ayarlar sayfasından kalıcı silme
 
 
