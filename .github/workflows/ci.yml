@@ -14,7 +14,7 @@ concurrency:
 jobs:
   ci:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25   # insan PR'ında ve main'de bütün acceptance test'ler sırayla koşar; koşu 5 sonunda 15 dakikayı aştı
     env:
       PREVIEW: preview-ci
       SHA: ${{ github.event.pull_request.head.sha || github.sha }}
