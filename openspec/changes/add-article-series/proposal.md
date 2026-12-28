@@ -7,6 +7,7 @@ Yazarlar uzun konuları birkaç yazıya bölüyor, ama okuyan kişi sıradaki b�
 ## Ne değişiyor
 
 - Editor'e isteğe bağlı bir `Seri adı` alanı eklenir. Aynı yazarın aynı seri adını taşıyan yazıları bir seri olur.
+- Alana yazarken yazarın daha önce kullandığı seri adları önerilir; yazar birini seçebilir ya da yeni bir ad yazabilir.
 - Serideki bir yazının sayfasında, metnin üstünde seri adı, yazının kaçıncı olduğu, toplam yazı sayısı ve bütün bölümlerin listesi görünür.
 - Bölümler yayım tarihine göre, eskiden yeniye sıralanır.
 - Seri bilgisi kullanıcının dışa aktarma dosyasına da girer.
@@ -19,7 +20,7 @@ Yazarlar uzun konuları birkaç yazıya bölüyor, ama okuyan kişi sıradaki b�
 ## Kapsam dışı
 
 - Bölümlerin elle sıralanması ya da yazıya numara verilmesi.
-- Editor'de var olan seri adlarının önerilmesi ya da listeden seçilmesi.
+- Yazım hatasına benzeyen adların bulunması ya da düzeltilmesi (yaklaşık eşleştirme).
 - Bir serinin adını bütün yazılarında tek seferde değiştirme.
 - Ayrı bir seri sayfası, serileri listeleme, seriyi takip etme ya da seri bildirimi.
 - Birden çok yazarın ortak serisi ve bir yazının birden çok seride olması.
@@ -38,8 +39,8 @@ Yok
 
 ### Etkilenen repolar ve sıra
 
-1. `conduit-api`: seri alanı, seri endpoint'i ve dışa aktarma.
-2. `conduit-web`: editor alanı ve makale sayfasındaki seri bölümü.
+1. `conduit-api`: seri alanı, seri ve seri adı listesi endpoint'leri, dışa aktarma.
+2. `conduit-web`: editor alanı ve önerileri, makale sayfasındaki seri bölümü.
 
 ### Mevcut durum
 
@@ -51,14 +52,17 @@ Yok
 - Makale sayfasında gövdeden önce yalnızca hata listesi bulunur: `conduit-web:src/ArticlePage.tsx:328`.
 - Yazdırmada `.article-main` içinde yalnızca gövde ve adres kalır: `conduit-web:public/styles.css:3066`.
 - Dışa aktarılan makale alanları arasında seri yoktur: `conduit-api:src/conduit/api/exports.py:26`.
+- Oturumlu kullanıcının `/api/user` altındaki adresleri arasında seri adı listesi yoktur: `conduit-api:src/conduit/api/users.py:44`, `conduit-api:src/conduit/api/articles.py:109`.
+- Editor'deki metin alanlarının hiçbirinde öneri listesi yoktur: `conduit-web:src/EditorPage.tsx:195`.
 
 ### Değişecekler ve eklenecekler
 
 - Article cevaplarına `series` alanı (string ya da `null`) eklenir.
 - `POST /api/articles` ve `PUT /api/articles/:slug` `series` alanını kabul eder ve doğrular.
 - Yeni endpoint: `GET /api/articles/:slug/series`.
+- Yeni endpoint: `GET /api/user/series` (oturumlu kullanıcının kendi seri adları).
 - Dışa aktarmadaki her makaleye `series` alanı eklenir.
-- Editor'e `input[name="series"]`, makale sayfasına `.article-series` bölümü eklenir.
+- Editor'e `input[name="series"]` ve `.series-suggestions` öneri listesi, makale sayfasına `.article-series` bölümü eklenir.
 - Veritabanına makalenin seri adını tutan bir migration eklenir. Var olan yazılar serisiz kalır.
 
 ### Etkilenen mevcut acceptance example'ler
