@@ -12,3 +12,4 @@
 - [ ] 2.2 `/tag/:tag` sayfasına takip düğmesini ekle: ziyaretçiyi `/login`'e yönlendir, hata durumunu göster, etiket değişince önceki etiketin durumunu gösterme
 - [ ] 2.3 `/?feed=following` sayfasına `.followed-tags` link listesini ekle; boş akışta da görünsün
 - [ ] 2.4 Düğmenin ve listenin açık ve koyu temada okunur olduğunu, 360 px'te 100 karakterlik boşluksuz etiketin sayfayı yana kaydırmadığını sağla ve unit test'leri yaz
+- [ ] 2.5 `/?feed=following` kartlarına (manşet, üç kart ve satırlar) `.feed-reason` notunu ekle: `author.following` `false` ise `tagList` sırasındaki takip edilen ilk etiketi `GET /api/tags/followed` cevabından bul; liste yüklenmemiş ya da alınamamışsa not gösterme, kartları yine göster; not açık ve koyu temada, renkli manşette ve 360 px'te okunur olsun; unit test'leri yaz

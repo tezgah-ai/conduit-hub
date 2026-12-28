@@ -11,6 +11,7 @@ Kullanıcı bugün yalnızca yazarları takip edebiliyor. İlgilendiği bir konu
 - Hem yazardan hem etiketten (ya da birden çok etiketten) gelen yazı bir kez görünür.
 - Engellenen kullanıcının yazısı etiket üzerinden akışa girmez.
 - `Akışım` sayfasında takip edilen etiketler listelenir.
+- `Akışım`'da takip edilmeyen yazarın etiket yüzünden gelen kartında `{etiket} etiketinden` notu görünür.
 - Takip edilen etiketler veri dışa aktarımına girer.
 
 ## Kullanıcı
@@ -22,6 +23,7 @@ Belirli konuları, yazarından bağımsız olarak izlemek isteyen oturumlu kulla
 - Takip edilen etiketteki yeni yazı için bildirim.
 - Etiketi ana sayfanın kenar çubuğundan, yazı sayfasından ya da ayarlardan takip etme.
 - Etiket önerme, etiket arama ve etiketin takipçi sayısı.
+- `Akışım` dışındaki listelerde etiket notu, takip edilen yazar için not ve notun tıklanabilir olması.
 - Etiketlerin büyük/küçük harf ya da yazım farklarını birleştirme.
 - Engelin `Genel Akış`, `En Beğenilenler`, etiket sayfası ve arama listelerine uygulanması.
 
@@ -50,6 +52,8 @@ Yok
 - Engelleme iki yöndeki yazar takiplerini kaldırır ve yenisini reddeder: `AC-blocking-008`, `AC-blocking-009`.
 - Etiket sayfasında yalnızca etiket adını taşıyan etkin sekme vardır, takip düğmesi yoktur: `conduit-web:src/HomePage.tsx:436`.
 - Dışa aktarma takip edilen yazarları içerir: `AC-data-export-004`.
+- Makale kartı, makalenin listede neden bulunduğunu söylemez: `conduit-web:src/HomePage.tsx:59`.
+- Liste cevabındaki her makale yazarın takip edilip edilmediğini taşır: `conduit-api:src/conduit/api/articles.py:209`.
 
 ### Değişecekler ve eklenecekler
 
@@ -57,6 +61,7 @@ Yok
 - `GET /api/articles/feed` cevabı, etiket takip eden kullanıcı için o etiketlerin yazılarını da içerir. Etiket takip etmeyen kullanıcının cevabı değişmez.
 - `GET /api/user/export` cevabına `followedTags` alanı eklenir.
 - Etiket sayfasına takip düğmesi, `Akışım` sayfasına takip edilen etiketler eklenir.
+- `Akışım` kartlarına etiket notu eklenir; web uygulaması notu `author.following` ve takip edilen etiket listesinden çıkarır, API'ye yeni alan eklenmez.
 
 ### Etkilenen mevcut acceptance example'ler
 
