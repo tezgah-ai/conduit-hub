@@ -1,0 +1,12 @@
+schema: factory/intent@1
+work_item: WI-01MAXQ5Y4499507KBH77WDBGJW
+issue: 375
+change_id: add-series-follow-notifications
+repos: [conduit-api, conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
+depends_on:
+  - {issue: 372, reason: "Üründe henüz seri yok; yazılar seriye eklenebilmeden takip edilecek bir şey olmaz.", by: agent}
