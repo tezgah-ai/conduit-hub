@@ -11,3 +11,4 @@
 - [ ] 1.9 `İçindekiler` bölümünü gövdenin `h2` öğelerinden üret; aynı adlı başlıklar ayrı hedef alsın, tıklama adresi değiştirmesin, başka makaleye geçince liste yenilensin
 - [ ] 1.10 Açık ve koyu temada ve kâğıt zeminde çubuk, okuma ayarları paneli, menü ve onay penceresi mevcut renklerle okunur olsun; kâğıt zeminde beyaz kalmasın
 - [ ] 1.11 Unit test'leri yaz ve yeni yerleşime göre güncelle (çift silme isteği, silme hatası, panoya yazılamaması dahil)
+- [ ] 1.14 `İşlemler` çubuğunun (`Okuma ayarları` dahil) ve silme onay penceresinin butonlarını ortak buton biçimine uydur: `.btn`, hap biçimi, en az 44 px, aralarında en az 8 px; simgeli butonlar da buna uysun, menü öğeleri ve okuma ayarlarının seçenek butonları hap biçimini almasın

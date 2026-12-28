@@ -298,7 +298,7 @@ def test_enlarge_text(page, api, record_property):
     _open_article(page, _new_slug(api))
     _open_panel(page)
     _size(page, "Büyük").click()
-    expect(_paragraph(page)).to_have_css("font-size", "21.2px")  # AC-reading-preferences-003/1
+    expect(_paragraph(page)).to_have_css("font-size", "22px")  # AC-reading-preferences-003/1
     expect(_list_item(page)).to_have_css("font-size", "18px")  # AC-reading-preferences-003/2
     expect(_heading(page)).to_have_css("font-size", "34px")  # AC-reading-preferences-003/3
     expect(_size(page, "Büyük")).to_have_attribute("aria-pressed", "true")  # AC-reading-preferences-003/4
@@ -309,7 +309,7 @@ def test_largest_size(page, api, record_property):
     _open_article(page, _new_slug(api))
     _open_panel(page)
     _size(page, "En büyük").click()
-    expect(_paragraph(page)).to_have_css("font-size", "23.2px")  # AC-reading-preferences-004/1
+    expect(_paragraph(page)).to_have_css("font-size", "24px")  # AC-reading-preferences-004/1
     assert _line_height_ratio(_paragraph(page)) >= 1.4  # AC-reading-preferences-004/2
 
 
@@ -318,10 +318,20 @@ def test_small_size_and_back_to_normal(page, api, record_property):
     _open_article(page, _new_slug(api))
     _open_panel(page)
     _size(page, "Küçük").click()
-    expect(_paragraph(page)).to_have_css("font-size", "17.2px")
+    expect(_paragraph(page)).to_have_css("font-size", "18px")
     _size(page, "Normal").click()
-    expect(_paragraph(page)).to_have_css("font-size", "19.2px")  # AC-reading-preferences-005/1
+    expect(_paragraph(page)).to_have_css("font-size", "20px")  # AC-reading-preferences-005/1
     expect(_size(page, "Normal")).to_have_attribute("aria-pressed", "true")  # AC-reading-preferences-005/2
+
+
+def test_enlarge_text_on_phone(page, api, record_property):
+    record_property("wi", "AC-reading-preferences-018")
+    slug = _new_slug(api)
+    page.set_viewport_size({"width": 390, "height": 844})
+    _open_article(page, slug)
+    _open_panel(page)
+    _size(page, "Büyük").click()
+    expect(_paragraph(page)).to_have_css("font-size", "20px")  # AC-reading-preferences-018/1
 
 
 # Makale yazı tipi
@@ -475,7 +485,7 @@ def test_size_survives_reload_and_other_article(page, api, record_property):
     expect(_size(page, "Büyük")).to_have_attribute("aria-pressed", "true")
     page.reload()
     _open_article(page, second)
-    expect(_paragraph(page)).to_have_css("font-size", "21.2px")  # AC-reading-preferences-011/1
+    expect(_paragraph(page)).to_have_css("font-size", "22px")  # AC-reading-preferences-011/1
     assert _stored(page, "reading-size", "large") == "large"  # AC-reading-preferences-011/2
 
 
@@ -498,6 +508,127 @@ def test_unknown_stored_values_are_defaults(page, api, record_property):
     page.emulate_media(color_scheme="light")
     _store(page, reading_size="dev", reading_font="el-yazisi", paper="mavi")
     _open_article(page, slug)
-    expect(_paragraph(page)).to_have_css("font-size", "19.2px")  # AC-reading-preferences-013/1
+    expect(_paragraph(page)).to_have_css("font-size", "20px")  # AC-reading-preferences-013/1
     expect(_paragraph(page)).to_have_css("font-family", SERIF_LAST)  # AC-reading-preferences-013/2
     expect(page.locator("body")).to_have_css("background-color", WHITE)  # AC-reading-preferences-013/3
+
+
+# Kâğıt zeminde kenarlık ve ayraçlar
+
+PAPER_LINE = "rgb(227, 217, 192)"  # #e3d9c0
+
+# Üç grubu birlikte saran öğeden yukarı doğru ilk üst kenarlıklı kutu paneldir; sayfa bölümlerine çıkılmaz.
+_PANEL_BORDER_JS = """
+element => {
+    for (let node = element; node && !node.matches('.banner, .article-page, body'); node = node.parentElement) {
+        const style = getComputedStyle(node);
+        if (style.borderTopStyle !== 'none' && parseFloat(style.borderTopWidth) > 0) return style.borderTopColor;
+    }
+    return null;
+}
+"""
+
+
+def _panel_border(page):
+    """Okuma ayarları panelinin `border-top-color` değeri; kenarlıklı panel bulunamazsa None."""
+    wrappers = page.locator("*")
+    for name in ("Yazı boyutu", "Yazı tipi", "Zemin"):
+        wrappers = wrappers.filter(has=_group(page, name))
+    # Saran öğeler iç içedir; belge sırasında sonuncusu en içtekidir.
+    return wrappers.last.evaluate(_PANEL_BORDER_JS)
+
+
+def _border_color(locator, side="top"):
+    return locator.evaluate("(el, side) => getComputedStyle(el).getPropertyValue(`border-${side}-color`)", side)
+
+
+def _paper_lines(page, selectors):
+    """Üst çizgisi kâğıt tonunda olan ya da sayfada bulunamayan öğeler; sorun yoksa boş liste."""
+
+    def read():
+        problems = []
+        for selector in selectors:
+            items = page.locator(selector)
+            if not items.count():
+                problems.append(f"{selector}: öğe yok")
+            for item in items.all():
+                if _border_color(item) == PAPER_LINE:
+                    problems.append(f"{selector}: kâğıt tonunda")
+        return problems
+
+    return _eventually(page, read, lambda problems: not problems)
+
+
+def _open_commented_article_on_paper(page, api):
+    """Ziyaretçi, kâğıt zemin saklıyken yorumlu bir makalede paneli açar."""
+    _, token = _register(api)
+    slug = _create_article(api, token)["slug"]
+    _create_comment(api, token, slug)
+    _store(page, paper="on", theme="light")
+    _open_article(page, slug)
+    expect(page.locator(CARD)).to_be_visible()
+    _open_panel(page)
+    expect(_paper(page, "Kâğıt")).to_have_attribute("aria-pressed", "true")
+
+
+def test_lines_are_paper_toned_on_paper(page, api, record_property):
+    record_property("wi", "AC-reading-preferences-019")
+    _, author_token = _register(api)
+    reader, reader_token = _register(api)
+    # `Sıradaki yazı` bölümü için aynı etiketli, okuyana ait olmayan daha eski bir makale gerekir.
+    tag = _unique("etiket")
+    slugs = []
+    for _ in range(2):
+        fields = {"title": _unique("Makale"), "description": "Ever wonder how?", "body": BODY, "tagList": [tag]}
+        status, body = api.post("/api/articles", {"article": fields}, token=author_token)
+        assert status == 201, f"ön koşul: makale oluşturulamadı ({status}, {body})"
+        slugs.append(body["article"]["slug"])
+    slug = slugs[-1]
+    _create_comment(api, reader_token, slug)
+    page.emulate_media(color_scheme="light")
+    _store(page, jwtToken=reader_token)
+    _open_article(page, slug)
+    expect(page.locator(".navbar")).to_contain_text(reader)
+    banner = page.locator(".banner")
+    footer = page.locator("footer")
+    next_line = page.locator(".next-article hr")
+    card = page.locator(CARD)
+    card_footer = page.locator(f"{CARD} .card-footer")
+    # Yorum formu da bir `.card`'dır; ayraç, yorum alanındaki ilk karttan önceki son `hr`dir.
+    comments_line = page.locator(".article-page .card").first.locator("xpath=preceding::hr[1]")
+    expect(card).to_be_visible()
+    expect(next_line).to_be_visible()
+    _open_panel(page)
+    _paper(page, "Kâğıt").click()
+    assert _eventually(page, lambda: _panel_border(page), lambda v: v == PAPER_LINE) == PAPER_LINE  # AC-reading-preferences-019/1
+    banner_lines = _eventually(
+        page,
+        lambda: [_border_color(banner, side) for side in ("top", "bottom")],
+        lambda v: v == [PAPER_LINE] * 2,
+    )
+    assert banner_lines == [PAPER_LINE, PAPER_LINE]  # AC-reading-preferences-019/2
+    expect(footer).to_have_css("border-top-color", PAPER_LINE)  # AC-reading-preferences-019/3
+    expect(next_line).to_have_css("border-top-color", PAPER_LINE)  # AC-reading-preferences-019/4
+    expect(comments_line).to_have_css("border-top-color", PAPER_LINE)  # AC-reading-preferences-019/5
+    expect(card).to_have_css("border-top-color", PAPER_LINE)  # AC-reading-preferences-019/6
+    expect(card_footer).to_have_css("border-top-color", PAPER_LINE)  # AC-reading-preferences-019/7
+
+
+def test_no_paper_lines_on_white(page, api, record_property):
+    record_property("wi", "AC-reading-preferences-020")
+    _open_commented_article_on_paper(page, api)
+    _paper(page, "Beyaz").click()
+    expect(_paper(page, "Beyaz")).to_have_attribute("aria-pressed", "true")
+    panel = _eventually(page, lambda: _panel_border(page), lambda v: v not in (None, PAPER_LINE))
+    assert panel not in (None, PAPER_LINE)  # AC-reading-preferences-020/1
+    assert _paper_lines(page, [".banner", "footer", CARD]) == []  # AC-reading-preferences-020/2
+
+
+def test_no_paper_lines_on_night(page, api, record_property):
+    record_property("wi", "AC-reading-preferences-021")
+    _open_commented_article_on_paper(page, api)
+    _paper(page, "Gece").click()
+    expect(page.locator("html")).to_have_attribute("data-theme", "dark")
+    panel = _eventually(page, lambda: _panel_border(page), lambda v: v not in (None, PAPER_LINE))
+    assert panel not in (None, PAPER_LINE)  # AC-reading-preferences-021/1
+    assert _paper_lines(page, [".banner", "footer", CARD]) == []  # AC-reading-preferences-021/2

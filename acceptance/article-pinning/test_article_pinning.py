@@ -93,6 +93,10 @@ def _unpin_button(page):
     return page.get_by_role("button", name=UNPIN_BUTTON)
 
 
+def _open_menu(page):
+    page.get_by_role("button", name="Diğer işlemler").click()
+
+
 def _click_and_wait(page, button, slug, method):
     """Düğmeye basar ve sabitleme isteğinin cevabını bekler."""
     expect(button).to_be_visible()
@@ -259,9 +263,12 @@ def test_author_pins_from_article_page(page, api, record_property):
     username, token = _register(api)
     slug = _create_article(api, token)["slug"]
     _open_as(page, username, token, f"/article/{slug}")
+    _open_menu(page)
     _click_and_wait(page, _pin_button(page).first, slug, "POST")
+    _open_menu(page)
     expect(_unpin_button(page).first).to_be_visible()  # AC-article-pinning-014/1
     page.reload()
+    _open_menu(page)
     expect(_unpin_button(page).first).to_be_visible()  # AC-article-pinning-014/2
 
 
@@ -271,7 +278,9 @@ def test_author_unpins_from_article_page(page, api, record_property):
     slug = _create_article(api, token)["slug"]
     _pin(api, token, slug)
     _open_as(page, username, token, f"/article/{slug}")
+    _open_menu(page)
     _click_and_wait(page, _unpin_button(page).first, slug, "DELETE")
+    _open_menu(page)
     expect(_pin_button(page).first).to_be_visible()  # AC-article-pinning-015/1
     assert _article(api, slug).get("pinned") is False  # AC-article-pinning-015/2
 
@@ -285,6 +294,7 @@ def test_non_author_sees_no_pin_button(page, api, record_property):
     path = f"/article/{article['slug']}"
     # Kontrol adımı: düğme yazara görünür; yoksa "bulunmaz" satırları boş yere geçerdi.
     _open_as(page, author, author_token, path)
+    _open_menu(page)
     expect(_unpin_button(page).first).to_be_visible()
     _open_as(page, username, token, path)
     expect(page.locator(".article-page").get_by_text(article["title"], exact=True).first).to_be_visible()
@@ -300,8 +310,10 @@ def test_pin_request_fails(page, api, record_property):
     slug = _create_article(api, token)["slug"]
     page.route(f"**{_pin_path(slug)}", lambda route: route.fulfill(status=500, body="error"))
     _open_as(page, username, token, f"/article/{slug}")
+    _open_menu(page)
     _click_and_wait(page, _pin_button(page).first, slug, "POST")
     expect(page.get_by_text("İstek tamamlanamadı").first).to_be_visible()  # AC-article-pinning-017/1
+    _open_menu(page)
     expect(_pin_button(page).first).to_be_visible()  # AC-article-pinning-017/2
 
 

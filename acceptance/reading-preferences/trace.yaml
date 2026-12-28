@@ -251,3 +251,63 @@ scenarios:
         kind: positive
         test: test_font_survives_reload_and_other_article
         file: acceptance/reading-preferences/test_reading_preferences.py
+  AC-reading-preferences-018:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_enlarge_text_on_phone
+        file: acceptance/reading-preferences/test_reading_preferences.py
+  AC-reading-preferences-019:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_lines_are_paper_toned_on_paper
+        file: acceptance/reading-preferences/test_reading_preferences.py
+      - line: 2
+        kind: positive
+        test: test_lines_are_paper_toned_on_paper
+        file: acceptance/reading-preferences/test_reading_preferences.py
+      - line: 3
+        kind: positive
+        test: test_lines_are_paper_toned_on_paper
+        file: acceptance/reading-preferences/test_reading_preferences.py
+      - line: 4
+        kind: positive
+        test: test_lines_are_paper_toned_on_paper
+        file: acceptance/reading-preferences/test_reading_preferences.py
+      - line: 5
+        kind: positive
+        test: test_lines_are_paper_toned_on_paper
+        file: acceptance/reading-preferences/test_reading_preferences.py
+      - line: 6
+        kind: positive
+        test: test_lines_are_paper_toned_on_paper
+        file: acceptance/reading-preferences/test_reading_preferences.py
+      - line: 7
+        kind: positive
+        test: test_lines_are_paper_toned_on_paper
+        file: acceptance/reading-preferences/test_reading_preferences.py
+  AC-reading-preferences-020:
+    level: ui
+    then:
+      - line: 1
+        kind: negative
+        test: test_no_paper_lines_on_white
+        file: acceptance/reading-preferences/test_reading_preferences.py
+      - line: 2
+        kind: negative
+        test: test_no_paper_lines_on_white
+        file: acceptance/reading-preferences/test_reading_preferences.py
+  AC-reading-preferences-021:
+    level: ui
+    then:
+      - line: 1
+        kind: negative
+        test: test_no_paper_lines_on_night
+        file: acceptance/reading-preferences/test_reading_preferences.py
+      - line: 2
+        kind: negative
+        test: test_no_paper_lines_on_night
+        file: acceptance/reading-preferences/test_reading_preferences.py

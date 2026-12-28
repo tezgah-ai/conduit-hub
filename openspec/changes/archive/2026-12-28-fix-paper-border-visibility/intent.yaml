@@ -1,0 +1,10 @@
+schema: factory/intent@1
+work_item: WI-01MAWNRR58558BJKY9TW5QA419
+issue: 284
+change_id: fix-paper-border-visibility
+repos: [conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []

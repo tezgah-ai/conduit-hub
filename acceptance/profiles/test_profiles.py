@@ -495,8 +495,8 @@ def test_author_sees_no_follow_button(page, api, record_property):
     page.goto(path)
     expect(_follow_button(page, author).first).to_be_visible()
     _open_as(page, author, token, path)
-    # Kontrol adımı: yazara özel düğme görünene kadar beklenir.
-    expect(page.get_by_role("button", name="Makaleyi Sil").first).to_be_visible()
+    # Kontrol adımı: yazara özel link görünene kadar beklenir.
+    expect(page.get_by_role("link", name="Makaleyi Düzenle").first).to_be_visible()
     expect(_follow_button(page, author)).to_have_count(0)  # AC-profiles-034/1
 
 

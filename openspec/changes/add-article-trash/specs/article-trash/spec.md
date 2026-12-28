@@ -31,7 +31,7 @@ Sistem, silinen makaleyi yazarı dahil herkese, `/api/articles/:slug` ve alt adr
 
 #### Scenario: AC-article-trash-004 Silinen makalede işlem yapılamaz
 - **GIVEN** bir makale silinmiştir
-- **WHEN** yazar `PUT` ve `DELETE /api/articles/:slug`, başka bir kullanıcı favori, yorum ve okuma listesine ekleme isteklerini gönderir
+- **WHEN** yazar `PUT` ve `DELETE /api/articles/:slug`, başka bir kullanıcı favori, yorum, okuma listesine ekleme ve okuma ilerlemesi isteklerini gönderir
 - **THEN** her cevapta HTTP status 404 döner
 
 #### Scenario: AC-article-trash-005 Listelerde ve etiketlerde yoktur
@@ -54,11 +54,12 @@ Sistem, silinen makaleyi yazarı dahil herkese, `/api/articles/:slug` ve alt adr
 - **AND** `notificationsCount` ve `unreadCount` alanları bu bildirimleri saymaz
 
 #### Scenario: AC-article-trash-008 Dışa aktarmada yoktur
-- **GIVEN** bir okuyucunun yorumlayıp favorilediği, okuduğu ve okuma listesine eklediği makale silinmiştir
+- **GIVEN** bir okuyucunun yorumlayıp favorilediği, okuduğu, okuma listesine eklediği ve ilerleme kaydettiği makale silinmiştir
 - **WHEN** yazar ve okuyucu `GET /api/user/export` çağırır
 - **THEN** iki cevapta da HTTP status 200 döner
 - **AND** iki cevap metninde de makalenin `slug` ve `title` değerleri geçmez
 - **AND** okuyucunun `comments` alanında bu makaledeki yorumu bulunmaz
+- **AND** okuyucunun `readingProgress` alanında bu makale bulunmaz
 
 #### Scenario: AC-article-trash-023 Sıradaki yazı olarak önerilmez
 - **GIVEN** sırayla `A`, `B` ve `R` makaleleri benzersiz bir etiketle yayımlanmış, yazar `B` makalesini silmiştir
@@ -168,30 +169,30 @@ Sistem, yazarın `DELETE /api/user/deleted-articles/:slug` isteğiyle silinen ma
 - **AND** `GET /api/articles/:slug` 200 döner
 
 ### Requirement: Silmenin ardından geri alma satırı
-Web uygulaması, makale sayfasından silmenin ardından açılan ana sayfada `Yazı silindi` metnini ve `Geri al` butonunu taşıyan bir `.undo-delete` satırını 10 saniye göstermelidir (SHALL). `Geri al` makaleyi geri getirip sayfasını açmalıdır (MUST). Sayfa yenilenince ya da başka sayfaya geçince satır geri gelmemelidir (MUST NOT). API hataları `.error-messages` listesinde Türkçe görünmelidir (MUST).
+Web uygulaması, makale sayfasından onaylanan silmenin ardından açılan ana sayfada `Yazı silindi` metnini ve `Geri al` butonunu taşıyan bir `.undo-delete` satırını 10 saniye göstermelidir (SHALL). `Geri al` makaleyi geri getirip sayfasını açmalıdır (MUST). Sayfa yenilenince ya da başka sayfaya geçince satır geri gelmemelidir (MUST NOT). API hataları `.error-messages` listesinde Türkçe görünmelidir (MUST).
 
 #### Scenario: AC-article-trash-027 Silince satır çıkar
 - **GIVEN** yazar kendi makalesinin sayfasındadır
-- **WHEN** `Makaleyi Sil` butonuna basar
+- **WHEN** `Diğer işlemler` menüsünden `Makaleyi Sil` seçer ve onay penceresinde `Makaleyi Sil` butonuna basar
 - **THEN** adres `/` olur
 - **AND** `.undo-delete` öğesinde `Yazı silindi` metni ve `Geri al` butonu görünür
 
 #### Scenario: AC-article-trash-028 Geri al
-- **GIVEN** yazar makalesini sayfasından silmiştir ve `.undo-delete` satırı görünür
+- **GIVEN** yazar makalesini sayfasındaki menüden onaylayarak silmiştir ve `.undo-delete` satırı görünür
 - **WHEN** `Geri al` butonuna basar
 - **THEN** adres makalenin `/article/<slug>` adresi olur
 - **AND** sayfada makalenin başlığı görünür
 - **AND** `GET /api/articles/:slug` 200 döner
 
 #### Scenario: AC-article-trash-029 Satır bir süre sonra kaybolur
-- **GIVEN** yazar makalesini sayfasından silmiştir
+- **GIVEN** yazar makalesini sayfasındaki menüden onaylayarak silmiştir
 - **WHEN** hiçbir şeye basmadan bekler
 - **THEN** 5 saniye sonra `.undo-delete` öğesi görünür
 - **AND** 15 saniye sonra `.undo-delete` öğesi bulunmaz
 - **AND** `GET /api/user/deleted-articles` cevabında makale durur
 
 #### Scenario: AC-article-trash-030 Sayfa yenilenince satır çıkmaz
-- **GIVEN** yazar makalesini sayfasından silmiştir ve `.undo-delete` satırı görünür
+- **GIVEN** yazar makalesini sayfasındaki menüden onaylayarak silmiştir ve `.undo-delete` satırı görünür
 - **WHEN** sayfayı yeniler
 - **THEN** sayfada `.undo-delete` öğesi bulunmaz
 

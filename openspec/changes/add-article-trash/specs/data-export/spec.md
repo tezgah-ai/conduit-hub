@@ -1,5 +1,13 @@
 ## MODIFIED Requirements
 
+### Requirement: Okuma ilerlemesini dışa aktarma
+`GET /api/user/export` cevabı, `readingProgress` alanında kullanıcının ilerlemesi `0`'dan büyük olan, silinmemiş bütün makaleleri `{slug, title, progress}` öğeleri olarak içermelidir (SHALL). Başkalarının ilerlemesi bulunmamalıdır (MUST NOT).
+
+#### Scenario: AC-data-export-016 Okuma ilerlemesi
+- **GIVEN** yeni bir kullanıcının bir makaledeki ilerlemesi `40` değeridir ve başka bir kullanıcının başka bir makalede ilerlemesi vardır
+- **WHEN** ilk kullanıcı `GET /api/user/export` çağırır
+- **THEN** `readingProgress` alanı yalnızca `{"slug": <slug>, "title": <title>, "progress": 40}` öğesini içerir
+
 ### Requirement: Hesap bilgilerini ve yazılanları dışa aktarma
 Sistem, geçerli token'lı `GET /api/user/export` isteğine 200 ile `exportedAt`, `user` (`username`, `email`, `bio`, `image`), `articles` ve `comments` alanlarını döndürmelidir (SHALL). `articles` taslaklar dahil kullanıcının silinmemiş bütün makalelerini, `comments` gizlenenler dahil, silinmemiş makalelerdeki bütün yorumlarını içermelidir (MUST). Şifre, şifre özeti ve token bulunmamalıdır (MUST NOT).
 

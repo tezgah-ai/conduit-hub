@@ -7,6 +7,8 @@ Yanlışlıkla silinen yazı, yorumlarıyla birlikte geri dönülmez biçimde ka
 ## Ne değişiyor
 
 - Silinen makale (taslaklar dahil) 30 gün saklanır, sonra kalıcı olarak silinir.
+- Silme onay penceresi artık "kalıcı olarak silinir" demez; yazının 30 gün saklanacağını söyler.
+- Okuyucuların okuma ilerlemesi silinen makaleyle 30 gün saklanır ve geri getirmede döner.
 - Silmenin ardından açılan ana sayfada `Yazı silindi · Geri al` satırı 10 saniye durur.
 - `Ayarlar` sayfasına `Silinen yazılar` bölümü gelir; yazar buradan `Geri Getir` ile makaleyi geri alır ya da onay vererek `Kalıcı Sil` ile hemen siler.
 - Geri gelen makalenin yorumları, beğenileri, etiketleri, linki, okuyucu sayısı, okuma listesi kayıtları ve bildirimleri eskisi gibidir.
@@ -22,7 +24,7 @@ Makalesini yanlışlıkla silen ya da silip hemen yok etmek isteyen yazar.
 - Silinen yazıların hepsini tek seferde kalıcı silmek.
 - Silinen makalenin içeriğini geri getirmeden önizlemek ya da düzenlemek.
 - Silinen yorumları ve silinen hesapları geri getirmek.
-- `Makaleyi Sil` butonuna onay penceresi eklemek.
+- Silme onayını kaldırmak ya da pencerenin başlığını ve butonlarını değiştirmek.
 - Bu işten önce silinmiş makaleleri geri getirmek.
 
 ## Kısıtlar
@@ -48,8 +50,11 @@ Yok
 - Zamanlanmış taslaklar arka plan işi olmadan, makale okumalarından önce yayımlanır: `conduit-api:src/conduit/repositories/articles.py:15`
 - Sıradaki yazı yayımlanmış makaleler arasından seçilir: `conduit-api:src/conduit/repositories/articles.py:123`
 - Hesap silme kullanıcının bütün makale satırlarını siler: `conduit-api:src/conduit/repositories/users.py:96`
-- Web'de `Makaleyi Sil` butonu onay sormadan siler: `conduit-web:src/ArticlePage.tsx:270`
-- Silmeden sonra ana sayfa hiçbir bildirim göstermeden açılır: `conduit-web:src/ArticlePage.tsx:140`
+- Web'de silme `Diğer işlemler` menüsünden ve onay penceresiyle yapılır: `conduit-web:src/AuthorMenu.tsx:93`, AC-articles-042
+- Onay penceresi "Makale ve yorumları kalıcı olarak silinir." der: `conduit-web:src/AuthorMenu.tsx:135`
+- Silmeden sonra ana sayfa hiçbir bildirim göstermeden açılır: `conduit-web:src/ArticlePage.tsx:173`
+- Okuma ilerlemesi makaleyle birlikte veritabanında silinir: `conduit-api:src/conduit/models/reading_progress.py:18`
+- Dışa aktarmanın `readingProgress` alanı kullanıcının ilerlemesi olan bütün makaleleri verir: `conduit-api:src/conduit/repositories/exports.py:73`
 - Ayarlar sayfasında dört bölüm vardır: AC-settings-031
 
 ### Değişecekler ve eklenecekler
@@ -58,6 +63,8 @@ Yok
 - Makale tablosuna silinme zamanı ve migration.
 - `DELETE /api/articles/:slug` dışarıya aynı cevabı verir, ama kayıtları 30 gün saklar.
 - Silinen makalenin `slug` değeri bugün hemen serbest kalır; bu işten sonra kalıcı silinene kadar ayrılmış kalır.
+- Silme onay penceresinin metni değişir.
+- Okuma ilerlemesi kayıtları kalıcı silmeye kadar saklanır; silinen makaleninki dışa aktarmaya girmez.
 - Silmeden sonra açılan ana sayfaya geri alma satırı gelir.
 - Ayarlar sayfasına beşinci bölüm eklenir.
 
@@ -72,6 +79,9 @@ Yok
 ## Davranış değişiklikleri
 
 - `AC-settings-031`: bugün ayarlar sayfasında dört bölüm var → bu işten sonra `Verileriniz` ile `Oturum` arasında `Silinen yazılar` ile beş bölüm olur.
+- Silme onayı: bugün pencere "Makale ve yorumları kalıcı olarak silinir." der → bu işten sonra "Yazı 30 gün saklanır, bu sürede geri alabilirsiniz." der.
+- İlerlemesi olan makale ve hesap silinebilir: bugün makale silinince okuma ilerlemesi hemen silinir → bu işten sonra saklanır, kalıcı silmede silinir.
+- Okuma ilerlemesini dışa aktarma: bugün silinen makalenin ilerlemesi sistemde kalmadığı için dosyada yok → bu işten sonra saklandığı halde dosyaya yine girmez.
 - Eski makale adresleri: bugün silinen makalenin `slug` değeri hemen başka makaleye verilebiliyor → bu işten sonra kalıcı silinene kadar verilmez; aynı başlıklı yeni makale ekli bir `slug` alır.
 - Makale silinince yorumların silinmesi: bugün yorumlar hemen silinir → bu işten sonra gizlenir, kalıcı silmede silinir.
 - Geri alınan eylemin bildirimi: bugün makale silinince bildirimleri silinir → bu işten sonra gizlenir ve geri getirmede döner.

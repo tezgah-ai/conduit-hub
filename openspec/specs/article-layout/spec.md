@@ -1,8 +1,10 @@
+# article-layout Specification
+
 ## Purpose
 
 Makale sayfasının okuma yerleşimini, işlem çubuğunu, yazar menüsünü, silme onayını ve içindekiler listesini tanımlar.
 
-## ADDED Requirements
+## Requirements
 
 ### Requirement: Okuma kolonu ve metin ölçüsü
 Web uygulaması, makale sayfasında gövdeyi en çok 660 px genişliğinde, ortalanmış bir kolonda göstermelidir (SHALL). Gövde paragrafı, yazı boyutu `Normal` iken 900 px ve üstü genişlikte 20 px, altında 18 px olmalıdır (MUST). Satır yüksekliği her kademede yazı boyutunun 1,62 katı olmalıdır (MUST). Başlığın altında makalenin açıklaması görünmelidir (MUST).
@@ -57,6 +59,23 @@ Web uygulaması, favori, okuma listesi, link kopyalama, okuma ayarları ve yazar
 - **WHEN** `Kâğıt` butonuna basar
 - **THEN** `İşlemler` çubuğunun görünen zemini `rgb(255, 255, 255)` olmaz
 - **AND** açık panelin görünen zemini `rgb(255, 255, 255)` olmaz
+
+### Requirement: Çubuk ve onay penceresi butonlarının biçimi
+Web uygulaması, `İşlemler` çubuğunun ve silme onay penceresinin butonlarını hap biçiminde (köşe yarıçapı yüksekliğin en az yarısı), en az 44 px yüksekliğinde ve aralarında en az 8 px boşlukla göstermelidir (SHALL). Açılır menü öğeleri ve okuma ayarlarının seçenek butonları bu kuralın dışındadır.
+
+#### Scenario: AC-article-layout-018 İşlem çubuğunun butonları
+- **GIVEN** yayımlanmış bir makale vardır
+- **WHEN** yazarı ve oturumsuz ziyaretçi makale sayfasını 360x740 px ve 1280x720 px görünümde ayrı ayrı açar
+- **THEN** `İşlemler` çubuğunda görünen her butonun yüksekliği en az 44 px'tir
+- **AND** her birinin `border-radius` değeri yüksekliğinin yarısından küçük değildir
+- **AND** çubuktaki her iki buton arasında yatayda ya da dikeyde en az 8 px boşluk vardır
+
+#### Scenario: AC-article-layout-019 Onay penceresinin butonları
+- **GIVEN** görünüm 360x740 px'tir ve yazar makalesinin sayfasındadır
+- **WHEN** menüden `Makaleyi Sil` seçerek onay penceresini açar
+- **THEN** penceredeki `Vazgeç` ve `Makaleyi Sil` butonlarının yüksekliği en az 44 px'tir
+- **AND** iki butonun `border-radius` değeri yüksekliğinin yarısından küçük değildir
+- **AND** iki buton arasında yatayda ya da dikeyde en az 8 px boşluk vardır
 
 ### Requirement: Yazar menüsü
 Web uygulaması, `İşlemler` çubuğunda yalnızca makalenin yazarına `Diğer işlemler` düğmesini göstermelidir (SHALL). Sabitleme, yorum kapatma ve silme düğmeleri yalnızca bu düğmeyle açılan menüde görünmelidir (MUST). Menü seçim yapılınca, `Escape` tuşuyla ve dışına tıklanınca kapanmalıdır (MUST).

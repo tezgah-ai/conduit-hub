@@ -25,12 +25,12 @@ Makale sayfası herkese `Okuma ayarları` butonu göstermelidir (SHALL). Buton, 
 - **AND** `Yazı boyutu` grubu görünmez
 
 ### Requirement: Makale yazı boyutu
-Web uygulaması makale gövdesindeki paragraf, liste, başlık ve kod yazısını seçilen kademeye göre göstermelidir (SHALL): `Küçük` bugünkü boyuttan 2 px küçük, `Normal` bugünkü boyut, `Büyük` 2 px büyük, `En büyük` 4 px büyük. Satır yüksekliği yazıyla birlikte büyümelidir (MUST).
+Web uygulaması makale gövdesindeki paragraf, liste, başlık ve kod yazısını seçilen kademeye göre göstermelidir (SHALL): `Normal` gövde paragrafında 900 px ve üstü genişlikte 20 px, altında 18 px, öteki öğelerde bugünkü boyuttur; `Küçük` `Normal`den 2 px küçük, `Büyük` 2 px büyük, `En büyük` 4 px büyüktür. Satır yüksekliği yazıyla birlikte büyümelidir (MUST).
 
 #### Scenario: AC-reading-preferences-003 Yazıyı büyütme
 - **GIVEN** gövdesinde bir paragraf, bir liste ve bir `##` başlığı olan makalede panel açıktır
 - **WHEN** ziyaretçi `Büyük` butonuna basar
-- **THEN** gövde paragrafının hesaplanan `font-size` değeri `21.2px` olur
+- **THEN** gövde paragrafının hesaplanan `font-size` değeri `22px` olur
 - **AND** liste öğesinin hesaplanan `font-size` değeri `18px` olur
 - **AND** gövdedeki `h2` öğesinin hesaplanan `font-size` değeri `34px` olur
 - **AND** `Büyük` butonunun `aria-pressed` değeri `true` olur
@@ -38,14 +38,19 @@ Web uygulaması makale gövdesindeki paragraf, liste, başlık ve kod yazısın�
 #### Scenario: AC-reading-preferences-004 En büyük kademe
 - **GIVEN** makale sayfasında panel açıktır
 - **WHEN** ziyaretçi `En büyük` butonuna basar
-- **THEN** gövde paragrafının hesaplanan `font-size` değeri `23.2px` olur
+- **THEN** gövde paragrafının hesaplanan `font-size` değeri `24px` olur
 - **AND** paragrafın hesaplanan `line-height` değeri yazı boyutunun en az `1.4` katı olur
 
 #### Scenario: AC-reading-preferences-005 Küçük kademe ve normale dönüş
-- **GIVEN** makale sayfasında panel açıktır ve ziyaretçi `Küçük` butonuna basmış, paragraf `17.2px` olmuştur
+- **GIVEN** makale sayfasında panel açıktır ve ziyaretçi `Küçük` butonuna basmış, paragraf `18px` olmuştur
 - **WHEN** `Normal` butonuna basar
-- **THEN** gövde paragrafının hesaplanan `font-size` değeri `19.2px` olur
+- **THEN** gövde paragrafının hesaplanan `font-size` değeri `20px` olur
 - **AND** `Normal` butonunun `aria-pressed` değeri `true` olur
+
+#### Scenario: AC-reading-preferences-018 Telefonda yazıyı büyütme
+- **GIVEN** görünüm 390 px genişliğindedir ve ziyaretçi bir makale sayfasında paneli açmıştır
+- **WHEN** `Büyük` butonuna basar
+- **THEN** gövde paragrafının hesaplanan `font-size` değeri `20px` olur
 
 ### Requirement: Makale yazı tipi
 Web uygulaması, `Düz` seçiliyken makale gövdesindeki paragraf ve listeleri tırnaksız (`sans-serif`), `Tırnaklı` seçiliyken gövde paragraflarını tırnaklı (`serif`) yazı tipiyle göstermelidir (SHALL). Seçim yoksa `Tırnaklı` geçerli olmalıdır (MUST). Makale başlığı ve yorumlar etkilenmemelidir (MUST NOT).
@@ -126,7 +131,7 @@ Web uygulaması yazı boyutunu `localStorage`'da `reading-size` (`small`, `norma
 #### Scenario: AC-reading-preferences-011 Yazı boyutu yenilemede ve başka makalede korunur
 - **GIVEN** ziyaretçi bir makalede `Büyük` butonuna basmıştır
 - **WHEN** sayfayı yeniler ve ardından başka bir makalenin adresini açar
-- **THEN** o makalenin gövde paragrafının `font-size` değeri `21.2px` olur
+- **THEN** o makalenin gövde paragrafının `font-size` değeri `22px` olur
 - **AND** `localStorage`'daki `reading-size` değeri `large` olur
 
 #### Scenario: AC-reading-preferences-017 Yazı tipi yenilemede ve başka makalede korunur
@@ -138,6 +143,32 @@ Web uygulaması yazı boyutunu `localStorage`'da `reading-size` (`small`, `norma
 #### Scenario: AC-reading-preferences-013 Tanınmayan saklı değerler
 - **GIVEN** cihaz tercihi `light` olan tarayıcıda `reading-size` değeri `dev`, `reading-font` değeri `el-yazisi`, `paper` değeri `mavi` olarak durmaktadır
 - **WHEN** ziyaretçi bir makale sayfası açar
-- **THEN** gövde paragrafının `font-size` değeri `19.2px` olur
+- **THEN** gövde paragrafının `font-size` değeri `20px` olur
 - **AND** gövde paragrafının `font-family` değerindeki son ad `serif` olur
 - **AND** `body` öğesinin hesaplanan `background-color` değeri `rgb(255, 255, 255)` olur
+
+### Requirement: Kâğıt zeminde kenarlık ve ayraçlar
+Web uygulaması, kâğıt zemin görünürken okuma ayarları panelinin kenarlığını ve makale sayfasının banner, `Sıradaki yazı`, yorum bölümü ve footer ayraçlarını `#e3d9c0` renginde çizmelidir (SHALL). Beyaz ve Gece zeminlerinde bu çizgiler kâğıt tonunu almamalıdır (MUST NOT).
+
+#### Scenario: AC-reading-preferences-019 Kâğıt zeminde çizgiler kâğıt tonundadır
+- **GIVEN** giriş yapmış kullanıcı açık temada, yorumu olan ve altında `Sıradaki yazı` bölümü görünen yayımlanmış bir makalede paneli açmıştır
+- **WHEN** `Kâğıt` butonuna basar
+- **THEN** okuma ayarları panelinin hesaplanan `border-top-color` değeri `rgb(227, 217, 192)` olur
+- **AND** `.banner` öğesinin `border-top-color` ve `border-bottom-color` değerleri `rgb(227, 217, 192)` olur
+- **AND** `footer` öğesinin `border-top-color` değeri `rgb(227, 217, 192)` olur
+- **AND** `.next-article` içindeki `hr` öğesinin `border-top-color` değeri `rgb(227, 217, 192)` olur
+- **AND** yorumların hemen üstündeki `hr` öğesinin `border-top-color` değeri `rgb(227, 217, 192)` olur
+- **AND** yorum kartının `border-top-color` değeri `rgb(227, 217, 192)` olur
+- **AND** yorum kartının `.card-footer` alanının `border-top-color` değeri `rgb(227, 217, 192)` olur
+
+#### Scenario: AC-reading-preferences-020 Beyaz zeminde kâğıt tonu kalmaz
+- **GIVEN** kâğıt zemin seçilidir ve ziyaretçi yorumu olan bir makalede paneli açmıştır
+- **WHEN** `Beyaz` butonuna basar
+- **THEN** panelin `border-top-color` değeri `rgb(227, 217, 192)` olmaz
+- **AND** `.banner`, `footer` ve yorum kartının `border-top-color` değerleri `rgb(227, 217, 192)` olmaz
+
+#### Scenario: AC-reading-preferences-021 Gece zemininde kâğıt tonu kalmaz
+- **GIVEN** kâğıt zemin seçilidir ve ziyaretçi yorumu olan bir makalede paneli açmıştır
+- **WHEN** `Gece` butonuna basar
+- **THEN** panelin `border-top-color` değeri `rgb(227, 217, 192)` olmaz
+- **AND** `.banner`, `footer` ve yorum kartının `border-top-color` değerleri `rgb(227, 217, 192)` olmaz
