@@ -283,6 +283,52 @@ def test_table_fits_phone(page, api, record_property):
     assert outside == []  # AC-article-stats-012/2
 
 
+# Öğedeki metnin kapladığı satır sayısı: aynı satırdaki parçalar bir kez sayılır.
+_LINE_COUNT_JS = """
+el => {
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const rects = [];
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        if (!node.textContent.trim()) continue;
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        rects.push(...[...range.getClientRects()].filter(r => r.width > 0 && r.height > 0));
+    }
+    rects.sort((a, b) => a.top - b.top);
+    let lines = 0;
+    let bottom = -Infinity;
+    for (const r of rects) {
+        if (r.top + r.height / 2 > bottom) {
+            lines += 1;
+            bottom = r.bottom;
+        }
+    }
+    return lines;
+}
+"""
+
+
+def test_headers_are_single_line_on_phone(page, api, record_property):
+    record_property("wi", "AC-article-stats-018")
+    _, author_token = _register(api)
+    title = "".join(uuid.uuid4().hex for _ in range(4))[:100]
+    _create_article(api, author_token, title=title)
+    page.set_viewport_size(PHONE)
+    _log_in(page, author_token)
+    page.goto("/stats")
+    expect(_article_rows(page)).to_have_count(1)
+    page.wait_for_load_state("networkidle")
+    lines = {}
+    for name in ("Yazı", "Okunma", "Beğeni", "Yorum"):
+        header = _header_cells(page).filter(has_text=re.compile(rf"^\s*{name}\s*$"))
+        lines[name] = header.evaluate(_LINE_COUNT_JS) if header.count() == 1 and header.is_visible() else None
+    assert lines == {"Yazı": 1, "Okunma": 1, "Beğeni": 1, "Yorum": 1}  # AC-article-stats-018/1
+    overflow = page.evaluate(
+        "() => Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth)"
+    )
+    assert overflow == 0  # AC-article-stats-018/2
+
+
 # Profilden istatistiklere geçiş
 
 

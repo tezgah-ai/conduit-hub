@@ -113,3 +113,18 @@ scenarios:
     level: ui
     then:
       - {line: 1, kind: positive, test: test_dark_like_count_is_readable, file: acceptance/comment-likes/test_comment_likes.py}
+  AC-comment-likes-022:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_removed_like_is_not_filled_on_hover, file: acceptance/comment-likes/test_comment_likes.py}
+      - {line: 2, kind: negative, test: test_removed_like_is_not_filled_on_hover, file: acceptance/comment-likes/test_comment_likes.py}
+  AC-comment-likes-023:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_dark_unliked_button_on_hover, file: acceptance/comment-likes/test_comment_likes.py}
+      - {line: 2, kind: positive, test: test_dark_unliked_button_on_hover, file: acceptance/comment-likes/test_comment_likes.py}
+  AC-comment-likes-024:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_keyboard_focus_is_visible, file: acceptance/comment-likes/test_comment_likes.py}
+      - {line: 2, kind: negative, test: test_keyboard_focus_is_visible, file: acceptance/comment-likes/test_comment_likes.py}
