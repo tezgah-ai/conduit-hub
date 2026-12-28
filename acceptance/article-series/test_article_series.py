@@ -522,3 +522,116 @@ def test_enter_does_not_publish_escape_and_tab_close(page, api, base_url, record
     expect(_options(page)).to_have_text([SERIES])
     page.keyboard.press("Tab")
     expect(_suggestions(page)).to_be_hidden()  # AC-article-series-031/3
+
+
+# Telefonda seri önerilerinin görünürlüğü
+
+# Seri alanı ile yayımla çubuğunun ekrandaki dikey konumları.
+_POSITIONS_JS = """
+() => {
+    const field = document.querySelector('input[name="series"]').getBoundingClientRect();
+    const bar = document.querySelector('.publish-bar').getBoundingClientRect();
+    return {
+        fieldBottom: field.bottom,
+        fieldMiddle: field.top + field.height / 2,
+        barTop: bar.top,
+        barMiddle: bar.top + bar.height / 2,
+    };
+}
+"""
+
+# Öğenin tamamı ekranın içinde mi.
+_ON_SCREEN_JS = """
+el => {
+    const r = el.getBoundingClientRect();
+    const width = document.documentElement.clientWidth;
+    const height = document.documentElement.clientHeight;
+    return r.width > 0 && r.height > 0 && r.top >= -0.5 && r.left >= -0.5
+        && r.bottom <= height + 0.5 && r.right <= width + 0.5;
+}
+"""
+
+# Öğenin orta noktasında en üstte öğenin kendisi (ya da alt öğesi) mi var.
+_ON_TOP_JS = """
+el => {
+    const r = el.getBoundingClientRect();
+    const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+    return top !== null && el.contains(top);
+}
+"""
+
+
+def _open_phone_editor_with_three_series(page, api):
+    """Üç serisi olan yazar için telefonda `/editor` sayfasını açar -> görünen seri alanı."""
+    token = _register(api)
+    for name in (SERIES, OTHER_SERIES, TURKISH_SERIES):
+        _create_article(api, token, series=name)
+    page.set_viewport_size(PHONE)
+    field = _open_new_editor(page, token)
+    expect(page.locator(".publish-bar")).to_be_visible()
+    page.wait_for_load_state("networkidle")
+    return field
+
+
+def _scroll_editor(page, field_edge, bar_edge):
+    """Sayfayı, alanın `field_edge` konumu çubuğun `bar_edge` konumuna gelecek biçimde kaydırır."""
+
+    def distance():
+        positions = page.evaluate(_POSITIONS_JS)
+        return positions[field_edge] - positions[bar_edge]
+
+    def scroll():
+        page.evaluate("top => window.scrollBy({ top, behavior: 'instant' })", distance())
+
+    scroll()
+    if distance() < -1:
+        # Alan yukarıda kalıyor ve sayfa daha geri kaydırılamıyor: metin alanı, yazarın büyüttüğü gibi uzatılır.
+        page.locator('textarea[name="body"]').evaluate(
+            "(el, extra) => { el.style.height = `${el.offsetHeight + extra}px` }", -distance()
+        )
+        scroll()
+    assert abs(distance()) <= 1, f"ön koşul: sayfa istenen konuma kaydırılamadı ({page.evaluate(_POSITIONS_JS)})"
+
+
+def _eventually_true(page, read):
+    """Liste açılışındaki yerleşim ve kaydırma için: `read` doğru olana kadar en çok 5 sn okur."""
+    for _ in range(50):
+        if read():
+            return True
+        page.wait_for_timeout(100)
+    return bool(read())
+
+
+def _covered_options(page):
+    """Orta noktasında en üstte kendisi olmayan önerilerin metinleri."""
+    options = _options(page)
+    return [options.nth(i).inner_text() for i in range(options.count()) if not options.nth(i).evaluate(_ON_TOP_JS)]
+
+
+def test_suggestions_for_field_just_above_publish_bar(page, api, record_property):
+    record_property("wi", "AC-article-series-032")
+    field = _open_phone_editor_with_three_series(page, api)
+    _scroll_editor(page, "fieldBottom", "barTop")
+    box = field.bounding_box()
+    page.mouse.click(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+    expect(_options(page)).to_have_count(3)
+    page.wait_for_timeout(SETTLE_MS)
+    suggestions = _suggestions(page)
+    assert _eventually_true(  # AC-article-series-032/1
+        page, lambda: field.evaluate(_ON_SCREEN_JS) and suggestions.evaluate(_ON_SCREEN_JS)
+    )
+    assert field.evaluate(_ON_TOP_JS)  # AC-article-series-032/2
+    assert _covered_options(page) == []  # AC-article-series-032/3
+
+
+def test_suggestions_for_focused_field_behind_publish_bar(page, api, record_property):
+    record_property("wi", "AC-article-series-033")
+    field = _open_phone_editor_with_three_series(page, api)
+    _scroll_editor(page, "fieldMiddle", "barMiddle")
+    assert not field.evaluate(_ON_TOP_JS), "ön koşul: alan yayımla çubuğunun arkasında değil"
+    field.focus()
+    expect(_options(page)).to_have_count(3)
+    page.wait_for_timeout(SETTLE_MS)
+    assert _eventually_true(page, lambda: field.evaluate(_ON_TOP_JS))  # AC-article-series-033/1
+    assert _eventually_true(page, lambda: _suggestions(page).evaluate(_ON_SCREEN_JS))  # AC-article-series-033/2
+    assert _covered_options(page) == []  # AC-article-series-033/3

@@ -81,3 +81,8 @@ scenarios:
     level: ui
     then:
       - {line: 1, kind: positive, test: test_article_without_series_has_no_stats_link, file: acceptance/article-stats/test_article_stats.py}
+  AC-article-stats-018:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_headers_are_single_line_on_phone, file: acceptance/article-stats/test_article_stats.py}
+      - {line: 2, kind: negative, test: test_headers_are_single_line_on_phone, file: acceptance/article-stats/test_article_stats.py}
