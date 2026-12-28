@@ -8,5 +8,4 @@ criteria: []
 behavior_changes: []
 nondeterministic: []
 open_questions: []
-depends_on:
-  - {issue: 372, reason: "Üründe henüz seri yok; yazılar seriye eklenebilmeden takip edilecek bir şey olmaz.", by: agent}
+depends_on: []

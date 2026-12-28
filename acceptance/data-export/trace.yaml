@@ -97,3 +97,13 @@ scenarios:
     then:
       - {line: 1, kind: positive, test: test_export_cover_preference, file: acceptance/data-export/test_data_export.py}
       - {line: 2, kind: positive, test: test_export_cover_preference, file: acceptance/data-export/test_data_export.py}
+  AC-data-export-018:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_export_liked_comments, file: acceptance/data-export/test_data_export.py}
+      - {line: 2, kind: negative, test: test_export_liked_comments, file: acceptance/data-export/test_data_export.py}
+  AC-data-export-019:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_export_series_name, file: acceptance/data-export/test_data_export.py}
+      - {line: 2, kind: positive, test: test_export_series_name, file: acceptance/data-export/test_data_export.py}

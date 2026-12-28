@@ -1,0 +1,12 @@
+schema: factory/intent@1
+work_item: WI-01MAXQ5ZSHFG1YZA11D1SB5X6N
+issue: 373
+change_id: show-top-comment-first
+repos: [conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
+depends_on:
+  - {issue: 371, reason: "Yorum beğenme ve beğeni sayısı olmadan en çok beğenilen yorum belirlenemez.", by: agent}

@@ -8,7 +8,7 @@ Kullanıcının yazarı takip etmeden bir yazı serisini takip etmesini ve serin
 Sistem, geçerli token'lı `POST /api/articles/:slug/series/follow` ile yazının serisini takip ettirmeli, `DELETE` ile takibi bırakmalıdır (SHALL). `GET`, `POST` ve `DELETE` 200 ile `{"series": {"following": <bool>}}` döndürmelidir (SHALL). Takip yazara değil seriye aittir ve tekrarlanabilir olmalıdır (MUST). Kendi serisini takip kaydedilmemelidir (MUST NOT).
 
 #### Scenario: AC-series-following-001 Seriyi takip etme
-- **GIVEN** `ali` kullanıcısının bir seride yayımlanmış yazısı vardır ve `ayse` `ali` kullanıcısını takip etmemektedir
+- **GIVEN** `ali` kullanıcısının `series` değeri `Go dersleri` olan yayımlanmış bir yazısı vardır ve `ayse` `ali` kullanıcısını takip etmemektedir
 - **WHEN** `ayse` `POST /api/articles/<slug>/series/follow` çağırır
 - **THEN** HTTP status 200 döner
 - **AND** gövde `{"series": {"following": true}}` olur
@@ -22,19 +22,40 @@ Sistem, geçerli token'lı `POST /api/articles/:slug/series/follow` ile yazını
 - **AND** `ayse` kullanıcısının `GET /api/notifications` cevabında `notificationsCount` alanı `0` olur
 
 #### Scenario: AC-series-following-003 Tekrarlanan istekler
-- **GIVEN** `ali` kullanıcısının bir seride yazısı vardır ve `ayse` giriş yapmıştır
+- **GIVEN** `ali` kullanıcısının bir seride yayımlanmış yazısı vardır ve `ayse` giriş yapmıştır
 - **WHEN** `ayse` `.../series/follow` adresine sırayla iki kez `POST`, sonra iki kez `DELETE` gönderir
 - **THEN** dört istek de HTTP status 200 döner
 - **AND** `series.following` değerleri sırasıyla `true`, `true`, `false`, `false` olur
 
 #### Scenario: AC-series-following-004 Kendi serisi
-- **GIVEN** `ali` kullanıcısının bir seride yazısı vardır
+- **GIVEN** `ali` kullanıcısının bir seride yayımlanmış yazısı vardır
 - **WHEN** `ali` `POST /api/articles/<slug>/series/follow` çağırır
 - **THEN** HTTP status 200 döner
 - **AND** `series.following` alanı `false` olur
 
+### Requirement: Takibin bağlandığı seri
+Sistem, seri takibini yazarın hesabına ve seri adına bağlamalıdır (SHALL). Adlar, serinin bölümlerinde olduğu gibi harf ve boşluk farkı gözetilmeden eşleşmelidir (MUST). Yazarın username değiştirmesi takibi etkilememelidir (MUST NOT). Yazıların seri adının değiştirilmesi takibi yeni ada taşımamalıdır (MUST NOT).
+
+#### Scenario: AC-series-following-020 Harf ve boşluk farkı aynı seridir
+- **GIVEN** `ayse` `ali` kullanıcısının `series` değeri `İleri Go` olan yazısından seriyi takip etmektedir
+- **WHEN** `ali` `series` değeri `ileri  go` olan yeni bir yazı yayımlar
+- **THEN** `ayse` kullanıcısının `GET /api/notifications` cevabında `notificationsCount` alanı `1` olur
+
+#### Scenario: AC-series-following-021 Seri adı değişince takip eski adda kalır
+- **GIVEN** `ayse`, `ali` kullanıcısının `series` değeri `Go dersleri` olan tek yazısından seriyi takip etmektedir
+- **WHEN** `ali` bu yazının `series` değerini `Rust notları` yapar, `Rust notları` serisinde yeni bir yazı, sonra `Go dersleri` serisinde yeni bir yazı yayımlar
+- **THEN** `ayse` kullanıcısının `GET /api/notifications` cevabında `notificationsCount` alanı `1` olur
+- **AND** `notifications[0].article.title` alanı `Go dersleri` serisindeki yeni yazının başlığıdır
+- **AND** `ayse` token'ı ile taşınan yazının `GET .../series/follow` cevabında `series.following` alanı `false` olur
+
+#### Scenario: AC-series-following-022 Yazar username değiştirir
+- **GIVEN** `ayse` `ali` kullanıcısının bir serisini takip etmektedir
+- **WHEN** `ali` `PUT /api/user` ile username'ini değiştirir ve seride yeni bir yazı yayımlar
+- **THEN** `ayse` kullanıcısının `GET /api/notifications` cevabında `notificationsCount` alanı `1` olur
+- **AND** `notifications[0].actor.username` alanı yazarın yeni username'idir
+
 ### Requirement: Seri takibi isteği kontrolleri
-Sistem, `.../series/follow` isteklerinde token yoksa ya da geçersizse 401 döndürmelidir (SHALL). Yazı yoksa ya da isteyene görünmüyorsa 404 ve `{"errors": {"article": ["not found"]}}`, yazı bir seride değilse 404 ve `{"errors": {"series": ["not found"]}}` döndürmelidir (MUST). Kimlik kontrolü önce yapılmalıdır (MUST).
+Sistem, `.../series/follow` isteklerinde token yoksa ya da geçersizse 401 döndürmelidir (SHALL). Yazı yoksa ya da yayımlanmamışsa 404 ve `{"errors": {"article": ["not found"]}}`, yazı bir seride değilse 404 ve `{"errors": {"series": ["not found"]}}` döndürmelidir (MUST). Kimlik kontrolü önce yapılmalıdır (MUST).
 
 #### Scenario: AC-series-following-005 Oturumsuz istek
 - **GIVEN** bir seride yayımlanmış bir yazı vardır
@@ -42,12 +63,12 @@ Sistem, `.../series/follow` isteklerinde token yoksa ya da geçersizse 401 dönd
 - **THEN** üç istek de HTTP status 401 döner
 - **AND** üç cevabın gövdesi `{"errors": {"token": ["is missing"]}}` olur
 
-#### Scenario: AC-series-following-006 Seride olmayan ya da olmayan yazı
-- **GIVEN** seride olmayan yayımlanmış bir yazı vardır ve `ayse` giriş yapmıştır
-- **WHEN** `ayse` bu yazı için, sonra var olmayan bir `slug` için `POST .../series/follow` çağırır
-- **THEN** iki istek de HTTP status 404 döner
+#### Scenario: AC-series-following-006 Seride olmayan, olmayan ya da taslak yazı
+- **GIVEN** seride olmayan yayımlanmış bir yazı ile bir seride olan bir taslak vardır ve `ayse` giriş yapmıştır
+- **WHEN** `ayse` sırayla bu yazı, var olmayan bir `slug` ve taslak için `POST .../series/follow` çağırır
+- **THEN** üç istek de HTTP status 404 döner
 - **AND** ilk cevabın gövdesi `{"errors": {"series": ["not found"]}}` olur
-- **AND** ikinci cevabın gövdesi `{"errors": {"article": ["not found"]}}` olur
+- **AND** ikinci ve üçüncü cevabın gövdesi `{"errors": {"article": ["not found"]}}` olur
 
 ### Requirement: Serinin yeni yazısının bildirimi
 Sistem, seriye ait bir yazı ilk kez yayımlandığında serinin takipçilerine `article` türünde bildirim oluşturmalıdır (SHALL). Alıcı yazarı da takip ediyorsa o yazı için tek bildirim olmalıdır (MUST). Yazarın seri dışındaki ya da başka serisindeki yazıları ve takipten önce yayımlananlar bildirilmemelidir (MUST NOT).
@@ -79,8 +100,8 @@ Sistem, seriye ait bir yazı ilk kez yayımlandığında serinin takipçilerine 
 - **THEN** `ayse` kullanıcısının `GET /api/notifications` cevabında `notificationsCount` alanı `1` olur
 
 #### Scenario: AC-series-following-011 Takip edilmeyen yazılar
-- **GIVEN** `ali` kullanıcısının iki serisi vardır ve `ayse` yalnızca birincisini takip etmektedir
-- **WHEN** `ali` ikinci seride bir yazı ve seride olmayan bir yazı yayımlar
+- **GIVEN** `ali` kullanıcısının `Go dersleri` ve `Rust notları` serileri vardır ve `ayse` yalnızca `Go dersleri` serisini takip etmektedir
+- **WHEN** `ali` `Rust notları` serisinde bir yazı ve seride olmayan bir yazı yayımlar
 - **THEN** `ayse` kullanıcısının `GET /api/notifications` cevabında `notificationsCount` alanı `0` olur
 
 #### Scenario: AC-series-following-012 Geçmiş yazılar bildirilmez
@@ -110,24 +131,25 @@ Sistem, iki kullanıcıdan biri ötekini engellediğinde aralarındaki seri taki
 - **AND** seriye yeni bir yazı yayımlama isteği HTTP status 201 döner
 
 ### Requirement: Makale sayfasında seri takip butonu
-Web uygulaması, seriye ait yazının sayfasında duruma göre `Seriyi takip et` ya da `Seriyi takibi bırak` butonunu göstermeli, buton sayfa yenilenmeden çalışmalıdır (SHALL). Seride olmayan yazıda ve kendi yazısında buton bulunmamalıdır (MUST NOT). Oturumsuz ziyaretçi butona basınca `/login` sayfasına gitmelidir (MUST).
+Web uygulaması, yazı sayfasının `.article-series` bölümünde duruma göre `Seriyi takip et` ya da `Seriyi takibi bırak` butonunu göstermeli, buton sayfa yenilenmeden çalışmalıdır (SHALL). Kendi yazısında, serisiz yazıda ve takip durumu alınamadığında buton bulunmamalıdır (MUST NOT). Oturumsuz ziyaretçi butona basınca `/login` sayfasına gitmelidir (MUST).
 
 #### Scenario: AC-series-following-016 Butonla takip etme ve bırakma
 - **GIVEN** `ayse` `ali` kullanıcısının seriye ait yazısının sayfasındadır
-- **WHEN** `Seriyi takip et` butonuna basar, sayfayı yeniler ve `Seriyi takibi bırak` butonuna basar
-- **THEN** ilk basıştan sonra `Seriyi takibi bırak` butonu görünür
+- **WHEN** `.article-series` içindeki `Seriyi takip et` butonuna basar, sayfayı yeniler ve `Seriyi takibi bırak` butonuna basar
+- **THEN** ilk basıştan sonra `.article-series` içinde `Seriyi takibi bırak` butonu görünür
 - **AND** sayfa yenilendikten sonra `Seriyi takibi bırak` butonu görünür
 - **AND** ikinci basıştan sonra `Seriyi takip et` butonu görünür
 
 #### Scenario: AC-series-following-017 Oturumsuz ziyaretçi
 - **GIVEN** ziyaretçi oturum açmadan seriye ait bir yazının sayfasındadır
-- **WHEN** `Seriyi takip et` butonuna basar
+- **WHEN** `.article-series` içindeki `Seriyi takip et` butonuna basar
 - **THEN** adres `/login` olur
 
 #### Scenario: AC-series-following-018 Butonun görünmediği durumlar
 - **GIVEN** `ali` kullanıcısının seriye ait bir yazısı ve seride olmayan bir yazısı vardır
 - **WHEN** `ali` seriye ait yazısını, `ayse` seride olmayan yazıyı açar
-- **THEN** iki sayfada da `Seriyi takip et` ve `Seriyi takibi bırak` butonları bulunmaz
+- **THEN** `ali` kullanıcısının sayfasında `.article-series` bölümü görünür
+- **AND** iki sayfada da `Seriyi takip et` ve `Seriyi takibi bırak` butonları bulunmaz
 
 ### Requirement: Seri takibi başarısız olduğunda hata
 Web uygulaması, seri takip ya da bırakma isteği başarısız olursa butonu değiştirmemeli ve `İstek tamamlanamadı` metnini göstermelidir (SHALL).
