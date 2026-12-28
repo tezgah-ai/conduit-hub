@@ -45,7 +45,7 @@ jobs:
       - if: steps.changed.outputs.product == 'true'
         run: |
           python -m pip install -q --disable-pip-version-check -r requirements-dev.txt
-          python -m playwright install --with-deps chromium
+          python -m playwright install --with-deps --only-shell chromium
       - name: Birleşik preview
         if: steps.changed.outputs.product == 'true'
         run: |
@@ -85,7 +85,7 @@ jobs:
           python-version: "3.12"
       - run: |
           python -m pip install -q --disable-pip-version-check -r requirements-dev.txt
-          python -m playwright install --with-deps chromium
+          python -m playwright install --with-deps --only-shell chromium
       - uses: tezgah-ai/factory-policy/.github/actions/ci@df393e9c7e1d2e1cfe3f49cb674bd38353f62ed5  # factory-policy main
         with:
           commit: ${{ github.sha }}

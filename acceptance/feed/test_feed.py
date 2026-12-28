@@ -377,4 +377,7 @@ def test_visitor_opens_personal_feed_address(page, api, record_property):
     page.goto("/?feed=following")
     expect(_global_feed(page)).to_have_class(ACTIVE)  # AC-feed-023/1
     expect(_your_feed(page)).to_have_count(0)  # AC-feed-023/2
-    expect(_cards(page)).to_have_text(_card_texts(body["articles"]))  # AC-feed-023/3
+    # Manşet en çok beğenilen (eşitlikte en yeni) makaledir; başka testlerin beğenileri sırayı değiştirebilir.
+    lead = max(body["articles"], key=lambda article: (article["favoritesCount"], article["createdAt"]))
+    shown = [lead, *(article for article in body["articles"] if article is not lead)]
+    expect(_cards(page)).to_have_text(_card_texts(shown))  # AC-feed-023/3
