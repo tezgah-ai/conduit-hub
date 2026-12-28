@@ -40,10 +40,10 @@ Yalnızca `conduit-web`. Beğeni sayısını yorum cevabında #371'in getirmesi 
 
 ### Mevcut durum
 
-- Web uygulaması üst düzey yorumları API'den gelen sırayla gösterir, her birinin altına cevaplarını eskiden yeniye koyar: `conduit-web:src/Comments.tsx:305`
-- Üst yorumu listede olmayan cevap üst düzey yorum gibi gösterilir: `conduit-web:src/Comments.tsx:303`
+- Web uygulaması üst düzey yorumları API'den gelen sırayla gösterir, her birinin altına cevaplarını eskiden yeniye koyar: `conduit-web:src/Comments.tsx:306`
+- Üst yorumu listede olmayan cevap üst düzey yorum gibi gösterilir: `conduit-web:src/Comments.tsx:304`
 - API yorumları en yeniden eskiye döndürür: `conduit-api:src/conduit/repositories/comments.py:28`
-- Sayfada eklenen yorum listenin en başına konur: `conduit-web:src/Comments.tsx:152`
+- Sayfada eklenen yorum listenin en başına konur: `conduit-web:src/Comments.tsx:153`
 - Yorumda beğeni bilgisi yoktur: `conduit-api:src/conduit/models/comment.py:15`
 - Liste sayfalanmaz, görülebilen bütün yorumlar tek cevapta gelir: `conduit-api:src/conduit/services/comments.py:75`
 

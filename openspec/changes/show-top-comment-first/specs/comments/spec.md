@@ -47,7 +47,7 @@ Web uygulaması, makale sayfası açılırken beğenisi olan, gizli olmayan üst
 ## MODIFIED Requirements
 
 ### Requirement: Makale sayfasında yorumları gösterme
-Web uygulaması, `/article/:slug` sayfasında oturum istemeden makalenin, ziyaretçinin ya da kullanıcının görebildiği yorumlarını göstermeli, öteki üst düzey yorumları en yeniden eskiye sıralamalıdır (SHALL). Her yorum `.card` içinde, metni `.card-block` içinde, sahibinin username'i ve `.comment-author-img` avatarı ile gösterilmelidir (MUST). Yorum metni düz metin olarak gösterilmeli, içindeki HTML çalıştırılmamalıdır (MUST NOT).
+Web uygulaması, `/article/:slug` sayfasında oturum istemeden makalenin, ziyaretçinin ya da kullanıcının görebildiği yorumlarını göstermeli, öteki üst düzey yorumları en yeniden eskiye sıralamalıdır (SHALL). Her yorum `.card` içinde, metni `.card-block` içinde, sahibinin username'i ve `.comment-author-img` avatarı ile gösterilmelidir (MUST). Yorum metninde link, kalın ve eğik dışında biçim olmamalı, HTML çalışmamalıdır (MUST NOT).
 
 #### Scenario: AC-comments-019 Ziyaretçi yorumları görür
 - **GIVEN** bir makalede `jake` kullanıcısının `image` değeri olmadan eklediği bir yorum vardır
