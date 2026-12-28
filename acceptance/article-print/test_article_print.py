@@ -262,6 +262,31 @@ def test_author_prints_own_article(page, api, record_property):
     assert _still_shown(page, read_count) == []  # AC-article-print-002/3
 
 
+def test_resume_button_is_not_printed(page, api, record_property):
+    record_property("wi", "AC-article-print-008")
+    # Çok uzun makale: kaydedilen nokta açılışta ekranın altında kalır, buton çıkar.
+    first_paragraph = "Uzun govdenin ilk paragrafi."
+    body = "\n\n".join([first_paragraph, *(f"Ara paragraf {number}." for number in range(200))])
+    _, _, article = _published_article(api, body=body)
+    reader, reader_token = _register(api)
+    status, response = api.put(f"/api/articles/{article['slug']}/progress", {"progress": 50}, token=reader_token)
+    assert status == 204, f"ön koşul: ilerleme kaydedilemedi ({status}, {response})"
+    _open_as(page, reader, reader_token, f"/article/{article['slug']}")
+    _wait_for_article(page)
+    # Düğmedeki ikon karakteri ada karışabileceği için yalnızca metnin sonu eşleştirilir.
+    resume = {
+        "Kaldığın yerden devam et": page.get_by_role("button", name=re.compile(r"Kaldığın yerden devam et\s*$"))
+    }
+    # Ön koşul: buton ekranda görünür; yoksa "görünmez" satırı boş yere geçerdi.
+    expect(resume["Kaldığın yerden devam et"]).to_be_visible()
+
+    _print_view(page)
+
+    assert _still_shown(page, resume) == []  # AC-article-print-008/1
+    texts = {"başlık": _text(page, article["title"]), "gövde": _paragraph(page, first_paragraph)}
+    assert _eventually(page, lambda: _shown(texts), lambda shown: len(shown) == 2) == list(texts)  # AC-article-print-008/2
+
+
 # Çıktının altında yazının adresi
 
 
