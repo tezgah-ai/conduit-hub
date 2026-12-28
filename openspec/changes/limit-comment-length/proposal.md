@@ -61,8 +61,3 @@ Yok
 ## Davranış değişiklikleri
 
 - `Yorum ekleme`: bugün her uzunlukta metin kaydediliyor (yorum ve cevapta 201, düzenlemede 200) → bu işten sonra 5000 karakterden uzun metin 422 alır ve kaydedilmez; eski uzun bir yorum, metni değiştirilmeden kaydedilse de reddedilir.
-
-## Kapsanan bulgular
-
-- `#394/5`: yorum `body` alanında uzunluk sınırı yok ve küfür kontrolü uzun metni ayrıştırıyor.
-- `#238/1`: yorum uzunluğu sınırsız olduğu için etiket işlemenin belleği metinle büyüyor (yorum uzunluğu sınırı kısmı).
