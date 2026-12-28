@@ -1,7 +1,10 @@
+# article-stats Specification
+
 ## Purpose
+
 Yazarın, yayımlanmış yazılarının okunma, beğeni ve yorum sayılarını API ve web uygulaması üzerinden tek tabloda karşılaştırmasını tanımlar.
 
-## ADDED Requirements
+## Requirements
 
 ### Requirement: Yazı istatistikleri listesi
 Sistem, oturumlu kullanıcının `GET /api/user/article-stats` isteğine 200 ile yalnızca kendi yayımlanmış ve silinmemiş yazılarının hepsini döndürmelidir (SHALL). Cevap `articles` dizisi ve `articlesCount` alanından oluşmalı, her öğe `slug`, `title`, `readCount`, `favoritesCount` ve `commentsCount` taşımalıdır (MUST). Sayfalama yapılmamalıdır (MUST NOT).
@@ -98,4 +101,23 @@ Web uygulaması, oturumlu kullanıcıya kendi profil sayfasında `/stats` adresi
 #### Scenario: AC-article-stats-014 Başkasının profili
 - **GIVEN** kullanıcı giriş yapmıştır
 - **WHEN** başka bir kullanıcının profil sayfasını açar
+- **THEN** sayfada `İstatistikler` linki bulunmaz
+
+### Requirement: Seri bölümünden istatistiklere geçiş
+Web uygulaması, seriye ait yayımlanmış yazının sayfasında, yazının sahibine `.article-series` bölümünde seri takip butonunun yerinde `/stats` adresine giden `İstatistikler` linkini göstermelidir (SHALL). Başkasına, oturumsuz ziyaretçiye ve serisiz yazıda bu link gösterilmemelidir (MUST NOT).
+
+#### Scenario: AC-article-stats-015 Yazar seri bölümünden istatistiklere gider
+- **GIVEN** yazar, kendi seriye ait yayımlanmış yazısının sayfasındadır
+- **WHEN** `.article-series` içindeki `İstatistikler` linkine tıklar
+- **THEN** `/stats` sayfası açılır
+
+#### Scenario: AC-article-stats-016 Başkası ve oturumsuz ziyaretçi linki görmez
+- **GIVEN** bir yazarın seriye ait yayımlanmış bir yazısı vardır
+- **WHEN** yazının sayfasını önce oturumsuz bir ziyaretçi, sonra giriş yapmış başka bir kullanıcı açar
+- **THEN** iki durumda da `.article-series` bölümü görünür
+- **AND** iki durumda da sayfada `İstatistikler` linki bulunmaz
+
+#### Scenario: AC-article-stats-017 Serisiz yazıda link yoktur
+- **GIVEN** yazarın serisiz, yayımlanmış bir yazısı vardır
+- **WHEN** yazar bu yazının sayfasını açar
 - **THEN** sayfada `İstatistikler` linki bulunmaz

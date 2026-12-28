@@ -11,3 +11,4 @@
 - [ ] 2.2 Tabloyu gerçek `table` öğeleriyle çiz; açık ve koyu temada okunur olsun, 360 px'te uzun başlık satır kırsın ve sayfa yana kaymasın.
 - [ ] 2.3 Yazı yoksa `Henüz yayımlanmış yazın yok.` göster; istek ya da oturum alınamazsa `İstek tamamlanamadı` göster. Unit test ekle.
 - [ ] 2.4 Kendi profilindeki işlem alanına `İstatistikler` linkini mevcut ayar linkiyle aynı buton biçiminde ekle.
+- [ ] 2.5 Seri bölümünde (`.article-series`) yazının sahibine, bölüm listesinin altında `/stats` adresine giden `İstatistikler` metin linkini göster; bölümde seri takip butonu varsa link onun yerinde dursun. Başkasına ve oturumsuz ziyaretçiye gösterme. Unit test ekle.

@@ -10,7 +10,7 @@ Okuyucu bir serinin devamını bekliyor ama yeni bölümü kaçırıyor. Bugün 
 - Takip edilen seride yeni bir yazı yayımlanınca takipçiye bildirim gelir. Yazarı takip etmek gerekmez.
 - Yazarı da seriyi de takip eden kişi aynı yazı için tek bildirim alır.
 - Takip yazara ve seri adına bağlıdır; harf ve boşluk farkı aynı seri sayılır.
-- Yazarın `İstatistikler` tablosunda (#376) seriye ait yazının yanında `Seri takipçisi: <n>` yazar.
+- Yazarın `İstatistikler` tablosunda seriye ait yazının yanında `Seri takipçisi: <n>` yazar.
 
 ## Kullanıcı
 
@@ -42,21 +42,23 @@ Yok
 1. `conduit-api`: seri takibi, bildirim üretimi, engelleme, hesap silme ve istatistik cevabındaki takipçi sayısı.
 2. `conduit-web`: makale sayfasının seri bölümündeki buton ve istatistik tablosundaki takipçi sayısı (API'ye bağlı).
 
-İş, #376 (istatistik sayfası) bittikten sonra başlar.
+İşin beklediği #376 (istatistik sayfası) bitti; tablo ve endpoint bugün üründedir.
 
 ### Mevcut durum
 
 - Ayrı bir seri kaydı yoktur; seri, yazarın aynı `series_key` değerli makaleleridir: `conduit-api:src/conduit/models/article.py:52`, `AC-article-series-010`.
 - Seri adları harf ve `İ`/`I`/`ı`/`i` farkı gözetmeden eşleşir: `conduit-api:src/conduit/services/series.py:4`, `AC-article-series-011`.
 - Yeni yazı bildirimi yalnızca yazarın takipçilerine yazılır: `conduit-api:src/conduit/repositories/notifications.py:26`.
-- Zamanı gelen yazılar yayımlanırken aynı bildirim üretilir: `conduit-api:src/conduit/repositories/articles.py:25`.
+- Zamanı gelen yazılar yayımlanırken aynı bildirim üretilir: `conduit-api:src/conduit/repositories/articles.py:27`.
 - Engelleme iki yöndeki yazar takiplerini kaldırır: `conduit-api:src/conduit/services/blocks.py:19`.
 - Hesap silme takip kayıtlarını siler: `conduit-api:src/conduit/repositories/users.py:90`.
-- Seri bölümü yalnızca yayımlanmış, serideki yazının sayfasında çizilir: `conduit-web:src/ArticlePage.tsx:339`, `conduit-web:src/ArticleSeriesSection.tsx:27`.
-- Takip butonu oturumsuz ziyaretçiyi `/login` sayfasına gönderir: `conduit-web:src/FollowButton.tsx:20`.
+- Seri bölümü yalnızca yayımlanmış, serideki yazının sayfasında çizilir: `conduit-web:src/ArticlePage.tsx:340`, `conduit-web:src/ArticleSeriesSection.tsx:28`.
+- Seri bölümünde yazının sahibi `İstatistikler` linkini görür; başkası için orada bir şey yoktur: `conduit-web:src/ArticleSeriesSection.tsx:46`, `AC-article-stats-015`, `AC-article-stats-016`.
+- Takip butonu oturumsuz ziyaretçiyi `/login` sayfasına gönderir: `conduit-web:src/FollowButton.tsx:21`.
 - Bildirimler sayfası `article` türünü `<username>, <title> makalesini yayımladı` diye gösterir: `conduit-web:src/NotificationsPage.tsx:21`.
 - Takip kaydı yalnızca kullanıcılar arasındadır; bir serinin takipçi sayısı bugün tutulmaz: `conduit-api:src/conduit/models/follow.py:7`.
-- İstatistik endpoint'i ve tablosu henüz main'de yoktur, #376 ekliyor; öğelerde seriye ait alan tanımlamıyor: `conduit-hub:openspec/changes/add-article-stats/specs/article-stats/spec.md:6`, `AC-article-stats-007`.
+- `GET /api/user/article-stats` öğelerinde seriye ait alan yoktur: `conduit-api:src/conduit/api/articles.py:141`.
+- `/stats` tablosunun sütunları `Yazı`, `Okunma`, `Beğeni`, `Yorum`; `Yazı` hücresinde yalnızca başlık linki vardır: `conduit-web:src/StatsPage.tsx:42`, `AC-article-stats-007`.
 
 ### Değişecekler ve eklenecekler
 
@@ -64,7 +66,7 @@ Yok
 - Seri takibi kaydı ve migration'ı eklenir.
 - Yayımlamadaki bildirim alıcıları yazarın takipçileri ile serinin takipçilerinin birleşimi olur.
 - Engelleme ve hesap silme seri takiplerini de kaldırır.
-- Makale sayfasının seri bölümüne takip butonu eklenir.
+- Makale sayfasının seri bölümüne takip butonu eklenir; yazının sahibi bugünkü gibi `İstatistikler` linkini görür.
 - `GET /api/user/article-stats` öğelerine `seriesFollowersCount` alanı eklenir.
 - İstatistik tablosunun `Yazı` hücresine seri takipçi sayısı eklenir; sütunlar değişmez.
 
