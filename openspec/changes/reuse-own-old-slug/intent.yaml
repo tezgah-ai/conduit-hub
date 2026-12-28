@@ -1,0 +1,11 @@
+schema: factory/intent@1
+work_item: WI-01MAZFBESB9DYF0DQKS1F6KJNP
+issue: 472
+change_id: reuse-own-old-slug
+repos: [conduit-api]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
+depends_on: []
