@@ -289,7 +289,8 @@ Web uygulaması, taslağın makale sayfasını yalnızca yazarına göstermeli v
 #### Scenario: AC-drafts-041 Başkası taslağın sayfasını açar
 - **GIVEN** yazarın bir taslağı vardır
 - **WHEN** oturumsuz ziyaretçi ya da başka bir kullanıcı `/article/<slug>` adresini açar
-- **THEN** sayfada `Makale bulunamadı` metni görünür
+- **THEN** `.not-found-page` içinde `Sayfa bulunamadı` metni görünür
+- **AND** sayfada taslağın başlığı görünmez
 
 #### Scenario: AC-drafts-042 Yayımlanmış makalede Draft yazmaz
 - **GIVEN** yazarın yayımlanmış bir makalesi vardır
