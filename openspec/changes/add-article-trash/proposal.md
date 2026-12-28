@@ -79,11 +79,12 @@ Yok
 ## Davranış değişiklikleri
 
 - `AC-settings-031`: bugün ayarlar sayfasında dört bölüm var → bu işten sonra `Verileriniz` ile `Oturum` arasında `Silinen yazılar` ile beş bölüm olur.
-- Silme onayı: bugün pencere "Makale ve yorumları kalıcı olarak silinir." der → bu işten sonra "Yazı 30 gün saklanır, bu sürede geri alabilirsiniz." der.
-- İlerlemesi olan makale ve hesap silinebilir: bugün makale silinince okuma ilerlemesi hemen silinir → bu işten sonra saklanır, kalıcı silmede silinir.
-- Okuma ilerlemesini dışa aktarma: bugün silinen makalenin ilerlemesi sistemde kalmadığı için dosyada yok → bu işten sonra saklandığı halde dosyaya yine girmez.
-- Eski makale adresleri: bugün silinen makalenin `slug` değeri hemen başka makaleye verilebiliyor → bu işten sonra kalıcı silinene kadar verilmez; aynı başlıklı yeni makale ekli bir `slug` alır.
-- Makale silinince yorumların silinmesi: bugün yorumlar hemen silinir → bu işten sonra gizlenir, kalıcı silmede silinir.
-- Geri alınan eylemin bildirimi: bugün makale silinince bildirimleri silinir → bu işten sonra gizlenir ve geri getirmede döner.
-- Yeni makale bildiriminin kalıcılığı: bugün makale silinince `article` bildirimi silinir → bu işten sonra gizlenir ve geri getirmede döner.
-- Hesap bilgilerini ve yazılanları dışa aktarma, Etkileşimleri dışa aktarma: bugün silinen makale verisi sistemde kalmadığı için dosyada yok → bu işten sonra saklandığı halde dosyaya yine girmez.
+- `Silme onayı`: bugün pencere "Makale ve yorumları kalıcı olarak silinir." der → bu işten sonra "Yazı 30 gün saklanır, bu sürede geri alabilirsiniz." der.
+- `İlerlemesi olan makale ve hesap silinebilir`: bugün makale silinince okuma ilerlemesi hemen silinir → bu işten sonra saklanır, kalıcı silmede silinir.
+- `Okuma ilerlemesini dışa aktarma`: bugün silinen makalenin ilerlemesi sistemde kalmadığı için dosyada yok → bu işten sonra saklandığı halde dosyaya yine girmez.
+- `Eski makale adresleri`: bugün silinen makalenin `slug` değeri hemen başka makaleye verilebiliyor → bu işten sonra kalıcı silinene kadar verilmez; aynı başlıklı yeni makale ekli bir `slug` alır.
+- `Makale silinince yorumların silinmesi`: bugün yorumlar hemen silinir → bu işten sonra gizlenir, kalıcı silmede silinir.
+- `Geri alınan eylemin bildirimi`: bugün makale silinince bildirimleri silinir → bu işten sonra gizlenir ve geri getirmede döner.
+- `Yeni makale bildiriminin kalıcılığı`: bugün makale silinince `article` bildirimi silinir → bu işten sonra gizlenir ve geri getirmede döner.
+- `Hesap bilgilerini ve yazılanları dışa aktarma`: bugün silinen makale ve yorumları sistemde kalmadığı için dosyada yok → bu işten sonra saklandığı halde dosyaya yine girmez.
+- `Etkileşimleri dışa aktarma`: bugün silinen makalenin favori, okuma, okuma listesi ve bildirim kayıtları sistemde kalmadığı için dosyada yok → bu işten sonra saklandığı halde dosyaya yine girmez.
