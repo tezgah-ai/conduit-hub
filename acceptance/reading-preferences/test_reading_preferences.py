@@ -27,7 +27,7 @@ SIZES = ["Küçük", "Normal", "Büyük", "En büyük"]
 FONTS = ["Tırnaklı", "Düz"]
 PAPERS = ["Beyaz", "Kâğıt", "Gece"]
 
-PAGE_SURFACES = ["body", ".navbar", ".banner", "footer"]
+PAGE_SURFACES = ["body", ".navbar", "footer"]
 CARD = ".card:not(.comment-form)"
 
 # Eşleşen her görünür öğenin görünen zeminini (ata zeminleriyle birlikte, saydamlık dahil) canvas'ta
@@ -66,6 +66,14 @@ _PAINT_JS = """
         };
     });
 }
+"""
+
+
+# `.cover` ile alt öğeleri arasında saydam olmayan ilk zemin rengi.
+_COVER_COLOR_JS = """
+cover => [cover, ...cover.querySelectorAll('*')]
+    .map(el => getComputedStyle(el).backgroundColor)
+    .find(color => color !== 'rgba(0, 0, 0, 0)' && color !== 'transparent') ?? null
 """
 
 
@@ -242,6 +250,21 @@ def _white_surfaces(page, selectors):
     return _background_problems(page, selectors, lambda background: background == WHITE_PIXEL)
 
 
+def _banner_differs_from_cover(page):
+    """`.banner` görünen zemini içindeki `.cover` zemininden farklıysa sorun listesi; aynıysa boş liste."""
+    banner = page.locator(".article-page .banner")
+    cover = banner.locator(".cover")
+    expect(cover).to_be_visible()
+
+    def read():
+        color = cover.evaluate(_COVER_COLOR_JS)
+        expected = [int(float(v)) for v in re.findall(r"[\d.]+", color or "")[:3]]
+        seen = banner.evaluate_all(_PAINT_JS, False)[0]["background"]
+        return [] if seen == expected else [f"bant {seen}, kapak {color}"]
+
+    return _eventually(page, read, lambda problems: not problems)
+
+
 def _low_contrast_texts(page, selectors):
     """Kontrastı yetersiz ya da sayfada bulunamayan metinler; hepsi okunursa boş liste."""
 
@@ -383,12 +406,13 @@ def test_turn_paper_background_on(page, api, record_property):
     _open_panel(page)
     _paper(page, "Kâğıt").click()
     assert _not_paper(page, PAGE_SURFACES) == []  # AC-reading-preferences-006/1
+    assert _banner_differs_from_cover(page) == []  # AC-reading-preferences-006/2
     surfaces = [CARD, f"{CARD} .card-footer", ".comment-form textarea"]
-    assert _white_surfaces(page, surfaces) == []  # AC-reading-preferences-006/2
+    assert _white_surfaces(page, surfaces) == []  # AC-reading-preferences-006/3
     texts = [".article-page .banner h1", ".article-content p", f"{CARD} .card-block"]
-    assert _low_contrast_texts(page, texts) == []  # AC-reading-preferences-006/3
-    expect(page.locator("html")).to_have_attribute("data-theme", "light")  # AC-reading-preferences-006/4
-    expect(_paper(page, "Kâğıt")).to_have_attribute("aria-pressed", "true")  # AC-reading-preferences-006/5
+    assert _low_contrast_texts(page, texts) == []  # AC-reading-preferences-006/4
+    expect(page.locator("html")).to_have_attribute("data-theme", "light")  # AC-reading-preferences-006/5
+    expect(_paper(page, "Kâğıt")).to_have_attribute("aria-pressed", "true")  # AC-reading-preferences-006/6
 
 
 def test_return_to_white_background(page, api, record_property):
@@ -456,7 +480,7 @@ def test_home_page_is_white_after_paper(page, api, record_property):
     expect(_paper(page, "Kâğıt")).to_have_attribute("aria-pressed", "true")
     page.locator(".navbar").get_by_role("link", name="Ana Sayfa", exact=True).click()
     expect(page.locator(".article-page")).to_have_count(0)
-    expect(page.locator(".home-page .banner")).to_be_visible()
+    expect(page.locator(".home-page .feed-toggle")).to_be_visible()
     assert _paper_surfaces(page, PAGE_SURFACES) == []  # AC-reading-preferences-012/1
     expect(page.locator("body")).to_have_css("background-color", WHITE)  # AC-reading-preferences-012/2
     assert _stored(page, "paper", "on") == "on"  # AC-reading-preferences-012/3

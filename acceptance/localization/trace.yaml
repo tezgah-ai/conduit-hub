@@ -9,7 +9,6 @@ scenarios:
     then:
       - {line: 1, kind: positive, test: test_home_page_texts, file: acceptance/localization/test_localization.py}
       - {line: 2, kind: positive, test: test_home_page_texts, file: acceptance/localization/test_localization.py}
-      - {line: 3, kind: positive, test: test_home_page_texts, file: acceptance/localization/test_localization.py}
   AC-localization-003:
     level: ui
     then:
