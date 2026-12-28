@@ -1,0 +1,11 @@
+schema: factory/intent@1
+work_item: WI-01MAZ52AN3X12P0AXB5K6E8GZK
+issue: 444
+change_id: fix-reply-preference-double-read
+repos: [conduit-api]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
+depends_on: []
