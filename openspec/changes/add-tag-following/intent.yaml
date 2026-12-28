@@ -1,0 +1,11 @@
+schema: factory/intent@1
+work_item: WI-01MAYGNE3H9MNGKT499MZM6V6N
+issue: 416
+change_id: add-tag-following
+repos: [conduit-api, conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
+depends_on: []
