@@ -107,6 +107,10 @@ scenarios:
     then:
       - {line: 1, kind: positive, test: test_export_series_name, file: acceptance/data-export/test_data_export.py}
       - {line: 2, kind: positive, test: test_export_series_name, file: acceptance/data-export/test_data_export.py}
+  AC-data-export-020:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_export_followed_tags, file: acceptance/data-export/test_data_export.py}
   AC-data-export-022:
     level: api
     then:

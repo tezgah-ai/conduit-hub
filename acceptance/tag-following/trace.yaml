@@ -1,0 +1,132 @@
+schema: factory/trace@1
+scenarios:
+  AC-tag-following-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_follow_tag, file: acceptance/tag-following/test_tag_following.py}
+      - {line: 2, kind: positive, test: test_follow_tag, file: acceptance/tag-following/test_tag_following.py}
+      - {line: 3, kind: positive, test: test_follow_tag, file: acceptance/tag-following/test_tag_following.py}
+  AC-tag-following-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_unfollow_tag, file: acceptance/tag-following/test_tag_following.py}
+      - {line: 2, kind: positive, test: test_unfollow_tag, file: acceptance/tag-following/test_tag_following.py}
+      - {line: 3, kind: negative, test: test_unfollow_tag, file: acceptance/tag-following/test_tag_following.py}
+      - {line: 4, kind: negative, test: test_unfollow_tag, file: acceptance/tag-following/test_tag_following.py}
+  AC-tag-following-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_repeated_follow_requests, file: acceptance/tag-following/test_tag_following.py}
+      - {line: 2, kind: positive, test: test_repeated_follow_requests, file: acceptance/tag-following/test_tag_following.py}
+  AC-tag-following-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_followed_list_is_alphabetical_and_private, file: acceptance/tag-following/test_tag_following.py}
+      - {line: 2, kind: negative, test: test_followed_list_is_alphabetical_and_private, file: acceptance/tag-following/test_tag_following.py}
+  AC-tag-following-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_follow_unused_tag, file: acceptance/tag-following/test_tag_following.py}
+  AC-tag-following-006:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_follow_tag_with_special_characters, file: acceptance/tag-following/test_tag_following.py}
+      - {line: 2, kind: positive, test: test_follow_tag_with_special_characters, file: acceptance/tag-following/test_tag_following.py}
+  AC-tag-following-007:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_tag_follow_requests_without_token, file: acceptance/tag-following/test_tag_following.py}
+      - {line: 2, kind: positive, test: test_tag_follow_requests_without_token, file: acceptance/tag-following/test_tag_following.py}
+  AC-tag-following-008:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_too_long_and_unstorable_tags, file: acceptance/tag-following/test_tag_following.py}
+      - {line: 2, kind: positive, test: test_too_long_and_unstorable_tags, file: acceptance/tag-following/test_tag_following.py}
+      - {line: 3, kind: positive, test: test_too_long_and_unstorable_tags, file: acceptance/tag-following/test_tag_following.py}
+      - {line: 4, kind: positive, test: test_too_long_and_unstorable_tags, file: acceptance/tag-following/test_tag_following.py}
+  AC-tag-following-009:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_author_and_tag_articles_are_sorted_together, file: acceptance/tag-following/test_tag_following.py}
+      - {line: 2, kind: positive, test: test_author_and_tag_articles_are_sorted_together, file: acceptance/tag-following/test_tag_following.py}
+      - {line: 3, kind: positive, test: test_author_and_tag_articles_are_sorted_together, file: acceptance/tag-following/test_tag_following.py}
+  AC-tag-following-010:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_article_appears_once, file: acceptance/tag-following/test_tag_following.py}
+      - {line: 2, kind: positive, test: test_article_appears_once, file: acceptance/tag-following/test_tag_following.py}
+  AC-tag-following-011:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_blocked_user_article_is_not_in_feed, file: acceptance/tag-following/test_tag_following.py}
+      - {line: 2, kind: positive, test: test_blocked_user_article_is_not_in_feed, file: acceptance/tag-following/test_tag_following.py}
+  AC-tag-following-012:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_unblocked_user_article_returns, file: acceptance/tag-following/test_tag_following.py}
+  AC-tag-following-013:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_own_article_and_draft_are_not_in_feed, file: acceptance/tag-following/test_tag_following.py}
+  AC-tag-following-014:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_tag_match_is_case_sensitive, file: acceptance/tag-following/test_tag_following.py}
+  AC-tag-following-015:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_article_leaves_feed_when_tag_is_removed, file: acceptance/tag-following/test_tag_following.py}
+  AC-tag-following-016:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_follow_from_tag_page, file: acceptance/tag-following/test_tag_following.py}
+      - {line: 2, kind: positive, test: test_follow_from_tag_page, file: acceptance/tag-following/test_tag_following.py}
+  AC-tag-following-017:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_unfollow_from_tag_page, file: acceptance/tag-following/test_tag_following.py}
+      - {line: 2, kind: negative, test: test_unfollow_from_tag_page, file: acceptance/tag-following/test_tag_following.py}
+  AC-tag-following-018:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_visitor_follow_button_opens_login, file: acceptance/tag-following/test_tag_following.py}
+  AC-tag-following-019:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_follow_request_fails, file: acceptance/tag-following/test_tag_following.py}
+      - {line: 2, kind: positive, test: test_follow_request_fails, file: acceptance/tag-following/test_tag_following.py}
+  AC-tag-following-020:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_your_feed_shows_tag_article_and_tag, file: acceptance/tag-following/test_tag_following.py}
+      - {line: 2, kind: positive, test: test_your_feed_shows_tag_article_and_tag, file: acceptance/tag-following/test_tag_following.py}
+      - {line: 3, kind: positive, test: test_your_feed_shows_tag_article_and_tag, file: acceptance/tag-following/test_tag_following.py}
+  AC-tag-following-021:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_your_feed_without_followed_tags, file: acceptance/tag-following/test_tag_following.py}
+      - {line: 2, kind: negative, test: test_your_feed_without_followed_tags, file: acceptance/tag-following/test_tag_following.py}
+  AC-tag-following-022:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_tag_reason_on_card, file: acceptance/tag-following/test_tag_following.py}
+  AC-tag-following-023:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_no_reason_on_followed_author_card, file: acceptance/tag-following/test_tag_following.py}
+      - {line: 2, kind: positive, test: test_no_reason_on_followed_author_card, file: acceptance/tag-following/test_tag_following.py}
+  AC-tag-following-024:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_single_reason_for_several_followed_tags, file: acceptance/tag-following/test_tag_following.py}
+      - {line: 2, kind: positive, test: test_single_reason_for_several_followed_tags, file: acceptance/tag-following/test_tag_following.py}
+  AC-tag-following-025:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_no_reason_on_other_lists, file: acceptance/tag-following/test_tag_following.py}
+      - {line: 2, kind: negative, test: test_no_reason_on_other_lists, file: acceptance/tag-following/test_tag_following.py}
+  AC-tag-following-026:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_long_tag_reason_on_phone, file: acceptance/tag-following/test_tag_following.py}
+      - {line: 2, kind: negative, test: test_long_tag_reason_on_phone, file: acceptance/tag-following/test_tag_following.py}
