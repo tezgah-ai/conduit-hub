@@ -452,6 +452,14 @@ def test_cancel_delete_with_escape(page, api, record_property):
     assert api.get(f"/api/articles/{slug}")[0] == 200  # AC-article-layout-012/2
 
 
+def test_delete_dialog_says_it_can_be_undone(page, api, record_property):
+    record_property("wi", "AC-article-layout-020")
+    _open_delete_dialog(page, api)
+    message = _dialog(page).get_by_text("Yazı 30 gün saklanır, bu sürede geri alabilirsiniz.")
+    expect(message).to_be_visible()  # AC-article-layout-020/1
+    assert "kalıcı" not in _dialog(page).inner_text().lower()  # AC-article-layout-020/2
+
+
 # İçindekiler
 
 
