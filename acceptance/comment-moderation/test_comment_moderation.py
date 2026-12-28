@@ -3,7 +3,10 @@
 Her testte kullanıcılar ve makaleler benzersiz üretilir; testler birbirinin verisine dayanmaz.
 """
 import re
+import threading
+import time
 import uuid
+from concurrent.futures import ThreadPoolExecutor
 
 from playwright.sync_api import expect
 
@@ -17,6 +20,8 @@ MODERATION_BUTTON = re.compile(r"^\s*(Gizle|Göster)\s*$")
 FORBIDDEN = {"errors": {"comment": ["forbidden"]}}
 COMMENT_NOT_FOUND = {"errors": {"comment": ["not found"]}}
 TOKEN_MISSING = {"errors": {"token": ["is missing"]}}
+RACE_ROUNDS = 20
+RACE_WORKERS = 3
 
 
 def _register(api):
@@ -387,3 +392,86 @@ def test_hide_deleted_comment_shows_api_error(page, api, record_property):
     hide.click()
     errors = page.locator(".error-messages li")
     expect(errors.filter(has_text=re.compile(r"^\s*Yorum bulunamadı\s*$"))).to_be_visible()  # AC-comment-moderation-022/1
+
+
+# Gizleme sürerken silinen yorum
+
+
+def _hide_while_deleting(api, token, path, delete):
+    """`delete` sürerken `path` adresine art arda POST ve DELETE gönderir -> (silme cevabı, gizleme cevapları).
+
+    Yarış penceresi dardır: tek bir istek çifti çoğu zaman çakışmaz. Bu yüzden silme cevabı gelene kadar
+    birkaç thread istek göndermeye devam eder.
+    """
+    deleted = threading.Event()
+
+    def send(offset):
+        responses = []
+        while not deleted.is_set():
+            method = "POST" if (offset + len(responses)) % 2 == 0 else "DELETE"
+            responses.append(api.call(method, path, token=token))
+        return responses
+
+    with ThreadPoolExecutor(max_workers=RACE_WORKERS) as pool:
+        senders = [pool.submit(send, offset) for offset in range(RACE_WORKERS)]
+        time.sleep(0.05)  # silme başladığında gizleme istekleri yolda olsun
+        try:
+            delete_response = delete()
+        finally:
+            deleted.set()
+        responses = [response for sender in senders for response in sender.result()]
+    return delete_response, responses
+
+
+def test_comment_deleted_while_hiding(api, record_property):
+    record_property("wi", "AC-comment-moderation-023")
+    scene = _scene(api, "birinci")
+    slug, author_token, owner_token = scene["slug"], scene["author_token"], scene["owner_token"]
+    second = _create_comment(api, owner_token, slug, "ikinci")
+    first = scene["comment"]
+    responses, delete_statuses, remaining, others = [], [], [], []
+    for number in range(RACE_ROUNDS):
+        if number:
+            first = _create_comment(api, owner_token, slug, "birinci")
+        comment_path = f"{_path(slug)}/{first['id']}"
+        (delete_status, _body), hide_responses = _hide_while_deleting(
+            api, author_token, f"{comment_path}/hide", lambda: api.delete(comment_path, token=owner_token)
+        )
+        delete_statuses.append(delete_status)
+        responses += hide_responses
+        comments = _comments(api, slug, token=author_token)
+        remaining += [comment_id for comment_id in _ids(comments) if comment_id == first["id"]]
+        listed = _find(comments, second["id"])
+        others.append((listed.get("body"), listed.get("hidden")))
+    unexpected = [status for status, _body in responses if status not in (200, 404)]
+    assert unexpected == []  # AC-comment-moderation-023/1
+    wrong_bodies = [body for status, body in responses if status == 404 and body != COMMENT_NOT_FOUND]
+    assert wrong_bodies == []  # AC-comment-moderation-023/2
+    assert delete_statuses == [204] * RACE_ROUNDS  # AC-comment-moderation-023/3
+    assert remaining == []  # AC-comment-moderation-023/4
+    assert others == [("ikinci", second["hidden"])] * RACE_ROUNDS  # AC-comment-moderation-023/5
+
+
+def test_comment_owner_account_deleted_while_hiding(api, record_property):
+    record_property("wi", "AC-comment-moderation-024")
+    _, author_token = _register(api)
+    slug = _create_article(api, author_token)["slug"]
+    responses, delete_statuses, remaining = [], [], []
+    for _number in range(RACE_ROUNDS):
+        _, owner_token = _register(api)
+        comment_id = _create_comment(api, owner_token, slug)["id"]
+        (delete_status, _body), hide_responses = _hide_while_deleting(
+            api,
+            author_token,
+            _hide_path(slug, comment_id),
+            lambda: api.call("DELETE", "/api/user", {"user": {"password": PASSWORD}}, owner_token),
+        )
+        delete_statuses.append(delete_status)
+        responses += hide_responses
+        remaining += [i for i in _ids(_comments(api, slug, token=author_token)) if i == comment_id]
+    unexpected = [status for status, _body in responses if status not in (200, 404)]
+    assert unexpected == []  # AC-comment-moderation-024/1
+    wrong_bodies = [body for status, body in responses if status == 404 and body != COMMENT_NOT_FOUND]
+    assert wrong_bodies == []  # AC-comment-moderation-024/2
+    assert delete_statuses == [204] * RACE_ROUNDS  # AC-comment-moderation-024/3
+    assert remaining == []  # AC-comment-moderation-024/4

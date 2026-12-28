@@ -116,3 +116,18 @@ scenarios:
     level: ui
     then:
       - {line: 1, kind: positive, test: test_hide_deleted_comment_shows_api_error, file: acceptance/comment-moderation/test_comment_moderation.py}
+  AC-comment-moderation-023:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_comment_deleted_while_hiding, file: acceptance/comment-moderation/test_comment_moderation.py}
+      - {line: 2, kind: positive, test: test_comment_deleted_while_hiding, file: acceptance/comment-moderation/test_comment_moderation.py}
+      - {line: 3, kind: positive, test: test_comment_deleted_while_hiding, file: acceptance/comment-moderation/test_comment_moderation.py}
+      - {line: 4, kind: negative, test: test_comment_deleted_while_hiding, file: acceptance/comment-moderation/test_comment_moderation.py}
+      - {line: 5, kind: positive, test: test_comment_deleted_while_hiding, file: acceptance/comment-moderation/test_comment_moderation.py}
+  AC-comment-moderation-024:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_comment_owner_account_deleted_while_hiding, file: acceptance/comment-moderation/test_comment_moderation.py}
+      - {line: 2, kind: positive, test: test_comment_owner_account_deleted_while_hiding, file: acceptance/comment-moderation/test_comment_moderation.py}
+      - {line: 3, kind: positive, test: test_comment_owner_account_deleted_while_hiding, file: acceptance/comment-moderation/test_comment_moderation.py}
+      - {line: 4, kind: negative, test: test_comment_owner_account_deleted_while_hiding, file: acceptance/comment-moderation/test_comment_moderation.py}

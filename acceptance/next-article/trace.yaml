@@ -187,3 +187,14 @@ scenarios:
         kind: positive
         test: test_suggestion_on_paper_background
         file: acceptance/next-article/test_next_article.py
+  AC-next-article-022:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_suggestion_is_aligned_with_text_on_wide_screen
+        file: acceptance/next-article/test_next_article.py
+      - line: 2
+        kind: positive
+        test: test_suggestion_is_aligned_with_text_on_wide_screen
+        file: acceptance/next-article/test_next_article.py

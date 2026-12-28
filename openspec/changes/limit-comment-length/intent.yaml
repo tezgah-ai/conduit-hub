@@ -5,7 +5,8 @@ change_id: limit-comment-length
 repos: [conduit-api, conduit-web]
 constraints: []
 criteria: []
-behavior_changes: []
+behavior_changes:
+  - {scenario: AC-notifications-071, kind: modified}
 nondeterministic: []
 open_questions: []
 depends_on: []

@@ -5,7 +5,10 @@ testler birbirinin verisine dayanmaz.
 """
 import json
 import re
+import threading
+import time
 import uuid
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
 
@@ -32,6 +35,8 @@ ARTICLE_FIELDS = (
 )
 COMMENT_FIELDS = ("id", "body", "createdAt", "updatedAt", "editedAt", "hidden")
 TIME_FIELDS = ("publishAt", "createdAt", "updatedAt", "editedAt")
+RACE_ROUNDS = 20
+RACE_WORKERS = 3
 
 
 # API yardımcıları
@@ -429,6 +434,55 @@ def test_export_with_token_of_deleted_account(api, record_property):
     status, body = api.get(EXPORT_PATH, token=token)
     assert status == 401  # AC-data-export-011/1
     assert body == TOKEN_INVALID  # AC-data-export-011/2
+
+
+def _export_while_deleting(api, user, token):
+    """Hesap silme sürerken art arda dışa aktarır -> (silme status'u, dışa aktarma cevapları).
+
+    Silme cevabı gelene kadar birkaç thread istek göndermeye devam eder; tek bir istek çoğu zaman çakışmaz.
+    """
+    deleted = threading.Event()
+
+    def send():
+        responses = []
+        while not deleted.is_set():
+            responses.append(api.get(EXPORT_PATH, token=token))
+        return responses
+
+    with ThreadPoolExecutor(max_workers=RACE_WORKERS) as pool:
+        senders = [pool.submit(send) for _number in range(RACE_WORKERS)]
+        time.sleep(0.05)  # silme başladığında dışa aktarma istekleri yolda olsun
+        try:
+            status, _body = api.call("DELETE", "/api/user", {"user": {"password": user["password"]}}, token)
+        finally:
+            deleted.set()
+        responses = [response for sender in senders for response in sender.result()]
+    return status, responses
+
+
+def test_account_deleted_while_exporting(api, record_property):
+    record_property("wi", "AC-data-export-023")
+    delete_statuses, unexpected, incomplete, wrong_bodies = [], [], [], []
+    for _number in range(RACE_ROUNDS):
+        user, token = _register(api)
+        article = _create_article(api, token)
+        comment = _comment(api, token, article["slug"])
+        delete_status, responses = _export_while_deleting(api, user, token)
+        delete_statuses.append(delete_status)
+        for status, body in responses:
+            if status == 200:
+                slugs = [exported["slug"] for exported in body["articles"]]
+                ids = [exported["id"] for exported in body["comments"]]
+                if article["slug"] not in slugs or comment["id"] not in ids:
+                    incomplete.append({"articles": slugs, "comments": ids})
+            elif status != 401:
+                unexpected.append(status)
+            elif body != TOKEN_INVALID:
+                wrong_bodies.append(body)
+    assert unexpected == []  # AC-data-export-023/1
+    assert incomplete == []  # AC-data-export-023/2
+    assert wrong_bodies == []  # AC-data-export-023/3
+    assert delete_statuses == [204] * RACE_ROUNDS  # AC-data-export-023/4
 
 
 # Ayarlar sayfasından veri indirme
