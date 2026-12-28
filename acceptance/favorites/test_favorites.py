@@ -2,6 +2,7 @@
 
 Kullanıcılar, başlıklar ve etiketler her testte benzersiz üretilir; testler birbirinin verisine dayanmaz.
 """
+import base64
 import re
 import uuid
 
@@ -593,3 +594,84 @@ def test_favorites_second_page(page, api, base_url, record_property):
     expect(page).to_have_url(_url(base_url, f"/profile/{username}/favorites?page=2"))  # AC-favorites-034/1
     expect(_cards(page)).to_have_text(_card_texts([articles[0]]))  # AC-favorites-034/2
     expect(_page_item(page, 2)).to_have_class(ACTIVE)  # AC-favorites-034/3
+
+
+# Karttaki favori düğmesinde kalp
+
+# Simgenin çizim verisi.
+_SHAPE_JS = """
+svg => [...svg.querySelectorAll('path, polygon, polyline, use')]
+    .map(el => el.getAttribute('d') ?? el.getAttribute('points') ?? el.getAttribute('href'))
+"""
+
+# Simgenin ekran görüntüsünde orta piksel ile köşe (zemin) pikseli arasındaki renk farkı.
+_CENTER_DIFFERENCE_JS = """
+async data => {
+    const bytes = Uint8Array.from(atob(data), c => c.charCodeAt(0));
+    const image = await createImageBitmap(new Blob([bytes], { type: 'image/png' }));
+    const context = new OffscreenCanvas(image.width, image.height).getContext('2d');
+    context.drawImage(image, 0, 0);
+    const pixel = (x, y) => Array.from(context.getImageData(x, y, 1, 1).data).slice(0, 3);
+    const corner = pixel(0, 0);
+    const center = pixel(Math.floor(image.width / 2), Math.floor(image.height / 2));
+    return corner.reduce((sum, value, index) => sum + Math.abs(value - center[index]), 0);
+}
+"""
+
+
+def _article_page_heart(page, article, button_of):
+    """Makale sayfasındaki favori düğmesinin simgesinin çizim verisi; sayfa ayrı bir sekmede açılır."""
+    other = page.context.new_page()
+    try:
+        other.goto(f"/article/{article['slug']}")
+        icon = button_of(other).first.locator("svg").first
+        expect(icon).to_be_visible()
+        return icon.evaluate(_SHAPE_JS)
+    finally:
+        other.close()
+
+
+def _card_heart(page, button):
+    """Karttaki düğmede görünen -> (simgenin çizim verisi, "boş" ya da "dolu", yazı)."""
+    text = button.inner_text().strip()
+    icon = button.locator("svg:visible")
+    if icon.count() != 1:
+        return None, None, text
+    data = base64.b64encode(icon.screenshot()).decode("ascii")
+    filled = page.evaluate(_CENTER_DIFFERENCE_JS, data) > 60
+    return icon.evaluate(_SHAPE_JS), "dolu" if filled else "boş", text
+
+
+def _wait_card_heart(page, button, expected):
+    """Renk geçişleri için: beklenen görünüm oluşana kadar en çok 5 sn okur."""
+    seen = _card_heart(page, button)
+    for _ in range(50):
+        if seen == expected:
+            break
+        page.wait_for_timeout(100)
+        seen = _card_heart(page, button)
+    return seen
+
+
+def test_card_shows_heart_next_to_count(page, api, record_property):
+    record_property("wi", "AC-favorites-035")
+    author, author_token = _register(api)
+    article = _create_article(api, author_token)
+    _, other_token = _register(api)
+    _favorite(api, other_token, article["slug"])
+    username, token = _register(api)
+    _open_as(page, username, token, f"/profile/{author}")
+    button = _card_button(page, article)
+    expect(button).to_be_visible()
+    page.wait_for_load_state("networkidle")
+    empty = _article_page_heart(page, article, _favorite_button)
+    assert empty, "ön koşul: makale sayfasındaki düğmede kalp simgesi okunamadı"
+    before = _wait_card_heart(page, button, (empty, "boş", "1"))
+    assert before == (empty, "boş", "1")  # AC-favorites-035/1
+    expect(button).to_have_accessible_name("Favorilere Ekle (1)")  # AC-favorites-035/2
+    _click_and_wait(page, button, "POST")
+    expect(button).to_have_class(PRIMARY)
+    full = _article_page_heart(page, article, _unfavorite_button)
+    after = _wait_card_heart(page, button, (full, "dolu", "2"))
+    assert after == (full, "dolu", "2")  # AC-favorites-035/3
+    expect(button).to_have_accessible_name("Favorilerden Çıkar (2)")  # AC-favorites-035/4

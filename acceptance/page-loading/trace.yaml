@@ -151,3 +151,62 @@ scenarios:
         kind: positive
         test: test_article_opens_after_connection_recovers
         file: acceptance/page-loading/test_page_loading.py
+  AC-page-loading-014:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_error_when_card_clicked_while_disconnected
+        file: acceptance/page-loading/test_page_loading.py
+      - line: 2
+        kind: positive
+        test: test_error_when_card_clicked_while_disconnected
+        file: acceptance/page-loading/test_page_loading.py
+      - line: 3
+        kind: positive
+        test: test_error_when_card_clicked_while_disconnected
+        file: acceptance/page-loading/test_page_loading.py
+  AC-page-loading-015:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_retry_opens_article_after_reconnect
+        file: acceptance/page-loading/test_page_loading.py
+      - line: 2
+        kind: positive
+        test: test_retry_opens_article_after_reconnect
+        file: acceptance/page-loading/test_page_loading.py
+  AC-page-loading-016:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_card_opens_article_after_reconnect
+        file: acceptance/page-loading/test_page_loading.py
+      - line: 2
+        kind: positive
+        test: test_card_opens_article_after_reconnect
+        file: acceptance/page-loading/test_page_loading.py
+  AC-page-loading-017:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_left_article_download_failure_keeps_typed_text
+        file: acceptance/page-loading/test_page_loading.py
+      - line: 2
+        kind: negative
+        test: test_left_article_download_failure_keeps_typed_text
+        file: acceptance/page-loading/test_page_loading.py
+  AC-page-loading-018:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_article_opens_after_left_download_failure
+        file: acceptance/page-loading/test_page_loading.py
+      - line: 2
+        kind: positive
+        test: test_article_opens_after_left_download_failure
+        file: acceptance/page-loading/test_page_loading.py

@@ -1,0 +1,32 @@
+schema: factory/trace@1
+scenarios:
+  AC-page-alignment-001:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_phone_home_page_is_aligned_with_brand, file: acceptance/page-alignment/test_page_alignment.py}
+      - {line: 2, kind: positive, test: test_phone_home_page_is_aligned_with_brand, file: acceptance/page-alignment/test_page_alignment.py}
+      - {line: 3, kind: positive, test: test_phone_home_page_is_aligned_with_brand, file: acceptance/page-alignment/test_page_alignment.py}
+  AC-page-alignment-002:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_phone_article_and_settings_are_aligned_with_brand, file: acceptance/page-alignment/test_page_alignment.py}
+      - {line: 2, kind: positive, test: test_phone_article_and_settings_are_aligned_with_brand, file: acceptance/page-alignment/test_page_alignment.py}
+  AC-page-alignment-003:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_wide_article_band_is_aligned_with_brand, file: acceptance/page-alignment/test_page_alignment.py}
+      - {line: 2, kind: positive, test: test_wide_article_band_is_aligned_with_brand, file: acceptance/page-alignment/test_page_alignment.py}
+  AC-page-alignment-004:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_wide_profile_band_is_aligned_with_brand, file: acceptance/page-alignment/test_page_alignment.py}
+      - {line: 2, kind: positive, test: test_wide_profile_band_is_aligned_with_brand, file: acceptance/page-alignment/test_page_alignment.py}
+  AC-page-alignment-005:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_footer_version_is_aligned_with_brand, file: acceptance/page-alignment/test_page_alignment.py}
+  AC-page-alignment-006:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_wide_article_band_without_covers_is_aligned_with_brand, file: acceptance/page-alignment/test_page_alignment.py}
+      - {line: 2, kind: positive, test: test_wide_article_band_without_covers_is_aligned_with_brand, file: acceptance/page-alignment/test_page_alignment.py}

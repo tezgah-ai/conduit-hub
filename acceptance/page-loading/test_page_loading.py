@@ -127,6 +127,56 @@ class _ScriptGate:
         for route in held:
             route.continue_()
 
+    def fail_held(self):
+        """Bekletilen dosyaları düşürür; sonraki istekler de düşürülür (JavaScript alınamaz kalır)."""
+        self.mode = "block"
+        held, self.held = self.held, []
+        for route in held:
+            route.abort()
+
+
+def _click_card_while_disconnected(page, article):
+    """Arkadan indirmesi başarısız olan ana sayfada bağlantıyı tümden koparır ve karta tıklar -> gate."""
+    gate = _ScriptGate(page)
+    gate.after_article_list("block")
+    page.goto("/", wait_until="commit")
+    expect(_card(page, article)).to_be_visible()
+    _settle(page)
+    assert gate.blocked, "ön koşul: makale listesinden sonra arkadan indirme denenmedi"
+    page.context.set_offline(True)
+    _card(page, article).locator(".preview-link").click()
+    return gate
+
+
+def _reconnect(page, gate):
+    page.context.set_offline(False)
+    gate.release()
+
+
+def _leave_waiting_article_for_login(page, article):
+    """Giriş sayfasını açar, ana sayfada kod bekletilirken karta tıklar ve giriş sayfasına döner -> gate.
+
+    Giriş sayfası önce açıldığı için dönüşte yeni kod gerekmez.
+    """
+    page.goto("/login")
+    expect(_login_button(page)).to_be_visible()
+    _settle(page)
+    gate = _ScriptGate(page)
+    gate.mode = "hold"
+    _nav_link(page, "Ana Sayfa").click()
+    expect(_card(page, article)).to_be_visible()
+    # Karta tıklamadan önce arkadan indirme istenmiş ve bekletiliyor olmalı (en çok 5 saniye beklenir).
+    for _ in range(50):
+        if gate.held:
+            break
+        page.wait_for_timeout(100)
+    assert gate.held, "ön koşul: karta tıklamadan önce arkadan indirme istenmedi"
+    _card(page, article).locator(".preview-link").click()
+    expect(page.get_by_text(LOADING, exact=True).first).to_be_visible()
+    _nav_link(page, "Giriş Yap").click()
+    expect(_login_button(page)).to_be_visible()
+    return gate
+
 
 def _fail_login_page(page):
     """Ana sayfayı açar, JavaScript'i alınamaz yapar ve giriş linkine tıklar -> gate."""
@@ -283,3 +333,63 @@ def test_article_opens_after_connection_recovers(page, api, record_property):
     _card(page, article).locator(".preview-link").click()
     expect(_title(page, article)).to_be_visible()  # AC-page-loading-013/1
     expect(page.locator(".article-content")).to_contain_text(BODY)  # AC-page-loading-013/2
+
+
+def test_error_when_card_clicked_while_disconnected(page, api, record_property):
+    record_property("wi", "AC-page-loading-014")
+    article = _published_article(api)
+    _click_card_while_disconnected(page, article)
+    expect(page.get_by_text(LOAD_ERROR, exact=True)).to_be_visible()  # AC-page-loading-014/1
+    expect(page.get_by_role("button", name="Yeniden dene", exact=True)).to_be_visible()  # AC-page-loading-014/2
+    expect(_nav_link(page, "Ana Sayfa")).to_be_visible()  # AC-page-loading-014/3
+
+
+def test_retry_opens_article_after_reconnect(page, api, record_property):
+    record_property("wi", "AC-page-loading-015")
+    article = _published_article(api)
+    gate = _click_card_while_disconnected(page, article)
+    expect(page.get_by_text(LOAD_ERROR, exact=True)).to_be_visible()
+    _reconnect(page, gate)
+    page.get_by_role("button", name="Yeniden dene", exact=True).click()
+    expect(_title(page, article)).to_be_visible()  # AC-page-loading-015/1
+    expect(page.locator(".article-content")).to_contain_text(BODY)  # AC-page-loading-015/2
+
+
+def test_card_opens_article_after_reconnect(page, api, record_property):
+    record_property("wi", "AC-page-loading-016")
+    article = _published_article(api)
+    gate = _click_card_while_disconnected(page, article)
+    expect(page.get_by_text(LOAD_ERROR, exact=True)).to_be_visible()
+    _reconnect(page, gate)
+    _nav_link(page, "Ana Sayfa").click()
+    _card(page, article).locator(".preview-link").click()
+    expect(_title(page, article)).to_be_visible()  # AC-page-loading-016/1
+    expect(page.locator(".article-content")).to_contain_text(BODY)  # AC-page-loading-016/2
+
+
+def test_left_article_download_failure_keeps_typed_text(page, api, record_property):
+    record_property("wi", "AC-page-loading-017")
+    article = _published_article(api)
+    gate = _leave_waiting_article_for_login(page, article)
+    typed = f"{_unique('jake')}@jake.jake"
+    email = page.locator('input[name="email"]')
+    email.fill(typed)
+    gate.fail_held()
+    page.wait_for_timeout(3000)
+    _settle(page)
+    expect(email).to_have_value(typed)  # AC-page-loading-017/1
+    expect(page.get_by_text(LOAD_ERROR)).to_have_count(0)  # AC-page-loading-017/2
+
+
+def test_article_opens_after_left_download_failure(page, api, record_property):
+    record_property("wi", "AC-page-loading-018")
+    article = _published_article(api)
+    gate = _leave_waiting_article_for_login(page, article)
+    gate.fail_held()
+    page.wait_for_timeout(3000)
+    _settle(page)
+    gate.mode = "pass"  # GIVEN: JavaScript dosyaları artık alınabilir
+    _nav_link(page, "Ana Sayfa").click()
+    _card(page, article).locator(".preview-link").click()
+    expect(_title(page, article)).to_be_visible()  # AC-page-loading-018/1
+    expect(page.locator(".article-content")).to_contain_text(BODY)  # AC-page-loading-018/2

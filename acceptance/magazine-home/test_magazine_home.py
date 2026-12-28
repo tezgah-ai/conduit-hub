@@ -480,3 +480,31 @@ def test_lead_has_cover_color_in_both_themes(page, api, record_property):
         text_problems += _low_contrast(page, texts)
     assert color_problems == []  # AC-magazine-home-017/1
     assert text_problems == []  # AC-magazine-home-017/2
+
+
+# Üç kartın üstünde çizgi yoktur
+
+
+def test_wide_cards_have_no_top_line(page, api, record_property):
+    record_property("wi", "AC-magazine-home-019")
+    _create_articles(api, 5)
+    page.set_viewport_size({"width": 1280, "height": 720})
+    page.goto("/")
+    expect(_cards(page)).to_have_count(3)
+    page.wait_for_load_state("networkidle")
+
+    def read():
+        return _cards(page).evaluate_all(
+            """cards => cards.map(card => {
+                const style = getComputedStyle(card);
+                const color = style.borderTopColor;
+                const parts = color.match(/[\\d.]+/g) ?? [];
+                const transparent = color === 'transparent'
+                    || (color.startsWith('rgba') && Number(parts[3]) === 0);
+                return parseFloat(style.borderTopWidth) > 0
+                    && !['none', 'hidden'].includes(style.borderTopStyle) && !transparent;
+            })"""
+        )
+
+    lines = _eventually(page, read, lambda values: values == [False] * 3)
+    assert lines == [False] * 3  # AC-magazine-home-019/1
