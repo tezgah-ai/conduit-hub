@@ -469,3 +469,27 @@ def test_restore_failure(page, api, base_url, record_property):
     error = page.locator(".error-messages li").filter(has_text=_exact("İstek tamamlanamadı"))
     expect(error).to_be_visible()  # AC-article-versions-022/1
     expect(page).to_have_url(_url(base_url, f"/article/{slug}/versions"))  # AC-article-versions-022/2
+
+
+# Dönüş butonu etiketlerden ayrı satırda
+
+
+def test_restore_button_is_below_tags(page, api, record_property):
+    record_property("wi", "AC-article-versions-023")
+    tags = ["a", "b"]
+    token, slug, _version_id = _updated_once(api, tagList=tags)
+    _open_as(page, token, f"/article/{slug}/versions")
+    gaps = {}
+    for width, height in ((1280, 800), (360, 740)):
+        page.set_viewport_size({"width": width, "height": height})
+        page.goto(f"/article/{slug}/versions")
+        _open_first_version(page)
+        expect(_restore_button(page)).to_be_visible()
+        pills = [_content(page).get_by_text(tag, exact=True) for tag in tags]
+        for pill in pills:
+            expect(pill).to_be_visible()
+        boxes = [pill.bounding_box() for pill in pills]
+        lowest_bottom = max(box["y"] + box["height"] for box in boxes)
+        gaps[width] = _restore_button(page).bounding_box()["y"] - lowest_bottom
+    # Kayan nokta yuvarlama farkı tam 8 px'lik boşluğu düşürmesin.
+    assert all(round(gap, 2) >= 8 for gap in gaps.values()), gaps  # AC-article-versions-023/1
