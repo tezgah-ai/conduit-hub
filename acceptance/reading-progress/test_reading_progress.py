@@ -110,7 +110,8 @@ def _sign_in(page, username, token):
     page.goto("/")
     page.evaluate("token => localStorage.setItem('jwtToken', token)", token)
     page.goto("/")
-    expect(page.locator(".navbar")).to_contain_text(username)
+    # Dar ekranda profil linkinde username yazmaz; oturum linkin adresinden anlaşılır.
+    expect(page.locator(f'.navbar a[href="/profile/{username}"]')).to_have_count(1)
 
 
 def _open_article(page, article):
