@@ -501,3 +501,39 @@ def test_article_without_headings(page, api, record_property):
     page.goto(f"/article/{article['slug']}")
     _wait_for_article(page)
     expect(page.get_by_text("İçindekiler")).to_have_count(0)  # AC-article-layout-015/1
+
+
+def _settled_top(page, locator):
+    """Kaydırma bitince öğenin üst kenarı: art arda 5 okuma aynı kalana kadar en çok 10 sn bekler."""
+    top, same = locator.bounding_box()["y"], 0
+    for _ in range(100):
+        page.wait_for_timeout(100)
+        current = locator.bounding_box()["y"]
+        same = same + 1 if current == top else 0
+        top = current
+        if same == 5:
+            break
+    return top
+
+
+def test_heading_does_not_stick_to_the_top(page, api, record_property):
+    record_property("wi", "AC-article-layout-021")
+    filler = "\n\n".join([PARAGRAPH] * 12)
+    body = f"## Birinci bölüm\n\n{filler}\n\n## İkinci bölüm\n\n{filler}"
+    _, _, article = _published_article(api, body=body)
+    tops = {}
+    for width, height in ((390, 844), (1280, 800)):
+        _set_width(page, width, height)
+        page.goto(f"/article/{article['slug']}")
+        _wait_for_article(page)
+        link = page.get_by_role("link", name="İkinci bölüm", exact=True)
+        # Dar ekranda İçindekiler kapalı açılır.
+        if width == 390:
+            page.get_by_text("İçindekiler", exact=True).click()
+        heading = page.locator(".article-content h2").nth(1)
+        expect(heading).not_to_be_in_viewport()
+        link.click()
+        expect(heading).to_be_in_viewport()
+        tops[width] = _settled_top(page, heading)
+    assert all(top >= 20 for top in tops.values()), f"başlığın üst kenarı: {tops}"  # AC-article-layout-021/1
+    assert all(top <= 32 for top in tops.values()), f"başlığın üst kenarı: {tops}"  # AC-article-layout-021/2
