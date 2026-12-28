@@ -401,3 +401,26 @@ scenarios:
     then:
       - {line: 1, kind: positive, test: test_huge_table_does_not_freeze_page, file: acceptance/articles/test_articles.py}
       - {line: 2, kind: positive, test: test_huge_table_does_not_freeze_page, file: acceptance/articles/test_articles.py}
+  AC-articles-075:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_code_background_in_light_and_dark_theme, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_code_background_in_light_and_dark_theme, file: acceptance/articles/test_articles.py}
+      - {line: 3, kind: positive, test: test_code_background_in_light_and_dark_theme, file: acceptance/articles/test_articles.py}
+      - {line: 4, kind: negative, test: test_code_background_in_light_and_dark_theme, file: acceptance/articles/test_articles.py}
+  AC-articles-076:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_code_background_on_paper, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_code_background_on_paper, file: acceptance/articles/test_articles.py}
+  AC-articles-077:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_long_code_line_scrolls_inside_block, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_long_code_line_scrolls_inside_block, file: acceptance/articles/test_articles.py}
+      - {line: 3, kind: negative, test: test_long_code_line_scrolls_inside_block, file: acceptance/articles/test_articles.py}
+  AC-articles-078:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_long_inline_code_wraps_on_phone, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: negative, test: test_long_inline_code_wraps_on_phone, file: acceptance/articles/test_articles.py}

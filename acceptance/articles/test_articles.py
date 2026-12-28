@@ -1195,3 +1195,120 @@ def test_change_title_in_editor(page, api, base_url, record_property):
     assert slug != article["slug"], f"slug yenilenmedi ({slug})"
     expect(page).to_have_url(_url(base_url, f"/article/{slug}"))  # AC-articles-068/1
     expect(_on_article_page(page, title)).to_be_visible()  # AC-articles-068/2
+
+
+# Makale gövdesinde kod zemini
+
+CODE_BODY = "Paragrafta `satir ici` kod vardır.\n\n```\nblok satiri\n```"
+TRANSPARENT = "rgba(0, 0, 0, 0)"
+LIGHT_CODE_BACKGROUND = "rgb(241, 243, 240)"  # #f1f3f0
+DARK_CODE_BACKGROUND = "rgb(29, 33, 31)"  # #1d211f
+PAPER_CODE_BACKGROUND = "rgb(235, 226, 205)"  # #ebe2cd
+
+
+def _background(locator):
+    return locator.evaluate("el => getComputedStyle(el).backgroundColor")
+
+
+def _code_backgrounds(page, expected):
+    """`pre` ve satır içi `code` zeminleri; ikisi de `expected` olana kadar en çok 5 sn okur."""
+    elements = (page.locator(".article-content pre"), page.locator(".article-content p code"))
+    colors = [_background(element) for element in elements]
+    for _ in range(50):
+        if colors == [expected] * 2:
+            break
+        page.wait_for_timeout(100)
+        colors = [_background(element) for element in elements]
+    return colors
+
+
+def _code_contrasts(page):
+    """Kod bloğu yazısının ve satır içi kodun, arkasındaki zemine kontrast oranları."""
+    ratios = []
+    for selector in (".article-content pre code", ".article-content p code"):
+        items = page.locator(selector).evaluate_all(_TEXT_COLORS_JS)
+        assert len(items) == 1, f"ön koşul: {selector} bulunamadı ({len(items)})"
+        ratios.append(_contrast(items[0]["color"], items[0]["background"]))
+    return ratios
+
+
+def _measure_code(page, theme, slug, expected):
+    """Makaleyi verilen temada açar ve kodun zeminlerini ve kontrastını ölçer."""
+    page.goto("/")
+    page.evaluate("theme => localStorage.setItem('theme', theme)", theme)
+    page.goto(f"/article/{slug}")
+    expect(page.locator("html")).to_have_attribute("data-theme", theme)
+    expect(page.locator(".article-content pre code")).to_be_visible()
+    page.wait_for_load_state("networkidle")
+    backgrounds = _code_backgrounds(page, expected)
+    page.wait_for_timeout(500)  # tema geçişleri
+    return {
+        "backgrounds": backgrounds,
+        "contrasts": _code_contrasts(page),
+        "block_code": _background(page.locator(".article-content pre code")),
+    }
+
+
+def test_code_background_in_light_and_dark_theme(page, api, record_property):
+    record_property("wi", "AC-articles-075")
+    _, _, article = _author_with_article(api, body=CODE_BODY)
+    light = _measure_code(page, "light", article["slug"], LIGHT_CODE_BACKGROUND)
+    dark = _measure_code(page, "dark", article["slug"], DARK_CODE_BACKGROUND)
+
+    assert light["backgrounds"] == [LIGHT_CODE_BACKGROUND] * 2  # AC-articles-075/1
+    assert dark["backgrounds"] == [DARK_CODE_BACKGROUND] * 2  # AC-articles-075/2
+    assert min(light["contrasts"] + dark["contrasts"]) >= 4.5, (light["contrasts"], dark["contrasts"])  # AC-articles-075/3
+    assert [light["block_code"], dark["block_code"]] == [TRANSPARENT] * 2  # AC-articles-075/4
+
+
+def test_code_background_on_paper(page, api, record_property):
+    record_property("wi", "AC-articles-076")
+    _, _, article = _author_with_article(api, body=CODE_BODY)
+    page.emulate_media(color_scheme="light")
+    page.goto(f"/article/{article['slug']}")
+    expect(page.locator(".article-content pre code")).to_be_visible()
+    page.get_by_role("button", name="Okuma ayarları", exact=True).click()
+    paper = page.get_by_role("group", name="Zemin", exact=True).get_by_role("button", name="Kâğıt", exact=True)
+    paper.click()
+    assert _code_backgrounds(page, PAPER_CODE_BACKGROUND) == [PAPER_CODE_BACKGROUND] * 2  # AC-articles-076/1
+    page.wait_for_timeout(500)  # zemin geçişleri
+    contrasts = _code_contrasts(page)
+    assert min(contrasts) >= 4.5, contrasts  # AC-articles-076/2
+
+
+# Uzun kod ekranın içinde kalır
+
+# Öğe yazısının kaç satıra yayıldığı; satır sonu karakterinin genişliksiz kutuları sayılmaz.
+_TEXT_LINES_JS = """
+element => {
+    const range = document.createRange();
+    range.selectNodeContents(element);
+    return new Set([...range.getClientRects()].filter(r => r.width > 0).map(r => Math.round(r.top))).size;
+}
+"""
+
+
+def test_long_code_line_scrolls_inside_block(page, api, record_property):
+    record_property("wi", "AC-articles-077")
+    line = "const jacobian = 1; " * 15
+    page.set_viewport_size({"width": 1280, "height": 720})
+    content = _open_article_with_body(page, api, f"```\n{line}\n```")
+    code = content.locator("pre code")
+    expect(code).to_be_visible()
+    page.wait_for_load_state("networkidle")
+    scroll, client = _widths(content.locator("pre"))
+    assert scroll > client  # AC-articles-077/1
+    assert code.evaluate(_TEXT_LINES_JS) == 1  # AC-articles-077/2
+    assert page.evaluate(_PAGE_WIDTH_JS) <= 1280  # AC-articles-077/3
+
+
+def test_long_inline_code_wraps_on_phone(page, api, record_property):
+    record_property("wi", "AC-articles-078")
+    word = "x" * 200
+    page.set_viewport_size({"width": 360, "height": 740})
+    content = _open_article_with_body(page, api, f"Uzun kod: `{word}` burada biter.")
+    code = content.locator("p code")
+    expect(code).to_have_text(word)
+    page.wait_for_load_state("networkidle")
+    assert code.evaluate(_TEXT_LINES_JS) > 1  # AC-articles-078/1
+    assert page.evaluate(_PAGE_WIDTH_JS) <= 360  # AC-articles-078/2
