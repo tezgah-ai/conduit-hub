@@ -569,3 +569,106 @@ def test_dark_like_count_is_readable(page, api, record_property):
     expect(other).to_have_accessible_name("Yorumu beğen (0)")
     page.mouse.move(0, 0)
     assert _low_contrast_texts(page, {"beğenilmiş": liked, "beğenilmemiş": other}) == []  # AC-comment-likes-021/1
+
+
+# Beğenilmemiş düğmenin zemini
+
+# Öğenin görünen zemini: ata zeminleri ve saydamlık dahil canvas'ta üst üste boyanır.
+_BACKGROUND_JS = """
+el => {
+    const context = Object.assign(document.createElement('canvas'), { width: 1, height: 1 })
+        .getContext('2d', { willReadFrequently: true });
+    const paint = (color, alpha) => {
+        context.globalAlpha = alpha;
+        context.fillStyle = color;
+        context.fillRect(0, 0, 1, 1);
+    };
+    const chain = [];
+    for (let node = el; node; node = node.parentElement) chain.unshift(node);
+    paint('#ffffff', 1);
+    let opacity = 1;
+    for (const node of chain) {
+        const style = getComputedStyle(node);
+        opacity *= Number(style.opacity);
+        paint(style.backgroundColor, opacity);
+    }
+    return Array.from(context.getImageData(0, 0, 1, 1).data).slice(0, 3);
+}
+"""
+
+# Odaktaki öğenin `outline` çerçevesi çiziliyor mu (stil, kalınlık ve saydam olmayan renk).
+_HAS_OUTLINE_JS = """
+el => {
+    const style = getComputedStyle(el);
+    const context = Object.assign(document.createElement('canvas'), { width: 1, height: 1 })
+        .getContext('2d', { willReadFrequently: true });
+    context.fillStyle = style.outlineColor;
+    context.fillRect(0, 0, 1, 1);
+    const alpha = context.getImageData(0, 0, 1, 1).data[3];
+    return style.outlineStyle !== 'none' && parseFloat(style.outlineWidth) > 0 && alpha > 0;
+}
+"""
+
+MAX_FILL_CONTRAST = 1.5
+# Renk geçişlerinin bitmesi için bekleme (ms); erken okuma dolguyu henüz başlamadan ölçebilir.
+SETTLE_MS = 1000
+
+
+def _fill_contrast(page, card, button):
+    """Geçişler bittikten sonra düğme zemininin kart alt bandına kontrast oranı."""
+    page.wait_for_timeout(SETTLE_MS)
+    footer = card.locator(".card-footer")
+    return _contrast(button.evaluate(_BACKGROUND_JS), footer.evaluate(_BACKGROUND_JS))
+
+
+def _unliked_button(page, scene, text):
+    """`veli` olarak makaleyi açar -> (yorum kartı, beğenilmemiş düğme)."""
+    _open_as(page, scene["veli"], scene["veli_token"], f"/article/{scene['slug']}")
+    card = _card(page, text)
+    button = card.locator(".comment-like")
+    expect(button).to_have_accessible_name("Yorumu beğen (0)")
+    page.wait_for_load_state("networkidle")
+    return card, button
+
+
+def test_removed_like_is_not_filled_on_hover(page, api, record_property):
+    record_property("wi", "AC-comment-likes-022")
+    scene = _scene(api, "geri alınacak beğeni")
+    _liked(api, scene["veli_token"], scene["slug"], scene["id"])
+    _open_as(page, scene["veli"], scene["veli_token"], f"/article/{scene['slug']}")
+    card = _card(page, "geri alınacak beğeni")
+    button = card.locator(".comment-like")
+    expect(button).to_have_accessible_name("Yorum beğenisini geri al (1)")
+    page.wait_for_load_state("networkidle")
+    _click_and_wait(page, button, "DELETE")
+    expect(button).to_have_accessible_name("Yorumu beğen (0)")
+    assert button.evaluate("el => el.matches(':hover')"), "ön koşul: imleç düğmenin üstünde değil"
+    assert _fill_contrast(page, card, button) <= MAX_FILL_CONTRAST  # AC-comment-likes-022/1
+    page.mouse.move(0, 0)
+    assert _fill_contrast(page, card, button) <= MAX_FILL_CONTRAST  # AC-comment-likes-022/2
+
+
+def test_dark_unliked_button_on_hover(page, api, record_property):
+    record_property("wi", "AC-comment-likes-023")
+    scene = _scene(api, "koyu temada yorum")
+    page.goto("/")
+    page.evaluate("() => localStorage.setItem('theme', 'dark')")
+    card, button = _unliked_button(page, scene, "koyu temada yorum")
+    expect(page.locator("html")).to_have_attribute("data-theme", "dark")
+    button.hover()
+    assert _fill_contrast(page, card, button) <= MAX_FILL_CONTRAST  # AC-comment-likes-023/1
+    assert _low_contrast_texts(page, {"sayı": button}) == []  # AC-comment-likes-023/2
+
+
+def test_keyboard_focus_is_visible(page, api, record_property):
+    record_property("wi", "AC-comment-likes-024")
+    scene = _scene(api, "klavyeyle gelinecek yorum")
+    card, button = _unliked_button(page, scene, "klavyeyle gelinecek yorum")
+    for _ in range(100):
+        page.keyboard.press("Tab")
+        if button.evaluate("el => el === document.activeElement"):
+            break
+    assert button.evaluate("el => el === document.activeElement"), "ön koşul: `Tab` ile düğmeye gelinemedi"
+    page.wait_for_timeout(SETTLE_MS)
+    assert button.evaluate(_HAS_OUTLINE_JS)  # AC-comment-likes-024/1
+    assert _fill_contrast(page, card, button) <= MAX_FILL_CONTRAST  # AC-comment-likes-024/2
