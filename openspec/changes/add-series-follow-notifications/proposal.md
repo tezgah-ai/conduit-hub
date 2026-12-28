@@ -2,7 +2,7 @@
 
 ## Neden
 
-Okuyucu bir serinin devamını bekliyor ama yeni bölümü kaçırıyor. Bugün yeni yazıdan haberdar olmanın tek yolu yazarı takip etmek; bu da yazarın bütün yazılarını getiriyor.
+Okuyucu bir serinin devamını bekliyor ama yeni bölümü kaçırıyor. Bugün yeni yazıdan haberdar olmanın tek yolu yazarı takip etmek; bu da yazarın bütün yazılarını getiriyor. Yazar da serisinin devamını kaç kişinin beklediğini bilmek istiyor.
 
 ## Ne değişiyor
 
@@ -10,10 +10,11 @@ Okuyucu bir serinin devamını bekliyor ama yeni bölümü kaçırıyor. Bugün 
 - Takip edilen seride yeni bir yazı yayımlanınca takipçiye bildirim gelir. Yazarı takip etmek gerekmez.
 - Yazarı da seriyi de takip eden kişi aynı yazı için tek bildirim alır.
 - Takip yazara ve seri adına bağlıdır; harf ve boşluk farkı aynı seri sayılır.
+- Yazarın `İstatistikler` tablosunda (#376) seriye ait yazının yanında `Seri takipçisi: <n>` yazar.
 
 ## Kullanıcı
 
-Bir seriyi okuyan, giriş yapmış üye.
+Bir seriyi okuyan, giriş yapmış üye ve seri yazan yazar.
 
 ## Kapsam dışı
 
@@ -23,7 +24,8 @@ Bir seriyi okuyan, giriş yapmış üye.
 - Seri yazılarının kişisel akışa (feed) eklenmesi.
 - Takip edilen serilerin veri dışa aktarmasına eklenmesi.
 - E-posta ya da push bildirimi.
-- Seri takipçi sayısı.
+- Seri takipçi sayısının yazarın istatistik tablosu dışında (yazı sayfası, profil, okuyucular) gösterilmesi.
+- Seriyi kimlerin takip ettiğinin listelenmesi ve takipçi sayısının zaman içindeki değişimi.
 
 ## Kısıtlar
 
@@ -37,8 +39,10 @@ Yok
 
 ### Etkilenen repolar ve sıra
 
-1. `conduit-api`: seri takibi, bildirim üretimi, engelleme ve hesap silme.
-2. `conduit-web`: makale sayfasının seri bölümündeki buton (API'ye bağlı).
+1. `conduit-api`: seri takibi, bildirim üretimi, engelleme, hesap silme ve istatistik cevabındaki takipçi sayısı.
+2. `conduit-web`: makale sayfasının seri bölümündeki buton ve istatistik tablosundaki takipçi sayısı (API'ye bağlı).
+
+İş, #376 (istatistik sayfası) bittikten sonra başlar.
 
 ### Mevcut durum
 
@@ -51,6 +55,8 @@ Yok
 - Seri bölümü yalnızca yayımlanmış, serideki yazının sayfasında çizilir: `conduit-web:src/ArticlePage.tsx:339`, `conduit-web:src/ArticleSeriesSection.tsx:27`.
 - Takip butonu oturumsuz ziyaretçiyi `/login` sayfasına gönderir: `conduit-web:src/FollowButton.tsx:20`.
 - Bildirimler sayfası `article` türünü `<username>, <title> makalesini yayımladı` diye gösterir: `conduit-web:src/NotificationsPage.tsx:21`.
+- Takip kaydı yalnızca kullanıcılar arasındadır; bir serinin takipçi sayısı bugün tutulmaz: `conduit-api:src/conduit/models/follow.py:7`.
+- İstatistik endpoint'i ve tablosu henüz main'de yoktur, #376 ekliyor; öğelerde seriye ait alan tanımlamıyor: `conduit-hub:openspec/changes/add-article-stats/specs/article-stats/spec.md:6`, `AC-article-stats-007`.
 
 ### Değişecekler ve eklenecekler
 
@@ -59,6 +65,8 @@ Yok
 - Yayımlamadaki bildirim alıcıları yazarın takipçileri ile serinin takipçilerinin birleşimi olur.
 - Engelleme ve hesap silme seri takiplerini de kaldırır.
 - Makale sayfasının seri bölümüne takip butonu eklenir.
+- `GET /api/user/article-stats` öğelerine `seriesFollowersCount` alanı eklenir.
+- İstatistik tablosunun `Yazı` hücresine seri takipçi sayısı eklenir; sütunlar değişmez.
 
 ### Etkilenen mevcut acceptance example'ler
 
