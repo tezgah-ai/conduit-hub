@@ -1220,3 +1220,144 @@ def test_marks_that_are_not_formatting(page, api, record_property):
     body = _open_comment(page, api, r"2 * 3 * 4, **yarım, \*yıldız\*, www.example.com, notlar.md")
     expect(body).to_have_text("2 * 3 * 4, **yarım, *yıldız*, www.example.com, notlar.md")  # AC-comments-081/1
     expect(body.locator("a, strong, em")).to_have_count(0)  # AC-comments-081/2
+
+
+# En çok beğenilen yorumun üstte gösterilmesi
+
+
+def _liked_by(api, slug, comment, count=1):
+    """Ön koşul olarak yorumu `count` ayrı kullanıcıya beğendirir."""
+    for _ in range(count):
+        _, token = _register(api)
+        status, body = api.post(f"{_comment_path(slug, comment['id'])}/like", token=token)
+        assert status == 200, f"ön koşul: yorum beğenilemedi ({status}, {body})"
+
+
+def _create_reply(api, token, slug, comment_id, text):
+    status, body = api.post(f"{_comment_path(slug, comment_id)}/replies", {"comment": {"body": text}}, token=token)
+    assert status == 201, f"ön koşul: cevap oluşturulamadı ({status}, {body})"
+    return body["comment"]
+
+
+def _ranking_scene(api, *texts):
+    """Yazarın makalesine başka bir kullanıcının sırayla yazdığı yorumlar."""
+    author, author_token, article = _author_with_article(api)
+    _, owner_token = _register(api)
+    slug = article["slug"]
+    comments = {text: _create_comment(api, owner_token, slug, text) for text in texts}
+    return {
+        "author": author,
+        "author_token": author_token,
+        "owner_token": owner_token,
+        "slug": slug,
+        "comments": comments,
+    }
+
+
+def test_most_liked_comment_is_first(page, api, record_property):
+    record_property("wi", "AC-comments-063")
+    scene = _ranking_scene(api, "eski", "orta", "yeni")
+    slug, comments = scene["slug"], scene["comments"]
+    _liked_by(api, slug, comments["eski"], 2)
+    _liked_by(api, slug, comments["orta"])
+    page.goto(f"/article/{slug}")
+    expect(page.locator(COMMENT_BODIES)).to_have_text(["eski", "yeni", "orta"])  # AC-comments-063/1
+
+
+def test_newest_comment_wins_like_tie(page, api, record_property):
+    record_property("wi", "AC-comments-064")
+    scene = _ranking_scene(api, "ilk", "ikinci", "üçüncü")
+    slug, comments = scene["slug"], scene["comments"]
+    _liked_by(api, slug, comments["ilk"])
+    _liked_by(api, slug, comments["ikinci"])
+    page.goto(f"/article/{slug}")
+    expect(page.locator(COMMENT_BODIES)).to_have_text(["ikinci", "üçüncü", "ilk"])  # AC-comments-064/1
+
+
+def test_replies_move_with_top_comment(page, api, record_property):
+    record_property("wi", "AC-comments-065")
+    scene = _ranking_scene(api, "ilk", "ikinci")
+    slug, first = scene["slug"], scene["comments"]["ilk"]
+    for text in ("cevap1", "cevap2"):
+        _create_reply(api, scene["owner_token"], slug, first["id"], text)
+    _liked_by(api, slug, first)
+    page.goto(f"/article/{slug}")
+    expect(page.locator(COMMENT_BODIES)).to_have_text(["ilk", "cevap1", "cevap2", "ikinci"])  # AC-comments-065/1
+
+
+def test_liked_reply_stays_under_parent(page, api, record_property):
+    record_property("wi", "AC-comments-066")
+    scene = _ranking_scene(api, "ilk", "ikinci", "üçüncü")
+    slug, comments = scene["slug"], scene["comments"]
+    reply = _create_reply(api, scene["owner_token"], slug, comments["ikinci"]["id"], "cevap")
+    _liked_by(api, slug, reply, 2)
+    _liked_by(api, slug, comments["ilk"])
+    page.goto(f"/article/{slug}")
+    expect(page.locator(COMMENT_BODIES)).to_have_text(["ilk", "üçüncü", "ikinci", "cevap"])  # AC-comments-066/1
+
+
+def test_hidden_comment_is_not_moved_to_top(page, api, record_property):
+    record_property("wi", "AC-comments-067")
+    scene = _ranking_scene(api, "ilk", "ikinci")
+    slug, first = scene["slug"], scene["comments"]["ilk"]
+    _liked_by(api, slug, first)
+    status, body = api.post(f"{_comment_path(slug, first['id'])}/hide", token=scene["author_token"])
+    assert status == 200, f"ön koşul: yorum gizlenemedi ({status}, {body})"
+    _open_with_token(page, scene["author_token"], f"/article/{slug}")
+    expect(page.locator(".navbar")).to_contain_text(scene["author"])
+    # Gizli yorumun kartında `Gizli` yazısı da bulunur; metinler kart içinde aranır.
+    in_order = [re.compile("ikinci"), re.compile("ilk")]
+    expect(page.locator(COMMENT_BODIES)).to_have_text(in_order)  # AC-comments-067/1
+
+
+def test_new_comment_goes_below_top_comment(page, api, record_property):
+    record_property("wi", "AC-comments-068")
+    scene = _ranking_scene(api, "eski", "yeni")
+    slug = scene["slug"]
+    _liked_by(api, slug, scene["comments"]["eski"])
+    _, token = _register(api)
+    _open_with_token(page, token, f"/article/{slug}")
+    bodies = page.locator(COMMENT_BODIES)
+    expect(bodies).to_have_count(2)
+    comment_input = page.locator(COMMENT_INPUT)
+    expect(comment_input).to_be_visible()
+    _mark_page(page)
+    comment_input.fill("taze")
+    _post_button(page).click()
+    expect(bodies).to_have_text(["eski", "taze", "yeni"])  # AC-comments-068/1
+    assert _page_mark(page) == 1, "sayfa yenilendi"
+
+
+def test_like_reorders_only_after_reload(page, api, record_property):
+    record_property("wi", "AC-comments-069")
+    scene = _ranking_scene(api, "ilk", "ikinci")
+    username, token = _register(api)
+    _open_with_token(page, token, f"/article/{scene['slug']}")
+    expect(page.locator(".navbar")).to_contain_text(username)
+    bodies = page.locator(COMMENT_BODIES)
+    expect(bodies).to_have_count(2)
+    first_body = page.locator(".card-block", has_text=re.compile(r"^\s*ilk\s*$"))
+    card = page.locator(COMMENT_CARDS).filter(has=first_body)
+    like = _button(card, "Yorumu beğen (0)")
+    expect(like).to_be_visible()
+    with page.expect_response(lambda r: r.request.method == "POST" and r.url.endswith("/like")) as response:
+        like.click()
+    assert response.value.status == 200, f"beğeni kaydedilemedi ({response.value.status})"
+    expect(_button(card, "Yorum beğenisini geri al (1)")).to_be_visible()
+    page.wait_for_load_state("networkidle")
+    expect(bodies).to_have_text(["ikinci", "ilk"])  # AC-comments-069/1
+    page.reload()
+    expect(bodies).to_have_text(["ilk", "ikinci"])  # AC-comments-069/2
+
+
+def test_orphan_reply_can_be_top_comment(page, api, record_property):
+    record_property("wi", "AC-comments-070")
+    scene = _ranking_scene(api, "ilk")
+    slug, first = scene["slug"], scene["comments"]["ilk"]
+    reply = _create_reply(api, scene["owner_token"], slug, first["id"], "cevap")
+    _create_comment(api, scene["owner_token"], slug, "ikinci")
+    _liked_by(api, slug, reply)
+    status, body = api.delete(_comment_path(slug, first["id"]), token=scene["owner_token"])
+    assert status == 204, f"ön koşul: yorum silinemedi ({status}, {body})"
+    page.goto(f"/article/{slug}")
+    expect(page.locator(COMMENT_BODIES)).to_have_text(["cevap", "ikinci"])  # AC-comments-070/1
