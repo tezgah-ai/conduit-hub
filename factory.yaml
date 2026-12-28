@@ -25,12 +25,13 @@ acceptance:
   tool: pytest
   command: "python -m pytest acceptance --continue-on-collection-errors -o junit_family=xunit1 --junitxml=reports/acceptance.xml"
   report: reports/acceptance.xml
+  parallel: 3   # testler üç ayrı preview'a bölünür; her parça kendi veritabanında sırayla koşar
 deploy:
   adapter: deploy/adapter.py
   environments: [preview, test]
 budgets:
   work_item_usd: 25
-  project_usd: 300
+  project_usd: 450
 paths:
   human: []
 protected_rules: []

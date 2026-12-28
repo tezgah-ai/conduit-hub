@@ -6,7 +6,7 @@ Renkli makale kapakları bazı okuyucuların dikkatini dağıtıyor. İsteyen ka
 
 ## Ne değişiyor
 
-- Ayarlar sayfasına `Kapakları gizle` onay kutusu gelir; `Ayarları Kaydet` ile kaydedilir. Menüye bir şey eklenmez.
+- Ayarlar sayfasının `Profil` formuna `Kapakları gizle` onay kutusu gelir; `Ayarları Kaydet` ile kaydedilir. Yeni bölüm açılmaz, menüye bir şey eklenmez.
 - Seçim hesapta saklanır: telefonda kapatan kişi bilgisayarda da kapaksız görür.
 - Seçim açıkken listelerde ve makale sayfasında kapaklar görünmez ve yer kaplamaz; yazılar kalır.
 - Verilerini indiren kullanıcı bu tercihi dosyada görür.
@@ -46,12 +46,16 @@ Yok
 
 - Kullanıcı hesabında tercih alanı yoktur: `conduit-api:src/conduit/models/user.py:7`
 - User cevabı `username`, `email`, `bio`, `image` ve `token` alanlarından oluşur: `conduit-api:src/conduit/api/users.py:16`
-- `PUT /api/user` tanımadığı alanı yok sayar; bugün `{"user": {"hideCovers": true}}` ve `{"user": {"hideCovers": "x"}}` 200 döner, bir şey değişmez: `conduit-api:src/conduit/services/validation.py:140`
-- Ayarlar formunda onay kutusu yoktur: `conduit-web:src/SettingsPage.tsx:105`
+- `PUT /api/user` tanımadığı alanı yok sayar; bugün `{"user": {"hideCovers": true}}` ve `{"user": {"hideCovers": "x"}}` 200 döner, bir şey değişmez: `conduit-api:src/conduit/services/validation.py:137`
+- Ayarlar sayfası dört bölümdür: AC-settings-031
+- `Profil` formunda onay kutusu yoktur: `conduit-web:src/SettingsPage.tsx:119`
 - Web uygulaması kayıtlı token ile açılışta kullanıcıyı API'den okur: `conduit-web:src/session.ts:30`
-- Dışa aktarma cevabında tercih alanı yoktur: `conduit-api:src/conduit/api/exports.py:60`
-- Bugün makale kartında kapak yoktur: `conduit-web:src/HomePage.tsx:45`
-- Bugün makale sayfasının üst bandında kapak yoktur: `conduit-web:src/ArticlePage.tsx:143`
+- Dışa aktarma cevabında tercih alanı yoktur: `conduit-api:src/conduit/api/exports.py:62`
+- Bugün makale kartında kapak yoktur: `conduit-web:src/HomePage.tsx:73`
+- Bugün makale sayfasının üst bandında kapak yoktur: `conduit-web:src/ArticlePage.tsx:208`
+- Profil bandında username'den gelen desen bir `.cover` öğesidir: `conduit-web:src/ProfilePage.tsx:120`, AC-member-pages-001
+- Taslaklar listesi profil sayfasının bir sekmesidir, yani üstünde bu band durur: `conduit-web:src/ProfilePage.tsx:153`
+- Editördeki kapak önizlemesi de bir `.cover` öğesidir: `conduit-web:src/EditorPage.tsx:152`
 
 ### Değişecekler ve eklenecekler
 
@@ -59,7 +63,7 @@ Yok
 - `PUT /api/user` `hideCovers` alanını kabul eder ve saklar. Bugün yok sayılan boolean olmayan değer 422 alır.
 - `GET /api/user/export` cevabına `hideCovers` alanı eklenir; `user` nesnesi aynı kalır.
 - Ayarlar formuna `Kapakları gizle` onay kutusu eklenir.
-- Tercihi açık kullanıcıda makale kapakları gizlenir. Diğer herkeste görünüm değişmez.
+- Tercihi açık kullanıcıda makale kapakları gizlenir; profil bandındaki desen ve editör önizlemesi kalır. Diğer herkeste görünüm değişmez.
 
 ### Etkilenen mevcut acceptance example'ler
 

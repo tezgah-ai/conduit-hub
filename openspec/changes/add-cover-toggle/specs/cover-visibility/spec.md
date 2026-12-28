@@ -33,12 +33,13 @@ Sistem her hesap için `hideCovers` tercihini saklamalı ve User döndüren ceva
 - **AND** `GET /api/user` cevabında `bio` değeri `null`, `hideCovers` değeri `false` kalır
 
 ### Requirement: Ayarlar sayfasında kapak tercihi
-`/settings` formu, `Kapakları gizle` etiketli `input[name="hideCovers"]` onay kutusunu hesaptaki değerle açmalı ve `Ayarları Kaydet` ile kaydetmelidir (SHALL). Navbar'a kapak için bir öğe eklenmemelidir (MUST NOT).
+`/settings` sayfasının `Profil` formu, `Ayarları Kaydet` butonunun üstünde `Kapakları gizle` etiketli `input[name="hideCovers"]` onay kutusunu hesaptaki değerle açmalı ve bu butonla kaydetmelidir (SHALL). Kutu için yeni bölüm açılmamalı, navbar'a kapak için bir öğe eklenmemelidir (MUST NOT).
 
 #### Scenario: AC-cover-visibility-005 Onay kutusu
 - **GIVEN** yeni kayıt olmuş kullanıcı giriş yapmıştır
 - **WHEN** `/settings` adresini açar
 - **THEN** erişilebilir adı `Kapakları gizle` olan `input[name="hideCovers"]` onay kutusu işaretsiz görünür
+- **AND** onay kutusu `Profil` başlığından sonra, `Ayarları Kaydet` butonundan önce gelir
 - **AND** navbar'da `Kapakları gizle` metni ya da adı taşıyan bir öğe bulunmaz
 
 #### Scenario: AC-cover-visibility-006 Formdan kapatma
@@ -55,7 +56,7 @@ Sistem her hesap için `hideCovers` tercihini saklamalı ve User döndüren ceva
 - **AND** `GET /api/user` cevabında `user.hideCovers` alanı `false` olur
 
 ### Requirement: Gizlenen kapaklar okuma sayfalarında görünmez
-`hideCovers` değeri `true` olan oturumda web uygulaması, `.article-preview` kartlarındaki ve makale sayfasının `.banner` alanındaki `.cover` öğelerine görünen bir kutu vermemelidir (MUST NOT). Kartların ve makalenin yazıları görünmeye devam etmelidir (SHALL).
+`hideCovers` değeri `true` olan oturumda web uygulaması, `.article-preview` kartlarındaki ve makale sayfasının `.banner` alanındaki `.cover` öğelerine görünen bir kutu vermemelidir (MUST NOT). Kartların ve makalenin yazıları görünmeye devam etmelidir (SHALL). Profil bandındaki desen ve editördeki kapak önizlemesi gizlenmemelidir (MUST NOT).
 
 #### Scenario: AC-cover-visibility-008 Profil ve makale sayfası
 - **GIVEN** kapakları gizlemiş kullanıcının açıklaması ve etiketi olan bir makalesi vardır
@@ -69,13 +70,19 @@ Sistem her hesap için `hideCovers` tercihini saklamalı ve User döndüren ceva
 - **GIVEN** etiketli bir makale vardır ve giriş yapmış kullanıcı kapakları gizlemiştir
 - **WHEN** sırayla `/`, makalenin `/tag/<etiket>` adresini ve başlığını arayan `/?q=<başlık>` adresini açar
 - **THEN** üç sayfada da `.article-preview` kartları görünür
-- **AND** üç sayfada da görünen kutusu olan `.cover` öğesi yoktur
+- **AND** üç sayfada da `.article-preview` içinde görünen kutusu olan `.cover` öğesi yoktur
 
 #### Scenario: AC-cover-visibility-010 Okuma listesi ve taslaklar
 - **GIVEN** kapakları gizlemiş kullanıcının okuma listesinde bir makale ve bir taslağı vardır
 - **WHEN** okuma listesini ve taslaklar listesini açar
 - **THEN** iki sayfada da makalenin başlığı görünür
-- **AND** iki sayfada da görünen kutusu olan `.cover` öğesi yoktur
+- **AND** iki sayfada da `.article-preview` içinde görünen kutusu olan `.cover` öğesi yoktur
+
+#### Scenario: AC-cover-visibility-015 Profil deseni ve editör önizlemesi kalır
+- **GIVEN** kapakları gizlemiş kullanıcı giriş yapmıştır
+- **WHEN** kendi profilini, sonra `/editor` adresini açar
+- **THEN** profil sayfasında `.user-info .cover` öğesi görünür
+- **AND** editör sayfasında `.editor-page .cover` öğesi görünür
 
 ### Requirement: Kapak tercihi hesabı izler
 Web uygulaması tercihi oturumdaki hesaptan almalıdır (SHALL): giriş yapılınca ve sayfa yüklenince hesaptaki değer uygulanmalıdır (MUST). Oturumsuz ziyaretçi ve tercihi kapalı kullanıcılar kapakları görmelidir (MUST).

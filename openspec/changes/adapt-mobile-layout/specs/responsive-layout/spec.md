@@ -9,7 +9,7 @@ Web uygulaması, 900 px'ten dar ekranda sayfa linklerini ekranın altına sabit 
 #### Scenario: AC-responsive-layout-001 Telefonda oturumlu kullanıcının menüsü
 - **GIVEN** kullanıcı giriş yapmıştır ve ekran 360x740 px'tir
 - **WHEN** `/` adresini açar
-- **THEN** `Ana Sayfa`, `Okuma Listesi`, `Yeni Makale`, `Bildirimler` ve username linkleri ekranın alt kenarına bitişik tek bir sırada, tamamen ekranın içinde görünür
+- **THEN** `Ana Sayfa`, `Okuma Listesi`, `Yeni Makale`, `Bildirimler` ve `Profil` linkleri ekranın alt kenarına bitişik tek bir sırada, tamamen ekranın içinde görünür
 - **AND** bu linklerin her birinde adı yazılıdır ve adının üstünde bir simge ya da avatar vardır
 - **AND** bu linklerin her birinin yüksekliği en az 44 px'tir
 - **AND** `.navbar-brand`, `Ayarlar` linki ve `Koyu tema` butonu ekranın üst kısmında, tamamen ekranın içinde görünür
@@ -38,19 +38,29 @@ Web uygulaması, 900 px'ten dar ekranda sayfa linklerini ekranın altına sabit 
 - **THEN** iki genişlikte de `document.documentElement.scrollWidth` değeri `clientWidth` değerini aşmaz
 - **AND** iki genişlikte de menüdeki her link ve `Koyu tema` butonu yatayda tamamen ekranın içindedir
 
+### Requirement: Alt menüde profil linkinin adı Profil'dir
+Web uygulaması, 900 px'ten dar ekranda menüdeki profil linkinde username yerine `Profil` yazmalıdır (SHALL); linkin erişilebilir adı da `Profil` olmalıdır (MUST). 900 px ve üstünde link username'i göstermeye devam etmelidir (MUST). Linkin avatarı ve gittiği adres her genişlikte aynı kalmalıdır (MUST).
+
+#### Scenario: AC-responsive-layout-020 Telefonda profil linki Profil yazar
+- **GIVEN** username'i `uzunkullaniciadi` ile başlayan kullanıcı giriş yapmıştır ve ekran 360x740 px'tir
+- **WHEN** `/` adresini açar ve alt menüdeki `Profil` linkine basar
+- **THEN** basmadan önce `.navbar` içinde username metni görünmez
+- **AND** adres kullanıcının `/profile/<username>` adresi olur
+- **AND** ekran 900 px genişliğe getirilince aynı adrese giden menü linkinde username yazar ve `Profil` yazmaz
+
 ### Requirement: Makale ve editör sayfalarında alt menü yoktur
 900 px'ten dar ekranda `/article/<slug>`, `/editor` ve `/editor/<slug>` sayfalarında alttaki menü, hangi yöne kaydırılırsa kaydırılsın görünmemelidir (MUST NOT). Marka, `Ayarlar` linki ve `Koyu tema` butonu bu sayfalarda da üstte kalmalıdır (MUST).
 
 #### Scenario: AC-responsive-layout-013 Telefonda makale okurken menü yoktur
 - **GIVEN** giriş yapmış kullanıcı ve ekrandan uzun bir makale vardır, ekran 360x740 px'tir
 - **WHEN** makale sayfasını açar, 600 px aşağı ve ardından 100 px yukarı kaydırır
-- **THEN** açılışta ve her iki kaydırmadan sonra `.navbar` içindeki `Ana Sayfa`, `Okuma Listesi`, `Yeni Makale`, `Bildirimler` ve username linkleri ekranda görünmez
+- **THEN** açılışta ve her iki kaydırmadan sonra `.navbar` içindeki `Ana Sayfa`, `Okuma Listesi`, `Yeni Makale`, `Bildirimler` ve `Profil` linkleri ekranda görünmez
 - **AND** sayfa en üstteyken `.navbar-brand`, `Ayarlar` linki ve `Koyu tema` butonu görünür
 
 #### Scenario: AC-responsive-layout-014 Telefonda yazı yazarken menü yoktur
 - **GIVEN** giriş yapmış kullanıcının bir makalesi vardır ve ekran 360x740 px'tir
 - **WHEN** `/editor` ve `/editor/<slug>` adreslerini açar, her birinde en alta ve ardından 100 px yukarı kaydırır
-- **THEN** iki sayfada da hiçbir anda `.navbar` içindeki `Ana Sayfa`, `Okuma Listesi`, `Yeni Makale`, `Bildirimler` ve username linkleri ekranda görünmez
+- **THEN** iki sayfada da hiçbir anda `.navbar` içindeki `Ana Sayfa`, `Okuma Listesi`, `Yeni Makale`, `Bildirimler` ve `Profil` linkleri ekranda görünmez
 
 #### Scenario: AC-responsive-layout-015 Geniş ekranda makale ve editörde menü üsttedir
 - **GIVEN** giriş yapmış kullanıcı ve bir makale vardır, ekran 900 px genişliktedir
@@ -109,10 +119,12 @@ Web uygulaması, 360 px ve daha geniş ekranda hiçbir sayfayı yana kaydırmama
 - **AND** kod bloğu yatayda ekranın içindedir ve kendi içinde yana kaydırılabilir
 
 #### Scenario: AC-responsive-layout-009 Yazarın makale düğmeleri telefona sığar
-- **GIVEN** yazar kendi yayımlanmış makalesinin sayfasındadır ve ekran 360 px genişliktedir
-- **WHEN** sayfa yüklenir
-- **THEN** `Makaleyi Düzenle`, `Makaleyi Sabitle`, `Yorumları Kapat`, `Makaleyi Sil` ve link kopyalama düğmelerinin her biri yatayda tamamen ekranın içindedir
-- **AND** bu düğmelerin hiçbiri bir diğerinin üstüne binmez
+- **GIVEN** yazar kendi yayımlanmış, sabit olmayan, yorumlara açık makalesinin sayfasındadır ve ekran 360x740 px'tir
+- **WHEN** sayfa yüklenir ve ardından `Diğer işlemler` düğmesine basar
+- **THEN** menü açılmadan önce `Makaleyi Düzenle`, `Linki Kopyala` ve `Diğer işlemler` öğelerinin her biri yatayda tamamen ekranın içindedir
+- **AND** menü açılmadan önce bu üç öğenin hiçbiri bir diğerinin üstüne binmez
+- **AND** menü açılınca `Makaleyi Sabitle`, `Yorumları Kapat` ve `Makaleyi Sil` düğmelerinin her biri tamamen ekranın içindedir
+- **AND** menü açılınca bu üç menü düğmesinin hiçbiri bir diğerinin üstüne binmez
 
 #### Scenario: AC-responsive-layout-010 Diğer sayfalar telefona sığar
 - **GIVEN** giriş yapmış kullanıcının `bio` değerinde 200 karakterlik boşluksuz metin, okuma listesinde ve bildirimlerinde 80 karakterlik boşluksuz başlıklı bir makale vardır ve ekran 360 px genişliktedir

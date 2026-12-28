@@ -1,0 +1,22 @@
+schema: factory/intent@1
+work_item: WI-01MAWJMBMGSZX0D8MW4TMBX12T
+issue: 250
+change_id: redesign-article-page
+repos: [conduit-web]
+constraints: []
+criteria: []
+behavior_changes:
+  - {scenario: AC-articles-042, kind: modified}
+  - {scenario: AC-article-pinning-014, kind: modified}
+  - {scenario: AC-article-pinning-015, kind: modified}
+  - {scenario: AC-article-pinning-017, kind: modified}
+  - {scenario: AC-comments-058, kind: modified}
+  - {scenario: AC-comments-059, kind: modified}
+  - {scenario: AC-localization-013, kind: modified}
+  - {scenario: AC-reading-preferences-003, kind: modified}
+  - {scenario: AC-reading-preferences-004, kind: modified}
+  - {scenario: AC-reading-preferences-005, kind: modified}
+  - {scenario: AC-reading-preferences-011, kind: modified}
+  - {scenario: AC-reading-preferences-013, kind: modified}
+nondeterministic: []
+open_questions: []

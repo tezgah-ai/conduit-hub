@@ -117,7 +117,7 @@ Web uygulaması, `.error-messages` listesinde API'nin alan ve mesaj çiftini Tü
 
 #### Scenario: AC-localization-013 Yetki hatası
 - **GIVEN** yazar kendi makalesinin sayfasındadır ve silme isteği 403 ile `{"errors": {"article": ["forbidden"]}}` döner
-- **WHEN** `Makaleyi Sil` butonuna basar
+- **WHEN** `Diğer işlemler` menüsünden `Makaleyi Sil` seçer ve onay penceresinde `Makaleyi Sil` butonuna basar
 - **THEN** `.error-messages` listesinde `Bu makale için yetkiniz yok` görünür
 
 #### Scenario: AC-localization-014 Karşılığı olmayan hata
