@@ -91,7 +91,9 @@ def _open_as(page, username, token, path):
     page.goto("/")
     page.evaluate("token => localStorage.setItem('jwtToken', token)", token)
     page.goto(path)
-    expect(page.locator(".navbar")).to_contain_text(username)
+    # 900 px altında linkte username yerine `Profil` yazar; adres her genişlikte aynıdır.
+    # Makale sayfasında alt çubuk gizli olduğu için görünürlük değil varlık beklenir.
+    expect(page.locator(f'.navbar a[href="/profile/{username}"]')).to_have_count(1)
 
 
 def _wait_for_article(page):
