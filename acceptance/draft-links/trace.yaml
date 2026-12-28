@@ -1,0 +1,143 @@
+schema: factory/trace@1
+scenarios:
+  AC-draft-links-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_create_share_link, file: acceptance/draft-links/test_draft_links.py}
+      - {line: 2, kind: positive, test: test_create_share_link, file: acceptance/draft-links/test_draft_links.py}
+  AC-draft-links-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_second_request_returns_same_link, file: acceptance/draft-links/test_draft_links.py}
+  AC-draft-links-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_draft_without_link, file: acceptance/draft-links/test_draft_links.py}
+      - {line: 2, kind: positive, test: test_draft_without_link, file: acceptance/draft-links/test_draft_links.py}
+  AC-draft-links-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_read_without_session, file: acceptance/draft-links/test_draft_links.py}
+      - {line: 2, kind: positive, test: test_read_without_session, file: acceptance/draft-links/test_draft_links.py}
+      - {line: 3, kind: positive, test: test_read_without_session, file: acceptance/draft-links/test_draft_links.py}
+      - {line: 4, kind: positive, test: test_read_without_session, file: acceptance/draft-links/test_draft_links.py}
+      - {line: 5, kind: positive, test: test_read_without_session, file: acceptance/draft-links/test_draft_links.py}
+  AC-draft-links-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_session_does_not_affect_reading, file: acceptance/draft-links/test_draft_links.py}
+  AC-draft-links-006:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_link_shows_current_version, file: acceptance/draft-links/test_draft_links.py}
+      - {line: 2, kind: positive, test: test_link_shows_current_version, file: acceptance/draft-links/test_draft_links.py}
+  AC-draft-links-007:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_cancel_link, file: acceptance/draft-links/test_draft_links.py}
+      - {line: 2, kind: positive, test: test_cancel_link, file: acceptance/draft-links/test_draft_links.py}
+  AC-draft-links-008:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_new_link_after_cancel, file: acceptance/draft-links/test_draft_links.py}
+      - {line: 2, kind: positive, test: test_new_link_after_cancel, file: acceptance/draft-links/test_draft_links.py}
+  AC-draft-links-009:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_unknown_token, file: acceptance/draft-links/test_draft_links.py}
+      - {line: 2, kind: positive, test: test_unknown_token, file: acceptance/draft-links/test_draft_links.py}
+  AC-draft-links-010:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_manage_link_without_session, file: acceptance/draft-links/test_draft_links.py}
+      - {line: 2, kind: positive, test: test_manage_link_without_session, file: acceptance/draft-links/test_draft_links.py}
+  AC-draft-links-011:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_other_user_cannot_manage_draft_link, file: acceptance/draft-links/test_draft_links.py}
+      - {line: 2, kind: positive, test: test_other_user_cannot_manage_draft_link, file: acceptance/draft-links/test_draft_links.py}
+      - {line: 3, kind: positive, test: test_other_user_cannot_manage_draft_link, file: acceptance/draft-links/test_draft_links.py}
+  AC-draft-links-012:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_other_user_on_published_article, file: acceptance/draft-links/test_draft_links.py}
+      - {line: 2, kind: positive, test: test_other_user_on_published_article, file: acceptance/draft-links/test_draft_links.py}
+  AC-draft-links-013:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_no_link_for_published_article, file: acceptance/draft-links/test_draft_links.py}
+      - {line: 2, kind: positive, test: test_no_link_for_published_article, file: acceptance/draft-links/test_draft_links.py}
+  AC-draft-links-014:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_link_of_published_article, file: acceptance/draft-links/test_draft_links.py}
+      - {line: 2, kind: positive, test: test_link_of_published_article, file: acceptance/draft-links/test_draft_links.py}
+  AC-draft-links-015:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_link_of_due_article, file: acceptance/draft-links/test_draft_links.py}
+  AC-draft-links-016:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_link_of_deleted_draft, file: acceptance/draft-links/test_draft_links.py}
+  AC-draft-links-017:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_link_of_restored_draft, file: acceptance/draft-links/test_draft_links.py}
+  AC-draft-links-018:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_linked_draft_is_not_listed, file: acceptance/draft-links/test_draft_links.py}
+      - {line: 2, kind: negative, test: test_linked_draft_is_not_listed, file: acceptance/draft-links/test_draft_links.py}
+  AC-draft-links-019:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_link_of_deleted_account, file: acceptance/draft-links/test_draft_links.py}
+  AC-draft-links-020:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_author_creates_link_from_page, file: acceptance/draft-links/test_draft_links.py}
+      - {line: 2, kind: negative, test: test_author_creates_link_from_page, file: acceptance/draft-links/test_draft_links.py}
+  AC-draft-links-021:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_copy_link, file: acceptance/draft-links/test_draft_links.py}
+  AC-draft-links-022:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_cancel_link_from_page, file: acceptance/draft-links/test_draft_links.py}
+      - {line: 2, kind: negative, test: test_cancel_link_from_page, file: acceptance/draft-links/test_draft_links.py}
+      - {line: 3, kind: positive, test: test_cancel_link_from_page, file: acceptance/draft-links/test_draft_links.py}
+  AC-draft-links-023:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_visitor_reads_draft, file: acceptance/draft-links/test_draft_links.py}
+      - {line: 2, kind: positive, test: test_visitor_reads_draft, file: acceptance/draft-links/test_draft_links.py}
+      - {line: 3, kind: positive, test: test_visitor_reads_draft, file: acceptance/draft-links/test_draft_links.py}
+      - {line: 4, kind: negative, test: test_visitor_reads_draft, file: acceptance/draft-links/test_draft_links.py}
+      - {line: 5, kind: negative, test: test_visitor_reads_draft, file: acceptance/draft-links/test_draft_links.py}
+  AC-draft-links-024:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_shared_page_is_noindex, file: acceptance/draft-links/test_draft_links.py}
+  AC-draft-links-025:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_published_link_redirects_to_article, file: acceptance/draft-links/test_draft_links.py}
+      - {line: 2, kind: negative, test: test_published_link_redirects_to_article, file: acceptance/draft-links/test_draft_links.py}
+  AC-draft-links-026:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_unknown_link_page, file: acceptance/draft-links/test_draft_links.py}
+  AC-draft-links-027:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_shared_draft_on_phone, file: acceptance/draft-links/test_draft_links.py}
+  AC-draft-links-028:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_link_is_not_printed, file: acceptance/draft-links/test_draft_links.py}
+  AC-draft-links-029:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_published_article_has_no_share_link, file: acceptance/draft-links/test_draft_links.py}
