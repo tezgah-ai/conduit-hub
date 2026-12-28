@@ -65,8 +65,3 @@ Yok
 ## Davranış değişiklikleri
 
 - `Çıktıda yalnızca yazı vardır`: bugün makale yüklenemediğinde çıktı boş → bu işten sonra ekrandaki hata mesajı basılır.
-
-## Kapsanan bulgular
-
-- `#310/6`: favori ve okuma listesi butonunun hatası aşağıdayken görünmüyor.
-- `#331/4`: yükleme hatasında sayfa boş basılıyor. Bulgudaki `Makale bulunamadı` durumu, ayrı bulunamadı ekranı geldiği için artık boş basılmıyor.
