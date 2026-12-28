@@ -124,6 +124,46 @@ def test_similar_clean_words_are_not_blocked(api, record_property):
     assert body["comment"]["body"] == text  # AC-comment-profanity-005/2
 
 
+def test_asterisk_and_underscore_do_not_hide_profanity(api, record_property):
+    record_property("wi", "AC-comment-profanity-007")
+    token, slug = _user_with_article(api)
+    texts = ["sh**it**", "sh__it__", "s*h*i*t", "SİK_TİR", r"sh\*it"]
+    responses = {text: _post_comment(api, token, slug, text) for text in texts}
+    assert {text: status for text, (status, _) in responses.items()} == dict.fromkeys(texts, 422)  # AC-comment-profanity-007/1
+    assert {text: body for text, (_, body) in responses.items()} == dict.fromkeys(texts, PROFANITY_ERROR)  # AC-comment-profanity-007/2
+    assert _comments(api, slug) == []  # AC-comment-profanity-007/3
+
+
+def test_profanity_split_by_link_is_rejected(api, record_property):
+    record_property("wi", "AC-comment-profanity-008")
+    token, slug = _user_with_article(api)
+    texts = ["sh[it](https://example.com)", "[**sh**](https://example.com)it"]
+    statuses = {text: _post_comment(api, token, slug, text)[0] for text in texts}
+    assert statuses == dict.fromkeys(texts, 422)  # AC-comment-profanity-008/1
+    assert _comments(api, slug) == []  # AC-comment-profanity-008/2
+
+
+def test_split_profanity_cannot_be_added_by_edit(api, record_property):
+    record_property("wi", "AC-comment-profanity-009")
+    token, slug = _user_with_article(api)
+    status, body = _post_comment(api, token, slug, "temiz metin")
+    assert status == 201, f"ön koşul: yorum oluşturulamadı ({status}, {body})"
+    comment_id = body["comment"]["id"]
+    status, body = api.put(f"{_path(slug)}/{comment_id}", {"comment": {"body": "sh**it**"}}, token=token)
+    assert status == 422  # AC-comment-profanity-009/1
+    listed = [(c["id"], c["body"], c.get("editedAt", "alan yok")) for c in _comments(api, slug)]
+    assert listed == [(comment_id, "temiz metin", None)]  # AC-comment-profanity-009/2
+
+
+def test_formatted_clean_text_is_saved(api, record_property):
+    record_property("wi", "AC-comment-profanity-010")
+    token, slug = _user_with_article(api)
+    text = "**Güzel** _yazı_, sh ** it, dosya_adi_son"
+    status, body = _post_comment(api, token, slug, text)
+    assert status == 201  # AC-comment-profanity-010/1
+    assert body["comment"]["body"] == text  # AC-comment-profanity-010/2
+
+
 # Makale sayfasında küfür hatası
 
 
@@ -141,3 +181,19 @@ def test_page_shows_profanity_error(page, api, record_property):
     expect(errors.filter(has_text=re.compile(r"^\s*Metin küfür içeriyor\s*$"))).to_be_visible()  # AC-comment-profanity-006/1
     expect(comment_input).to_have_value("This is shit")  # AC-comment-profanity-006/2
     expect(page.locator(COMMENT_CARDS)).to_have_count(0)  # AC-comment-profanity-006/3
+
+
+def test_page_rejects_split_profanity(page, api, record_property):
+    record_property("wi", "AC-comment-profanity-011")
+    _, slug = _user_with_article(api)
+    token = _register(api)
+    page.goto("/")
+    page.evaluate("token => localStorage.setItem('jwtToken', token)", token)
+    page.goto(f"/article/{slug}")
+    comment_input = page.locator(COMMENT_INPUT)
+    comment_input.fill("sh**it**")
+    page.get_by_role("button", name="Yorum Gönder").click()
+    errors = page.locator(".error-messages li")
+    expect(errors.filter(has_text=re.compile(r"^\s*Metin küfür içeriyor\s*$"))).to_be_visible()  # AC-comment-profanity-011/1
+    expect(comment_input).to_have_value("sh**it**")  # AC-comment-profanity-011/2
+    expect(page.locator(COMMENT_CARDS)).to_have_count(0)  # AC-comment-profanity-011/3

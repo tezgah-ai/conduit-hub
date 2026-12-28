@@ -33,3 +33,30 @@ scenarios:
       - {line: 1, kind: positive, test: test_page_shows_profanity_error, file: acceptance/comment-profanity/test_comment_profanity.py}
       - {line: 2, kind: positive, test: test_page_shows_profanity_error, file: acceptance/comment-profanity/test_comment_profanity.py}
       - {line: 3, kind: negative, test: test_page_shows_profanity_error, file: acceptance/comment-profanity/test_comment_profanity.py}
+  AC-comment-profanity-007:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_asterisk_and_underscore_do_not_hide_profanity, file: acceptance/comment-profanity/test_comment_profanity.py}
+      - {line: 2, kind: positive, test: test_asterisk_and_underscore_do_not_hide_profanity, file: acceptance/comment-profanity/test_comment_profanity.py}
+      - {line: 3, kind: negative, test: test_asterisk_and_underscore_do_not_hide_profanity, file: acceptance/comment-profanity/test_comment_profanity.py}
+  AC-comment-profanity-008:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_profanity_split_by_link_is_rejected, file: acceptance/comment-profanity/test_comment_profanity.py}
+      - {line: 2, kind: negative, test: test_profanity_split_by_link_is_rejected, file: acceptance/comment-profanity/test_comment_profanity.py}
+  AC-comment-profanity-009:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_split_profanity_cannot_be_added_by_edit, file: acceptance/comment-profanity/test_comment_profanity.py}
+      - {line: 2, kind: negative, test: test_split_profanity_cannot_be_added_by_edit, file: acceptance/comment-profanity/test_comment_profanity.py}
+  AC-comment-profanity-010:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_formatted_clean_text_is_saved, file: acceptance/comment-profanity/test_comment_profanity.py}
+      - {line: 2, kind: positive, test: test_formatted_clean_text_is_saved, file: acceptance/comment-profanity/test_comment_profanity.py}
+  AC-comment-profanity-011:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_page_rejects_split_profanity, file: acceptance/comment-profanity/test_comment_profanity.py}
+      - {line: 2, kind: positive, test: test_page_rejects_split_profanity, file: acceptance/comment-profanity/test_comment_profanity.py}
+      - {line: 3, kind: negative, test: test_page_rejects_split_profanity, file: acceptance/comment-profanity/test_comment_profanity.py}
