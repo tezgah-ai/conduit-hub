@@ -36,13 +36,17 @@ Web uygulaması, tablo hücrelerine gövdenin öteki yerleriyle aynı güvenlik 
 - **AND** öteki hücrenin metni `tıkla` olur
 - **AND** tabloda `a` ve `b` öğesi bulunmaz
 
-### Requirement: Tablo çizgileriyle okunur
-Web uygulaması, tablo hücrelerini görünen kenar çizgileriyle ayırmalı ve tablo yazısını açık ve koyu temada zemine en az 4.5 kontrastla göstermelidir (SHALL).
+### Requirement: Tablo satırları yatay çizgilerle ayrılır
+Web uygulaması tabloda yalnızca satırların arasına yatay çizgi koymalıdır (SHALL); dikey çizgi ve dış çerçeve olmamalıdır (MUST NOT). Başlık satırı kalın, altındaki çizgi öteki satır çizgilerinden kalın olmalıdır (MUST). Açık ve koyu temada çizgiler görünmeli, yazı kontrastı en az 4.5 olmalıdır (MUST).
 
-#### Scenario: AC-articles-070 Açık ve koyu temada tablo
-- **GIVEN** gövdesinde iki sütunlu bir tablo olan bir makale vardır
+#### Scenario: AC-articles-070 Açık ve koyu temada tablo çizgileri
+- **GIVEN** gövdesinde bir başlık satırı ve üç gövde satırı olan iki sütunlu bir tablo bulunan bir makale vardır
 - **WHEN** ziyaretçi makale sayfasını açık temada ve koyu temada görür
-- **THEN** iki temada da her `th` ve `td` öğesinin zeminden farklı renkte, görünen bir kenar çizgisi vardır
+- **THEN** iki temada da ardışık her iki gövde satırının arasında, zeminden farklı renkte 1 px'lik bir yatay çizgi vardır
+- **AND** iki temada da başlık satırı ile ilk gövde satırının arasında, zeminden farklı renkte en az 2 px'lik bir yatay çizgi vardır
+- **AND** tablonun ve hücrelerinin hiçbirinde sol ya da sağ kenar çizgisi görünmez
+- **AND** başlık satırının üstünde ve son satırın altında çizgi görünmez
+- **AND** her `th` yazısının hesaplanan `font-weight` değeri en az `700`, her `td` yazısınınki `400` olur
 - **AND** iki temada da hücre yazılarının zemine kontrast oranı en az 4.5 olur
 
 ### Requirement: Geniş tablo kendi içinde kayar

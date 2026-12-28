@@ -6,7 +6,8 @@ Yazıya konan tablo sayfada `| Alan | Uzunluk |` ve `---` işaretli düz metin o
 
 ## Ne değişiyor
 
-- Markdown tablo yazımı makale sayfasında çizgili, başlık satırlı bir tablo olarak görünür.
+- Markdown tablo yazımı makale sayfasında başlık satırlı bir tablo olarak görünür.
+- Tabloda yalnızca satırların arasında ince yatay çizgi olur; hücre çerçevesi yoktur. Başlık satırı kalındır ve altındaki çizgi daha belirgindir.
 - Geniş tablo sayfayı yana kaydırmaz, kendi alanı içinde yana kayar.
 - Liste yazısı paragrafla aynı boyda olur.
 - Okuma ayarından seçilen yazı boyutu liste, tablo ve alıntıya da uygulanır.
@@ -52,7 +53,7 @@ Yalnızca `conduit-web`. `conduit-api` değişmez; acceptance test'ler `conduit-
 - Tablo yazımı artık tablo olarak gösterilir. Bugün düz metin görünen eski makaleler de tablo olarak görünür; bu davranış değişir.
 - Liste maddesi `Normal`de 16 px yerine 900 px ve üstünde 20 px, altında 18 px olur; öteki kademeler de buna göre büyür. Bu davranış değişir.
 - Liste içindeki satır içi kod, paragraf içindeki satır içi kodla aynı boya gelir.
-- Tablo için kenar çizgileri, yana kaydırma alanı, `Düz` yazı tipi ve yazdırma görünümü eklenir.
+- Tablo için satır arası yatay çizgiler, kalın başlık satırı, yana kaydırma alanı, `Düz` yazı tipi ve yazdırma görünümü eklenir.
 
 ### Etkilenen mevcut acceptance example'ler
 
