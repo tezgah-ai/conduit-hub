@@ -1,0 +1,11 @@
+schema: factory/intent@1
+work_item: WI-01MAZFBG8G6FP9Q7VDSY3J1THQ
+issue: 470
+change_id: fix-article-error-visibility
+repos: [conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
+depends_on: []
