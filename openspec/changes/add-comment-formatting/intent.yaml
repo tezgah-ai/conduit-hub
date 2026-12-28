@@ -1,0 +1,11 @@
+schema: factory/intent@1
+work_item: WI-01MAXQ5YXJ8Q1NY7V86R8RR5P5
+issue: 374
+change_id: add-comment-formatting
+repos: [conduit-api, conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
+depends_on: []
