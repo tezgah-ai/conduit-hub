@@ -9,6 +9,7 @@ Makaleler listede birbirine benziyor ve ana sayfa düz bir liste olarak açılı
 - Her makalenin başlığından desen, ilk etiketinden renk alan bir kapağı olur. Kapak bütün makale kartlarında ve makale sayfasında görünür.
 - Makale sayfasında başlığın durduğu üst bant, açık, kâğıt ve koyu görünümde kapağın rengindedir; üstündeki yazılar ve butonlar o rengin yazı rengiyle okunur. Yazının gövdesi sade zeminde kalır.
 - Profil ve okuma listesi satırlarında kapak küçük karedir: geniş ekranda solda, telefonda sağda.
+- `Kaldığın yerden devam et` butonu kapak renkli bantta okunur renklerle durur; yazdırmada kapak ve kapak rengi basılmaz.
 - Ana sayfa sekmelerinin ilk sayfası bir manşet, üç kart ve ardından liste olarak açılır.
 - Manşet, o sayfadaki en çok beğenilen makaledir; beğeni eşitse yenisi seçilir. Öteki makaleler sekmenin sırasını korur.
 - Ana sayfadaki `conduit` banner'ı kalkar.
@@ -64,6 +65,10 @@ Yalnızca `conduit-web`. Gereken `title` ve `tagList` alanları API cevabında z
 - Ana sayfa banner metnini isteyen senaryo: AC-localization-002
 - Koyu temada ana sayfa banner'ını ölçen senaryo: AC-theme-008
 - Ana sayfada `.banner` zeminini ölçen okuma ayarı senaryosu: AC-reading-preferences-012
+- `Kaldığın yerden devam et` butonu bandın içinde, başlığın üstünde, `btn-primary` olarak duruyor: `conduit-web:src/ArticlePage.tsx:212`, AC-reading-progress-016
+- Okuma listesi kartında yazar satırından sonra `.reading-progress` yazısı var: `conduit-web:src/HomePage.tsx:96`, AC-reading-progress-018
+- Yazdırmada bant beyaz zemine basılıyor, `h1` ve yazar satırı dışındaki doğrudan çocukları gizleniyor: `conduit-web:public/styles.css:2752`, `conduit-web:public/styles.css:2775`, AC-article-print-005
+- Hiçbir sayfa 360 px'te yana kaymamalıdır: `openspec/specs/responsive-layout/spec.md`
 
 ### Değişecekler ve eklenecekler
 
@@ -74,6 +79,8 @@ Yalnızca `conduit-web`. Gereken `title` ve `tagList` alanları API cevabında z
 - Ana sayfa banner'ı ve sloganı kaldırılır.
 - Koyu temada manşet, koyu zemin yerine kendi kapak rengini gösterir.
 - Makale sayfasının bandı beyaz, kâğıt ya da koyu zemin yerine kapak rengini gösterir; gövdenin zemini bugünkü gibi kalır.
+- Banttaki devam butonu marka rengi yerine bandın yazı rengini zemin alır.
+- Yazdırma görünümünde kapak gizlenir, bant bugünkü gibi beyaz basılır.
 
 ### Etkilenen mevcut acceptance example'ler
 
@@ -96,3 +103,4 @@ Yok
 - `AC-reading-preferences-012`: bugün ana sayfada `.banner` zemininin de kâğıt renginde olmadığı ölçülür → bu işten sonra ana sayfada banner olmadığı için ölçülmez
 - `AC-theme-009`: bugün koyu temada makale sayfasının `.banner` zemini koyudur → bu işten sonra kapak rengindedir
 - `AC-reading-preferences-006`: bugün kâğıt zeminde `.banner` `#f6efdf` olur → bu işten sonra kapak renginde kalır
+- `Kaldığı yerden devam butonu`: bugün buton marka renginde görünür → bu işten sonra zemini kapağın yazı rengi, yazısı kapak rengidir; ne zaman çıktığı ve ne yaptığı aynı kalır
