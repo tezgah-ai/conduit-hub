@@ -361,6 +361,23 @@ def test_export_series_name(api, record_property):
     assert exported[without_series["slug"]].get("series", "alan yok") is None  # AC-data-export-019/2
 
 
+# Eski sürümleri dışa aktarma
+
+
+def test_export_article_versions(api, record_property):
+    record_property("wi", "AC-data-export-022")
+    _, token = _register(api)
+    edited = _create_article(api, token, body="birinci")
+    untouched = _create_article(api, token)
+    status, body = api.put(f"/api/articles/{edited['slug']}", {"article": {"body": "ikinci"}}, token=token)
+    assert status == 200, f"ön koşul: makale güncellenemedi ({status}, {body})"
+    exported = {article["slug"]: article for article in _export(api, token)["articles"]}
+    versions = exported[edited["slug"]].get("versions", [])
+    assert [version.get("body") for version in versions] == ["birinci"]  # AC-data-export-022/1
+    assert {"savedAt", "title", "description", "tagList"} <= set(versions[0])  # AC-data-export-022/2
+    assert exported[untouched["slug"]].get("versions") == []  # AC-data-export-022/3
+
+
 # Dışa aktarma yalnızca sahibine aittir
 
 
