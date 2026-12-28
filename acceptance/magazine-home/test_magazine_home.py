@@ -427,8 +427,10 @@ def test_long_texts_fit_phone(page, api, record_property):
         title, description, tag = _long_word(), _long_word(), _long_word()
         _create_article(api, author_token, title=title, description=description, tagList=[tag])
         long_texts.append((title, description, tag))
+    # Oturum geniş ekranda açılır: 900 px'ten dar ekranda menüde username yerine `Profil` yazar.
+    _open_as(page, reader, reader_token, "/")
     page.set_viewport_size({"width": 360, "height": 740})
-    _open_as(page, reader, reader_token, "/?feed=following")
+    page.goto("/?feed=following")
     expect(_previews(page)).to_have_count(5)
     page.wait_for_load_state("networkidle")
     scroll, client = page.evaluate(

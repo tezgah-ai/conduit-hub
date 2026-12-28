@@ -430,8 +430,9 @@ def _row_layouts(page, api, title, viewport):
     username, token = _register(api)
     article = _create_article(api, token, title=title, tagList=[_unique("t")])
     _save_for_later(api, token, article["slug"])
-    page.set_viewport_size(viewport)
+    # Oturum geniş ekranda açılır: 900 px'ten dar ekranda menüde username yerine `Profil` yazar.
     _open_as(page, username, token, "/")
+    page.set_viewport_size(viewport)
     layouts = []
     for path in (f"/profile/{username}", "/reading-list"):
         page.goto(path)
