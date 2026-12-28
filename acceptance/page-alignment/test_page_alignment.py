@@ -197,7 +197,7 @@ def test_phone_article_and_settings_are_aligned_with_brand(page, api, record_pro
     _ready(page, title)
     assert _off_brand(page, {"makale başlığı": lambda: _text_left(title)}) == {}  # AC-page-alignment-002/1
     page.goto("/settings")
-    heading = page.get_by_role("heading", name="Ayarlar", exact=True)
+    heading = page.get_by_role("heading", name="Ayarlarınız", exact=True)
     _ready(page, heading)
     expect(page.locator('input[name="username"]')).to_have_value(username)
     assert _off_brand(page, {"Ayarlar başlığı": lambda: _text_left(heading)}) == {}  # AC-page-alignment-002/2
