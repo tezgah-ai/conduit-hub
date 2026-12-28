@@ -68,3 +68,16 @@ scenarios:
     level: ui
     then:
       - {line: 1, kind: negative, test: test_other_profile_has_no_stats_link, file: acceptance/article-stats/test_article_stats.py}
+  AC-article-stats-015:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_series_section_link_opens_stats, file: acceptance/article-stats/test_article_stats.py}
+  AC-article-stats-016:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_others_do_not_see_series_section_link, file: acceptance/article-stats/test_article_stats.py}
+      - {line: 2, kind: negative, test: test_others_do_not_see_series_section_link, file: acceptance/article-stats/test_article_stats.py}
+  AC-article-stats-017:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_article_without_series_has_no_stats_link, file: acceptance/article-stats/test_article_stats.py}

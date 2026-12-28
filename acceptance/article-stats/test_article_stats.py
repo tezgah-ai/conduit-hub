@@ -307,3 +307,50 @@ def test_other_profile_has_no_stats_link(page, api, record_property):
     # "Bulunmaz" satırından önce sayfanın istekleri bitmiş olmalı.
     page.wait_for_load_state("networkidle")
     expect(_stats_link(page)).to_have_count(0)  # AC-article-stats-014/1
+
+
+# Seri bölümünden istatistiklere geçiş
+
+
+def _create_series_article(api, token):
+    """Seride olduğu doğrulanmış, yayımlanmış bir makale oluşturur."""
+    article = _create_article(api, token, series="Go dersleri")
+    assert article.get("series") is not None, f"ön koşul: makale seriye eklenmedi ({article})"
+    return article
+
+
+def test_series_section_link_opens_stats(page, api, base_url, record_property):
+    record_property("wi", "AC-article-stats-015")
+    author, author_token = _register(api)
+    article = _create_series_article(api, author_token)
+    _open_as(page, author, author_token, f"/article/{article['slug']}")
+    page.locator(".article-series").get_by_role("link", name=LINK_NAME, exact=True).click()
+    expect(page).to_have_url(_url(base_url, "/stats"))  # AC-article-stats-015/1
+
+
+def test_others_do_not_see_series_section_link(page, api, record_property):
+    record_property("wi", "AC-article-stats-016")
+    _, author_token = _register(api)
+    path = f"/article/{_create_series_article(api, author_token)['slug']}"
+    other, other_token = _register(api)
+    # Önce oturumsuz ziyaretçi (None), sonra giriş yapmış başka kullanıcı.
+    for viewer in (None, (other, other_token)):
+        if viewer is None:
+            page.goto(path)
+        else:
+            _open_as(page, *viewer, path)
+        expect(page.locator(".article-series")).to_be_visible()  # AC-article-stats-016/1
+        # "Bulunmaz" satırından önce sayfanın istekleri bitmiş olmalı.
+        page.wait_for_load_state("networkidle")
+        expect(_stats_link(page)).to_have_count(0)  # AC-article-stats-016/2
+
+
+def test_article_without_series_has_no_stats_link(page, api, record_property):
+    record_property("wi", "AC-article-stats-017")
+    author, author_token = _register(api)
+    article = _create_article(api, author_token)
+    _open_as(page, author, author_token, f"/article/{article['slug']}")
+    expect(page.locator(".article-page h1").first).to_have_text(article["title"])
+    # "Bulunmaz" satırından önce sayfanın istekleri bitmiş olmalı.
+    page.wait_for_load_state("networkidle")
+    expect(_stats_link(page)).to_have_count(0)  # AC-article-stats-017/1
