@@ -88,3 +88,7 @@ scenarios:
     then:
       - {line: 1, kind: positive, test: test_export_blocked_users, file: acceptance/data-export/test_data_export.py}
       - {line: 2, kind: negative, test: test_export_blocked_users, file: acceptance/data-export/test_data_export.py}
+  AC-data-export-016:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_export_reading_progress, file: acceptance/data-export/test_data_export.py}

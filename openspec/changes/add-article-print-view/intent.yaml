@@ -1,0 +1,10 @@
+schema: factory/intent@1
+work_item: WI-01MAWYW0QAR9APM05KP541V9PR
+issue: 312
+change_id: add-article-print-view
+repos: [conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []

@@ -288,6 +288,19 @@ def test_export_blocked_users(api, record_property):
     assert ayse["username"] not in _text(body)  # AC-data-export-015/2
 
 
+def test_export_reading_progress(api, record_property):
+    record_property("wi", "AC-data-export-016")
+    _, author_token = _register(api, "yazar")
+    _, token = _register(api)
+    _, other_token = _register(api, "okur")
+    article = _create_article(api, author_token)
+    other_article = _create_article(api, author_token)
+    for reader_token, read, progress in ((token, article, 40), (other_token, other_article, 70)):
+        status, body = api.put(f"/api/articles/{read['slug']}/progress", {"progress": progress}, token=reader_token)
+        assert status == 204, f"ön koşul: ilerleme kaydedilemedi ({status}, {body})"
+    assert _export(api, token).get("readingProgress") == [{**_ref(article), "progress": 40}]  # AC-data-export-016/1
+
+
 # Dışa aktarma yalnızca sahibine aittir
 
 
