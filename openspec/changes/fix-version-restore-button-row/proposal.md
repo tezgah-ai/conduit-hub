@@ -55,12 +55,3 @@ Yok
 ## Davranış değişiklikleri
 
 Yok
-
-## Kapsanan bulgular
-
-- `#437/1`: açılan sürümde etiketler ile `Bu Sürüme Dön` butonunun aynı satıra düşmesi.
-
-## Agent'ın kararları
-
-- En alttaki etiket ile buton arasında en az 8 px dikey boşluk bırakılır (`AC-article-versions-023`); gerekçe: bulgu boşluk istiyor ama ölçü vermiyor, 8 px iki öğeyi gözle ayırmaya yeter.
-- Düzeltme hem geniş ekranda hem telefonda geçerlidir (`AC-article-versions-023`); gerekçe: aynı yerleşim iki genişlikte de kullanılıyor.
