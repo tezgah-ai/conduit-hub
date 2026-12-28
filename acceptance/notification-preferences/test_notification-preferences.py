@@ -254,6 +254,19 @@ def test_mentioned_comment_owner_with_reply_disabled(api, record_property):
     assert _types(body)[:1] == ["mention"]  # AC-notification-preferences-009/2
 
 
+def test_reply_to_author_comment_with_comment_disabled(api, record_property):
+    record_property("wi", "AC-notification-preferences-014")
+    author, author_token = _register(api, "yazar")
+    _, veli_token = _register(api, "veli")
+    article = _create_article(api, author_token)
+    comment = _comment(api, author_token, article["slug"])
+    _set_preferences(api, author_token, False, "comment")
+    _reply(api, veli_token, article["slug"], comment["id"], f"@{author} haklısın")
+    body = _notifications(api, author_token)
+    assert body["notificationsCount"] == 1  # AC-notification-preferences-014/1
+    assert _types(body)[:1] == ["reply"]  # AC-notification-preferences-014/2
+
+
 # Yayın zamanından sonraki tercih değişikliği
 
 
