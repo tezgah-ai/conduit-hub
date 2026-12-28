@@ -98,7 +98,7 @@ Web uygulaması, ana sayfa sekmelerinin ikinci ve sonraki sayfalarında, etiket 
 - **AND** iki sayfada da `.lead-article` ve `.card-article` öğesi bulunmaz
 
 ### Requirement: Dergi yerleşimi
-Web uygulaması, akış sekmelerinin altında önce manşeti, onun altında kartları, onların altında listeyi göstermeli (SHALL); geniş ekranda üç kart yan yana, dar ekranda alt alta olmalıdır (MUST). Ana sayfada `.banner` bulunmamalıdır (MUST NOT).
+Web uygulaması, akış sekmelerinin altında önce manşeti, onun altında kartları, onların altında listeyi göstermeli (SHALL); geniş ekranda üç kart yan yana, dar ekranda alt alta olmalıdır (MUST). Ana sayfada `.banner` bulunmamalıdır (MUST NOT). 360 px ve üstünde uzun metinler sayfayı yana kaydırmamalıdır (MUST NOT).
 
 #### Scenario: AC-magazine-home-009 Geniş ekranda yerleşim
 - **GIVEN** tarayıcı genişliği 1280 px'tir ve en az beş yayımlanmış makale vardır
@@ -123,3 +123,9 @@ Web uygulaması, akış sekmelerinin altında önce manşeti, onun altında kart
 - **GIVEN** en az beş yayımlanmış makale vardır ve ziyaretçi `/` sayfasındadır
 - **WHEN** `.lead-article` içindeki `.preview-link` linkine tıklar
 - **THEN** adres manşetteki makalenin `/article/<slug>` adresi olur
+
+#### Scenario: AC-magazine-home-018 Uzun metinli manşet ve kart telefona sığar
+- **GIVEN** kullanıcının takip ettiği yeni bir yazarın beş makalesi vardır; hiçbiri favorilenmemiştir ve en yeni ikisinin başlığında, açıklamasında ve etiketinde 80 karakterlik boşluksuz metin vardır
+- **WHEN** kullanıcı `/?feed=following` adresini 360x740 px görünümde açar
+- **THEN** `document.documentElement.scrollWidth` değeri `clientWidth` değerini aşmaz
+- **AND** `.lead-article` ve ilk `.card-article` içindeki başlık, açıklama ve etiket yatayda tamamen ekranın içindedir
