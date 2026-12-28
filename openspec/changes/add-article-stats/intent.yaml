@@ -1,0 +1,12 @@
+schema: factory/intent@1
+work_item: WI-01MAXQ6ZGW9B1FFBNYBK8E0X5P
+issue: 376
+change_id: add-article-stats
+repos: [conduit-api, conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
+depends_on:
+  - {issue: 372, reason: "İsteği yazan, bu işin seri işi bittikten sonra yapılmasını istedi.", by: human}
