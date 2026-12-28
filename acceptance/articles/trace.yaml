@@ -268,8 +268,9 @@ scenarios:
   AC-articles-049:
     level: ui
     then:
-      - {line: 1, kind: negative, test: test_table_syntax_stays_plain_text, file: acceptance/articles/test_articles.py}
-      - {line: 2, kind: positive, test: test_table_syntax_stays_plain_text, file: acceptance/articles/test_articles.py}
+      - {line: 1, kind: positive, test: test_table_syntax_becomes_table, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_table_syntax_becomes_table, file: acceptance/articles/test_articles.py}
+      - {line: 3, kind: negative, test: test_table_syntax_becomes_table, file: acceptance/articles/test_articles.py}
   AC-articles-050:
     level: ui
     then:
@@ -364,3 +365,38 @@ scenarios:
     then:
       - {line: 1, kind: positive, test: test_change_title_in_editor, file: acceptance/articles/test_articles.py}
       - {line: 2, kind: positive, test: test_change_title_in_editor, file: acceptance/articles/test_articles.py}
+  AC-articles-069:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_table_cells_show_unsafe_content_as_text, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_table_cells_show_unsafe_content_as_text, file: acceptance/articles/test_articles.py}
+      - {line: 3, kind: negative, test: test_table_cells_show_unsafe_content_as_text, file: acceptance/articles/test_articles.py}
+  AC-articles-070:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_table_lines_in_light_and_dark_theme, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_table_lines_in_light_and_dark_theme, file: acceptance/articles/test_articles.py}
+      - {line: 3, kind: negative, test: test_table_lines_in_light_and_dark_theme, file: acceptance/articles/test_articles.py}
+      - {line: 4, kind: negative, test: test_table_lines_in_light_and_dark_theme, file: acceptance/articles/test_articles.py}
+      - {line: 5, kind: positive, test: test_table_lines_in_light_and_dark_theme, file: acceptance/articles/test_articles.py}
+      - {line: 6, kind: positive, test: test_table_lines_in_light_and_dark_theme, file: acceptance/articles/test_articles.py}
+  AC-articles-071:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_wide_table_on_phone, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_wide_table_on_phone, file: acceptance/articles/test_articles.py}
+      - {line: 3, kind: positive, test: test_wide_table_on_phone, file: acceptance/articles/test_articles.py}
+  AC-articles-072:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_fitting_table_does_not_scroll, file: acceptance/articles/test_articles.py}
+  AC-articles-073:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_many_columns_on_wide_screen, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_many_columns_on_wide_screen, file: acceptance/articles/test_articles.py}
+  AC-articles-074:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_huge_table_does_not_freeze_page, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_huge_table_does_not_freeze_page, file: acceptance/articles/test_articles.py}

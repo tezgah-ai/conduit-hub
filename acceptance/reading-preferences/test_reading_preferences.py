@@ -322,7 +322,7 @@ def test_enlarge_text(page, api, record_property):
     _open_panel(page)
     _size(page, "Büyük").click()
     expect(_paragraph(page)).to_have_css("font-size", "22px")  # AC-reading-preferences-003/1
-    expect(_list_item(page)).to_have_css("font-size", "18px")  # AC-reading-preferences-003/2
+    expect(_list_item(page)).to_have_css("font-size", "22px")  # AC-reading-preferences-003/2
     expect(_heading(page)).to_have_css("font-size", "34px")  # AC-reading-preferences-003/3
     expect(_size(page, "Büyük")).to_have_attribute("aria-pressed", "true")  # AC-reading-preferences-003/4
 
@@ -357,6 +357,75 @@ def test_enlarge_text_on_phone(page, api, record_property):
     expect(_paragraph(page)).to_have_css("font-size", "20px")  # AC-reading-preferences-018/1
 
 
+# Liste, tablo ve alıntı yazısı
+
+TABLE = "| Alan | Uzunluk |\n|---|---|\n| ad | 20 |"
+QUOTE = "Govdedeki alinti metni"
+QUOTED_ITEM = "Alinti icindeki liste maddesi"
+
+
+def _open_body(page, api, body):
+    """Verilen gövdeli makaleyi açar; gövde PARAGRAPH ile başlar."""
+    _, token = _register(api)
+    fields = {"title": _unique("Makale"), "description": "Ever wonder how?", "body": f"{PARAGRAPH}\n\n{body}"}
+    status, response = api.post("/api/articles", {"article": fields}, token=token)
+    assert status == 201, f"ön koşul: makale oluşturulamadı ({status}, {response})"
+    _open_article(page, response["article"]["slug"])
+
+
+def _cells(page):
+    return page.locator(".article-content table th, .article-content table td")
+
+
+def _items(page):
+    return page.locator(".article-content li")
+
+
+def _quote(page):
+    return page.locator(".article-content blockquote").get_by_text(QUOTE, exact=True)
+
+
+def _sizes(page, locator, count, expected):
+    """Öğelerin `font-size` değerleri; `count` öğenin hepsi `expected` olana kadar en çok 5 sn okur."""
+    return _eventually(
+        page,
+        lambda: locator.evaluate_all("els => els.map(el => getComputedStyle(el).fontSize)"),
+        lambda sizes: sizes == [expected] * count,
+    )
+
+
+def test_list_table_and_quote_match_paragraph(page, api, record_property):
+    record_property("wi", "AC-reading-preferences-022")
+    page.set_viewport_size({"width": 1280, "height": 720})
+    body = f"- {LIST_ITEM}\n  - Ic ice madde\n\n1. Numarali madde\n\n{TABLE}\n\n> {QUOTE}"
+    _open_body(page, api, body)
+    assert _sizes(page, _items(page), 3, "20px") == ["20px"] * 3  # AC-reading-preferences-022/1
+    assert _sizes(page, _cells(page), 4, "20px") == ["20px"] * 4  # AC-reading-preferences-022/2
+    expect(_quote(page)).to_have_css("font-size", "20px")  # AC-reading-preferences-022/3
+
+
+def test_largest_size_applies_to_table_and_quote(page, api, record_property):
+    record_property("wi", "AC-reading-preferences-023")
+    page.set_viewport_size({"width": 1280, "height": 720})
+    _open_body(page, api, f"{TABLE}\n\n> {QUOTE}\n>\n> - {QUOTED_ITEM}")
+    _open_panel(page)
+    _size(page, "En büyük").click()
+    assert _sizes(page, _cells(page), 4, "24px") == ["24px"] * 4  # AC-reading-preferences-023/1
+    expect(_quote(page)).to_have_css("font-size", "24px")  # AC-reading-preferences-023/2
+    item = page.locator(".article-content blockquote li", has_text=QUOTED_ITEM)
+    expect(item).to_have_css("font-size", "24px")  # AC-reading-preferences-023/3
+    ratios = [_line_height_ratio(element) for element in (*_cells(page).all(), item)]
+    assert len(ratios) == 5 and all(ratio >= 1.4 for ratio in ratios), ratios  # AC-reading-preferences-023/4
+
+
+def test_list_and_table_size_on_phone(page, api, record_property):
+    record_property("wi", "AC-reading-preferences-024")
+    page.set_viewport_size({"width": 390, "height": 844})
+    _open_body(page, api, f"- {LIST_ITEM}\n\n{TABLE}")
+    expect(_list_item(page)).to_have_css("font-size", "18px")  # AC-reading-preferences-024/1
+    assert _sizes(page, _cells(page), 4, "18px") == ["18px"] * 4  # AC-reading-preferences-024/2
+
+
 # Makale yazı tipi
 
 
@@ -388,6 +457,24 @@ def test_return_to_serif_font(page, api, record_property):
     _font(page, "Tırnaklı").click()
     expect(_paragraph(page)).to_have_css("font-family", SERIF_LAST)  # AC-reading-preferences-016/1
     expect(_font(page, "Tırnaklı")).to_have_attribute("aria-pressed", "true")  # AC-reading-preferences-016/2
+
+
+def test_sans_font_applies_to_table(page, api, record_property):
+    record_property("wi", "AC-reading-preferences-025")
+    _open_body(page, api, TABLE)
+    _open_panel(page)
+
+    def families():
+        return _cells(page).evaluate_all("els => els.map(el => getComputedStyle(el).fontFamily)")
+
+    def all_match(values, pattern):
+        return len(values) == 4 and all(pattern.search(value) for value in values)
+
+    before = _eventually(page, families, lambda values: all_match(values, SERIF_LAST))
+    assert all_match(before, SERIF_LAST), f"ön koşul: tablo tırnaklı değil ({before})"
+    _font(page, "Düz").click()
+    after = _eventually(page, families, lambda values: all_match(values, SANS_LAST))
+    assert all_match(after, SANS_LAST), after  # AC-reading-preferences-025/1
 
 
 # Zemin seçimi

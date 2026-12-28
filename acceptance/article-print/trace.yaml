@@ -42,3 +42,8 @@ scenarios:
     then:
       - {line: 1, kind: negative, test: test_resume_button_is_not_printed, file: acceptance/article-print/test_article_print.py}
       - {line: 2, kind: positive, test: test_resume_button_is_not_printed, file: acceptance/article-print/test_article_print.py}
+  AC-article-print-009:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_wide_table_fits_on_paper, file: acceptance/article-print/test_article_print.py}
+      - {line: 2, kind: negative, test: test_wide_table_fits_on_paper, file: acceptance/article-print/test_article_print.py}
