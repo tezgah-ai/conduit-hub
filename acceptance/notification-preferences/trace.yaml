@@ -68,3 +68,8 @@ scenarios:
     then:
       - {line: 1, kind: positive, test: test_checkbox_save_failure, file: acceptance/notification-preferences/test_notification-preferences.py}
       - {line: 2, kind: positive, test: test_checkbox_save_failure, file: acceptance/notification-preferences/test_notification-preferences.py}
+  AC-notification-preferences-014:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_reply_to_author_comment_with_comment_disabled, file: acceptance/notification-preferences/test_notification-preferences.py}
+      - {line: 2, kind: positive, test: test_reply_to_author_comment_with_comment_disabled, file: acceptance/notification-preferences/test_notification-preferences.py}
