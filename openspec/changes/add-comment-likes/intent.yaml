@@ -1,0 +1,11 @@
+schema: factory/intent@1
+work_item: WI-01MAXQ4N6V38YP7EV2KX01F454
+issue: 371
+change_id: add-comment-likes
+repos: [conduit-api, conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
+depends_on: []
