@@ -373,3 +373,23 @@ def test_long_lines_wrap_on_paper(page, api, record_property):
     scroll, client = code.evaluate("el => [el.scrollWidth, el.clientWidth]")
     assert scroll <= client  # AC-article-print-007/1
     assert page.locator(".article-page").evaluate("el => el.scrollWidth") <= 794  # AC-article-print-007/2
+
+
+# Tablo kâğıttan taşmaz
+
+
+def test_wide_table_fits_on_paper(page, api, record_property):
+    record_property("wi", "AC-article-print-009")
+    line = "|" + "abcdefghijkl|" * 8
+    body = "\n".join([line, "|" + "---|" * 8, line, line])
+    _, _, article = _published_article(api, body=body)
+    page.set_viewport_size({"width": 794, "height": 1123})
+    page.goto(f"/article/{article['slug']}")
+    scroller = page.locator(".article-content .table-scroll")
+    expect(scroller.locator("table")).to_be_visible()
+    page.wait_for_load_state("networkidle")
+    _print_view(page)
+    rights = scroller.locator("th, td").evaluate_all("cells => cells.map(c => c.getBoundingClientRect().right)")
+    assert len(rights) == 24 and max(rights) <= 794, rights  # AC-article-print-009/1
+    scroll, client = scroller.evaluate("el => [el.scrollWidth, el.clientWidth]")
+    assert scroll <= client  # AC-article-print-009/2

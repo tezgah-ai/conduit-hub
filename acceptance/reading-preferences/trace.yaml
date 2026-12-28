@@ -315,3 +315,55 @@ scenarios:
         kind: negative
         test: test_no_paper_lines_on_night
         file: acceptance/reading-preferences/test_reading_preferences.py
+  AC-reading-preferences-022:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_list_table_and_quote_match_paragraph
+        file: acceptance/reading-preferences/test_reading_preferences.py
+      - line: 2
+        kind: positive
+        test: test_list_table_and_quote_match_paragraph
+        file: acceptance/reading-preferences/test_reading_preferences.py
+      - line: 3
+        kind: positive
+        test: test_list_table_and_quote_match_paragraph
+        file: acceptance/reading-preferences/test_reading_preferences.py
+  AC-reading-preferences-023:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_largest_size_applies_to_table_and_quote
+        file: acceptance/reading-preferences/test_reading_preferences.py
+      - line: 2
+        kind: positive
+        test: test_largest_size_applies_to_table_and_quote
+        file: acceptance/reading-preferences/test_reading_preferences.py
+      - line: 3
+        kind: positive
+        test: test_largest_size_applies_to_table_and_quote
+        file: acceptance/reading-preferences/test_reading_preferences.py
+      - line: 4
+        kind: positive
+        test: test_largest_size_applies_to_table_and_quote
+        file: acceptance/reading-preferences/test_reading_preferences.py
+  AC-reading-preferences-024:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_list_and_table_size_on_phone
+        file: acceptance/reading-preferences/test_reading_preferences.py
+      - line: 2
+        kind: positive
+        test: test_list_and_table_size_on_phone
+        file: acceptance/reading-preferences/test_reading_preferences.py
+  AC-reading-preferences-025:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_sans_font_applies_to_table
+        file: acceptance/reading-preferences/test_reading_preferences.py

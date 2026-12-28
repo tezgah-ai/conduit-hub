@@ -2,6 +2,7 @@
 
 Senaryolardaki `jake` kullanıcısı her testte benzersiz bir son ekle üretilir; testler birbirinin verisine dayanmaz.
 """
+import base64
 import re
 import time
 import uuid
@@ -696,13 +697,272 @@ def test_supported_markdown_elements(page, api, record_property):
     expect(content.locator("pre code").filter(has_text="kod satırı")).to_be_visible()  # AC-articles-048/6
 
 
-def test_table_syntax_stays_plain_text(page, api, record_property):
+def test_table_syntax_becomes_table(page, api, record_property):
     record_property("wi", "AC-articles-049")
-    content = _open_article_with_body(page, api, "| a | b |\n|---|---|")
-    # Kontrol adımı: gövde çizilmeden "bulunmaz" satırı boş yere geçerdi.
-    expect(content).to_contain_text("a")
-    expect(content.locator("table")).to_have_count(0)  # AC-articles-049/1
-    expect(content.get_by_text("| a | b |")).to_be_visible()  # AC-articles-049/2
+    content = _open_article_with_body(page, api, "| Alan | Uzunluk |\n|---|---|\n| ad | 20 |")
+    expect(content.locator("table th")).to_have_text(["Alan", "Uzunluk"])  # AC-articles-049/1
+    expect(content.locator("table td")).to_have_text(["ad", "20"])  # AC-articles-049/2
+    expect(content).not_to_contain_text("|")  # AC-articles-049/3
+
+
+# Tablo hücresinde güvenli gösterim
+
+
+def test_table_cells_show_unsafe_content_as_text(page, api, record_property):
+    record_property("wi", "AC-articles-069")
+    body = "| Bir | İki |\n|---|---|\n| <b>ham</b> | [tıkla](javascript:window.__xss=3) |"
+    content = _open_article_with_body(page, api, body)
+    cells = content.locator("table td")
+    expect(cells.nth(0)).to_have_text("<b>ham</b>")  # AC-articles-069/1
+    expect(cells.nth(1)).to_have_text("tıkla")  # AC-articles-069/2
+    expect(content.locator("table a, table b")).to_have_count(0)  # AC-articles-069/3
+
+
+# Tablo satırları yatay çizgilerle ayrılır
+
+LINE_TABLE = "| Alan | Uzunluk |\n|---|---|\n| ad | 20 |\n| soyad | 30 |\n| sehir | 40 |"
+
+# Hücre yazıları boyanmaz; ekran görüntüsünde yalnızca zemin ve çizgiler kalır. `color` değişmediği için
+# `currentColor` kullanan çizgiler etkilenmez.
+_HIDE_TEXT_CSS = """
+.article-content, .article-content * {
+    -webkit-text-fill-color: transparent !important;
+    text-shadow: none !important;
+    text-decoration: none !important;
+}
+"""
+
+_TABLE_GEOMETRY_JS = """
+table => {
+    const box = el => {
+        const r = el.getBoundingClientRect();
+        return { left: r.left, right: r.right, top: r.top, bottom: r.bottom,
+                 x: Math.round((r.left + r.right) / 2), y: Math.round((r.top + r.bottom) / 2) };
+    };
+    return { table: box(table), rows: [...table.querySelectorAll('tr')].map(tr => [...tr.cells].map(box)) };
+}
+"""
+
+# Ekran görüntüsünde verilen doğru parçaları boyunca, zeminden farklı renkteki kesintisiz piksel
+# dizilerinin uzunluklarını döner. `zemin`, sayfanın tablo dışındaki bir noktasıdır.
+_LINE_RUNS_JS = """
+async ({ image, zemin, segments }) => {
+    const picture = new Image();
+    picture.src = `data:image/png;base64,${image}`;
+    await picture.decode();
+    const canvas = Object.assign(document.createElement('canvas'), { width: picture.width, height: picture.height });
+    const context = canvas.getContext('2d', { willReadFrequently: true });
+    context.drawImage(picture, 0, 0);
+    const pixel = (x, y) => context.getImageData(x, y, 1, 1).data;
+    const base = pixel(zemin[0], zemin[1]);
+    return segments.map(([x0, y0, x1, y1]) => {
+        const runs = [];
+        let length = 0;
+        for (let x = x0, y = y0; x <= x1 && y <= y1; x0 === x1 ? y++ : x++) {
+            const color = pixel(x, y);
+            if ([0, 1, 2].some(i => Math.abs(color[i] - base[i]) > 3)) length++;
+            else if (length) { runs.push(length); length = 0; }
+        }
+        if (length) runs.push(length);
+        return runs;
+    });
+}
+"""
+
+_SIDE_BORDERS_JS = """
+table => [table, ...table.querySelectorAll('th, td')].flatMap(el => {
+    const style = getComputedStyle(el);
+    return ['Left', 'Right'].filter(side =>
+        !['none', 'hidden'].includes(style[`border${side}Style`])
+        && parseFloat(style[`border${side}Width`]) > 0
+        && !/^rgba\\(.*, 0\\)$/.test(style[`border${side}Color`])
+    ).map(side => `${el.tagName.toLowerCase()} "${el.textContent.trim().slice(0, 20)}": ${side}`);
+})
+"""
+
+# Her öğenin yazı rengini, ata zeminleriyle birlikte boyanmış zeminin üstünde döner.
+_TEXT_COLORS_JS = """
+elements => {
+    const context = Object.assign(document.createElement('canvas'), { width: 1, height: 1 })
+        .getContext('2d', { willReadFrequently: true });
+    const paint = color => { context.fillStyle = color; context.fillRect(0, 0, 1, 1); };
+    const pixel = () => Array.from(context.getImageData(0, 0, 1, 1).data).slice(0, 3);
+    return elements.map(el => {
+        const chain = [];
+        for (let node = el; node; node = node.parentElement) chain.unshift(node);
+        paint('#ffffff');
+        for (const node of chain) paint(getComputedStyle(node).backgroundColor);
+        const background = pixel();
+        paint(getComputedStyle(el).color);
+        return { background, color: pixel() };
+    });
+}
+"""
+
+
+def _contrast(first, second):
+    """WCAG kontrast oranı."""
+
+    def luminance(rgb):
+        channels = [c / 255 for c in rgb]
+        r, g, b = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+    low, high = sorted((luminance(first), luminance(second)))
+    return (high + 0.05) / (low + 0.05)
+
+
+def _measure_table(page, theme, slug):
+    """Makaleyi verilen temada açar ve tablonun çizgilerini, yazı kalınlıklarını ve kontrastını ölçer."""
+    page.goto("/")
+    page.evaluate("theme => localStorage.setItem('theme', theme)", theme)
+    page.goto(f"/article/{slug}")
+    expect(page.locator("html")).to_have_attribute("data-theme", theme)
+    table = page.locator(".article-content table")
+    expect(table.locator("td")).to_have_count(6)
+    page.wait_for_load_state("networkidle")
+
+    weights = {
+        tag: table.locator(tag).evaluate_all("els => els.map(el => Number(getComputedStyle(el).fontWeight))")
+        for tag in ("th", "td")
+    }
+    colors = table.locator("th, td").evaluate_all(_TEXT_COLORS_JS)
+    side_borders = table.evaluate(_SIDE_BORDERS_JS)
+
+    page.add_style_tag(content=_HIDE_TEXT_CSS)
+    table.evaluate("el => el.scrollIntoView({ block: 'center' })")
+    page.wait_for_timeout(500)  # tema ve kaydırma geçişleri
+    geometry = table.evaluate(_TABLE_GEOMETRY_JS)
+    image = base64.b64encode(page.screenshot(scale="css", animations="disabled")).decode()
+
+    box, rows = geometry["table"], geometry["rows"]
+    left, right = int(box["left"]) - 8, int(box["right"]) + 8
+    top, bottom = int(box["top"]) - 8, int(box["bottom"]) + 8
+    header, last = rows[0], rows[-1]
+    segments = {
+        "gövde": [
+            [upper["x"], upper["y"], upper["x"], lower["y"]]
+            for above, below in zip(rows[1:], rows[2:])
+            for upper, lower in zip(above, below)
+        ],
+        "başlık": [[upper["x"], upper["y"], upper["x"], lower["y"]] for upper, lower in zip(header, rows[1])],
+        "dış": [[cell["x"], top, cell["x"], cell["y"]] for cell in header]
+        + [[cell["x"], cell["y"], cell["x"], bottom] for cell in last],
+        "yatay": [[left, row[0]["y"], right, row[0]["y"]] for row in rows],
+    }
+    zemin = [left, int((box["top"] + box["bottom"]) / 2)]
+    runs = {
+        name: page.evaluate(_LINE_RUNS_JS, {"image": image, "zemin": zemin, "segments": lines})
+        for name, lines in segments.items()
+    }
+    return {
+        "runs": runs,
+        "side_borders": side_borders,
+        # Dar diziler dikey çizgidir; geniş diziler çizgi değil, dolgu zeminidir.
+        "vertical_lines": [run for line in runs["yatay"] for run in line if run <= 4],
+        "weights": weights,
+        "contrasts": [_contrast(item["color"], item["background"]) for item in colors],
+    }
+
+
+def test_table_lines_in_light_and_dark_theme(page, api, record_property):
+    record_property("wi", "AC-articles-070")
+    _, _, article = _author_with_article(api, body=f"Tablodan önceki paragraf.\n\n{LINE_TABLE}\n\nSonraki paragraf.")
+    light, dark = (_measure_table(page, theme, article["slug"]) for theme in ("light", "dark"))
+    both = (light, dark)
+
+    assert all(line == [1] for m in both for line in m["runs"]["gövde"]), [m["runs"]["gövde"] for m in both]  # AC-articles-070/1
+    assert all(len(line) == 1 and line[0] >= 2 for m in both for line in m["runs"]["başlık"]), [m["runs"]["başlık"] for m in both]  # AC-articles-070/2
+    assert [(m["side_borders"], m["vertical_lines"]) for m in both] == [([], [])] * 2  # AC-articles-070/3
+    assert all(line == [] for m in both for line in m["runs"]["dış"]), [m["runs"]["dış"] for m in both]  # AC-articles-070/4
+    assert all(min(m["weights"]["th"]) >= 700 and set(m["weights"]["td"]) == {400} for m in both), [m["weights"] for m in both]  # AC-articles-070/5
+    assert min(ratio for m in both for ratio in m["contrasts"]) >= 4.5  # AC-articles-070/6
+
+
+# Geniş tablo kendi içinde kayar
+
+# Her hücre yazısının kaç satıra yayıldığı.
+_LINE_COUNTS_JS = """
+cells => cells.map(cell => {
+    const range = document.createRange();
+    range.selectNodeContents(cell);
+    return new Set([...range.getClientRects()].map(r => Math.round(r.top))).size;
+})
+"""
+
+_PAGE_WIDTH_JS = "() => document.documentElement.scrollWidth"
+
+
+def _wide_table(columns, rows=2):
+    """Her hücresinde 12 harfli tek bir sözcük olan tablo."""
+    line = "|" + "abcdefghijkl|" * columns
+    return "\n".join([line, "|" + "---|" * columns, *[line] * rows])
+
+
+def _open_table(page, api, body, width, height):
+    """Verilen ekran boyutunda makaleyi açar -> `.table-scroll` locator'ı."""
+    page.set_viewport_size({"width": width, "height": height})
+    content = _open_article_with_body(page, api, body)
+    scroller = content.locator(".table-scroll")
+    expect(scroller.locator("table")).to_be_visible()
+    page.wait_for_load_state("networkidle")
+    return scroller
+
+
+def _widths(scroller):
+    """-> (scrollWidth, clientWidth)"""
+    return scroller.evaluate("el => [el.scrollWidth, el.clientWidth]")
+
+
+def test_wide_table_on_phone(page, api, record_property):
+    record_property("wi", "AC-articles-071")
+    scroller = _open_table(page, api, _wide_table(8), 360, 740)
+    scroller.evaluate("el => { el.scrollLeft = el.scrollWidth; }")
+    assert page.evaluate(_PAGE_WIDTH_JS) <= 360  # AC-articles-071/1
+    left, right = scroller.evaluate("el => [el.getBoundingClientRect().left, el.getBoundingClientRect().right]")
+    last_cells = scroller.locator("tr > :last-child").evaluate_all(
+        "cells => cells.map(c => [c.getBoundingClientRect().left, c.getBoundingClientRect().right])"
+    )
+    # 1 px: alt piksel yuvarlaması.
+    assert len(last_cells) == 3 and all(a >= left - 1 and b <= right + 1 for a, b in last_cells), last_cells  # AC-articles-071/2
+    assert scroller.locator("th, td").evaluate_all(_LINE_COUNTS_JS) == [1] * 24  # AC-articles-071/3
+
+
+def test_fitting_table_does_not_scroll(page, api, record_property):
+    record_property("wi", "AC-articles-072")
+    scroller = _open_table(page, api, "| Alan | Boy |\n|---|---|\n| ad | 20 |", 360, 740)
+    scroll, client = _widths(scroller)
+    assert scroll <= client  # AC-articles-072/1
+
+
+def test_many_columns_on_wide_screen(page, api, record_property):
+    record_property("wi", "AC-articles-073")
+    scroller = _open_table(page, api, _wide_table(20), 1280, 720)
+    assert page.evaluate(_PAGE_WIDTH_JS) <= 1280  # AC-articles-073/1
+    scroll, client = _widths(scroller)
+    assert scroll > client  # AC-articles-073/2
+
+
+# Çok büyük tablo sayfayı kilitlemez
+
+TABLE_LIMIT_SECONDS = 10
+
+
+def test_huge_table_does_not_freeze_page(page, api, base_url, record_property):
+    record_property("wi", "AC-articles-074")
+    body = "\n".join(["|" + "h|" * 200, "|" + "---|" * 200, *["|a|"] * 5000])
+    _, _, article = _author_with_article(api, body=body)
+    start = time.monotonic()
+
+    def remaining_ms():
+        # Playwright'ta 0 "sınırsız" demek olduğu için en az 1.
+        return max(1, int((start + TABLE_LIMIT_SECONDS - time.monotonic()) * 1000))
+
+    page.goto(f"/article/{article['slug']}", wait_until="commit")
+    title = _on_article_page(page, article["title"])
+    expect(title).to_be_visible(timeout=remaining_ms())  # AC-articles-074/1
+    page.locator(".navbar").get_by_role("link", name="Ana Sayfa", exact=True).click(timeout=remaining_ms())
+    expect(page).to_have_url(_url(base_url, "/"), timeout=remaining_ms())  # AC-articles-074/2
 
 
 # Güvenli olmayan gövde içeriğinin gösterimi
