@@ -94,3 +94,10 @@ scenarios:
     level: ui
     then:
       - {line: 1, kind: negative, test: test_reopening_removes_mark, file: acceptance/member-pages/test_member_pages.py}
+  AC-member-pages-019:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_three_tabs_stay_on_one_line_on_phone, file: acceptance/member-pages/test_member_pages.py}
+      - {line: 2, kind: positive, test: test_three_tabs_stay_on_one_line_on_phone, file: acceptance/member-pages/test_member_pages.py}
+      - {line: 3, kind: positive, test: test_three_tabs_stay_on_one_line_on_phone, file: acceptance/member-pages/test_member_pages.py}
+      - {line: 4, kind: positive, test: test_three_tabs_stay_on_one_line_on_phone, file: acceptance/member-pages/test_member_pages.py}

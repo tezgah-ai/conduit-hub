@@ -652,3 +652,60 @@ def test_reopening_removes_mark(page, api, record_property):
     expect(_items(page)).to_be_visible()
     page.wait_for_load_state("networkidle")
     expect(page.locator(".unread-mark")).to_have_count(0)  # AC-member-pages-018/1
+
+
+# Telefonda profil sekmeleri
+
+
+# Öğenin metninin kaç satıra yayıldığı: dikeyde üst üste binen metin kutuları aynı satır sayılır.
+_LINE_COUNT_JS = """
+el => {
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const boxes = [];
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        if (!node.textContent.trim()) continue;
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        boxes.push(...[...range.getClientRects()].filter(box => box.width > 0));
+    }
+    let lines = 0;
+    let bottom = -Infinity;
+    for (const box of boxes.sort((a, b) => a.top - b.top)) {
+        if (box.top + box.height / 2 > bottom) {
+            lines += 1;
+            bottom = box.bottom;
+        }
+    }
+    return lines;
+}
+"""
+
+
+def test_three_tabs_stay_on_one_line_on_phone(page, api, base_url, record_property):
+    record_property("wi", "AC-member-pages-019")
+    username, token = _register(api)
+    page.set_viewport_size({"width": 360, "height": 740})
+    _open_as(page, username, token, f"/profile/{username}")
+    profile = page.locator(".profile-page")
+    names = ("Makaleler", "Favori Makaleler", "Taslaklar")
+    tabs = {name: profile.get_by_role("link", name=name, exact=True) for name in names}
+    paths = ("", "/favorites", "/drafts")
+    spreads, outside, lines, heights = {}, {}, {}, {}
+    for step, path in zip(names, paths):
+        tabs[step].click()
+        expect(page).to_have_url(_url(base_url, f"/profile/{username}{path}"))
+        page.wait_for_load_state("networkidle")
+        page.evaluate("() => document.fonts.ready.then(() => true)")
+        boxes = {name: _box(tab) for name, tab in tabs.items()}
+        width = _client_width(page)
+        tops = [box["y"] for box in boxes.values()]
+        spreads[step] = max(tops) - min(tops)
+        for name, box in boxes.items():
+            if box["x"] < -EPSILON or box["x"] + box["width"] > width + EPSILON:
+                outside[step, name] = (box["x"], box["x"] + box["width"])
+            lines[step, name] = tabs[name].evaluate(_LINE_COUNT_JS)
+            heights[step, name] = box["height"]
+    assert {step: value for step, value in spreads.items() if value > 1} == {}  # AC-member-pages-019/1
+    assert outside == {}  # AC-member-pages-019/2
+    assert {key: value for key, value in lines.items() if value != 1} == {}  # AC-member-pages-019/3
+    assert {key: value for key, value in heights.items() if value < 44 - EPSILON} == {}  # AC-member-pages-019/4

@@ -639,3 +639,64 @@ def test_resume_button_has_room_without_covers(page, api, record_property):
         above[viewport["width"]] = button["y"] - _box(_banner(page))["y"]
     assert _narrow(below) == {}  # AC-reading-progress-028/1
     assert _narrow(above) == {}  # AC-reading-progress-028/2
+
+
+# İlerleme yazısının görünümü
+
+
+# Yazı ve tarih aynı anda okunur; `gap` yazar satırı ile ilerleme yazısı arasındaki dikey boşluktur.
+_PROGRESS_STYLE_JS = """
+card => {
+    const progress = card.querySelector('.reading-progress');
+    const date = card.querySelector('.article-meta .date');
+    const pick = el => {
+        const style = getComputedStyle(el);
+        return { size: style.fontSize, weight: style.fontWeight, color: style.color };
+    };
+    return {
+        progress: pick(progress),
+        date: pick(date),
+        gap: progress.getBoundingClientRect().top - card.querySelector('.article-meta').getBoundingClientRect().bottom,
+    };
+}
+"""
+
+
+def test_reading_list_progress_looks_like_date(page, api, record_property):
+    record_property("wi", "AC-reading-progress-029")
+    a = _new_article(api, title=_unique("A"))
+    b = _new_article(api, title=_unique("B"))
+    username, token = _register(api)
+    for article, progress in ((a, 40), (b, 100)):
+        _save_for_later(api, token, article["slug"])
+        _send(api, token, article["slug"], progress)
+    _sign_in(page, username, token)
+    measured = {}
+    for theme in ("light", "dark"):
+        for viewport in ({"width": 360, "height": 740}, DESKTOP):
+            page.set_viewport_size(viewport)
+            page.evaluate("theme => localStorage.setItem('theme', theme)", theme)
+            page.goto("/reading-list")
+            expect(page.locator("html")).to_have_attribute("data-theme", theme)
+            for name, article in (("A", a), ("B", b)):
+                expect(_card(page, article).locator(".reading-progress")).to_be_visible()
+                expect(_card(page, article).locator(".article-meta .date")).to_be_visible()
+            page.wait_for_load_state("networkidle")
+            page.evaluate("() => document.fonts.ready.then(() => true)")
+            for name, article in (("A", a), ("B", b)):
+                key = f"{name} {viewport['width']} {theme}"
+                measured[key] = _card(page, article).evaluate(_PROGRESS_STYLE_JS)
+
+    def differences(field):
+        """Tarihten farklı olan kartlar -> {kart: (ilerleme, tarih)}."""
+        return {
+            key: (value["progress"][field], value["date"][field])
+            for key, value in measured.items()
+            if value["progress"][field] != value["date"][field]
+        }
+
+    assert differences("size") == {}  # AC-reading-progress-029/1
+    assert differences("weight") == {}  # AC-reading-progress-029/2
+    assert differences("color") == {}  # AC-reading-progress-029/3
+    narrow = {key: value["gap"] for key, value in measured.items() if value["gap"] < 8 - EPSILON}
+    assert narrow == {}  # AC-reading-progress-029/4
