@@ -100,3 +100,34 @@ scenarios:
       - {line: 1, kind: negative, test: test_phone_profile_link_says_profil, file: acceptance/responsive-layout/test_responsive_layout.py}
       - {line: 2, kind: positive, test: test_phone_profile_link_says_profil, file: acceptance/responsive-layout/test_responsive_layout.py}
       - {line: 3, kind: positive, test: test_phone_profile_link_says_profil, file: acceptance/responsive-layout/test_responsive_layout.py}
+  AC-responsive-layout-021:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_phone_listem_opens_reading_list, file: acceptance/responsive-layout/test_responsive_layout.py}
+      - {line: 2, kind: positive, test: test_phone_listem_opens_reading_list, file: acceptance/responsive-layout/test_responsive_layout.py}
+      - {line: 3, kind: positive, test: test_phone_listem_opens_reading_list, file: acceptance/responsive-layout/test_responsive_layout.py}
+  AC-responsive-layout-022:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_phone_bottom_menu_is_aligned, file: acceptance/responsive-layout/test_responsive_layout.py}
+      - {line: 2, kind: positive, test: test_phone_bottom_menu_is_aligned, file: acceptance/responsive-layout/test_responsive_layout.py}
+      - {line: 3, kind: positive, test: test_phone_bottom_menu_is_aligned, file: acceptance/responsive-layout/test_responsive_layout.py}
+  AC-responsive-layout-023:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_unread_count_does_not_shift_menu_text, file: acceptance/responsive-layout/test_responsive_layout.py}
+      - {line: 2, kind: positive, test: test_unread_count_does_not_shift_menu_text, file: acceptance/responsive-layout/test_responsive_layout.py}
+  AC-responsive-layout-024:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_phone_feed_tabs_are_on_one_line, file: acceptance/responsive-layout/test_responsive_layout.py}
+      - {line: 2, kind: positive, test: test_phone_feed_tabs_are_on_one_line, file: acceptance/responsive-layout/test_responsive_layout.py}
+      - {line: 3, kind: positive, test: test_phone_feed_tabs_are_on_one_line, file: acceptance/responsive-layout/test_responsive_layout.py}
+      - {line: 4, kind: negative, test: test_phone_feed_tabs_are_on_one_line, file: acceptance/responsive-layout/test_responsive_layout.py}
+  AC-responsive-layout-025:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_long_tag_tab_scrolls_only_the_tab_row, file: acceptance/responsive-layout/test_responsive_layout.py}
+      - {line: 2, kind: positive, test: test_long_tag_tab_scrolls_only_the_tab_row, file: acceptance/responsive-layout/test_responsive_layout.py}
+      - {line: 3, kind: positive, test: test_long_tag_tab_scrolls_only_the_tab_row, file: acceptance/responsive-layout/test_responsive_layout.py}
+      - {line: 4, kind: negative, test: test_long_tag_tab_scrolls_only_the_tab_row, file: acceptance/responsive-layout/test_responsive_layout.py}
