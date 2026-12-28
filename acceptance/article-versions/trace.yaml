@@ -1,0 +1,122 @@
+schema: factory/trace@1
+scenarios:
+  AC-article-versions-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_update_keeps_previous_state, file: acceptance/article-versions/test_article_versions.py}
+      - {line: 2, kind: positive, test: test_update_keeps_previous_state, file: acceptance/article-versions/test_article_versions.py}
+      - {line: 3, kind: positive, test: test_update_keeps_previous_state, file: acceptance/article-versions/test_article_versions.py}
+      - {line: 4, kind: positive, test: test_update_keeps_previous_state, file: acceptance/article-versions/test_article_versions.py}
+      - {line: 5, kind: positive, test: test_update_keeps_previous_state, file: acceptance/article-versions/test_article_versions.py}
+  AC-article-versions-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_versions_are_newest_first, file: acceptance/article-versions/test_article_versions.py}
+      - {line: 2, kind: positive, test: test_versions_are_newest_first, file: acceptance/article-versions/test_article_versions.py}
+  AC-article-versions-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_unchanged_content_creates_no_version, file: acceptance/article-versions/test_article_versions.py}
+      - {line: 2, kind: negative, test: test_unchanged_content_creates_no_version, file: acceptance/article-versions/test_article_versions.py}
+  AC-article-versions-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_rejected_update_creates_no_version, file: acceptance/article-versions/test_article_versions.py}
+      - {line: 2, kind: negative, test: test_rejected_update_creates_no_version, file: acceptance/article-versions/test_article_versions.py}
+  AC-article-versions-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_draft_keeps_previous_state, file: acceptance/article-versions/test_article_versions.py}
+  AC-article-versions-006:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_version_content, file: acceptance/article-versions/test_article_versions.py}
+      - {line: 2, kind: positive, test: test_version_content, file: acceptance/article-versions/test_article_versions.py}
+      - {line: 3, kind: positive, test: test_version_content, file: acceptance/article-versions/test_article_versions.py}
+  AC-article-versions-007:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_version_of_another_article, file: acceptance/article-versions/test_article_versions.py}
+      - {line: 2, kind: positive, test: test_version_of_another_article, file: acceptance/article-versions/test_article_versions.py}
+  AC-article-versions-008:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_restore_keeps_current_state, file: acceptance/article-versions/test_article_versions.py}
+      - {line: 2, kind: positive, test: test_restore_keeps_current_state, file: acceptance/article-versions/test_article_versions.py}
+      - {line: 3, kind: positive, test: test_restore_keeps_current_state, file: acceptance/article-versions/test_article_versions.py}
+      - {line: 4, kind: positive, test: test_restore_keeps_current_state, file: acceptance/article-versions/test_article_versions.py}
+  AC-article-versions-009:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_restore_brings_title_and_slug_back, file: acceptance/article-versions/test_article_versions.py}
+      - {line: 2, kind: positive, test: test_restore_brings_title_and_slug_back, file: acceptance/article-versions/test_article_versions.py}
+      - {line: 3, kind: positive, test: test_restore_brings_title_and_slug_back, file: acceptance/article-versions/test_article_versions.py}
+  AC-article-versions-010:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_restore_keeps_publication_and_series, file: acceptance/article-versions/test_article_versions.py}
+      - {line: 2, kind: positive, test: test_restore_keeps_publication_and_series, file: acceptance/article-versions/test_article_versions.py}
+      - {line: 3, kind: negative, test: test_restore_keeps_publication_and_series, file: acceptance/article-versions/test_article_versions.py}
+  AC-article-versions-011:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_restore_same_version_twice, file: acceptance/article-versions/test_article_versions.py}
+      - {line: 2, kind: negative, test: test_restore_same_version_twice, file: acceptance/article-versions/test_article_versions.py}
+      - {line: 3, kind: negative, test: test_restore_same_version_twice, file: acceptance/article-versions/test_article_versions.py}
+  AC-article-versions-012:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_versions_require_token, file: acceptance/article-versions/test_article_versions.py}
+      - {line: 2, kind: positive, test: test_versions_require_token, file: acceptance/article-versions/test_article_versions.py}
+  AC-article-versions-013:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_versions_are_forbidden_to_others, file: acceptance/article-versions/test_article_versions.py}
+      - {line: 2, kind: positive, test: test_versions_are_forbidden_to_others, file: acceptance/article-versions/test_article_versions.py}
+      - {line: 3, kind: negative, test: test_versions_are_forbidden_to_others, file: acceptance/article-versions/test_article_versions.py}
+  AC-article-versions-014:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_versions_of_others_draft_are_not_found, file: acceptance/article-versions/test_article_versions.py}
+      - {line: 2, kind: positive, test: test_versions_of_others_draft_are_not_found, file: acceptance/article-versions/test_article_versions.py}
+  AC-article-versions-015:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_versions_follow_delete_and_restore, file: acceptance/article-versions/test_article_versions.py}
+      - {line: 2, kind: positive, test: test_versions_follow_delete_and_restore, file: acceptance/article-versions/test_article_versions.py}
+  AC-article-versions-016:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_version_list_from_menu, file: acceptance/article-versions/test_article_versions.py}
+      - {line: 2, kind: positive, test: test_version_list_from_menu, file: acceptance/article-versions/test_article_versions.py}
+      - {line: 3, kind: positive, test: test_version_list_from_menu, file: acceptance/article-versions/test_article_versions.py}
+      - {line: 4, kind: positive, test: test_version_list_from_menu, file: acceptance/article-versions/test_article_versions.py}
+  AC-article-versions-017:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_open_and_read_version, file: acceptance/article-versions/test_article_versions.py}
+      - {line: 2, kind: positive, test: test_open_and_read_version, file: acceptance/article-versions/test_article_versions.py}
+      - {line: 3, kind: positive, test: test_open_and_read_version, file: acceptance/article-versions/test_article_versions.py}
+  AC-article-versions-018:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_article_without_versions, file: acceptance/article-versions/test_article_versions.py}
+  AC-article-versions-019:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_version_page_redirects_non_authors, file: acceptance/article-versions/test_article_versions.py}
+      - {line: 2, kind: positive, test: test_version_page_redirects_non_authors, file: acceptance/article-versions/test_article_versions.py}
+  AC-article-versions-020:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_reading_version_on_phone, file: acceptance/article-versions/test_article_versions.py}
+  AC-article-versions-021:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_restore_from_version_page, file: acceptance/article-versions/test_article_versions.py}
+      - {line: 2, kind: positive, test: test_restore_from_version_page, file: acceptance/article-versions/test_article_versions.py}
+  AC-article-versions-022:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_restore_failure, file: acceptance/article-versions/test_article_versions.py}
+      - {line: 2, kind: positive, test: test_restore_failure, file: acceptance/article-versions/test_article_versions.py}
