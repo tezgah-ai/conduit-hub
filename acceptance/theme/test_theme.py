@@ -292,12 +292,13 @@ def test_dark_home_page_is_readable(page, api, record_property):
         _create_article(api, token, tagList=[tag])
     _store_dark_theme(page)
     page.goto("/")
-    expect(page.locator(".article-preview h1").first).to_be_visible()
+    expect(page.locator(".article-preview :is(h1, h2, h3)").first).to_be_visible()
     expect(page.locator(".sidebar .tag-pill").first).to_be_visible()
     expect(page.locator(".page-link").first).to_be_visible()
-    surfaces = [".navbar", ".banner", ".feed-toggle .nav-link.active", ".page-link", "footer"]
+    surfaces = [".navbar", ".feed-toggle .nav-link.active", ".page-link", "footer"]
     assert _light_backgrounds(page, surfaces) == []  # AC-theme-008/1
-    texts = [".navbar-brand", ".navbar .nav-link", ".banner", ".article-preview h1", ".sidebar .tag-pill"]
+    # Kart başlığının başlık seviyesi dergi yerleşimine bağlıdır.
+    texts = [".navbar-brand", ".navbar .nav-link", ".article-preview :is(h1, h2, h3)", ".sidebar .tag-pill"]
     assert _low_contrast_texts(page, texts) == []  # AC-theme-008/2
 
 
@@ -312,7 +313,7 @@ def test_dark_article_page_is_readable(page, api, record_property):
     card = ".card:not(.comment-form)"
     expect(page.locator(card)).to_be_visible()
     expect(page.locator(".comment-form textarea")).to_be_visible()
-    surfaces = [".banner", card, f"{card} .card-footer", ".comment-form textarea"]
+    surfaces = [card, f"{card} .card-footer", ".comment-form textarea"]
     assert _light_backgrounds(page, surfaces) == []  # AC-theme-009/1
     texts = [".article-page .banner h1", ".article-content p", f"{card} .card-block"]
     assert _low_contrast_texts(page, texts) == []  # AC-theme-009/2

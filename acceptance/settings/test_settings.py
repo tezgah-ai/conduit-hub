@@ -467,7 +467,9 @@ def _button(page, name):
 def test_section_headings(page, api, record_property):
     record_property("wi", "AC-settings-031")
     _open_settings_at(page, api, WIDE)
-    expect(page.locator("h2")).to_have_text(["Profil", "Verileriniz", "Oturum", "Hesabı sil"])  # AC-settings-031/1
+    # Kapalı onay pencerelerindeki görünmeyen başlıklar sayfanın başlığı sayılmaz.
+    headings = ["Profil", "Verileriniz", "Silinen yazılar", "Oturum", "Hesabı sil"]
+    expect(page.locator("h2:visible")).to_have_text(headings)  # AC-settings-031/1
     # Görünür `h2` başlıkları ve dört buton, belgedeki sıralarıyla.
     order = page.locator("h2, button").evaluate_all(
         """(elements, buttons) => elements
@@ -477,7 +479,7 @@ def test_section_headings(page, api, record_property):
             .map(item => item.text)""",
         list(SECTION_BUTTONS),
     )
-    assert order == ["Profil", "Ayarları Kaydet", "Verileriniz", "Verilerimi İndir", "Oturum", "Çıkış Yap", "Hesabı sil", "Hesabı Sil"]  # AC-settings-031/2
+    assert order == ["Profil", "Ayarları Kaydet", "Verileriniz", "Verilerimi İndir", "Silinen yazılar", "Oturum", "Çıkış Yap", "Hesabı sil", "Hesabı Sil"]  # AC-settings-031/2
 
 
 def test_wide_screen_heading_is_on_the_left(page, api, record_property):

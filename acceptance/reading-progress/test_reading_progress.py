@@ -110,7 +110,8 @@ def _sign_in(page, username, token):
     page.goto("/")
     page.evaluate("token => localStorage.setItem('jwtToken', token)", token)
     page.goto("/")
-    expect(page.locator(".navbar")).to_contain_text(username)
+    # Dar ekranda profil linkinde username yazmaz; oturum linkin adresinden anlaşılır.
+    expect(page.locator(f'.navbar a[href="/profile/{username}"]')).to_have_count(1)
 
 
 def _open_article(page, article):
@@ -295,6 +296,23 @@ def test_account_with_progress_can_be_deleted(api, record_property):
     _send(api, token, slug, 40)
     status, _body = api.call("DELETE", "/api/user", {"user": {"password": PASSWORD}}, token)
     assert status == 204  # AC-reading-progress-010/1
+
+
+def test_restored_article_keeps_progress(api, record_property):
+    record_property("wi", "AC-reading-progress-025")
+    _, author_token = _register(api)
+    slug = _create_article(api, author_token)["slug"]
+    _, token = _register(api)
+    _send(api, token, slug, 40)
+    status, body = api.delete(f"/api/articles/{slug}", token=author_token)
+    assert status == 204, f"ön koşul: makale silinemedi ({status}, {body})"
+    status, body = api.post(f"/api/user/deleted-articles/{slug}/restore", token=author_token)
+    assert status == 200, f"makale geri getirilemedi ({status}, {body})"
+    assert _seen(api, slug, token) == 40  # AC-reading-progress-025/1
+    status, body = api.get("/api/user/export", token=token)
+    assert status == 200, f"GET /api/user/export başarısız ({status}, {body})"
+    exported = [item["progress"] for item in body["readingProgress"] if item["slug"] == slug]
+    assert exported == [40]  # AC-reading-progress-025/2
 
 
 # Makale sayfasında ilerlemenin bildirilmesi

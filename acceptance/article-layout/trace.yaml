@@ -201,3 +201,14 @@ scenarios:
         kind: positive
         test: test_delete_dialog_buttons_shape
         file: acceptance/article-layout/test_article_layout.py
+  AC-article-layout-020:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_delete_dialog_says_it_can_be_undone
+        file: acceptance/article-layout/test_article_layout.py
+      - line: 2
+        kind: negative
+        test: test_delete_dialog_says_it_can_be_undone
+        file: acceptance/article-layout/test_article_layout.py

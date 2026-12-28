@@ -91,7 +91,9 @@ def _open_as(page, username, token, path):
     page.goto("/")
     page.evaluate("token => localStorage.setItem('jwtToken', token)", token)
     page.goto(path)
-    expect(page.locator(".navbar")).to_contain_text(username)
+    # 900 px altında linkte username yerine `Profil` yazar; adres her genişlikte aynıdır.
+    # Makale sayfasında alt çubuk gizli olduğu için görünürlük değil varlık beklenir.
+    expect(page.locator(f'.navbar a[href="/profile/{username}"]')).to_have_count(1)
 
 
 def _wait_for_article(page):
@@ -448,6 +450,14 @@ def test_cancel_delete_with_escape(page, api, record_property):
     expect(_dialog(page)).to_be_hidden()  # AC-article-layout-012/1
     page.wait_for_load_state("networkidle")
     assert api.get(f"/api/articles/{slug}")[0] == 200  # AC-article-layout-012/2
+
+
+def test_delete_dialog_says_it_can_be_undone(page, api, record_property):
+    record_property("wi", "AC-article-layout-020")
+    _open_delete_dialog(page, api)
+    message = _dialog(page).get_by_text("Yazı 30 gün saklanır, bu sürede geri alabilirsiniz.")
+    expect(message).to_be_visible()  # AC-article-layout-020/1
+    assert "kalıcı" not in _dialog(page).inner_text().lower()  # AC-article-layout-020/2
 
 
 # İçindekiler

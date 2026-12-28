@@ -1,0 +1,191 @@
+schema: factory/trace@1
+scenarios:
+  AC-article-trash-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_deleted_article_is_listed, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 2, kind: positive, test: test_deleted_article_is_listed, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 3, kind: positive, test: test_deleted_article_is_listed, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 4, kind: positive, test: test_deleted_article_is_listed, file: acceptance/article-trash/test_article_trash.py}
+  AC-article-trash-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_order_and_ownership, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 2, kind: positive, test: test_order_and_ownership, file: acceptance/article-trash/test_article_trash.py}
+  AC-article-trash-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_link_holders_cannot_open, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 2, kind: positive, test: test_link_holders_cannot_open, file: acceptance/article-trash/test_article_trash.py}
+  AC-article-trash-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_no_actions_on_deleted_article, file: acceptance/article-trash/test_article_trash.py}
+  AC-article-trash-005:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_absent_from_lists_and_tags, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 2, kind: positive, test: test_absent_from_lists_and_tags, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 3, kind: negative, test: test_absent_from_lists_and_tags, file: acceptance/article-trash/test_article_trash.py}
+  AC-article-trash-006:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_deleted_draft, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 2, kind: positive, test: test_deleted_draft, file: acceptance/article-trash/test_article_trash.py}
+  AC-article-trash-007:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_notifications_are_hidden, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 2, kind: negative, test: test_notifications_are_hidden, file: acceptance/article-trash/test_article_trash.py}
+  AC-article-trash-008:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_absent_from_export, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 2, kind: negative, test: test_absent_from_export, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 3, kind: negative, test: test_absent_from_export, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 4, kind: negative, test: test_absent_from_export, file: acceptance/article-trash/test_article_trash.py}
+  AC-article-trash-009:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_content_and_interactions_return, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 2, kind: positive, test: test_content_and_interactions_return, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 3, kind: positive, test: test_content_and_interactions_return, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 4, kind: positive, test: test_content_and_interactions_return, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 5, kind: positive, test: test_content_and_interactions_return, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 6, kind: negative, test: test_content_and_interactions_return, file: acceptance/article-trash/test_article_trash.py}
+  AC-article-trash-010:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_returns_to_lists_and_records, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 2, kind: positive, test: test_returns_to_lists_and_records, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 3, kind: positive, test: test_returns_to_lists_and_records, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 4, kind: positive, test: test_returns_to_lists_and_records, file: acceptance/article-trash/test_article_trash.py}
+  AC-article-trash-011:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_notifications_return_with_read_state, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 2, kind: positive, test: test_notifications_return_with_read_state, file: acceptance/article-trash/test_article_trash.py}
+  AC-article-trash-012:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_another_article_pinned_meanwhile, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 2, kind: positive, test: test_another_article_pinned_meanwhile, file: acceptance/article-trash/test_article_trash.py}
+  AC-article-trash-013:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_draft_returns_as_draft, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 2, kind: positive, test: test_draft_returns_as_draft, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 3, kind: negative, test: test_draft_returns_as_draft, file: acceptance/article-trash/test_article_trash.py}
+  AC-article-trash-014:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_publish_time_passes_while_deleted, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 2, kind: positive, test: test_publish_time_passes_while_deleted, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 3, kind: negative, test: test_publish_time_passes_while_deleted, file: acceptance/article-trash/test_article_trash.py}
+  AC-article-trash-015:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_future_schedule_is_kept, file: acceptance/article-trash/test_article_trash.py}
+  AC-article-trash-016:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_cannot_restore_others_article, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 2, kind: positive, test: test_cannot_restore_others_article, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 3, kind: positive, test: test_cannot_restore_others_article, file: acceptance/article-trash/test_article_trash.py}
+  AC-article-trash-017:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_requests_without_token, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 2, kind: positive, test: test_requests_without_token, file: acceptance/article-trash/test_article_trash.py}
+  AC-article-trash-018:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_restore_twice, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 2, kind: positive, test: test_restore_twice, file: acceptance/article-trash/test_article_trash.py}
+  AC-article-trash-019:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_account_with_deleted_article_can_be_deleted, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 2, kind: positive, test: test_account_with_deleted_article_can_be_deleted, file: acceptance/article-trash/test_article_trash.py}
+  AC-article-trash-020:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_restore_from_settings, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 2, kind: positive, test: test_restore_from_settings, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 3, kind: positive, test: test_restore_from_settings, file: acceptance/article-trash/test_article_trash.py}
+  AC-article-trash-021:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_no_deleted_articles, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 2, kind: negative, test: test_no_deleted_articles, file: acceptance/article-trash/test_article_trash.py}
+  AC-article-trash-022:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_restored_meanwhile, file: acceptance/article-trash/test_article_trash.py}
+  AC-article-trash-023:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_not_suggested_as_next_article, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 2, kind: positive, test: test_not_suggested_as_next_article, file: acceptance/article-trash/test_article_trash.py}
+  AC-article-trash-024:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_purged_article_does_not_return, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 2, kind: negative, test: test_purged_article_does_not_return, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 3, kind: positive, test: test_purged_article_does_not_return, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 4, kind: positive, test: test_purged_article_does_not_return, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 5, kind: positive, test: test_purged_article_does_not_return, file: acceptance/article-trash/test_article_trash.py}
+  AC-article-trash-025:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_cannot_purge_others_article, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 2, kind: positive, test: test_cannot_purge_others_article, file: acceptance/article-trash/test_article_trash.py}
+  AC-article-trash-026:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_cannot_purge_article_that_is_not_deleted, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 2, kind: positive, test: test_cannot_purge_article_that_is_not_deleted, file: acceptance/article-trash/test_article_trash.py}
+  AC-article-trash-027:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_undo_row_appears_after_delete, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 2, kind: positive, test: test_undo_row_appears_after_delete, file: acceptance/article-trash/test_article_trash.py}
+  AC-article-trash-028:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_undo, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 2, kind: positive, test: test_undo, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 3, kind: positive, test: test_undo, file: acceptance/article-trash/test_article_trash.py}
+  AC-article-trash-029:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_undo_row_disappears, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 2, kind: negative, test: test_undo_row_disappears, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 3, kind: positive, test: test_undo_row_disappears, file: acceptance/article-trash/test_article_trash.py}
+  AC-article-trash-030:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_undo_row_is_gone_after_reload, file: acceptance/article-trash/test_article_trash.py}
+  AC-article-trash-031:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_undo_of_purged_article, file: acceptance/article-trash/test_article_trash.py}
+  AC-article-trash-032:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_cancel_purge, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 2, kind: positive, test: test_cancel_purge, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 3, kind: positive, test: test_cancel_purge, file: acceptance/article-trash/test_article_trash.py}
+  AC-article-trash-033:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_confirm_purge, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 2, kind: positive, test: test_confirm_purge, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 3, kind: negative, test: test_confirm_purge, file: acceptance/article-trash/test_article_trash.py}
+  AC-article-trash-034:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_deleted_article_buttons_shape, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 2, kind: positive, test: test_deleted_article_buttons_shape, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 3, kind: positive, test: test_deleted_article_buttons_shape, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 4, kind: positive, test: test_deleted_article_buttons_shape, file: acceptance/article-trash/test_article_trash.py}

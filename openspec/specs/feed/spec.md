@@ -125,7 +125,7 @@ Web uygulaması, ana sayfada oturumlu kullanıcıya `.feed-toggle` içinde `Akı
 - **AND** `Akışım` linki `active` class'ını taşır
 
 ### Requirement: Kişisel akış sayfası
-Web uygulaması, oturumlu kullanıcıya `/?feed=following` adresinde yalnızca takip edilen yazarların makalelerini en yeniden eskiye, sayfa başına 50 makale olacak şekilde sayfalayarak göstermelidir (SHALL). İkinci ve sonraki sayfaların adresi `/?feed=following&page=N` olmalıdır (MUST). Akış boşsa `.empty-feed-message`, akış alınamazsa `İstek tamamlanamadı` metni gösterilmelidir (MUST). Oturumsuz ziyaretçiye bu adreste `Genel Akış` gösterilmelidir (MUST).
+Web uygulaması, oturumlu kullanıcıya `/?feed=following` adresinde yalnızca takip edilen yazarların makalelerini en yeniden eskiye (ilk sayfada manşet en üstte), sayfa başına 50 göstermelidir (SHALL). Sonraki sayfaların adresi `/?feed=following&page=N` olmalıdır (MUST). Akış boşsa `.empty-feed-message`, alınamazsa `İstek tamamlanamadı` metni gösterilmelidir (MUST). Oturumsuz ziyaretçiye bu adreste `Genel Akış` gösterilmelidir (MUST).
 
 #### Scenario: AC-feed-018 Adres kişisel akışı açar
 - **GIVEN** oturumlu kullanıcının takip ettiği yeni bir yazarın bir makalesi ve takip etmediği bir yazarın bir makalesi vardır

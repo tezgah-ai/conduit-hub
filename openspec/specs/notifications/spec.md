@@ -135,7 +135,7 @@ Sistem, geçerli token taşıyan `POST /api/notifications/read` isteğiyle token
 - **AND** kullanıcının `GET /api/notifications` cevabında `unreadCount` alanı `1` olur
 
 ### Requirement: Geri alınan eylemin bildirimi
-Sistem, takip bırakıldığında, favori çıkarıldığında, yorum ya da makale silindiğinde ilgili bildirimi silmeli, öteki bildirimleri korumalıdır (SHALL). Geri alınan takip ya da favori yeniden yapılırsa yeni bir okunmamış bildirim oluşmalıdır (MUST). Yorumun gizlenmesi bildirimi silmemelidir (MUST NOT).
+Sistem, takip bırakıldığında, favori çıkarıldığında ya da yorum silindiğinde ilgili bildirimi silmeli, silinen makalenin bildirimlerini göstermemeli ve saymamalı, öteki bildirimleri korumalıdır (SHALL). Geri alınan takip ya da favori yeniden yapılırsa yeni bir okunmamış bildirim oluşmalıdır (MUST). Yorumun gizlenmesi bildirimi silmemelidir (MUST NOT).
 
 #### Scenario: AC-notifications-018 Takibi bırakma
 - **GIVEN** yeni bir kullanıcıyı `ali` ve `ayse` takip etmektedir
@@ -421,7 +421,7 @@ Sistem, zamanlanmış makalenin yayın zamanı geldiğinde, başka bir istek ger
 - **AND** bu öğenin `createdAt` alanı seçilen yayın zamanıdır
 
 ### Requirement: Yeni makale bildiriminin kalıcılığı
-Sistem, yayımlanmış makale güncellendiğinde yeni bildirim oluşturmamalı ve mevcut olanı okunmamış yapmamalıdır (MUST NOT). Yayımdan sonra takip edene geçmiş makaleler bildirilmemelidir (MUST NOT). Takibi bırakma `article` bildirimlerini silmemeli (MUST NOT), makalenin silinmesi silmelidir (SHALL).
+Sistem, yayımlanmış makale güncellendiğinde yeni bildirim oluşturmamalı ve mevcut olanı okunmamış yapmamalıdır (MUST NOT). Yayımdan sonra takip edene geçmiş makaleler bildirilmemelidir (MUST NOT). Takibi bırakma `article` bildirimlerini silmemelidir (MUST NOT). Makalenin silinmesi bu bildirimleri listeden ve sayılardan çıkarmalıdır (SHALL).
 
 #### Scenario: AC-notifications-065 Güncelleme yeniden bildirmez
 - **GIVEN** takipçi, yazarın yeni makalesinin bildirimini okunmuş yapmıştır

@@ -17,8 +17,7 @@ Web uygulaması, sayfanın dilini `tr` olarak bildirmeli ve arayüzün sabit met
 #### Scenario: AC-localization-002 Ana sayfa metinleri
 - **GIVEN** yayımlanmış en az bir makale vardır
 - **WHEN** ziyaretçi `/` adresini açar
-- **THEN** `.banner` içinde `Bilginizi paylaşabileceğiniz bir yer.` metni görünür
-- **AND** `.sidebar` içinde `Popüler Etiketler` metni görünür
+- **THEN** `.sidebar` içinde `Popüler Etiketler` metni görünür
 - **AND** makale kartında `Devamını oku...` metni görünür
 
 #### Scenario: AC-localization-003 Boş makale listesi

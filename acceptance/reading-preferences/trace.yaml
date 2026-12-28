@@ -83,11 +83,11 @@ scenarios:
         test: test_turn_paper_background_on
         file: acceptance/reading-preferences/test_reading_preferences.py
       - line: 2
-        kind: negative
+        kind: positive
         test: test_turn_paper_background_on
         file: acceptance/reading-preferences/test_reading_preferences.py
       - line: 3
-        kind: positive
+        kind: negative
         test: test_turn_paper_background_on
         file: acceptance/reading-preferences/test_reading_preferences.py
       - line: 4
@@ -95,6 +95,10 @@ scenarios:
         test: test_turn_paper_background_on
         file: acceptance/reading-preferences/test_reading_preferences.py
       - line: 5
+        kind: positive
+        test: test_turn_paper_background_on
+        file: acceptance/reading-preferences/test_reading_preferences.py
+      - line: 6
         kind: positive
         test: test_turn_paper_background_on
         file: acceptance/reading-preferences/test_reading_preferences.py

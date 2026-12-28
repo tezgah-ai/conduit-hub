@@ -84,6 +84,28 @@ Sistem her hesap için `hideCovers` tercihini saklamalı ve User döndüren ceva
 - **THEN** profil sayfasında `.user-info .cover` öğesi görünür
 - **AND** editör sayfasında `.editor-page .cover` öğesi görünür
 
+### Requirement: Gizlenen kapağın rengi ve yeri kalmaz
+`hideCovers` değeri `true` olan oturumda web uygulaması, `.lead-article` ve `.article-page .banner` zeminini kapak rengine boyamamalı, sayfa zeminiyle aynı göstermelidir (MUST NOT). Bu iki alandaki yazılar açık, koyu ve kâğıt görünümde okunmalıdır (SHALL). Gizlenen kapağa yerleşimde yer ayrılmamalıdır (MUST NOT).
+
+#### Scenario: AC-cover-visibility-016 Manşet sade zemindedir
+- **GIVEN** yayımlanmış bir makale vardır, kullanıcı kapakları gizlemiştir ve görünüm 1280x720 px'tir
+- **WHEN** kullanıcı `/` adresini önce açık, sonra koyu temada açar
+- **THEN** iki temada da `.lead-article` görünen zemini `body` görünen zeminiyle aynıdır
+- **AND** iki temada da manşetin başlığı, açıklaması ve yazar adının görünen zemine kontrast oranı en az `4.5` olur
+- **AND** `.lead-article .preview-body` genişliği `.lead-article` öğesinin iç boşluk hariç genişliğine eşittir
+
+#### Scenario: AC-cover-visibility-017 Makale bandı sade zemindedir
+- **GIVEN** açıklaması ve etiketi olan yayımlanmış bir makale vardır, kullanıcı kapakları gizlemiştir ve görünüm 1280x720 px'tir
+- **WHEN** kullanıcı `/article/<slug>` adresini açık, koyu ve kâğıt görünümde açar
+- **THEN** üç görünümde de `.article-page .banner` görünen zemini `body` görünen zeminiyle aynıdır
+- **AND** üç görünümde de banddaki başlık, açıklama ve yazar adının görünen zemine kontrast oranı en az `4.5` olur
+- **AND** `.article-page .banner > .container` öğesinin yatay merkezi `.banner` öğesinin yatay merkeziyle en çok 1 px farklıdır
+
+#### Scenario: AC-cover-visibility-018 Liste satırında kapağın yeri kalmaz
+- **GIVEN** kapakları gizlemiş kullanıcının etiketli bir makalesi okuma listesindedir
+- **WHEN** kullanıcı kendi profilini ve `/reading-list` adresini 360x740 px ve 1280x720 px görünümde açar
+- **THEN** her durumda satırdaki `.preview-body` genişliği `.article-preview` öğesinin iç boşluk hariç genişliğine eşittir
+
 ### Requirement: Kapak tercihi hesabı izler
 Web uygulaması tercihi oturumdaki hesaptan almalıdır (SHALL): giriş yapılınca ve sayfa yüklenince hesaptaki değer uygulanmalıdır (MUST). Oturumsuz ziyaretçi ve tercihi kapalı kullanıcılar kapakları görmelidir (MUST).
 

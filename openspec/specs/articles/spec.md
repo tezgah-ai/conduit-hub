@@ -439,7 +439,7 @@ Sistem, yazarın `PUT /api/articles/:slug` isteğinde yalnızca gönderilen `tit
 - **AND** `article.slug` alanı `feed` değerinden farklıdır
 
 ### Requirement: Eski makale adresleri
-Sistem, makalenin eski bir `slug` değeriyle gelen `/api/articles/:slug` ve alt adres isteklerini güncel `slug` ile gelmiş gibi yanıtlamalı, makale cevabında güncel `slug` değerini döndürmelidir (SHALL). Eski `slug`, makale silinene kadar başka makaleye verilmemelidir (MUST NOT).
+Sistem, makalenin eski bir `slug` değeriyle gelen `/api/articles/:slug` ve alt adres isteklerini güncel `slug` ile gelmiş gibi yanıtlamalı, makale cevabında güncel `slug` değerini döndürmelidir (SHALL). Eski `slug` başka makaleye verilmemelidir (MUST NOT). Silinen makalenin `slug` değerleri kalıcı silmeye kadar ayrılmış kalmalıdır (MUST).
 
 #### Scenario: AC-articles-061 Eski adres başka makaleye verilmez
 - **GIVEN** bir makalenin başlığı `Eski <benzersiz ek>` iken değiştirilmiştir
