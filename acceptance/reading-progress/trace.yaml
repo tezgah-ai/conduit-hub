@@ -1,0 +1,116 @@
+schema: factory/trace@1
+scenarios:
+  AC-reading-progress-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_progress_is_saved, file: acceptance/reading-progress/test_reading_progress.py}
+      - {line: 2, kind: positive, test: test_progress_is_saved, file: acceptance/reading-progress/test_reading_progress.py}
+      - {line: 3, kind: positive, test: test_progress_is_saved, file: acceptance/reading-progress/test_reading_progress.py}
+  AC-reading-progress-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_smaller_value_does_not_lower_progress, file: acceptance/reading-progress/test_reading_progress.py}
+      - {line: 2, kind: positive, test: test_smaller_value_does_not_lower_progress, file: acceptance/reading-progress/test_reading_progress.py}
+  AC-reading-progress-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_others_do_not_see_progress, file: acceptance/reading-progress/test_reading_progress.py}
+  AC-reading-progress-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_reading_list_response_has_progress, file: acceptance/reading-progress/test_reading_progress.py}
+  AC-reading-progress-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_invalid_progress_values, file: acceptance/reading-progress/test_reading_progress.py}
+      - {line: 2, kind: positive, test: test_invalid_progress_values, file: acceptance/reading-progress/test_reading_progress.py}
+      - {line: 3, kind: positive, test: test_invalid_progress_values, file: acceptance/reading-progress/test_reading_progress.py}
+  AC-reading-progress-006:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_missing_progress_value, file: acceptance/reading-progress/test_reading_progress.py}
+      - {line: 2, kind: positive, test: test_missing_progress_value, file: acceptance/reading-progress/test_reading_progress.py}
+  AC-reading-progress-007:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_progress_without_token, file: acceptance/reading-progress/test_reading_progress.py}
+      - {line: 2, kind: positive, test: test_progress_without_token, file: acceptance/reading-progress/test_reading_progress.py}
+  AC-reading-progress-008:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_progress_for_missing_article_and_draft, file: acceptance/reading-progress/test_reading_progress.py}
+      - {line: 2, kind: positive, test: test_progress_for_missing_article_and_draft, file: acceptance/reading-progress/test_reading_progress.py}
+  AC-reading-progress-009:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_article_with_progress_can_be_deleted, file: acceptance/reading-progress/test_reading_progress.py}
+  AC-reading-progress-010:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_account_with_progress_can_be_deleted, file: acceptance/reading-progress/test_reading_progress.py}
+  AC-reading-progress-011:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_half_read_article, file: acceptance/reading-progress/test_reading_progress.py}
+  AC-reading-progress-012:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_fully_read_article, file: acceptance/reading-progress/test_reading_progress.py}
+  AC-reading-progress-013:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_opening_without_scrolling_saves_nothing, file: acceptance/reading-progress/test_reading_progress.py}
+      - {line: 2, kind: negative, test: test_opening_without_scrolling_saves_nothing, file: acceptance/reading-progress/test_reading_progress.py}
+  AC-reading-progress-014:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_article_fitting_screen_counts_as_read, file: acceptance/reading-progress/test_reading_progress.py}
+  AC-reading-progress-015:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_visitor_sends_no_progress, file: acceptance/reading-progress/test_reading_progress.py}
+  AC-reading-progress-016:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_resume_button_on_another_device, file: acceptance/reading-progress/test_reading_progress.py}
+      - {line: 2, kind: positive, test: test_resume_button_on_another_device, file: acceptance/reading-progress/test_reading_progress.py}
+  AC-reading-progress-017:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_finished_article_has_no_resume_button, file: acceptance/reading-progress/test_reading_progress.py}
+      - {line: 2, kind: positive, test: test_finished_article_has_no_resume_button, file: acceptance/reading-progress/test_reading_progress.py}
+  AC-reading-progress-018:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_reading_list_shows_progress, file: acceptance/reading-progress/test_reading_progress.py}
+      - {line: 2, kind: positive, test: test_reading_list_shows_progress, file: acceptance/reading-progress/test_reading_progress.py}
+      - {line: 3, kind: positive, test: test_reading_list_shows_progress, file: acceptance/reading-progress/test_reading_progress.py}
+  AC-reading-progress-019:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_reading_list_unread_article, file: acceptance/reading-progress/test_reading_progress.py}
+  AC-reading-progress-020:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_resume_button_goes_to_last_position, file: acceptance/reading-progress/test_reading_progress.py}
+      - {line: 2, kind: negative, test: test_resume_button_goes_to_last_position, file: acceptance/reading-progress/test_reading_progress.py}
+  AC-reading-progress-021:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_resume_button_disappears_when_reading_from_start, file: acceptance/reading-progress/test_reading_progress.py}
+      - {line: 2, kind: positive, test: test_resume_button_disappears_when_reading_from_start, file: acceptance/reading-progress/test_reading_progress.py}
+  AC-reading-progress-022:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_small_scroll_keeps_resume_button, file: acceptance/reading-progress/test_reading_progress.py}
+  AC-reading-progress-023:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_no_resume_button_when_position_is_on_screen, file: acceptance/reading-progress/test_reading_progress.py}
+  AC-reading-progress-024:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_resume_button_has_site_button_style, file: acceptance/reading-progress/test_reading_progress.py}
+      - {line: 2, kind: positive, test: test_resume_button_has_site_button_style, file: acceptance/reading-progress/test_reading_progress.py}
+      - {line: 3, kind: positive, test: test_resume_button_has_site_button_style, file: acceptance/reading-progress/test_reading_progress.py}
+      - {line: 4, kind: positive, test: test_resume_button_has_site_button_style, file: acceptance/reading-progress/test_reading_progress.py}
