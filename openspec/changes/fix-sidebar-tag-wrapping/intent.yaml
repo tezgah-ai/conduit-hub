@@ -1,0 +1,11 @@
+schema: factory/intent@1
+work_item: WI-01MAZFBFGHKV6GG2WPWA3CJV7M
+issue: 471
+change_id: fix-sidebar-tag-wrapping
+repos: [conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
+depends_on: []
