@@ -1,0 +1,11 @@
+schema: factory/intent@1
+work_item: WI-01MAWRZ3GDZC6BTYWA9MW3WBY1
+issue: 299
+change_id: add-article-trash
+repos: [conduit-api, conduit-web]
+constraints: []
+criteria: []
+behavior_changes:
+  - {scenario: AC-settings-031, kind: modified}
+nondeterministic: []
+open_questions: []

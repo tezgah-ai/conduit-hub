@@ -43,6 +43,7 @@ Yalnızca `conduit-web`. Gereken başlık, yazar, gövde ve `slug` sayfada zaten
 - Yazdırmaya özel stil yoktur; dosyadaki `@media` kuralları yalnızca genişliğe bakar: `conduit-web:public/styles.css:299`
 - Menü ve footer her sayfada çizilir, bu yüzden makaleyle birlikte basılır: `conduit-web:src/App.tsx:103`, `conduit-web:src/App.tsx:198`
 - Makale sayfasında işlem butonları, içindekiler, etiketler, sıradaki yazı ve yorumlar gövdeyle aynı sayfadadır: `conduit-web:src/ArticlePage.tsx:255`, `conduit-web:src/ArticlePage.tsx:315`, `conduit-web:src/ArticlePage.tsx:343`
+- Oturumlu okuyucuya yarıda kalan yazıda başlığın üstünde `Kaldığın yerden devam et` butonu gösterilir: `conduit-web:src/ArticlePage.tsx:211`, `AC-reading-progress-016`
 - Başlığın altında açıklama, avatar, tarih ve okuma süresi de gösterilir: `conduit-web:src/ArticlePage.tsx:206`
 - Koyu temada sayfa zemini koyudur; yazdırma için ayrı bir kural yoktur: `conduit-web:public/styles.css:2023`
 - Kâğıt zemin seçiliyken sayfa zemini renklidir: `conduit-web:public/styles.css:2494`
@@ -52,7 +53,7 @@ Yalnızca `conduit-web`. Gereken başlık, yazar, gövde ve `slug` sayfada zaten
 
 ### Değişecekler ve eklenecekler
 
-- Makale sayfasının yazdırma görünümü eklenir: başlık, yazar, gövde ve adres dışındaki her şey gizlenir. Bugün basılan menü, butonlar, yorumlar ve öteki bölümler artık basılmaz.
+- Makale sayfasının yazdırma görünümü eklenir: başlık, yazar, gövde ve adres dışındaki her şey gizlenir. Bugün basılan menü, butonlar (`Kaldığın yerden devam et` dahil), yorumlar ve öteki bölümler artık basılmaz.
 - Yazdırma görünümünde zemin beyaz, yazılar koyu olur.
 - Ekrandaki görünüm değişmez.
 
