@@ -675,3 +675,63 @@ def test_card_shows_heart_next_to_count(page, api, record_property):
     after = _wait_card_heart(page, button, (full, "dolu", "2"))
     assert after == (full, "dolu", "2")  # AC-favorites-035/3
     expect(button).to_have_accessible_name("Favorilerden Çıkar (2)")  # AC-favorites-035/4
+
+
+# Karttaki favori düğmesinin genişliği
+
+
+def _card_favorite_buttons(cards):
+    return cards.get_by_role("button", name=re.compile(r"Favorilere Ekle|Favorilerden Çıkar"))
+
+
+def _button_sizes(buttons):
+    """Her düğmenin ekrandaki (genişlik, yükseklik) değeri."""
+    return buttons.evaluate_all(
+        "elements => elements.map(e => e.getBoundingClientRect()).map(r => [r.width, r.height])"
+    )
+
+
+def _narrow(sizes):
+    """Genişliği yüksekliğinden küçük olan düğmeler (0.01 px: kayan nokta payı)."""
+    return [(where, width, height) for where, width, height in sizes if width < height - 0.01]
+
+
+def _short(sizes):
+    return [(where, width, height) for where, width, height in sizes if height < 43.99]
+
+
+def test_card_favorite_button_is_not_narrow_on_home_page(page, api, record_property):
+    record_property("wi", "AC-favorites-036")
+    article = _new_article(api)
+    sizes = []
+    for width in (360, 1280):
+        page.set_viewport_size({"width": width, "height": 800})
+        page.goto("/")
+        expect(_card_favorite_buttons(_card(page, article))).to_be_visible()
+        page.wait_for_load_state("networkidle")
+        buttons = _card_favorite_buttons(_cards(page))
+        sizes += [(width, *size) for size in _button_sizes(buttons)]
+    assert _narrow(sizes) == []  # AC-favorites-036/1
+    assert _short(sizes) == []  # AC-favorites-036/2
+
+
+def test_card_favorite_button_is_not_narrow_on_profile_and_reading_list(page, api, record_property):
+    record_property("wi", "AC-favorites-037")
+    author, author_token = _register(api)
+    article = _create_article(api, author_token)
+    username, token = _register(api)
+    status, body = api.post(f"/api/articles/{article['slug']}/read-later", token=token)
+    assert status == 200, f"ön koşul: okuma listesine eklenemedi ({status}, {body})"
+    # Oturum geniş ekranda açılır; dar ekranda menü kullanıcı adını göstermeyebilir.
+    _open_as(page, username, token, "/")
+    sizes = []
+    for path in (f"/profile/{author}", "/reading-list"):
+        for width in (360, 1280):
+            page.set_viewport_size({"width": width, "height": 800})
+            page.goto(path)
+            button = _card_favorite_buttons(_card(page, article))
+            expect(button).to_be_visible()
+            page.wait_for_load_state("networkidle")
+            sizes += [((path, width), *size) for size in _button_sizes(button)]
+    assert _narrow(sizes) == []  # AC-favorites-037/1
+    assert _short(sizes) == []  # AC-favorites-037/2
