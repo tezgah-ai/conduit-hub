@@ -43,7 +43,7 @@ jobs:
       - run: |
           python -m pip install -q --disable-pip-version-check -r requirements-dev.txt
           python -m playwright install --with-deps chromium
-      - uses: tezgah-ai/factory-policy/.github/actions/ci@454742532aa0fdb695d943bf9a9be6afd8402ea4  # factory-policy main
+      - uses: tezgah-ai/factory-policy/.github/actions/ci@16d1dd812c4850d74910a882c8be489194b9c4e5  # factory-policy main
         env:
           # Kod yazılmadan önceki koşuda (`red-`) yeni testler zaman aşımına kadar bekler; yalnızca orada her parça ayrıca paralel koşar.
           # Öteki koşularda her parça sıralıdır (factory.yaml, `parallel`): liste testleri aynı veritabanında aynı anda koşunca birbirini bozar.

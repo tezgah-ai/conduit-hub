@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/sources
-      - uses: tezgah-ai/factory-policy/.github/actions/deploy@454742532aa0fdb695d943bf9a9be6afd8402ea4  # factory-policy main
+      - uses: tezgah-ai/factory-policy/.github/actions/deploy@16d1dd812c4850d74910a882c8be489194b9c4e5  # factory-policy main
         with:
           environment: test
           kill_switch: ${{ vars.FACTORY_KILL_SWITCH }}
