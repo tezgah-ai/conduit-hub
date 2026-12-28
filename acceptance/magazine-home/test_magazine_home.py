@@ -409,6 +409,42 @@ def test_favoriting_does_not_move_lead(page, api, record_property):
     expect(_headings(_lead(page))).to_have_text("A")  # AC-magazine-home-016/3
 
 
+def _long_word():
+    """Boşluksuz, benzersiz, tam 80 karakterlik metin."""
+    return "".join(uuid.uuid4().hex for _ in range(3))[:80]
+
+
+def test_long_texts_fit_phone(page, api, record_property):
+    record_property("wi", "AC-magazine-home-018")
+    author, author_token = _register(api)
+    reader, reader_token = _register(api)
+    status, body = api.post(f"/api/profiles/{author}/follow", token=reader_token)
+    assert status == 200, f"ön koşul: takip edilemedi ({status}, {body})"
+    for _ in range(3):
+        _create_article(api, author_token)
+    long_texts = []
+    for _ in range(2):
+        title, description, tag = _long_word(), _long_word(), _long_word()
+        _create_article(api, author_token, title=title, description=description, tagList=[tag])
+        long_texts.append((title, description, tag))
+    page.set_viewport_size({"width": 360, "height": 740})
+    _open_as(page, reader, reader_token, "/?feed=following")
+    expect(_previews(page)).to_have_count(5)
+    page.wait_for_load_state("networkidle")
+    scroll, client = page.evaluate(
+        "() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]"
+    )
+    assert scroll <= client  # AC-magazine-home-018/1
+    # En yeni makale manşet, ondan önceki ilk karttır.
+    (card_texts, lead_texts), outside = long_texts, []
+    for name, container, texts in (("manşet", _lead(page), lead_texts), ("kart", _cards(page).first, card_texts)):
+        for text in texts:
+            box = _box(container.get_by_text(text, exact=True))
+            if box["x"] < -EPSILON or box["x"] + box["width"] > client + EPSILON:
+                outside.append((name, text[:8], box))
+    assert outside == []  # AC-magazine-home-018/2
+
+
 # Manşet kendi kapak rengini taşır
 
 

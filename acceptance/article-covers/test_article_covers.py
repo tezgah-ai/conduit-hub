@@ -587,3 +587,120 @@ def test_banner_buttons_are_readable_on_hover_and_focus(page, api, record_proper
                 page.wait_for_timeout(600)
                 problems += _low_contrast(page, {f"{theme} {state} {name}": button})
     assert problems == []  # AC-article-covers-014/1
+
+
+def test_resume_button_in_banner(page, api, record_property):
+    record_property("wi", "AC-article-covers-015")
+    _, author_token = _register(api)
+    reader, reader_token = _register(api)
+    body = "\n\n".join(f"Ara paragraf {number}. It takes a Jacobian." for number in range(200))
+    article = _create_article(api, author_token, body=body, tagList=[_unique("t")])
+    status, response = api.put(f"/api/articles/{article['slug']}/progress", {"progress": 50}, token=reader_token)
+    assert status == 204, f"ön koşul: ilerleme kaydedilemedi ({status}, {response})"
+    _open_as(page, reader, reader_token, "/")
+    misplaced, collisions, unreadable = [], [], []
+    for width, height in ((360, 740), (1280, 720)):
+        page.set_viewport_size({"width": width, "height": height})
+        for theme in THEMES:
+            _set_theme(page, theme)
+            page.mouse.move(0, 0)
+            page.goto(f"/article/{article['slug']}")
+            expect(page.locator("html")).to_have_attribute("data-theme", theme)
+            # Düğmedeki ikon karakteri ada karışabileceği için yalnızca metnin sonu eşleştirilir.
+            button = page.get_by_role("button", name=re.compile(r"Kaldığın yerden devam et\s*$"))
+            expect(button).to_be_visible()
+            page.wait_for_load_state("networkidle")
+            case = f"{width}x{height} {theme}"
+            box, title = _box(button), _box(_banner(page).locator("h1"))
+            if not (
+                page.evaluate("() => window.scrollY") == 0
+                and box["y"] >= -EPSILON
+                and box["y"] + box["height"] <= height + EPSILON
+                and box["y"] + box["height"] <= title["y"] + EPSILON
+            ):
+                misplaced.append((case, box, title))
+            cover = _box(_banner(page).locator(".cover"))
+            if _gap(box, cover) < -EPSILON:
+                collisions.append((case, box, cover))
+            unreadable += _low_contrast(page, {f"{case} normal": button})
+            button.hover()
+            # Renk geçişi bitmeden okunan değer yanıltır.
+            page.wait_for_timeout(600)
+            unreadable += _low_contrast(page, {f"{case} hover": button})
+            page.mouse.move(0, 0)
+            _tab_to(page, button)
+            page.wait_for_timeout(600)
+            unreadable += _low_contrast(page, {f"{case} focus": button})
+    assert misplaced == []  # AC-article-covers-015/1
+    assert collisions == []  # AC-article-covers-015/2
+    assert unreadable == []  # AC-article-covers-015/3
+
+
+def test_print_has_no_cover_or_cover_color(page, api, record_property):
+    record_property("wi", "AC-article-covers-017")
+    author, token = _register(api)
+    article = _create_article(api, token, tagList=[_unique("t")])
+    shown_covers, not_white, unreadable = [], [], []
+    for theme in THEMES:
+        page.emulate_media(media="screen")
+        _set_theme(page, theme)
+        page.goto(f"/article/{article['slug']}")
+        expect(page.locator("html")).to_have_attribute("data-theme", theme)
+        banner = _banner(page)
+        # Ön koşul: kapak ekranda görünür; yoksa "görünmez" satırı boş yere geçerdi.
+        expect(banner.locator(".cover")).to_be_visible()
+        page.wait_for_load_state("networkidle")
+        page.emulate_media(media="print")
+        covers = page.locator(".article-page .cover:visible")
+        count = _eventually(page, covers.count, lambda v: v == 0)
+        if count:
+            shown_covers.append((theme, count))
+        expect(banner).to_be_visible()
+        background = _eventually(page, lambda: _visible_background(banner), lambda v: v == WHITE_PIXEL)
+        if background != WHITE_PIXEL:
+            not_white.append((theme, background))
+        texts = {
+            f"{theme} başlık": banner.locator("h1"),
+            f"{theme} yazar adı": banner.locator(".article-meta .author"),
+        }
+        unreadable += _low_contrast(page, texts)
+    assert shown_covers == []  # AC-article-covers-017/1
+    assert not_white == []  # AC-article-covers-017/2
+    assert unreadable == []  # AC-article-covers-017/3
+
+
+# Kapak ilerleme yazısına binmez
+
+
+def test_cover_does_not_cover_reading_progress(page, api, record_property):
+    record_property("wi", "AC-article-covers-016")
+    _, author_token = _register(api)
+    reader, reader_token = _register(api)
+    articles = []
+    for progress in (40, 100):
+        title = f"Uzun ömürlü servislerde sürüm yükseltme stratejileri ve geriye dönük uyumluluk {uuid.uuid4().hex[:8]}"
+        article = _create_article(api, author_token, title=title, tagList=[_unique("t")])
+        _save_for_later(api, reader_token, article["slug"])
+        status, response = api.put(
+            f"/api/articles/{article['slug']}/progress", {"progress": progress}, token=reader_token
+        )
+        assert status == 204, f"ön koşul: ilerleme kaydedilemedi ({status}, {response})"
+        articles.append(article)
+    _open_as(page, reader, reader_token, "/")
+    outside, collisions = [], []
+    for width, height in ((360, 740), (1280, 720)):
+        page.set_viewport_size({"width": width, "height": height})
+        page.goto("/reading-list")
+        for article in articles:
+            expect(_card(page, article["title"])).to_be_visible()
+        page.wait_for_load_state("networkidle")
+        for article in articles:
+            card = _card(page, article["title"])
+            progress_box = _box(card.locator(".reading-progress"))
+            if progress_box["x"] < -EPSILON or progress_box["x"] + progress_box["width"] > _client_width(page) + EPSILON:
+                outside.append((width, progress_box))
+            cover_box = _box(card.locator(".cover"))
+            if _gap(cover_box, progress_box) < -EPSILON:
+                collisions.append((width, cover_box, progress_box))
+    assert outside == []  # AC-article-covers-016/1
+    assert collisions == []  # AC-article-covers-016/2

@@ -78,3 +78,20 @@ scenarios:
     level: ui
     then:
       - {line: 1, kind: positive, test: test_banner_buttons_are_readable_on_hover_and_focus, file: acceptance/article-covers/test_article_covers.py}
+  AC-article-covers-015:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_resume_button_in_banner, file: acceptance/article-covers/test_article_covers.py}
+      - {line: 2, kind: negative, test: test_resume_button_in_banner, file: acceptance/article-covers/test_article_covers.py}
+      - {line: 3, kind: positive, test: test_resume_button_in_banner, file: acceptance/article-covers/test_article_covers.py}
+  AC-article-covers-016:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_cover_does_not_cover_reading_progress, file: acceptance/article-covers/test_article_covers.py}
+      - {line: 2, kind: negative, test: test_cover_does_not_cover_reading_progress, file: acceptance/article-covers/test_article_covers.py}
+  AC-article-covers-017:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_print_has_no_cover_or_cover_color, file: acceptance/article-covers/test_article_covers.py}
+      - {line: 2, kind: positive, test: test_print_has_no_cover_or_cover_color, file: acceptance/article-covers/test_article_covers.py}
+      - {line: 3, kind: positive, test: test_print_has_no_cover_or_cover_color, file: acceptance/article-covers/test_article_covers.py}

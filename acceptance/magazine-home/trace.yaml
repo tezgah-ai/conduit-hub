@@ -88,3 +88,8 @@ scenarios:
     then:
       - {line: 1, kind: positive, test: test_lead_has_cover_color_in_both_themes, file: acceptance/magazine-home/test_magazine_home.py}
       - {line: 2, kind: positive, test: test_lead_has_cover_color_in_both_themes, file: acceptance/magazine-home/test_magazine_home.py}
+  AC-magazine-home-018:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_long_texts_fit_phone, file: acceptance/magazine-home/test_magazine_home.py}
+      - {line: 2, kind: positive, test: test_long_texts_fit_phone, file: acceptance/magazine-home/test_magazine_home.py}
