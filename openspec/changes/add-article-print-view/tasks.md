@@ -6,3 +6,4 @@
 - [ ] 1.4 Yazdırma görünümünde koyu tema ve kâğıt zemin seçiliyken de zemini beyaz, yazıları (kod, alıntı, bağlantı dahil) koyu yap.
 - [ ] 1.5 Yazdırma görünümünde kod bloklarını, uzun sözcükleri ve adresi alt satıra sar; gövdedeki resimlerin sayfa genişliğini aşmadığını koru.
 - [ ] 1.6 Unit test'leri yaz: adres satırının doğru `slug` ile çizildiğini ve `@media print` kurallarının gizleme, renk ve sarma davranışını kapsadığını doğrula.
+- [ ] 1.7 Başlığın üstündeki `Kaldığın yerden devam et` butonunu yazdırma görünümünde gizle; buton ekrandayken yazdırmada görünmediğini unit test ile doğrula.
