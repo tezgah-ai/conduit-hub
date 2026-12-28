@@ -1,0 +1,13 @@
+schema: factory/intent@1
+work_item: WI-01MAX6EK1CTE085BK89VEKS81T
+issue: 338
+change_id: polish-layout-alignment
+repos: [conduit-web]
+constraints: []
+criteria: []
+behavior_changes:
+  - {scenario: AC-responsive-layout-001, kind: modified}
+  - {scenario: AC-responsive-layout-013, kind: modified}
+  - {scenario: AC-responsive-layout-014, kind: modified}
+nondeterministic: []
+open_questions: []
