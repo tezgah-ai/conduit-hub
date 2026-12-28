@@ -63,15 +63,3 @@ Yok
 ## Davranış değişiklikleri
 
 - Dışa aktarma yalnızca sahibine aittir: bugün hesap dışa aktarma sürerken silinirse cevap yarım veriyle 200 olabiliyor → bu işten sonra 401 olur.
-
-## Kapsanan bulgular
-
-- `#109/1`: gizleme ile silme yarışı.
-- `#241/4`: dışa aktarma ile hesap silme yarışı.
-
-## Agent'ın kararları
-
-- Silme, istek tamamlandıktan sonra gerçekleşmiş sayılabiliyorsa 200 kabul edilir (`AC-comment-moderation-023`, `AC-data-export-023`); gerekçe: iki istek aynı anda geldiğinde hangisinin önce olduğu belli değildir.
-- Dışa aktarma sürerken hesap silinirse yarım dosya yerine 401 döner (`AC-data-export-023`); gerekçe: issue "oturum yokmuş gibi" diyor.
-- Yorum sahibinin hesabının silinmesi de "yorum silinirse" durumuna dahildir (`AC-comment-moderation-024`); gerekçe: hesap silme yorumu da siler.
-- Yeniden açma (`DELETE .../hide`) gizleme ile aynı kurala uyar (`AC-comment-moderation-023`); gerekçe: aynı işlemin ters yönüdür.
