@@ -1,0 +1,13 @@
+schema: factory/intent@1
+work_item: WI-01MAXQ6YN1Z910PJGWJP0D99H8
+issue: 377
+change_id: add-not-found-page
+repos: [conduit-web]
+constraints: []
+criteria: []
+behavior_changes:
+  - {scenario: AC-articles-040, kind: modified}
+  - {scenario: AC-drafts-041, kind: modified}
+nondeterministic: []
+open_questions: []
+depends_on: []
