@@ -334,6 +334,19 @@ def test_export_cover_preference(api, record_property):
     assert body.get("hideCovers") is True  # AC-data-export-017/2
 
 
+# Seri adını dışa aktarma
+
+
+def test_export_series_name(api, record_property):
+    record_property("wi", "AC-data-export-019")
+    _, token = _register(api)
+    in_series = _create_article(api, token, series="Go dersleri")
+    without_series = _create_article(api, token)
+    exported = {article["slug"]: article for article in _export(api, token)["articles"]}
+    assert exported[in_series["slug"]].get("series") == "Go dersleri"  # AC-data-export-019/1
+    assert exported[without_series["slug"]].get("series", "alan yok") is None  # AC-data-export-019/2
+
+
 # Dışa aktarma yalnızca sahibine aittir
 
 
