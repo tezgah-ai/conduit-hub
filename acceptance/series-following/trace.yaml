@@ -1,0 +1,139 @@
+schema: factory/trace@1
+scenarios:
+  AC-series-following-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_follow_series, file: acceptance/series-following/test_series_following.py}
+      - {line: 2, kind: positive, test: test_follow_series, file: acceptance/series-following/test_series_following.py}
+      - {line: 3, kind: positive, test: test_follow_series, file: acceptance/series-following/test_series_following.py}
+      - {line: 4, kind: negative, test: test_follow_series, file: acceptance/series-following/test_series_following.py}
+  AC-series-following-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_unfollow_series, file: acceptance/series-following/test_series_following.py}
+      - {line: 2, kind: negative, test: test_unfollow_series, file: acceptance/series-following/test_series_following.py}
+  AC-series-following-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_repeated_requests, file: acceptance/series-following/test_series_following.py}
+      - {line: 2, kind: positive, test: test_repeated_requests, file: acceptance/series-following/test_series_following.py}
+  AC-series-following-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_own_series_is_not_followed, file: acceptance/series-following/test_series_following.py}
+      - {line: 2, kind: negative, test: test_own_series_is_not_followed, file: acceptance/series-following/test_series_following.py}
+  AC-series-following-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_follow_requests_require_token, file: acceptance/series-following/test_series_following.py}
+      - {line: 2, kind: positive, test: test_follow_requests_require_token, file: acceptance/series-following/test_series_following.py}
+  AC-series-following-006:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_article_without_series_missing_and_draft, file: acceptance/series-following/test_series_following.py}
+      - {line: 2, kind: positive, test: test_article_without_series_missing_and_draft, file: acceptance/series-following/test_series_following.py}
+      - {line: 3, kind: positive, test: test_article_without_series_missing_and_draft, file: acceptance/series-following/test_series_following.py}
+  AC-series-following-007:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_new_part_notifies_series_follower, file: acceptance/series-following/test_series_following.py}
+      - {line: 2, kind: positive, test: test_new_part_notifies_series_follower, file: acceptance/series-following/test_series_following.py}
+      - {line: 3, kind: positive, test: test_new_part_notifies_series_follower, file: acceptance/series-following/test_series_following.py}
+      - {line: 4, kind: positive, test: test_new_part_notifies_series_follower, file: acceptance/series-following/test_series_following.py}
+      - {line: 5, kind: positive, test: test_new_part_notifies_series_follower, file: acceptance/series-following/test_series_following.py}
+  AC-series-following-008:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_published_draft_notifies_series_follower, file: acceptance/series-following/test_series_following.py}
+      - {line: 2, kind: positive, test: test_published_draft_notifies_series_follower, file: acceptance/series-following/test_series_following.py}
+  AC-series-following-009:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_scheduled_part_notifies_series_follower, file: acceptance/series-following/test_series_following.py}
+      - {line: 2, kind: positive, test: test_scheduled_part_notifies_series_follower, file: acceptance/series-following/test_series_following.py}
+  AC-series-following-010:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_follower_of_author_and_series_gets_one_notification, file: acceptance/series-following/test_series_following.py}
+  AC-series-following-011:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_other_articles_are_not_notified, file: acceptance/series-following/test_series_following.py}
+  AC-series-following-012:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_earlier_articles_are_not_notified, file: acceptance/series-following/test_series_following.py}
+  AC-series-following-013:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_block_removes_series_follow, file: acceptance/series-following/test_series_following.py}
+      - {line: 2, kind: negative, test: test_block_removes_series_follow, file: acceptance/series-following/test_series_following.py}
+  AC-series-following-014:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_cannot_follow_while_blocked, file: acceptance/series-following/test_series_following.py}
+      - {line: 2, kind: positive, test: test_cannot_follow_while_blocked, file: acceptance/series-following/test_series_following.py}
+  AC-series-following-015:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_series_follower_can_delete_account, file: acceptance/series-following/test_series_following.py}
+      - {line: 2, kind: positive, test: test_series_follower_can_delete_account, file: acceptance/series-following/test_series_following.py}
+  AC-series-following-016:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_follow_and_unfollow_with_button, file: acceptance/series-following/test_series_following.py}
+      - {line: 2, kind: positive, test: test_follow_and_unfollow_with_button, file: acceptance/series-following/test_series_following.py}
+      - {line: 3, kind: positive, test: test_follow_and_unfollow_with_button, file: acceptance/series-following/test_series_following.py}
+  AC-series-following-017:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_visitor_is_sent_to_login, file: acceptance/series-following/test_series_following.py}
+  AC-series-following-018:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_button_is_absent_on_own_and_seriesless_article, file: acceptance/series-following/test_series_following.py}
+      - {line: 2, kind: negative, test: test_button_is_absent_on_own_and_seriesless_article, file: acceptance/series-following/test_series_following.py}
+  AC-series-following-019:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_failed_follow_shows_error, file: acceptance/series-following/test_series_following.py}
+      - {line: 2, kind: positive, test: test_failed_follow_shows_error, file: acceptance/series-following/test_series_following.py}
+  AC-series-following-020:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_letter_case_and_spacing_match_the_same_series, file: acceptance/series-following/test_series_following.py}
+  AC-series-following-021:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_follow_stays_on_old_series_name, file: acceptance/series-following/test_series_following.py}
+      - {line: 2, kind: positive, test: test_follow_stays_on_old_series_name, file: acceptance/series-following/test_series_following.py}
+      - {line: 3, kind: negative, test: test_follow_stays_on_old_series_name, file: acceptance/series-following/test_series_following.py}
+  AC-series-following-022:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_follow_survives_username_change, file: acceptance/series-following/test_series_following.py}
+      - {line: 2, kind: positive, test: test_follow_survives_username_change, file: acceptance/series-following/test_series_following.py}
+  AC-series-following-023:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_stats_return_series_followers_count, file: acceptance/series-following/test_series_following.py}
+      - {line: 2, kind: positive, test: test_stats_return_series_followers_count, file: acceptance/series-following/test_series_following.py}
+      - {line: 3, kind: positive, test: test_stats_return_series_followers_count, file: acceptance/series-following/test_series_following.py}
+      - {line: 4, kind: positive, test: test_stats_return_series_followers_count, file: acceptance/series-following/test_series_following.py}
+  AC-series-following-024:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_departed_followers_are_not_counted, file: acceptance/series-following/test_series_following.py}
+  AC-series-following-025:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_table_shows_series_followers_count, file: acceptance/series-following/test_series_following.py}
+      - {line: 2, kind: positive, test: test_table_shows_series_followers_count, file: acceptance/series-following/test_series_following.py}
+      - {line: 3, kind: negative, test: test_table_shows_series_followers_count, file: acceptance/series-following/test_series_following.py}
+      - {line: 4, kind: positive, test: test_table_shows_series_followers_count, file: acceptance/series-following/test_series_following.py}
+      - {line: 5, kind: positive, test: test_table_shows_series_followers_count, file: acceptance/series-following/test_series_following.py}
+  AC-series-following-026:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_series_followers_fit_phone, file: acceptance/series-following/test_series_following.py}
+      - {line: 2, kind: negative, test: test_series_followers_fit_phone, file: acceptance/series-following/test_series_following.py}
