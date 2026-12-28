@@ -120,3 +120,7 @@ scenarios:
     then:
       - {line: 1, kind: positive, test: test_restore_failure, file: acceptance/article-versions/test_article_versions.py}
       - {line: 2, kind: positive, test: test_restore_failure, file: acceptance/article-versions/test_article_versions.py}
+  AC-article-versions-023:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_restore_button_is_below_tags, file: acceptance/article-versions/test_article_versions.py}
