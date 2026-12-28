@@ -1,0 +1,10 @@
+schema: factory/intent@1
+work_item: WI-01MAX6T1EZQC82RVBTWFVCEXGV
+issue: 340
+change_id: fix-undo-error-alignment
+repos: [conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
