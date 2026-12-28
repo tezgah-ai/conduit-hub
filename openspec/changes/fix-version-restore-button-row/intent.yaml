@@ -1,0 +1,11 @@
+schema: factory/intent@1
+work_item: WI-01MAZ52FNSXXD5M6ACKJ7RP1BT
+issue: 445
+change_id: fix-version-restore-button-row
+repos: [conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
+depends_on: []
