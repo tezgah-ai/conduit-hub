@@ -1,0 +1,72 @@
+schema: factory/trace@1
+scenarios:
+  AC-visual-style-001:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_fonts_of_article_page
+        file: acceptance/visual-style/test_visual_style.py
+      - line: 2
+        kind: positive
+        test: test_fonts_of_article_page
+        file: acceptance/visual-style/test_visual_style.py
+      - line: 3
+        kind: positive
+        test: test_fonts_of_article_page
+        file: acceptance/visual-style/test_visual_style.py
+  AC-visual-style-002:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_no_external_font_requests
+        file: acceptance/visual-style/test_visual_style.py
+      - line: 2
+        kind: negative
+        test: test_no_external_font_requests
+        file: acceptance/visual-style/test_visual_style.py
+  AC-visual-style-003:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_light_theme_colors
+        file: acceptance/visual-style/test_visual_style.py
+      - line: 2
+        kind: positive
+        test: test_light_theme_colors
+        file: acceptance/visual-style/test_visual_style.py
+  AC-visual-style-004:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_dark_theme_colors
+        file: acceptance/visual-style/test_visual_style.py
+      - line: 2
+        kind: positive
+        test: test_dark_theme_colors
+        file: acceptance/visual-style/test_visual_style.py
+  AC-visual-style-005:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_danger_button_color
+        file: acceptance/visual-style/test_visual_style.py
+      - line: 2
+        kind: positive
+        test: test_danger_button_color
+        file: acceptance/visual-style/test_visual_style.py
+  AC-visual-style-006:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_light_muted_texts_are_readable
+        file: acceptance/visual-style/test_visual_style.py
+      - line: 2
+        kind: positive
+        test: test_light_muted_texts_are_readable
+        file: acceptance/visual-style/test_visual_style.py
