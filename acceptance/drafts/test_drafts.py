@@ -595,7 +595,8 @@ def test_others_cannot_open_draft_page(page, api, record_property):
             page.goto(path)
         else:
             _open_as(page, viewer[0], viewer[1], path)
-        expect(page.get_by_text("Makale bulunamadı").first).to_be_visible()  # AC-drafts-041/1
+        expect(page.locator(".not-found-page").get_by_text("Sayfa bulunamadı", exact=True)).to_be_visible()  # AC-drafts-041/1
+        expect(page.get_by_text(draft["title"])).to_have_count(0)  # AC-drafts-041/2
 
 
 def test_published_article_page_has_no_draft_mark(page, api, record_property):
