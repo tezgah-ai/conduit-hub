@@ -145,3 +145,35 @@ Web uygulaması, `/?feed=following` adresinde kullanıcının takip ettiği etik
 - **WHEN** `/?feed=following` adresini açar
 - **THEN** `.empty-feed-message` görünür
 - **AND** sayfada `.followed-tags` öğesi bulunmaz
+
+### Requirement: Akışım kartında etiket notu
+Web uygulaması, `/?feed=following` adresinde takip edilmeyen yazarın makale kartında `.feed-reason` içinde `{etiket} etiketinden` notunu göstermelidir (SHALL). `{etiket}`, makalenin `tagList` sırasında takip edilen ilk etikettir. Takip edilen yazarın kartında ve diğer listelerde not bulunmamalıdır (MUST NOT).
+
+#### Scenario: AC-tag-following-022 Etiketten gelen kartta not
+- **GIVEN** oturumlu kullanıcı yalnızca `t-<benzersiz>` etiketini takip etmektedir ve takip etmediği bir yazarın bu etiketli bir makalesi vardır
+- **WHEN** `/?feed=following` adresini açar
+- **THEN** makalenin `.article-preview` kartındaki `.feed-reason` metni `t-<benzersiz> etiketinden` olur
+
+#### Scenario: AC-tag-following-023 Takip edilen yazarın kartında not çıkmaz
+- **GIVEN** oturumlu kullanıcı `x` yazarını ve `t` etiketini takip etmektedir; `x` ve takip edilmeyen `y` `t` etiketli birer makale yayımlamıştır
+- **WHEN** `/?feed=following` adresini açar
+- **THEN** `x` yazarının kartında `.feed-reason` öğesi bulunmaz
+- **AND** `y` yazarının kartındaki `.feed-reason` metni `<t> etiketinden` olur
+
+#### Scenario: AC-tag-following-024 Birden çok takip edilen etikette tek not
+- **GIVEN** oturumlu kullanıcı sırayla `a-<benzersiz>` ve `b-<benzersiz>` etiketlerini takip etmektedir; takip etmediği bir yazarın makalesinin `tagList` değeri `["c-<benzersiz>", "b-<benzersiz>", "a-<benzersiz>"]` olur
+- **WHEN** `/?feed=following` adresini açar
+- **THEN** kartta tek bir `.feed-reason` öğesi bulunur
+- **AND** bu öğenin metni `b-<benzersiz> etiketinden` olur
+
+#### Scenario: AC-tag-following-025 Diğer listelerde not çıkmaz
+- **GIVEN** oturumlu kullanıcı `t` etiketini takip etmektedir ve takip etmediği bir yazarın `t` etiketli makalesi en yeni makaledir
+- **WHEN** `/` ve `/tag/<t>` adreslerini sırayla açar
+- **THEN** `/` sayfasında makalenin kartında `.feed-reason` öğesi bulunmaz
+- **AND** `/tag/<t>` sayfasında makalenin kartında `.feed-reason` öğesi bulunmaz
+
+#### Scenario: AC-tag-following-026 Telefonda uzun etiket notu
+- **GIVEN** ekran 360x740 px'tir, oturumlu kullanıcı 100 karakterlik boşluksuz bir etiketi takip etmektedir ve takip etmediği bir yazarın bu etiketli bir makalesi vardır
+- **WHEN** `/?feed=following` adresini açar
+- **THEN** kartta `.feed-reason` görünür
+- **AND** sayfa yatay kaydırılamaz
