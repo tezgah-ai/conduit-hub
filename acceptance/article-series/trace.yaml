@@ -161,3 +161,15 @@ scenarios:
       - {line: 1, kind: positive, test: test_enter_does_not_publish_escape_and_tab_close, file: acceptance/article-series/test_article_series.py}
       - {line: 2, kind: negative, test: test_enter_does_not_publish_escape_and_tab_close, file: acceptance/article-series/test_article_series.py}
       - {line: 3, kind: negative, test: test_enter_does_not_publish_escape_and_tab_close, file: acceptance/article-series/test_article_series.py}
+  AC-article-series-032:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_suggestions_for_field_just_above_publish_bar, file: acceptance/article-series/test_article_series.py}
+      - {line: 2, kind: positive, test: test_suggestions_for_field_just_above_publish_bar, file: acceptance/article-series/test_article_series.py}
+      - {line: 3, kind: positive, test: test_suggestions_for_field_just_above_publish_bar, file: acceptance/article-series/test_article_series.py}
+  AC-article-series-033:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_suggestions_for_focused_field_behind_publish_bar, file: acceptance/article-series/test_article_series.py}
+      - {line: 2, kind: positive, test: test_suggestions_for_focused_field_behind_publish_bar, file: acceptance/article-series/test_article_series.py}
+      - {line: 3, kind: positive, test: test_suggestions_for_focused_field_behind_publish_bar, file: acceptance/article-series/test_article_series.py}
