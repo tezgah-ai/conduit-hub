@@ -92,3 +92,8 @@ scenarios:
     level: api
     then:
       - {line: 1, kind: positive, test: test_export_reading_progress, file: acceptance/data-export/test_data_export.py}
+  AC-data-export-017:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_export_cover_preference, file: acceptance/data-export/test_data_export.py}
+      - {line: 2, kind: positive, test: test_export_cover_preference, file: acceptance/data-export/test_data_export.py}
