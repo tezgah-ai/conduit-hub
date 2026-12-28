@@ -1,0 +1,115 @@
+schema: factory/trace@1
+scenarios:
+  AC-comment-likes-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_like_others_comment, file: acceptance/comment-likes/test_comment_likes.py}
+      - {line: 2, kind: positive, test: test_like_others_comment, file: acceptance/comment-likes/test_comment_likes.py}
+      - {line: 3, kind: positive, test: test_like_others_comment, file: acceptance/comment-likes/test_comment_likes.py}
+      - {line: 4, kind: positive, test: test_like_others_comment, file: acceptance/comment-likes/test_comment_likes.py}
+      - {line: 5, kind: positive, test: test_like_others_comment, file: acceptance/comment-likes/test_comment_likes.py}
+      - {line: 6, kind: positive, test: test_like_others_comment, file: acceptance/comment-likes/test_comment_likes.py}
+  AC-comment-likes-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_like_twice, file: acceptance/comment-likes/test_comment_likes.py}
+      - {line: 2, kind: positive, test: test_like_twice, file: acceptance/comment-likes/test_comment_likes.py}
+  AC-comment-likes-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_unlike_twice, file: acceptance/comment-likes/test_comment_likes.py}
+      - {line: 2, kind: positive, test: test_unlike_twice, file: acceptance/comment-likes/test_comment_likes.py}
+      - {line: 3, kind: positive, test: test_unlike_twice, file: acceptance/comment-likes/test_comment_likes.py}
+  AC-comment-likes-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_like_reply, file: acceptance/comment-likes/test_comment_likes.py}
+      - {line: 2, kind: positive, test: test_like_reply, file: acceptance/comment-likes/test_comment_likes.py}
+      - {line: 3, kind: negative, test: test_like_reply, file: acceptance/comment-likes/test_comment_likes.py}
+  AC-comment-likes-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_count_for_everyone_and_liked_per_viewer, file: acceptance/comment-likes/test_comment_likes.py}
+      - {line: 2, kind: positive, test: test_count_for_everyone_and_liked_per_viewer, file: acceptance/comment-likes/test_comment_likes.py}
+      - {line: 3, kind: negative, test: test_count_for_everyone_and_liked_per_viewer, file: acceptance/comment-likes/test_comment_likes.py}
+  AC-comment-likes-006:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_cannot_like_own_comment, file: acceptance/comment-likes/test_comment_likes.py}
+      - {line: 2, kind: positive, test: test_cannot_like_own_comment, file: acceptance/comment-likes/test_comment_likes.py}
+      - {line: 3, kind: negative, test: test_cannot_like_own_comment, file: acceptance/comment-likes/test_comment_likes.py}
+  AC-comment-likes-007:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_like_without_token, file: acceptance/comment-likes/test_comment_likes.py}
+      - {line: 2, kind: positive, test: test_like_without_token, file: acceptance/comment-likes/test_comment_likes.py}
+      - {line: 3, kind: negative, test: test_like_without_token, file: acceptance/comment-likes/test_comment_likes.py}
+  AC-comment-likes-008:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_like_missing_comment_or_article, file: acceptance/comment-likes/test_comment_likes.py}
+      - {line: 2, kind: positive, test: test_like_missing_comment_or_article, file: acceptance/comment-likes/test_comment_likes.py}
+  AC-comment-likes-009:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_like_hidden_comment, file: acceptance/comment-likes/test_comment_likes.py}
+      - {line: 2, kind: positive, test: test_like_hidden_comment, file: acceptance/comment-likes/test_comment_likes.py}
+      - {line: 3, kind: positive, test: test_like_hidden_comment, file: acceptance/comment-likes/test_comment_likes.py}
+  AC-comment-likes-010:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_like_on_closed_article, file: acceptance/comment-likes/test_comment_likes.py}
+      - {line: 2, kind: positive, test: test_like_on_closed_article, file: acceptance/comment-likes/test_comment_likes.py}
+  AC-comment-likes-011:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_like_from_blocked_user, file: acceptance/comment-likes/test_comment_likes.py}
+      - {line: 2, kind: negative, test: test_like_from_blocked_user, file: acceptance/comment-likes/test_comment_likes.py}
+  AC-comment-likes-012:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_like_creates_no_notification, file: acceptance/comment-likes/test_comment_likes.py}
+  AC-comment-likes-013:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_edit_and_hide_keep_likes, file: acceptance/comment-likes/test_comment_likes.py}
+      - {line: 2, kind: positive, test: test_edit_and_hide_keep_likes, file: acceptance/comment-likes/test_comment_likes.py}
+  AC-comment-likes-014:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_delete_liked_comment, file: acceptance/comment-likes/test_comment_likes.py}
+      - {line: 2, kind: negative, test: test_delete_liked_comment, file: acceptance/comment-likes/test_comment_likes.py}
+  AC-comment-likes-015:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_deleted_account_likes_are_removed, file: acceptance/comment-likes/test_comment_likes.py}
+  AC-comment-likes-016:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_like_from_page, file: acceptance/comment-likes/test_comment_likes.py}
+      - {line: 2, kind: positive, test: test_like_from_page, file: acceptance/comment-likes/test_comment_likes.py}
+      - {line: 3, kind: positive, test: test_like_from_page, file: acceptance/comment-likes/test_comment_likes.py}
+  AC-comment-likes-017:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_unlike_from_page, file: acceptance/comment-likes/test_comment_likes.py}
+      - {line: 2, kind: positive, test: test_unlike_from_page, file: acceptance/comment-likes/test_comment_likes.py}
+  AC-comment-likes-018:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_visitor_like_goes_to_login, file: acceptance/comment-likes/test_comment_likes.py}
+  AC-comment-likes-019:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_like_request_fails, file: acceptance/comment-likes/test_comment_likes.py}
+      - {line: 2, kind: positive, test: test_like_request_fails, file: acceptance/comment-likes/test_comment_likes.py}
+  AC-comment-likes-020:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_own_comments_show_only_count, file: acceptance/comment-likes/test_comment_likes.py}
+      - {line: 2, kind: positive, test: test_own_comments_show_only_count, file: acceptance/comment-likes/test_comment_likes.py}
+      - {line: 3, kind: negative, test: test_own_comments_show_only_count, file: acceptance/comment-likes/test_comment_likes.py}
+  AC-comment-likes-021:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_dark_like_count_is_readable, file: acceptance/comment-likes/test_comment_likes.py}
