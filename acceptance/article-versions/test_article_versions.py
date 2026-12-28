@@ -372,7 +372,9 @@ def test_version_list_from_menu(page, api, base_url, record_property):
     _open_as(page, token, f"/article/{slug}")
     _choose_versions_in_menu(page)
     expect(page).to_have_url(_url(base_url, f"/article/{slug}/versions"))  # AC-article-versions-016/1
-    expect(_items(page)).to_contain_text([second_title, first_title])  # AC-article-versions-016/2
+    # Liste verilen `to_have_text` öğe sayısını (tam iki) ve sırayı birlikte doğrular.
+    titles = [re.compile(re.escape(title)) for title in (second_title, first_title)]
+    expect(_items(page)).to_have_text(titles)  # AC-article-versions-016/2
     times = page.locator(".version-list .version-item time")
     expect(times).to_have_count(2)
     saved = [_instant(v["savedAt"]) for v in _versions(api, token, slug)["versions"]]
