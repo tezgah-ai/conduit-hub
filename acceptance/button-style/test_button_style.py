@@ -11,6 +11,35 @@ PASSWORD = "jakejake"
 PHONE = {"width": 360, "height": 740}
 COMMENT_CARDS = ".card:not(.comment-form)"
 EPS = 0.5
+DESKTOP = {"width": 1280, "height": 720}
+
+# `Okuma ayarları` panelindeki seçenek grupları ve butonları.
+OPTIONS = {
+    "Yazı boyutu": ["Küçük", "Normal", "Büyük", "En büyük"],
+    "Yazı tipi": ["Tırnaklı", "Düz"],
+    "Zemin": ["Beyaz", "Kâğıt", "Gece"],
+}
+DEFAULTS = ["Normal", "Tırnaklı", "Beyaz"]
+
+# Bir butonun yazı kalınlığı, dolguları (üst, sağ, alt, sol), kutusu ve en büyük köşe yarıçapı (px).
+_OPTION_JS = """
+element => {
+    const rect = element.getBoundingClientRect();
+    const style = getComputedStyle(element);
+    const radius = value => {
+        const first = value.split(' ')[0];
+        return first.endsWith('%') ? parseFloat(first) * rect.height / 100 : parseFloat(first);
+    };
+    return {
+        weight: style.fontWeight,
+        padding: [style.paddingTop, style.paddingRight, style.paddingBottom, style.paddingLeft],
+        width: rect.width,
+        height: rect.height,
+        radius: Math.max(...[style.borderTopLeftRadius, style.borderTopRightRadius,
+            style.borderBottomRightRadius, style.borderBottomLeftRadius].map(radius)),
+    };
+}
+"""
 
 # Görünen `.btn` öğelerinin kutusu, köşe yarıçapları (px) ve yazı kalınlığı.
 _BUTTONS_JS = """
@@ -191,3 +220,65 @@ def test_save_and_cancel_are_apart(page, api, record_property):
         box = button.bounding_box()
         boxes.append({"left": box["x"], "top": box["y"], "right": box["x"] + box["width"], "bottom": box["y"] + box["height"]})
     assert max(_gaps(*boxes)) >= 8 - EPS  # AC-button-style-005/1
+
+
+# Okuma ayarlarındaki seçenek butonları
+
+
+def _option(page, group, name):
+    return page.get_by_role("group", name=group, exact=True).get_by_role("button", name=name, exact=True)
+
+
+def _open_reading_settings(page, slug):
+    """Makale sayfasını açar, `Okuma ayarları` düğmesine basar ve bütün seçenekler görünene kadar bekler."""
+    page.goto(f"/article/{slug}")
+    page.get_by_role("button", name="Okuma ayarları", exact=True).click()
+    for group, names in OPTIONS.items():
+        for name in names:
+            expect(_option(page, group, name)).to_be_visible()
+
+
+def test_reading_option_buttons(page, api, record_property):
+    record_property("wi", "AC-button-style-006")
+    _, token = _register(api)
+    slug = _create_article(api, token)["slug"]
+    selected_weight, other_weight, padding, low, narrow, round_corners = [], [], [], [], [], []
+    for viewport in (PHONE, DESKTOP):
+        page.set_viewport_size(viewport)
+        _open_reading_settings(page, slug)
+        for group, names in OPTIONS.items():
+            for name in names:
+                box = _option(page, group, name).evaluate(_OPTION_JS)
+                label = f"{viewport['width']}px {group} / {name}"
+                if name in DEFAULTS:
+                    if box["weight"] != "700":
+                        selected_weight.append(f"{label}: {box['weight']}")
+                elif box["weight"] != "400":
+                    other_weight.append(f"{label}: {box['weight']}")
+                if box["padding"] != ["4px", "8px", "4px", "8px"]:
+                    padding.append(f"{label}: {box['padding']}")
+                if box["height"] < 44:
+                    low.append(f"{label}: yükseklik {box['height']}")
+                if box["width"] < 44:
+                    narrow.append(f"{label}: genişlik {box['width']}")
+                if box["radius"] >= box["height"] / 2:
+                    round_corners.append(f"{label}: yarıçap {box['radius']}, yükseklik {box['height']}")
+    assert selected_weight == []  # AC-button-style-006/1
+    assert other_weight == []  # AC-button-style-006/2
+    assert padding == []  # AC-button-style-006/3
+    assert low == []  # AC-button-style-006/4
+    assert narrow == []  # AC-button-style-006/5
+    assert round_corners == []  # AC-button-style-006/6
+
+
+def test_bold_follows_selection(page, api, record_property):
+    record_property("wi", "AC-button-style-007")
+    _, token = _register(api)
+    slug = _create_article(api, token)["slug"]
+    _open_reading_settings(page, slug)
+    normal = _option(page, "Yazı boyutu", "Normal")
+    large = _option(page, "Yazı boyutu", "Büyük")
+    expect(normal).to_have_attribute("aria-pressed", "true")
+    large.click()
+    expect(large).to_have_css("font-weight", "700")  # AC-button-style-007/1
+    expect(normal).to_have_css("font-weight", "400")  # AC-button-style-007/2
