@@ -334,6 +334,20 @@ def test_export_cover_preference(api, record_property):
     assert body.get("hideCovers") is True  # AC-data-export-017/2
 
 
+# Bildirim tercihlerini dışa aktarma
+
+
+def test_export_notification_preferences(api, record_property):
+    record_property("wi", "AC-data-export-021")
+    _, token = _register(api)
+    status, body = api.put("/api/user", {"user": {"notificationPreferences": {"favorite": False}}}, token=token)
+    assert status == 200, f"ön koşul: bildirim tercihi kaydedilemedi ({status}, {body})"
+    preferences = _export(api, token).get("notificationPreferences") or {}
+    assert preferences.get("favorite") is False  # AC-data-export-021/1
+    others = ("follow", "comment", "reply", "mention", "article")
+    assert [preferences.get(kind) for kind in others] == [True] * 5  # AC-data-export-021/2
+
+
 # Seri adını dışa aktarma
 
 
