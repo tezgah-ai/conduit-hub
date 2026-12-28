@@ -23,6 +23,7 @@ SERIES_BLOCKED = {"errors": {"series": ["blocked"]}}
 FOLLOW_BUTTON = "Seriyi takip et"
 UNFOLLOW_BUTTON = "Seriyi takibi bırak"
 REQUEST_FAILED = "İstek tamamlanamadı"
+FOLLOW_HINT = "Yeni yazı çıkınca bildirim gelir"
 FOLLOW_URL = re.compile(r"/api/articles/[^/?]+/series/follow$")
 PHONE = {"width": 360, "height": 740}
 SOON_SECONDS = 8
@@ -163,6 +164,17 @@ def _open_as(page, username, token, path):
 
 def _section_button(page, name):
     return page.locator(".article-series").get_by_role("button", name=name, exact=True)
+
+
+def _section_hint(page):
+    return page.locator(".article-series").get_by_text(FOLLOW_HINT, exact=True)
+
+
+def _hint_count(page):
+    """Sayfanın istekleri bittikten sonra açıklama metninin sayısı."""
+    page.wait_for_load_state("networkidle")
+    page.wait_for_timeout(SETTLE_MS)
+    return page.get_by_text(FOLLOW_HINT).count()
 
 
 def _series_buttons_count(page):
@@ -443,6 +455,52 @@ def test_button_is_absent_on_own_and_seriesless_article(page, api, record_proper
     expect(page.locator(".article-page h1").first).to_have_text(plain["title"])
     plain_counts = _series_buttons_count(page)
     assert own_counts + plain_counts == [0, 0, 0, 0]  # AC-series-following-018/2
+
+
+# Seri takip butonunun açıklaması
+
+
+def test_hint_is_shown_before_and_after_following(page, api, record_property):
+    record_property("wi", "AC-series-following-027")
+    _, author_token = _register(api)
+    slug = _create_in_series(api, author_token)["slug"]
+    reader, token = _register(api)
+    _open_as(page, reader, token, f"/article/{slug}")
+    expect(_section_button(page, FOLLOW_BUTTON)).to_be_visible()
+    expect(_section_hint(page)).to_be_visible()  # AC-series-following-027/1
+    _section_button(page, FOLLOW_BUTTON).click()
+    expect(_section_button(page, UNFOLLOW_BUTTON)).to_be_visible()
+    expect(_section_hint(page)).to_be_visible()  # AC-series-following-027/2
+    page.reload()
+    expect(_section_button(page, UNFOLLOW_BUTTON)).to_be_visible()
+    expect(_section_hint(page)).to_be_visible()  # AC-series-following-027/3
+    _section_button(page, UNFOLLOW_BUTTON).click()
+    expect(_section_button(page, FOLLOW_BUTTON)).to_be_visible()
+    expect(_section_hint(page)).to_be_visible()  # AC-series-following-027/4
+
+
+def test_visitor_sees_hint(page, api, record_property):
+    record_property("wi", "AC-series-following-028")
+    _, author_token = _register(api)
+    slug = _create_in_series(api, author_token)["slug"]
+    page.goto(f"/article/{slug}")
+    expect(_section_button(page, FOLLOW_BUTTON)).to_be_visible()
+    expect(_section_hint(page)).to_be_visible()  # AC-series-following-028/1
+
+
+def test_hint_is_absent_without_button(page, api, record_property):
+    record_property("wi", "AC-series-following-029")
+    author, author_token = _register(api)
+    in_series = _create_in_series(api, author_token)
+    plain = _create_article(api, author_token)
+    reader, token = _register(api)
+    _open_as(page, author, author_token, f"/article/{in_series['slug']}")
+    expect(page.locator(".article-series")).to_be_visible()  # AC-series-following-029/1
+    own_count = _hint_count(page)
+    _open_as(page, reader, token, f"/article/{plain['slug']}")
+    expect(page.locator(".article-page h1").first).to_have_text(plain["title"])
+    plain_count = _hint_count(page)
+    assert [own_count, plain_count] == [0, 0]  # AC-series-following-029/2
 
 
 # Seri takibi başarısız olduğunda hata

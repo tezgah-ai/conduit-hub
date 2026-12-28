@@ -137,3 +137,19 @@ scenarios:
     then:
       - {line: 1, kind: positive, test: test_series_followers_fit_phone, file: acceptance/series-following/test_series_following.py}
       - {line: 2, kind: negative, test: test_series_followers_fit_phone, file: acceptance/series-following/test_series_following.py}
+  AC-series-following-027:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_hint_is_shown_before_and_after_following, file: acceptance/series-following/test_series_following.py}
+      - {line: 2, kind: positive, test: test_hint_is_shown_before_and_after_following, file: acceptance/series-following/test_series_following.py}
+      - {line: 3, kind: positive, test: test_hint_is_shown_before_and_after_following, file: acceptance/series-following/test_series_following.py}
+      - {line: 4, kind: positive, test: test_hint_is_shown_before_and_after_following, file: acceptance/series-following/test_series_following.py}
+  AC-series-following-028:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_visitor_sees_hint, file: acceptance/series-following/test_series_following.py}
+  AC-series-following-029:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_hint_is_absent_without_button, file: acceptance/series-following/test_series_following.py}
+      - {line: 2, kind: negative, test: test_hint_is_absent_without_button, file: acceptance/series-following/test_series_following.py}
