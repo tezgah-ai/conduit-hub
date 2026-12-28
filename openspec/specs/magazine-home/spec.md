@@ -131,3 +131,11 @@ Web uygulaması, akış sekmelerinin altında önce manşeti, onun altında kart
 - **WHEN** kullanıcı `/?feed=following` adresini 360x740 px görünümde açar
 - **THEN** `document.documentElement.scrollWidth` değeri `clientWidth` değerini aşmaz
 - **AND** `.lead-article` ve ilk `.card-article` içindeki başlık, açıklama ve etiket yatayda tamamen ekranın içindedir
+
+### Requirement: Üç kartın üstünde çizgi yoktur
+900 px ve daha geniş ekranda yan yana duran `.card-article` kartlarının üst kenarında çizgi bulunmamalıdır (MUST NOT).
+
+#### Scenario: AC-magazine-home-019 Geniş ekranda kartlar çizgisizdir
+- **GIVEN** en az beş yayımlanmış makale vardır
+- **WHEN** ziyaretçi `/` adresini 1280 px genişlikte açar
+- **THEN** üç `.card-article` öğesinin her birinde görünen bir üst kenar çizgisi yoktur

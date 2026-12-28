@@ -192,3 +192,10 @@ scenarios:
       - {line: 1, kind: positive, test: test_favorites_second_page, file: acceptance/favorites/test_favorites.py}
       - {line: 2, kind: positive, test: test_favorites_second_page, file: acceptance/favorites/test_favorites.py}
       - {line: 3, kind: positive, test: test_favorites_second_page, file: acceptance/favorites/test_favorites.py}
+  AC-favorites-035:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_card_shows_heart_next_to_count, file: acceptance/favorites/test_favorites.py}
+      - {line: 2, kind: positive, test: test_card_shows_heart_next_to_count, file: acceptance/favorites/test_favorites.py}
+      - {line: 3, kind: positive, test: test_card_shows_heart_next_to_count, file: acceptance/favorites/test_favorites.py}
+      - {line: 4, kind: positive, test: test_card_shows_heart_next_to_count, file: acceptance/favorites/test_favorites.py}

@@ -543,3 +543,99 @@ def test_reading_list_unread_article(page, api, record_property):
     expect(_card(page, article)).to_be_visible()
     page.wait_for_load_state("networkidle")
     expect(_card(page, article).locator(".reading-progress")).to_have_count(0)  # AC-reading-progress-019/1
+
+
+# Devam butonunun çevresinde boşluk
+
+MIN_GAP = 12
+# Alt piksel yuvarlamaları için tolerans (px).
+EPSILON = 0.5
+
+
+def _banner(page):
+    return page.locator(".article-page .banner")
+
+
+def _open_resume_view(page, article, viewport):
+    page.set_viewport_size(viewport)
+    _open_article(page, article)
+    expect(_resume_button(page)).to_be_visible()
+
+
+def _box(locator):
+    expect(locator).to_be_visible()
+    return locator.bounding_box()
+
+
+def _gap_below(upper, lower):
+    """`upper` kutusunun alt kenarı ile `lower` kutusunun üst kenarı arasındaki boşluk."""
+    return lower["y"] - (upper["y"] + upper["height"])
+
+
+def _narrow(gaps):
+    """12 px'ten dar boşluklar; hepsi yeterliyse boş sözlük."""
+    return {name: gap for name, gap in gaps.items() if gap < MIN_GAP - EPSILON}
+
+
+def test_resume_button_does_not_stick_to_title(page, api, record_property):
+    record_property("wi", "AC-reading-progress-026")
+    article = _long_article(api)
+    username, token = _register(api)
+    _send(api, token, article["slug"], 50)
+    _sign_in(page, username, token)
+    below, above_phone, above_desktop = {}, {}, {}
+    for viewport in (PHONE, DESKTOP):
+        _open_resume_view(page, article, viewport)
+        button = _box(_resume_button(page))
+        width = viewport["width"]
+        below[width] = _gap_below(button, _box(_banner(page).locator("h1")))
+        if viewport == PHONE:
+            above_phone[width] = _gap_below(_box(_banner(page).locator(".cover")), button)
+        else:
+            above_desktop[width] = button["y"] - _box(_banner(page))["y"]
+    assert _narrow(below) == {}  # AC-reading-progress-026/1
+    assert _narrow(above_phone) == {}  # AC-reading-progress-026/2
+    assert _narrow(above_desktop) == {}  # AC-reading-progress-026/3
+
+
+def test_title_stays_when_resume_button_leaves(page, api, record_property):
+    record_property("wi", "AC-reading-progress-027")
+    article = _long_article(api)
+    username, token = _register(api)
+    _send(api, token, article["slug"], 50)
+    _sign_in(page, username, token)
+    remaining, moved = {}, {}
+    for viewport in (PHONE, DESKTOP):
+        _open_resume_view(page, article, viewport)
+        title = _banner(page).locator("h1")
+
+        def position():
+            return title.evaluate("el => el.getBoundingClientRect().top + window.scrollY")
+
+        before = position()
+        _scroll_to(page, int(viewport["height"] * 0.6))
+        page.wait_for_timeout(1000)
+        remaining[viewport["width"]] = _resume_button(page).count()
+        moved[viewport["width"]] = abs(position() - before)
+        _scroll_to(page, 0)  # sonraki görünüm sayfanın başında açılsın
+    assert remaining == {PHONE["width"]: 0, DESKTOP["width"]: 0}  # AC-reading-progress-027/1
+    assert {width: value for width, value in moved.items() if value > 1} == {}  # AC-reading-progress-027/2
+
+
+def test_resume_button_has_room_without_covers(page, api, record_property):
+    record_property("wi", "AC-reading-progress-028")
+    article = _long_article(api)
+    username, token = _register(api)
+    status, body = api.put("/api/user", {"user": {"hideCovers": True}}, token=token)
+    assert status == 200, f"ön koşul: kapaklar gizlenemedi ({status}, {body})"
+    _send(api, token, article["slug"], 50)
+    _sign_in(page, username, token)
+    below, above = {}, {}
+    for viewport in (PHONE, DESKTOP):
+        _open_resume_view(page, article, viewport)
+        expect(_banner(page).locator(".cover:visible")).to_have_count(0)
+        button = _box(_resume_button(page))
+        below[viewport["width"]] = _gap_below(button, _box(_banner(page).locator("h1")))
+        above[viewport["width"]] = button["y"] - _box(_banner(page))["y"]
+    assert _narrow(below) == {}  # AC-reading-progress-028/1
+    assert _narrow(above) == {}  # AC-reading-progress-028/2
