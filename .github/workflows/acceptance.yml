@@ -48,7 +48,7 @@ jobs:
       - run: |
           python -m pip install -q --disable-pip-version-check -r requirements-dev.txt
           python -m playwright install --with-deps --only-shell chromium
-      - uses: tezgah-ai/factory-policy/.github/actions/ci@df393e9c7e1d2e1cfe3f49cb674bd38353f62ed5  # factory-policy main
+      - uses: tezgah-ai/factory-policy/.github/actions/ci@d1686c17c0e3b7028694c01b1fa66ddab00f331c  # factory-policy main
         env:
           # Kod yazılmadan önceki koşuda (`red-`) yeni testler zaman aşımına kadar bekler; yalnızca orada her parça ayrıca paralel koşar.
           # Öteki koşularda her parça sıralıdır (factory.yaml, `parallel`): liste testleri aynı veritabanında aynı anda koşunca birbirini bozar.
@@ -65,7 +65,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: tezgah-ai/factory-policy/.github/actions/merge-reports@df393e9c7e1d2e1cfe3f49cb674bd38353f62ed5  # factory-policy main
+      - uses: tezgah-ai/factory-policy/.github/actions/merge-reports@d1686c17c0e3b7028694c01b1fa66ddab00f331c  # factory-policy main
         with:
           count: ${{ startsWith(inputs.run_key, 'red-') && 1 || 4 }}
       - run: test "${{ needs.part.result }}" = success
