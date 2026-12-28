@@ -372,7 +372,7 @@ Web uygulaması, `mention` bildirimini `/notifications` sayfasında Türkçe `<u
 - **AND** adres `/article/<slug>` olur
 
 ### Requirement: Yeni makale bildirimi
-Sistem, bir makale ilk kez yayımlandığında yazarın o andaki her takipçisine, `actor` alanı yazarı ve `article` alanı makaleyi gösteren `article` türünde bir bildirim oluşturmalıdır (SHALL). Yazara ve takip etmeyenlere oluşmamalıdır (MUST NOT). Taslak, yayımlanmadan bildirim üretmemelidir (MUST NOT).
+Sistem, bir makale ilk kez yayımlandığında yazarın o andaki her takipçisine ve makale bir serideyse o serinin takipçilerine, `actor` alanı yazarı ve `article` alanı makaleyi gösteren `article` türünde bir bildirim oluşturmalıdır (SHALL). Yazara ve ne yazarı ne seriyi takip edene oluşmamalıdır (MUST NOT). Taslak, yayımlanmadan bildirim üretmemelidir (MUST NOT).
 
 #### Scenario: AC-notifications-061 Yayımlanan makale takipçiye bildirilir
 - **GIVEN** yeni bir kullanıcı yeni bir yazarı takip etmektedir
