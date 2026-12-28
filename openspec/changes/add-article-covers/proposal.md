@@ -79,7 +79,7 @@ Yalnızca `conduit-web`. Gereken `title` ve `tagList` alanları API cevabında z
 - Ana sayfa banner'ı ve sloganı kaldırılır.
 - Koyu temada manşet, koyu zemin yerine kendi kapak rengini gösterir.
 - Makale sayfasının bandı beyaz, kâğıt ya da koyu zemin yerine kapak rengini gösterir; gövdenin zemini bugünkü gibi kalır.
-- Banttaki devam butonu marka rengi yerine bandın yazı rengini zemin alır.
+- Banttaki devam butonu marka rengi yerine zemin olarak kapağın yazı rengini, yazısında kapak rengini alır; ne zaman çıktığı ve ne yaptığı aynı kalır.
 - Yazdırma görünümünde kapak gizlenir, bant bugünkü gibi beyaz basılır.
 
 ### Etkilenen mevcut acceptance example'ler
@@ -103,4 +103,3 @@ Yok
 - `AC-reading-preferences-012`: bugün ana sayfada `.banner` zemininin de kâğıt renginde olmadığı ölçülür → bu işten sonra ana sayfada banner olmadığı için ölçülmez
 - `AC-theme-009`: bugün koyu temada makale sayfasının `.banner` zemini koyudur → bu işten sonra kapak rengindedir
 - `AC-reading-preferences-006`: bugün kâğıt zeminde `.banner` `#f6efdf` olur → bu işten sonra kapak renginde kalır
-- `Kaldığı yerden devam butonu`: bugün buton marka renginde görünür → bu işten sonra zemini kapağın yazı rengi, yazısı kapak rengidir; ne zaman çıktığı ve ne yaptığı aynı kalır
