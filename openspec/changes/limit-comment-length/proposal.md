@@ -43,6 +43,8 @@ Yok
 - Web uygulaması `is too long (maximum is N characters)` mesajını zaten Türkçeye çeviriyor: `conduit-web:src/api.ts:176`
 - Reddedilen yorumda, cevapta ve düzenlemede yazılan metin bugün alanda kalıyor: `conduit-web:src/Comments.tsx:217`, `conduit-web:src/Comments.tsx:282`, `conduit-web:src/Comments.tsx:247`
 - Yorum hataları yorum bölümünün en üstündeki listede gösteriliyor; alttaki bir formdan bakınca ekran dışında kalabiliyor: `conduit-web:src/Comments.tsx:408`
+- Onaylı bir example, 110 eşleşmeyen etiketli (yaklaşık 11.000 karakterlik) yorum için 201 ve `ali` kullanıcısına bildirim bekliyor: `openspec/specs/notifications/spec.md:346`, AC-notifications-071
+- Etiket adayları yaklaşık 1.000 adlık gruplar hâlinde işleniyor; 97 noktalı 40 etiket (yaklaşık 4.100 karakter) bir grubu aşıyor: `conduit-api:src/conduit/services/mentions.py:12`, `conduit-api:src/conduit/services/mentions.py:66`
 
 ### Değişecekler ve eklenecekler
 
@@ -52,7 +54,7 @@ Yok
 
 ### Etkilenen mevcut acceptance example'ler
 
-Yok
+- AC-notifications-071
 
 ### Protected rule'lar
 
@@ -61,3 +63,4 @@ Yok
 ## Davranış değişiklikleri
 
 - `Yorum ekleme`: bugün her uzunlukta metin kaydediliyor (yorum ve cevapta 201, düzenlemede 200) → bu işten sonra 5000 karakterden uzun metin 422 alır ve kaydedilmez; eski uzun bir yorum, metni değiştirilmeden kaydedilse de reddedilir.
+- `AC-notifications-071`: bugün 110 eşleşmeyen etiketli (yaklaşık 11.000 karakterlik) yorumdan 201 ve bildirim bekliyor → bu işten sonra aynı sonucu 40 etiketli (yaklaşık 4.100 karakterlik) yorumdan bekler, çünkü eski metin sınırı aşıyor.
