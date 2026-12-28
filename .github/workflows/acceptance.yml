@@ -1,4 +1,5 @@
-# Birleşik preview'da acceptance (PR set). Orchestrator hub'daki `wi/<WI>/work` branch'inde workflow_dispatch ile ister;
+# Birleşik preview'da acceptance (PR set). Testler dört makineye bölünür (`part`), raporları `acceptance` job'ı birleştirir; kod yazılmadan önceki
+# koşuda (`red-`) yalnızca işin test dosyaları tek makinede koşar. Orchestrator hub'daki `wi/<WI>/work` branch'inde workflow_dispatch ile ister;
 # main'de koşmaz, çünkü agent'ın kodu main'in cache'ine yazabilirdi. Hub branch'in commit'inden (`sha` ile aynı olmalı), `refs`'teki service repo'ları verilen commit'lerden, ötekiler main'den checkout edilir.
 # Sonucu orchestrator okur ve PR set'in her PR'ına `acceptance` status'ü olarak yazar. Bu dosya insan yoludur.
 name: acceptance
@@ -22,9 +23,13 @@ on:
 permissions:
   contents: read
 jobs:
-  acceptance:
+  part:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(startsWith(inputs.run_key, 'red-') && '["1/1"]' || '["1/4", "2/4", "3/4", "4/4"]') }}
     steps:
       - name: Branch beklenen commit'te mi
         env:
@@ -42,8 +47,8 @@ jobs:
           python-version: "3.12"
       - run: |
           python -m pip install -q --disable-pip-version-check -r requirements-dev.txt
-          python -m playwright install --with-deps chromium
-      - uses: tezgah-ai/factory-policy/.github/actions/ci@1f215d422a2fad150a92b4f5d22caaae02eb7222  # factory-policy main
+          python -m playwright install --with-deps --only-shell chromium
+      - uses: tezgah-ai/factory-policy/.github/actions/ci@d1686c17c0e3b7028694c01b1fa66ddab00f331c  # factory-policy main
         env:
           # Kod yazılmadan önceki koşuda (`red-`) yeni testler zaman aşımına kadar bekler; yalnızca orada her parça ayrıca paralel koşar.
           # Öteki koşularda her parça sıralıdır (factory.yaml, `parallel`): liste testleri aynı veritabanında aynı anda koşunca birbirini bozar.
@@ -51,4 +56,16 @@ jobs:
         with:
           work_item: ${{ inputs.work_item }}
           commit: ${{ github.sha }}
+          shard: ${{ matrix.part }}
+          own_only: ${{ startsWith(inputs.run_key, 'red-') }}
           rerun: ${{ !startsWith(inputs.run_key, 'red-') }}   # kırmızı koşu flaky kontrolü için tekrarlanmaz
+  acceptance:
+    needs: part
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: tezgah-ai/factory-policy/.github/actions/merge-reports@d1686c17c0e3b7028694c01b1fa66ddab00f331c  # factory-policy main
+        with:
+          count: ${{ startsWith(inputs.run_key, 'red-') && 1 || 4 }}
+      - run: test "${{ needs.part.result }}" = success

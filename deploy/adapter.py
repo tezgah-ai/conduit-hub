@@ -147,6 +147,8 @@ def cmd_deploy(a, st):
                                                   capture_output=True).returncode == 0)
     api_env = {"DATABASE_URL": f"postgresql+psycopg://conduit:{password}@127.0.0.1:{port['db']}/conduit", "APP_COMMIT": commits["api"],
                "MAIL_TEST_MAILBOX": "1", "WEB_URL": f"http://127.0.0.1:{port['web']}"}   # gerçek mail gitmez; bu adapter yalnızca preview ve test kurar
+    if env_kind(a.env) == "preview":
+        api_env["PASSWORD_HASH_FAST"] = "1"   # preview test bitince silinir; `test` environment'ı ürünün gerçek hash ayarıyla çalışır
     run([str(api_python()), "-m", "alembic", "upgrade", "head"], cwd=src["api"], env=api_env)
     api_url = f"http://127.0.0.1:{port['api']}"
     new["pids"]["api"] = start(a.env, "api", [str(api_python()), "-m", "uvicorn", "conduit.main:app", "--host", "127.0.0.1", "--port", str(port["api"])], src["api"], api_env)

@@ -11,7 +11,7 @@ services:
     contract: reports/openapi.json   # conduit-api'nin ci'ı koddan üretir
     test:
       tool: pytest
-      command: "python -m pytest tests --continue-on-collection-errors -o junit_family=xunit1 --junitxml=reports/unit-api.xml"
+      command: "python -m pytest tests -n 3 --continue-on-collection-errors -o junit_family=xunit1 --junitxml=reports/unit-api.xml"
       report: reports/unit-api.xml
   web:
     repo: conduit-web
