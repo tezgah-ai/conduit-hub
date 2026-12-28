@@ -217,6 +217,7 @@ scenarios:
     level: ui
     then:
       - {line: 1, kind: positive, test: test_others_cannot_open_draft_page, file: acceptance/drafts/test_drafts.py}
+      - {line: 2, kind: negative, test: test_others_cannot_open_draft_page, file: acceptance/drafts/test_drafts.py}
   AC-drafts-042:
     level: ui
     then:

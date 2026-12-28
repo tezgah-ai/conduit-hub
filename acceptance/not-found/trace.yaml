@@ -1,0 +1,35 @@
+schema: factory/trace@1
+scenarios:
+  AC-not-found-001:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_unknown_address, file: acceptance/not-found/test_not_found.py}
+      - {line: 2, kind: positive, test: test_unknown_address, file: acceptance/not-found/test_not_found.py}
+      - {line: 3, kind: positive, test: test_unknown_address, file: acceptance/not-found/test_not_found.py}
+      - {line: 4, kind: positive, test: test_unknown_address, file: acceptance/not-found/test_not_found.py}
+  AC-not-found-002:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_back_to_home, file: acceptance/not-found/test_not_found.py}
+      - {line: 2, kind: positive, test: test_back_to_home, file: acceptance/not-found/test_not_found.py}
+      - {line: 3, kind: negative, test: test_back_to_home, file: acceptance/not-found/test_not_found.py}
+  AC-not-found-003:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_unknown_path_under_known_address, file: acceptance/not-found/test_not_found.py}
+  AC-not-found-004:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_unknown_address_with_session, file: acceptance/not-found/test_not_found.py}
+      - {line: 2, kind: positive, test: test_unknown_address_with_session, file: acceptance/not-found/test_not_found.py}
+  AC-not-found-005:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_deleted_article, file: acceptance/not-found/test_not_found.py}
+      - {line: 2, kind: positive, test: test_deleted_article, file: acceptance/not-found/test_not_found.py}
+      - {line: 3, kind: negative, test: test_deleted_article, file: acceptance/not-found/test_not_found.py}
+  AC-not-found-006:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_author_opens_own_deleted_article, file: acceptance/not-found/test_not_found.py}
+      - {line: 2, kind: negative, test: test_author_opens_own_deleted_article, file: acceptance/not-found/test_not_found.py}
