@@ -93,3 +93,7 @@ scenarios:
     then:
       - {line: 1, kind: negative, test: test_long_texts_fit_phone, file: acceptance/magazine-home/test_magazine_home.py}
       - {line: 2, kind: positive, test: test_long_texts_fit_phone, file: acceptance/magazine-home/test_magazine_home.py}
+  AC-magazine-home-019:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_wide_cards_have_no_top_line, file: acceptance/magazine-home/test_magazine_home.py}

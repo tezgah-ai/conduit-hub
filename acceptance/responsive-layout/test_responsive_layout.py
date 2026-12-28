@@ -163,7 +163,7 @@ def _page_links(username):
     """Oturumlu kullanıcının dar ekrandaki sayfa linkleri: ad -> href."""
     return {
         "Ana Sayfa": "/",
-        "Okuma Listesi": "/reading-list",
+        "Listem": "/reading-list",
         "Yeni Makale": "/editor",
         "Bildirimler": "/notifications",
         "Profil": f"/profile/{username}",
@@ -752,3 +752,234 @@ def test_buttons_at_page_end_are_not_covered(page, api, record_property):
 
     assert clickable("/editor", "Makaleyi Yayımla")  # AC-responsive-layout-011/1
     assert clickable("/settings", "Hesabı Sil")  # AC-responsive-layout-011/2
+
+
+# Alt menüde okuma listesi linkinin adı Listem'dir
+
+
+def test_phone_listem_opens_reading_list(page, api, base_url, record_property):
+    record_property("wi", "AC-responsive-layout-021")
+    _, token = _register(api)
+    _size(page)
+    _log_in(page, token)
+    _open(page, "/")
+    page.locator(".navbar").get_by_role("link", name="Listem", exact=True).click()
+    expect(page).to_have_url(base_url.rstrip("/") + "/reading-list")  # AC-responsive-layout-021/1
+    expect(page.get_by_role("heading", name="Okuma Listesi", exact=True)).to_be_visible()  # AC-responsive-layout-021/2
+    _size(page, BREAKPOINT)
+
+    def written():
+        link = _link(page, "/reading-list")
+        return tuple(link.evaluate(_LABEL_JS, name)["written"] for name in ("Okuma Listesi", "Listem"))
+
+    wide = _eventually(page, written, lambda value: value == (True, False))
+    assert wide == (True, False)  # AC-responsive-layout-021/3
+
+
+# Alt menüdeki yazılar ve simgeler aynı hizadadır
+
+# `root` içinde `name` içeren görünür yazının satır sayısı ve üst kenarı.
+_TEXT_LINES_JS = """
+(root, name) => {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const tops = [];
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        if (name !== null && !node.textContent.includes(name)) continue;
+        if (!node.textContent.trim() || getComputedStyle(node.parentElement).visibility === 'hidden') continue;
+        const box = node.parentElement.getBoundingClientRect();
+        if (box.width <= 1 || box.height <= 1) continue;
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        tops.push(...[...range.getClientRects()].filter(r => r.width > 1 && r.height > 1).map(r => r.top));
+    }
+    tops.sort((a, b) => a - b);
+    const lines = tops.filter((top, index) => index === 0 || top - tops[index - 1] > 4).length;
+    return { lines, top: tops.length ? tops[0] : null };
+}
+"""
+
+# Linkin simgesinin ya da avatarının dikey orta noktası; yoksa `null`.
+_ICON_MIDDLE_JS = """
+link => {
+    const shown = el => {
+        const rect = el.getBoundingClientRect();
+        return rect.width >= 12 && rect.height >= 12 && getComputedStyle(el).visibility !== 'hidden';
+    };
+    const icon = [...link.querySelectorAll('svg, img')].find(shown)
+        ?? [...link.querySelectorAll('*')].find(el => !el.textContent.trim() && shown(el));
+    if (!icon) return null;
+    const rect = icon.getBoundingClientRect();
+    return rect.top + rect.height / 2;
+}
+"""
+
+
+def _spread(values):
+    """En büyük ile en küçük arasındaki fark; eksik değer varsa sonsuz."""
+    values = list(values)
+    return float("inf") if None in values else max(values) - min(values)
+
+
+def _add_unread_notifications(api, token, count):
+    """`token` kullanıcısının makalesine başka bir kullanıcıya `count` yorum yaptırır."""
+    _, other = _register(api)
+    slug = _create_article(api, token)["slug"]
+    for number in range(count):
+        _comment(api, other, slug, f"yorum {number}")
+
+
+def test_phone_bottom_menu_is_aligned(page, api, record_property):
+    record_property("wi", "AC-responsive-layout-022")
+    username, token = _register(api)
+    _add_unread_notifications(api, token, 1)
+    _size(page)
+    _log_in(page, token)
+    _open(page, "/")
+    links = _page_links(username)
+    expect(_link(page, "/notifications").locator(".notification-count")).to_be_visible()
+    expect(_link(page, f"/profile/{username}")).to_have_count(1)
+    page.wait_for_load_state("networkidle")
+
+    def read():
+        texts = {name: _link(page, href).evaluate(_TEXT_LINES_JS, name) for name, href in links.items()}
+        icons = [_link(page, href).evaluate(_ICON_MIDDLE_JS) for href in links.values()]
+        lines = {name: text["lines"] for name, text in texts.items()}
+        return lines, _spread(text["top"] for text in texts.values()), _spread(icons)
+
+    lines, tops, middles = _eventually(
+        page, read, lambda v: set(v[0].values()) == {1} and v[1] <= 1 and v[2] <= 1
+    )
+    assert lines == {name: 1 for name in links}  # AC-responsive-layout-022/1
+    assert tops <= 1  # AC-responsive-layout-022/2
+    assert middles <= 1  # AC-responsive-layout-022/3
+
+
+# Bildirim sayısı menü hizasını bozmaz
+
+
+def test_unread_count_does_not_shift_menu_text(page, api, record_property):
+    record_property("wi", "AC-responsive-layout-023")
+    _, token = _register(api)
+    _add_unread_notifications(api, token, 2)
+    _size(page)
+    _log_in(page, token)
+    counts, offsets = {}, {}
+    for width in (PHONE, 1280):
+        _size(page, width)
+        _open(page, "/")
+        count = _link(page, "/notifications").locator(".notification-count")
+        expect(count).to_be_visible()
+        page.wait_for_load_state("networkidle")
+        counts[width] = count.inner_text().strip()
+
+        def read():
+            return _spread(
+                _link(page, href).evaluate(_TEXT_LINES_JS, name)["top"]
+                for name, href in (("Bildirimler", "/notifications"), ("Ana Sayfa", "/"))
+            )
+
+        offsets[width] = _eventually(page, read, lambda value: value <= 1)
+    assert counts == {PHONE: "2", 1280: "2"}  # AC-responsive-layout-023/1
+    assert {width: value for width, value in offsets.items() if value > 1} == {}  # AC-responsive-layout-023/2
+
+
+# Ana sayfa sekmeleri telefonda tek satırdadır
+
+FEED_TABS = ("Akışım", "Genel Akış", "En Beğenilenler")
+
+# Yazının en soldaki kenarı.
+_TEXT_LEFT_JS = """
+el => {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    return Math.min(...[...range.getClientRects()].filter(r => r.width > 1 && r.height > 1).map(r => r.left));
+}
+"""
+
+
+def _feed_tab(page, name):
+    return page.locator(".feed-toggle").get_by_role("link", name=name)
+
+
+def test_phone_feed_tabs_are_on_one_line(page, api, record_property):
+    record_property("wi", "AC-responsive-layout-024")
+    _, token = _register(api)
+    _size(page)
+    _log_in(page, token)
+    _open(page, "/")
+    for name in FEED_TABS:
+        expect(_feed_tab(page, name)).to_be_visible()
+    page.wait_for_load_state("networkidle")
+
+    def read():
+        return {name: _feed_tab(page, name).evaluate(_TEXT_LINES_JS, None) for name in FEED_TABS}
+
+    texts = _eventually(
+        page,
+        read,
+        lambda v: all(text["lines"] == 1 for text in v.values()) and _spread(text["top"] for text in v.values()) <= 1,
+    )
+    assert _spread(text["top"] for text in texts.values()) <= 1  # AC-responsive-layout-024/1
+    assert {name: text["lines"] for name, text in texts.items()} == {name: 1 for name in FEED_TABS}  # AC-responsive-layout-024/2
+
+    def offset():
+        return abs(_feed_tab(page, "Akışım").evaluate(_TEXT_LEFT_JS) - _brand(page).bounding_box()["x"])
+
+    assert _eventually(page, offset, lambda value: value <= 1) <= 1  # AC-responsive-layout-024/3
+    assert _overflow(page) == 0  # AC-responsive-layout-024/4
+
+
+def test_long_tag_tab_scrolls_only_the_tab_row(page, api, record_property):
+    record_property("wi", "AC-responsive-layout-025")
+    tag = _long_word(80)
+    _, token = _register(api)
+    _create_article(api, token, tagList=[tag])
+    _size(page)
+    _log_in(page, token)
+    _open(page, f"/tag/{tag}")
+    tabs = page.locator(".feed-toggle a")
+    selected = tabs.filter(has_text=tag)
+    expect(tabs).to_have_count(4)
+    expect(selected).to_be_attached()
+    page.wait_for_load_state("networkidle")
+
+    def read():
+        texts = [tabs.nth(index).evaluate(_TEXT_LINES_JS, None) for index in range(4)]
+        return [text["lines"] for text in texts], _spread(text["top"] for text in texts)
+
+    lines, tops = _eventually(page, read, lambda v: v[0] == [1] * 4 and v[1] <= 1)
+    assert lines == [1] * 4 and tops <= 1  # AC-responsive-layout-025/1
+    # Sekmenin ekranda kalan kısmının ortasındaki en üst öğe sekmenin kendisi olmalı (satır tarafından kırpılmamalı).
+    seen = _eventually(
+        page,
+        lambda: selected.evaluate(
+            """tab => {
+                const rect = tab.getBoundingClientRect();
+                const left = Math.max(rect.left, 0);
+                const right = Math.min(rect.right, document.documentElement.clientWidth);
+                if (right - left <= 1) return false;
+                const top = document.elementFromPoint((left + right) / 2, rect.top + rect.height / 2);
+                return top !== null && tab.contains(top);
+            }"""
+        ),
+        bool,
+    )
+    assert seen  # AC-responsive-layout-025/2
+    scrollable = selected.evaluate(
+        """tab => {
+            for (let node = tab.parentElement; node && node !== document.body; node = node.parentElement) {
+                if (!['auto', 'scroll'].includes(getComputedStyle(node).overflowX)) continue;
+                if (node.scrollWidth <= node.clientWidth) continue;
+                const start = node.scrollLeft;
+                node.scrollTo({ left: 0, behavior: 'instant' });
+                const first = node.scrollLeft;
+                node.scrollTo({ left: node.scrollWidth, behavior: 'instant' });
+                const last = node.scrollLeft;
+                node.scrollTo({ left: start, behavior: 'instant' });
+                if (first !== last) return true;
+            }
+            return false;
+        }"""
+    )
+    assert scrollable  # AC-responsive-layout-025/3
+    assert _overflow(page) == 0  # AC-responsive-layout-025/4

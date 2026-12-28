@@ -119,3 +119,19 @@ scenarios:
     then:
       - {line: 1, kind: positive, test: test_restored_article_keeps_progress, file: acceptance/reading-progress/test_reading_progress.py}
       - {line: 2, kind: positive, test: test_restored_article_keeps_progress, file: acceptance/reading-progress/test_reading_progress.py}
+  AC-reading-progress-026:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_resume_button_does_not_stick_to_title, file: acceptance/reading-progress/test_reading_progress.py}
+      - {line: 2, kind: positive, test: test_resume_button_does_not_stick_to_title, file: acceptance/reading-progress/test_reading_progress.py}
+      - {line: 3, kind: positive, test: test_resume_button_does_not_stick_to_title, file: acceptance/reading-progress/test_reading_progress.py}
+  AC-reading-progress-027:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_title_stays_when_resume_button_leaves, file: acceptance/reading-progress/test_reading_progress.py}
+      - {line: 2, kind: positive, test: test_title_stays_when_resume_button_leaves, file: acceptance/reading-progress/test_reading_progress.py}
+  AC-reading-progress-028:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_resume_button_has_room_without_covers, file: acceptance/reading-progress/test_reading_progress.py}
+      - {line: 2, kind: positive, test: test_resume_button_has_room_without_covers, file: acceptance/reading-progress/test_reading_progress.py}
