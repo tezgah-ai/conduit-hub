@@ -202,3 +202,21 @@ scenarios:
     then:
       - {line: 1, kind: positive, test: test_click_counted_tag, file: acceptance/article-list/test_article_list.py}
       - {line: 2, kind: positive, test: test_click_counted_tag, file: acceptance/article-list/test_article_list.py}
+  AC-article-list-042:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_sidebar_tag_stays_on_one_line, file: acceptance/article-list/test_article_list.py}
+      - {line: 2, kind: positive, test: test_sidebar_tag_stays_on_one_line, file: acceptance/article-list/test_article_list.py}
+      - {line: 3, kind: positive, test: test_sidebar_tag_stays_on_one_line, file: acceptance/article-list/test_article_list.py}
+  AC-article-list-043:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_long_sidebar_tag_is_truncated, file: acceptance/article-list/test_article_list.py}
+      - {line: 2, kind: positive, test: test_long_sidebar_tag_is_truncated, file: acceptance/article-list/test_article_list.py}
+      - {line: 3, kind: positive, test: test_long_sidebar_tag_is_truncated, file: acceptance/article-list/test_article_list.py}
+      - {line: 4, kind: negative, test: test_long_sidebar_tag_is_truncated, file: acceptance/article-list/test_article_list.py}
+      - {line: 5, kind: positive, test: test_long_sidebar_tag_is_truncated, file: acceptance/article-list/test_article_list.py}
+  AC-article-list-044:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_truncated_tag_opens_its_page, file: acceptance/article-list/test_article_list.py}
