@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Yorumdaki linkler tıklanır
-Web uygulaması, yorum metnindeki `http://` ya da `https://` ile başlayan adresleri ve `[metin](adres)` yazımını link olarak göstermelidir (SHALL). `http`, `https`, `mailto` dışında scheme taşıyan adres link olmamalıdır (MUST NOT). `http://` ya da `https://` ile başlamayan çıplak adres kendiliğinden linke dönüşmemelidir (MUST NOT).
+Web uygulaması, yorum metnindeki `http://` ya da `https://` ile başlayan adresleri ve `[metin](adres)` yazımını link olarak göstermelidir (SHALL). `http`, `https`, `mailto` dışında scheme taşıyan adres link olmamalıdır (MUST NOT). `http://` ya da `https://` ile başlamayan çıplak adres kendiliğinden linke dönüşmemelidir (MUST NOT). Çıplak adresin link metni yazıldığı gibi olmalıdır (MUST).
 
 #### Scenario: AC-comments-071 Yazılan adres tıklanır
 - **GIVEN** metni `Kaynak: https://example.com/yazi.` olan bir yorum vardır
@@ -33,6 +33,11 @@ Web uygulaması, yorum metnindeki `http://` ya da `https://` ile başlayan adres
 - **WHEN** 360 px genişlikteki ekranda makale sayfası açılır
 - **THEN** sayfada yatay kaydırma oluşmaz
 - **AND** link yorum kartının içinde kalır
+
+#### Scenario: AC-comments-082 Adres çözülmeden görünür
+- **GIVEN** metni `https://example.com/%73ayfa` olan bir yorum vardır
+- **WHEN** makale sayfası açılır
+- **THEN** yorum kartındaki linkin metni `https://example.com/%73ayfa` olur
 
 ### Requirement: Yorumda kalın ve eğik yazı
 Web uygulaması, yorum metnindeki `**metin**` ve `__metin__` yazımını kalın, `*metin*` ve `_metin_` yazımını eğik göstermelidir (SHALL). Cevap yorumları da aynı biçimde gösterilmelidir (MUST). Düzenleme alanı metni yazıldığı gibi göstermelidir (MUST).
