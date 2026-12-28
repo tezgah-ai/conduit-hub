@@ -93,7 +93,8 @@ def _open_as(page, username, token, path):
     page.goto("/")
     page.evaluate("token => localStorage.setItem('jwtToken', token)", token)
     page.goto(path)
-    expect(page.locator(".navbar")).to_contain_text(username)
+    # Dar ekranda menüde username yerine `Profil` yazar (AC-responsive-layout-020); linkin adresi her genişlikte aynıdır.
+    expect(page.locator(f'.navbar a[href="/profile/{username}"]')).to_have_count(1)
 
 
 def _settle(page):
