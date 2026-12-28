@@ -424,3 +424,21 @@ scenarios:
     then:
       - {line: 1, kind: positive, test: test_long_inline_code_wraps_on_phone, file: acceptance/articles/test_articles.py}
       - {line: 2, kind: negative, test: test_long_inline_code_wraps_on_phone, file: acceptance/articles/test_articles.py}
+  AC-articles-079:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_suffixed_first_slug_comes_back, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_suffixed_first_slug_comes_back, file: acceptance/articles/test_articles.py}
+      - {line: 3, kind: positive, test: test_suffixed_first_slug_comes_back, file: acceptance/articles/test_articles.py}
+  AC-articles-080:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_suffixed_reserved_slug_comes_back, file: acceptance/articles/test_articles.py}
+  AC-articles-081:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_own_slug_is_preferred_over_freed_plain_slug, file: acceptance/articles/test_articles.py}
+  AC-articles-082:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_version_restore_brings_back_suffixed_slug, file: acceptance/articles/test_articles.py}

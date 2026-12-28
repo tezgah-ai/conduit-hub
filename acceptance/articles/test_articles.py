@@ -1312,3 +1312,68 @@ def test_long_inline_code_wraps_on_phone(page, api, record_property):
     page.wait_for_load_state("networkidle")
     assert code.evaluate(_TEXT_LINES_JS) > 1  # AC-articles-078/1
     assert page.evaluate(_PAGE_WIDTH_JS) <= 360  # AC-articles-078/2
+
+
+# Kendi eski adresinin yeniden kullanılması
+
+
+def _same_title_pair(api):
+    """Aynı benzersiz başlıkla önce `A`, sonra `B` -> (token, A, B); `B`'nin adresi ek almıştır."""
+    title = _unique("Ikiz")
+    _, token, a = _author_with_article(api, title=title, description="A makalesi")
+    b = _create_article(api, token, title=title, description="B makalesi")
+    assert b["slug"] != a["slug"], f"ön koşul: ikinci makale ek almadı ({b['slug']})"
+    return token, a, b
+
+
+def _retitle_once(api, token, article):
+    """Başlığı benzersiz bir başlıkla değiştirir -> güncel makale."""
+    after = _rename(api, token, article["slug"], _unique("Ara"))
+    assert after["slug"] != article["slug"], f"ön koşul: başlık değişince slug yenilenmedi ({after['slug']})"
+    return after
+
+
+def test_suffixed_first_slug_comes_back(api, record_property):
+    record_property("wi", "AC-articles-079")
+    token, a, b = _same_title_pair(api)
+    middle = _retitle_once(api, token, b)
+    article = _rename(api, token, middle["slug"], b["title"])
+    assert article["slug"] == b["slug"]  # AC-articles-079/1
+    status, body = api.get(_path(middle["slug"]))
+    assert (status, ((body or {}).get("article") or {}).get("slug")) == (200, b["slug"])  # AC-articles-079/2
+    status, body = api.get(_path(a["slug"]))
+    found = (body or {}).get("article") or {}
+    assert (status, found.get("slug"), found.get("description")) == (200, a["slug"], a["description"])  # AC-articles-079/3
+
+
+def test_suffixed_reserved_slug_comes_back(api, record_property):
+    record_property("wi", "AC-articles-080")
+    _, token, first = _author_with_article(api, title="Feed")
+    assert first["slug"] != "feed", "ön koşul: ayrılmış slug ek almadı"
+    middle = _retitle_once(api, token, first)
+    article = _rename(api, token, middle["slug"], "Feed")
+    assert article["slug"] == first["slug"]  # AC-articles-080/1
+
+
+def test_own_slug_is_preferred_over_freed_plain_slug(api, record_property):
+    record_property("wi", "AC-articles-081")
+    token, a, b = _same_title_pair(api)
+    middle = _retitle_once(api, token, b)
+    status, body = api.delete(_path(a["slug"]), token=token)
+    assert status == 204, f"ön koşul: makale silinemedi ({status}, {body})"
+    status, body = api.delete(f"/api/user/deleted-articles/{a['slug']}", token=token)
+    assert status == 204, f"ön koşul: makale kalıcı silinemedi ({status}, {body})"
+    article = _rename(api, token, middle["slug"], b["title"])
+    assert article["slug"] == b["slug"]  # AC-articles-081/1
+
+
+def test_version_restore_brings_back_suffixed_slug(api, record_property):
+    record_property("wi", "AC-articles-082")
+    token, _a, b = _same_title_pair(api)
+    middle = _retitle_once(api, token, b)
+    versions_path = f"{_path(middle['slug'])}/versions"
+    status, body = api.get(versions_path, token=token)
+    assert status == 200 and len(body["versions"]) == 1, f"ön koşul: ilk sürüm bulunamadı ({status}, {body})"
+    status, body = api.post(f"{versions_path}/{body['versions'][0]['id']}/restore", token=token)
+    assert status == 200, f"ön koşul: sürüme dönülemedi ({status}, {body})"
+    assert body["article"]["slug"] == b["slug"]  # AC-articles-082/1
