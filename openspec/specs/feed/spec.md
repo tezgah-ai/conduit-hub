@@ -7,7 +7,7 @@ Oturumlu kullanıcının takip ettiği yazarların makalelerini API ve web uygul
 ## Requirements
 
 ### Requirement: Kişisel akış listesi
-Sistem, geçerli token taşıyan `GET /api/articles/feed` isteğine 200 ile yalnızca token sahibinin takip ettiği yazarların makalelerini `articles` ve `articlesCount` alanlarında döndürmelidir (SHALL). Makaleler `createdAt` değerine göre en yeniden eskiye sıralanmalı, Multiple Articles biçiminde olmalı ve `body` alanı taşımamalıdır (MUST).
+Sistem, geçerli token taşıyan `GET /api/articles/feed` isteğine 200 ile yalnızca token sahibinin takip ettiği yazarların ya da etiketlerin makalelerini `articles` ve `articlesCount` alanlarında döndürmelidir (SHALL). Makaleler `createdAt` değerine göre en yeniden eskiye sıralanmalı, Multiple Articles biçiminde olmalı ve `body` alanı taşımamalıdır (MUST).
 
 #### Scenario: AC-feed-001 Takip edilen yazarların makaleleri en yeniden eskiye döner
 - **GIVEN** yeni bir kullanıcı yeni `x` ve `y` yazarlarını takip etmektedir; sırayla `x` `A`, `y` `B`, `x` `C` makalesini, ardından takip edilmeyen `z` yazarı `D` makalesini yayımlamıştır
@@ -125,7 +125,7 @@ Web uygulaması, ana sayfada oturumlu kullanıcıya `.feed-toggle` içinde `Akı
 - **AND** `Akışım` linki `active` class'ını taşır
 
 ### Requirement: Kişisel akış sayfası
-Web uygulaması, oturumlu kullanıcıya `/?feed=following` adresinde yalnızca takip edilen yazarların makalelerini en yeniden eskiye (ilk sayfada manşet en üstte), sayfa başına 50 göstermelidir (SHALL). Sonraki sayfaların adresi `/?feed=following&page=N` olmalıdır (MUST). Akış boşsa `.empty-feed-message`, alınamazsa `İstek tamamlanamadı` metni gösterilmelidir (MUST). Oturumsuz ziyaretçiye bu adreste `Genel Akış` gösterilmelidir (MUST).
+Web uygulaması, oturumlu kullanıcıya `/?feed=following` adresinde yalnızca kişisel akışın makalelerini en yeniden eskiye (ilk sayfada manşet en üstte), sayfa başına 50 göstermelidir (SHALL). Sonraki sayfaların adresi `/?feed=following&page=N` olmalıdır (MUST). Akış boşsa `.empty-feed-message`, alınamazsa `İstek tamamlanamadı` metni gösterilmelidir (MUST). Oturumsuz ziyaretçiye bu adreste `Genel Akış` gösterilmelidir (MUST).
 
 #### Scenario: AC-feed-018 Adres kişisel akışı açar
 - **GIVEN** oturumlu kullanıcının takip ettiği yeni bir yazarın bir makalesi ve takip etmediği bir yazarın bir makalesi vardır
