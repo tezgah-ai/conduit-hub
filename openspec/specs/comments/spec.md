@@ -133,7 +133,7 @@ Sistem, yorum sahibinin ya da makale yazarının `DELETE /api/articles/:slug/com
 - **AND** gövde `{"errors": {"article": ["not found"]}}` olur
 
 ### Requirement: Makale silinince yorumların silinmesi
-Sistem, makale silindiğinde yorumlarını da silmelidir (SHALL).
+Sistem, silinen makalenin yorumlarını okunamaz yapmalıdır (SHALL). Yorumlar yalnızca makale kalıcı olarak silindiğinde silinmelidir (MUST).
 
 #### Scenario: AC-comments-018 Yorumlu makaleyi silme
 - **GIVEN** yazarın, başka bir kullanıcının yorum yaptığı bir makalesi vardır

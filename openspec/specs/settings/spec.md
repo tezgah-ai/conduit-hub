@@ -236,13 +236,13 @@ Sistem, `PUT /api/user` isteğinde `username` ve `email` kenar boşluğunu atmal
 - **AND** `GET /api/user` cevabında `user.bio` alanı değişmemiştir
 
 ### Requirement: Ayarlar sayfasının bölümleri
-`/settings` sayfası `h2` başlıklı dört bölümden oluşmalıdır (SHALL): `Profil`, `Verileriniz`, `Oturum`, `Hesabı sil`. Her başlığın altında `docs/design/kanal.html`'deki kısa açıklaması bulunur; `Hesabı sil` bölümünde bugünkü uyarı metni kalır. 900 px ve üstünde başlık içeriğin solunda, altında ise üstünde durmalıdır (MUST).
+`/settings` sayfası `h2` başlıklı beş bölümden oluşmalıdır (SHALL): `Profil`, `Verileriniz`, `Silinen yazılar`, `Oturum`, `Hesabı sil`. Her başlığın altında `docs/design/kanal.html`'deki kısa açıklaması, `Silinen yazılar` altında `Silinenler 30 gün saklanır.` bulunur; `Hesabı sil` bölümünde bugünkü uyarı metni kalır. 900 px ve üstünde başlık içeriğin solunda, altında ise üstünde durmalıdır (MUST).
 
 #### Scenario: AC-settings-031 Bölüm başlıkları
 - **GIVEN** `jake` kullanıcısı giriş yapmıştır
 - **WHEN** `/settings` adresini açar
-- **THEN** sayfadaki `h2` başlıkları sırayla `Profil`, `Verileriniz`, `Oturum`, `Hesabı sil` olur
-- **AND** `Ayarları Kaydet`, `Verilerimi İndir`, `Çıkış Yap` ve `Hesabı Sil` butonları sırayla bu bölümlerin başlığından sonra, bir sonraki başlıktan önce gelir
+- **THEN** sayfadaki `h2` başlıkları sırayla `Profil`, `Verileriniz`, `Silinen yazılar`, `Oturum`, `Hesabı sil` olur
+- **AND** `Ayarları Kaydet`, `Verilerimi İndir`, `Çıkış Yap` ve `Hesabı Sil` butonları sırayla `Profil`, `Verileriniz`, `Oturum` ve `Hesabı sil` başlıklarından sonra, bir sonraki başlıktan önce gelir
 
 #### Scenario: AC-settings-032 Geniş ekranda başlık solda
 - **GIVEN** kullanıcının penceresi 1280x720'dir

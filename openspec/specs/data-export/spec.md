@@ -7,7 +7,7 @@ Giriş yapmış kullanıcının sitede kendisiyle ilgili tutulan verileri API ve
 ## Requirements
 
 ### Requirement: Hesap bilgilerini ve yazılanları dışa aktarma
-Sistem, geçerli token'lı `GET /api/user/export` isteğine 200 ile `exportedAt`, `user` (`username`, `email`, `bio`, `image`), `articles` ve `comments` alanlarını döndürmelidir (SHALL). `articles` taslaklar dahil kullanıcının bütün makalelerini, `comments` gizlenenler dahil bütün yorumlarını içermelidir (MUST). Şifre, şifre özeti ve token bulunmamalıdır (MUST NOT).
+Sistem, geçerli token'lı `GET /api/user/export` isteğine 200 ile `exportedAt`, `user` (`username`, `email`, `bio`, `image`), `articles` ve `comments` alanlarını döndürmelidir (SHALL). `articles` taslaklar dahil kullanıcının silinmemiş bütün makalelerini, `comments` gizlenenler dahil, silinmemiş makalelerdeki bütün yorumlarını içermelidir (MUST). Şifre, şifre özeti ve token bulunmamalıdır (MUST NOT).
 
 #### Scenario: AC-data-export-001 Hesap bilgileri
 - **GIVEN** `bio` ve `image` değerleri dolu yeni bir kullanıcı vardır
@@ -34,7 +34,7 @@ Sistem, geçerli token'lı `GET /api/user/export` isteğine 200 ile `exportedAt`
 - **AND** ilk yorumun `parentId` alanı `null` olur
 
 ### Requirement: Etkileşimleri dışa aktarma
-Aynı cevap `favorites`, `readArticles` ve `readLaterArticles` (`{slug, title}`), `following`, `followers` ve `blockedUsers` (username), `notifications` (`type`, `actor`, `article`, `createdAt`, `read`) ile `pinnedArticle` (`{slug, title}` ya da `null`) alanlarını içermelidir (SHALL). Listeler sayfalanmadan bütün kayıtları taşımalı (MUST), dışa aktarma bildirimleri okunmuş yapmamalıdır (MUST NOT).
+Aynı cevap `favorites`, `readArticles` ve `readLaterArticles` (`{slug, title}`), `following`, `followers` ve `blockedUsers` (username), `notifications` (`type`, `actor`, `article`, `createdAt`, `read`) ile `pinnedArticle` (`{slug, title}` ya da `null`) alanlarını içermelidir (SHALL). Listeler sayfalanmadan, silinen makalelerinkiler dışında bütün kayıtları taşımalı (MUST), dışa aktarma bildirimleri okunmuş yapmamalıdır (MUST NOT).
 
 #### Scenario: AC-data-export-004 Favoriler ve takipler
 - **GIVEN** yeni bir kullanıcı `ali`, `veli` kullanıcısının makalesini favorilemiş ve `veli` kullanıcısını takip etmiştir, `ayse` de `ali` kullanıcısını takip etmiştir
@@ -122,7 +122,7 @@ Web uygulaması, `/settings` sayfasında `Verilerimi İndir` butonu sunmalı ve 
 - **AND** `Verilerimi İndir` butonu yeniden basılabilir durumdadır
 
 ### Requirement: Okuma ilerlemesini dışa aktarma
-`GET /api/user/export` cevabı, `readingProgress` alanında kullanıcının ilerlemesi `0`'dan büyük olan bütün makaleleri `{slug, title, progress}` öğeleri olarak içermelidir (SHALL). Başkalarının ilerlemesi bulunmamalıdır (MUST NOT).
+`GET /api/user/export` cevabı, `readingProgress` alanında kullanıcının ilerlemesi `0`'dan büyük olan, silinmemiş bütün makaleleri `{slug, title, progress}` öğeleri olarak içermelidir (SHALL). Başkalarının ilerlemesi bulunmamalıdır (MUST NOT).
 
 #### Scenario: AC-data-export-016 Okuma ilerlemesi
 - **GIVEN** yeni bir kullanıcının bir makaledeki ilerlemesi `40` değeridir ve başka bir kullanıcının başka bir makalede ilerlemesi vardır
