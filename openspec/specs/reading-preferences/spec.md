@@ -70,12 +70,13 @@ Web uygulaması, `Düz` seçiliyken makale gövdesindeki paragraf ve listeleri t
 - **AND** `Tırnaklı` butonunun `aria-pressed` değeri `true` olur
 
 ### Requirement: Zemin seçimi
-`Zemin` grubu görünümü değiştirmelidir (SHALL): `Beyaz` açık temayı, `Kâğıt` açık temayı makale sayfasında `#f6efdf` zeminle, `Gece` koyu temayı göstermelidir. Seçim tema seçimini de saklamalıdır (MUST). Kâğıt zeminde sayfa, kart ve form zeminleri beyaz olmamalı, metin en az 4.5 kontrastla okunmalıdır (MUST).
+`Zemin` grubu görünümü değiştirmelidir (SHALL): `Beyaz` açık temayı, `Kâğıt` açık temayı makale sayfasında `#f6efdf` zeminle, `Gece` koyu temayı göstermelidir. Seçim tema seçimini de saklamalıdır (MUST). Kâğıt zeminde sayfa, kart ve form zeminleri beyaz olmamalı, metin en az 4.5 kontrastla okunmalıdır (MUST). Başlık bandı her zeminde kapak renginde kalmalıdır (MUST).
 
 #### Scenario: AC-reading-preferences-006 Kâğıt zemini açma
 - **GIVEN** giriş yapmış kullanıcı açık temada, yorumu olan bir makalede paneli açmıştır
 - **WHEN** `Kâğıt` butonuna basar
-- **THEN** `body`, `.navbar`, `.banner` ve `footer` için görünen zemin `rgb(246, 239, 223)` olur
+- **THEN** `body`, `.navbar` ve `footer` için görünen zemin `rgb(246, 239, 223)` olur
+- **AND** `.banner` görünen zemini içindeki `.cover` öğesinin zemin rengiyle aynı olur
 - **AND** yorum kartı, yorum kartının `.card-footer` alanı ve yorum `textarea` alanı için görünen zemin `rgb(255, 255, 255)` olmaz
 - **AND** makale başlığı, gövde paragrafı ve yorum metninin görünen zemine WCAG kontrast oranı en az `4.5` olur
 - **AND** `html` öğesinin `data-theme` değeri `light` olur
@@ -115,7 +116,7 @@ Web uygulaması kâğıt zemini yalnızca makale sayfasında (`/article/<slug>`)
 #### Scenario: AC-reading-preferences-012 Ana sayfaya dönünce zemin beyazdır
 - **GIVEN** açık temada ziyaretçi bir makalede `Kâğıt` butonuna basmıştır
 - **WHEN** navbar'daki `Ana Sayfa` linkine tıklar
-- **THEN** `body`, `.navbar`, `.banner` ve `footer` için görünen zemin `rgb(246, 239, 223)` olmaz
+- **THEN** `body`, `.navbar` ve `footer` için görünen zemin `rgb(246, 239, 223)` olmaz
 - **AND** `body` öğesinin hesaplanan `background-color` değeri `rgb(255, 255, 255)` olur
 - **AND** `localStorage`'daki `paper` değeri `on` olur
 
