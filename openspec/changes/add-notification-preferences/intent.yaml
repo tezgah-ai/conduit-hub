@@ -1,0 +1,12 @@
+schema: factory/intent@1
+work_item: WI-01MAYGNEZB2T98WR7YF69QJQHD
+issue: 415
+change_id: add-notification-preferences
+repos: [conduit-api, conduit-web]
+constraints: []
+criteria: []
+behavior_changes:
+  - {scenario: AC-settings-031, kind: modified}
+nondeterministic: []
+open_questions: []
+depends_on: []
