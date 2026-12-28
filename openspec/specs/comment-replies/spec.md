@@ -89,7 +89,7 @@ Bir yorum silindiğinde sistem cevaplarını silmemeli (MUST NOT), `parentId` de
 - **AND** `comments` dizisinde gizli yorum bulunmaz
 
 ### Requirement: Cevap bildirimi
-Sistem, başkasının yorumuna cevap yazıldığında yorumun sahibine `reply` türünde bildirim oluşturmalıdır (SHALL). Engel kuralları bunun istisnasıdır. Yorum sahibi makalenin yazarıysa yalnızca `comment` bildirimi oluşmalıdır (MUST). `reply` alan kullanıcıya aynı cevap için `mention` oluşmamalı, bu kullanıcı 10 etiket sınırına sayılmamalıdır (MUST NOT). Cevap silinince bildirimi de silinmelidir (MUST).
+Sistem, başkasının yorumuna cevap yazıldığında yorumun sahibine `reply` türünde bildirim oluşturmalıdır (SHALL). Engel ve bildirim tercihi kuralları istisnadır. Yorum sahibi makalenin yazarıysa ve `comment` açıksa yalnızca `comment` oluşmalıdır (MUST). Aynı cevap için `mention` ancak öteki geçerli türler kapalıysa oluşabilir (MUST). Yorum sahibi 10 etiket sınırına sayılmamalıdır (MUST NOT). Cevap silinince bildirimi de silinmelidir (MUST).
 
 #### Scenario: AC-comment-replies-012 Yorum sahibine cevap bildirimi
 - **GIVEN** üçüncü bir yazarın makalesinde yeni `ali` kullanıcısının yorumu vardır

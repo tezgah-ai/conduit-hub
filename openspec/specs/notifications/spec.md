@@ -316,7 +316,7 @@ Sistem, yeni bir yorumun metninde `@<username>` ile etiketlenen kayıtlı kullan
 - **AND** `ali` kullanıcısının `GET /api/notifications` cevabında `notificationsCount` alanı `0` olur
 
 ### Requirement: Etiket bildiriminin sınırları
-Sistem, bir yorum için aynı kullanıcıya en çok bir bildirim oluşturmalı ve yorumu yazana etiket bildirimi oluşturmamalıdır (MUST). Makalenin yazarı etiketlendiğinde yalnızca `comment` bildirimi oluşmalıdır (MUST). Metinde geçiş sırasıyla en çok 10 farklı kullanıcıya etiket bildirimi oluşmalıdır (SHALL). Yorumu yazan ve makalenin yazarı bu sayıya girmez. Öndeki eşleşmeyen etiketler sonrakileri düşürmemelidir (MUST NOT).
+Bir yorum aynı kullanıcıya en çok bir bildirim, yazanına hiç etiket bildirimi üretmemelidir (MUST). `comment` türü açık makale yazarı etiketlenince yalnızca `comment` oluşmalıdır (MUST). Metin sırasıyla en çok 10 farklı kullanıcıya etiket bildirimi oluşmalıdır (SHALL). Yazan, makale yazarı ve `mention` türünü kapatan bu sayıya girmez. Öndeki eşleşmeyen etiketler sonrakileri düşürmemelidir (MUST NOT).
 
 #### Scenario: AC-notifications-040 Aynı yorumda tekrarlanan etiket
 - **GIVEN** yazarın yayımlanmış bir makalesi ve `ali` kullanıcısı vardır
