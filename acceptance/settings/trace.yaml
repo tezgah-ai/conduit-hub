@@ -193,3 +193,9 @@ scenarios:
     then:
       - {line: 1, kind: positive, test: test_narrow_screen_save_button_does_not_overlap, file: acceptance/settings/test_settings.py}
       - {line: 2, kind: negative, test: test_narrow_screen_save_button_does_not_overlap, file: acceptance/settings/test_settings.py}
+  AC-settings-036:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_page_heading_is_left_and_bold, file: acceptance/settings/test_settings.py}
+      - {line: 2, kind: positive, test: test_page_heading_is_left_and_bold, file: acceptance/settings/test_settings.py}
+      - {line: 3, kind: positive, test: test_page_heading_is_left_and_bold, file: acceptance/settings/test_settings.py}
