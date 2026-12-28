@@ -23,6 +23,12 @@ Web uygulaması, makale sayfasının yazdırma görünümünde (`print` medya t�
 - **AND** `Makaleyi Düzenle`, `Makaleyi Sil` ve yorum yazma kutusu görünmez
 - **AND** okuyucu sayısı görünmez
 
+#### Scenario: AC-article-print-008 Devam butonu çıktıda yoktur
+- **GIVEN** ilerlemesi `50` olan oturumlu kullanıcı çok uzun bir makalenin sayfasında `Kaldığın yerden devam et` butonunu görmektedir
+- **WHEN** sayfa yazdırma görünümünde gösterilir
+- **THEN** `Kaldığın yerden devam et` butonu görünmez
+- **AND** makale başlığı ve gövde görünür
+
 ### Requirement: Çıktının altında yazının adresi
 Web uygulaması, yazdırma görünümünde gövdenin altında makalenin tam adresini (sitenin kökü ve `/article/<slug>`) bir kez yazı olarak göstermelidir (SHALL). Bu adres satırı ekran görünümünde görünmemelidir (MUST NOT).
 
