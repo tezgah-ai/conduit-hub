@@ -222,6 +222,7 @@ scenarios:
     level: ui
     then:
       - {line: 1, kind: positive, test: test_missing_article_page, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_missing_article_page, file: acceptance/articles/test_articles.py}
   AC-articles-041:
     level: ui
     then:
