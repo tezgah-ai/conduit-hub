@@ -171,12 +171,15 @@ def _exact(text):
     return re.compile(rf"^\s*{re.escape(text)}\s*$")
 
 
-def _open_as(page, username, token, path):
-    """Token'ı localStorage'a yazıp adresi açar ve oturum yüklenene kadar bekler."""
+def _open_as(page, token, path):
+    """Token'ı localStorage'a yazıp adresi açar ve oturum yüklenene kadar bekler.
+
+    `Ayarlar` linki her genişlikte görünür; username 900 px altında menüde yazmaz.
+    """
     page.goto("/")
     page.evaluate("token => localStorage.setItem('jwtToken', token)", token)
     page.goto(path)
-    expect(page.locator(".navbar")).to_contain_text(username)
+    expect(page.locator(".navbar").get_by_role("link", name="Ayarlar")).to_be_visible()
 
 
 def _item(page, article):
@@ -197,9 +200,9 @@ def _purge_dialog(page):
 
 def _open_settings_with_deleted(page, api):
     """Bir makalesini silmiş yazarla `/settings` sayfasını açar -> (token, makale)."""
-    username, token, article = _author_with_article(api)
+    _, token, article = _author_with_article(api)
     _delete(api, token, article["slug"])
-    _open_as(page, username, token, "/settings")
+    _open_as(page, token, "/settings")
     expect(_item(page, article)).to_be_visible()
     return token, article
 
@@ -215,7 +218,7 @@ def _open_purge_dialog(page, api):
 def _delete_through_ui(page, api):
     """Yazar makalesini sayfasındaki menüden onaylayarak siler -> (username, token, makale)."""
     username, token, article = _author_with_article(api)
-    _open_as(page, username, token, f"/article/{article['slug']}")
+    _open_as(page, token, f"/article/{article['slug']}")
     page.get_by_role("button", name="Diğer işlemler").click()
     page.get_by_role("button", name="Makaleyi Sil").click()
     dialog = page.get_by_role("dialog", name="Makale silinsin mi?")
@@ -702,8 +705,8 @@ def test_restore_from_settings(page, api, base_url, record_property):
 
 def test_no_deleted_articles(page, api, record_property):
     record_property("wi", "AC-article-trash-021")
-    username, token = _register(api)
-    _open_as(page, username, token, "/settings")
+    _, token = _register(api)
+    _open_as(page, token, "/settings")
     expect(page.get_by_text("Silinen yazı yok")).to_be_visible()  # AC-article-trash-021/1
     expect(page.locator(".deleted-article")).to_have_count(0)  # AC-article-trash-021/2
 
