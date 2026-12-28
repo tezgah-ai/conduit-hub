@@ -7,6 +7,7 @@ Okuyucu bir serinin devamını bekliyor ama yeni bölümü kaçırıyor. Bugün 
 ## Ne değişiyor
 
 - Seriye ait bir yazının sayfasındaki seri bölümüne `Seriyi takip et` / `Seriyi takibi bırak` butonu gelir.
+- Butonun yanında `Yeni yazı çıkınca bildirim gelir` metni görünür; takip ettikten sonra da kalır.
 - Takip edilen seride yeni bir yazı yayımlanınca takipçiye bildirim gelir. Yazarı takip etmek gerekmez.
 - Yazarı da seriyi de takip eden kişi aynı yazı için tek bildirim alır.
 - Takip yazara ve seri adına bağlıdır; harf ve boşluk farkı aynı seri sayılır.
@@ -67,6 +68,7 @@ Yok
 - Yayımlamadaki bildirim alıcıları yazarın takipçileri ile serinin takipçilerinin birleşimi olur.
 - Engelleme ve hesap silme seri takiplerini de kaldırır.
 - Makale sayfasının seri bölümüne takip butonu eklenir; yazının sahibi bugünkü gibi `İstatistikler` linkini görür.
+- Butonun gösterildiği her durumda yanında `Yeni yazı çıkınca bildirim gelir` metni eklenir.
 - `GET /api/user/article-stats` öğelerine `seriesFollowersCount` alanı eklenir.
 - İstatistik tablosunun `Yazı` hücresine seri takipçi sayısı eklenir; sütunlar değişmez.
 
