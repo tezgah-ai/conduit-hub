@@ -111,7 +111,7 @@ Sistem, `GET /api/tags` isteğine oturum istemeden 200 ile mevcut makalelerde ku
 - **THEN** `tags` dizisinde bu üç etiketin birbirine göre sırası `b-<benzersiz>`, `a-<benzersiz>`, `c-<benzersiz>` olur
 
 ### Requirement: Ana sayfada Global Feed
-Web uygulaması, `/` adresinde oturum istemeden `.feed-toggle` içinde etkin `Genel Akış` sekmesini, en yeniden eskiye `.article-preview` kartlarını ve `.sidebar` içinde API'den gelen etiketleri göstermelidir (SHALL). Kart yazarın avatarını ve username'ini, tarihi, başlığı, açıklamayı ve etiketleri göstermeli, `.preview-link` makale sayfasını açmalıdır (MUST).
+Web uygulaması, `/` adresinde oturum istemeden `.feed-toggle` içinde etkin `Genel Akış` sekmesini, `.article-preview` kartlarını en yeniden eskiye (ilk sayfada manşet en üste alınarak) ve `.sidebar` içinde API'den gelen etiketleri göstermelidir (SHALL). Kart yazarın avatarını ve username'ini, tarihi, başlığı, açıklamayı ve etiketleri göstermeli, `.preview-link` makale sayfasını açmalıdır (MUST).
 
 #### Scenario: AC-article-list-017 Ana sayfa makaleleri ve etiketleri gösterir
 - **GIVEN** az önce yayımlanmış, yeni `t` etiketli bir makale vardır
