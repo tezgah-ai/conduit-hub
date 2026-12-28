@@ -1,0 +1,70 @@
+schema: factory/trace@1
+scenarios:
+  AC-notification-preferences-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_new_account_has_all_types_enabled, file: acceptance/notification-preferences/test_notification-preferences.py}
+  AC-notification-preferences-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_disable_single_type, file: acceptance/notification-preferences/test_notification-preferences.py}
+      - {line: 2, kind: positive, test: test_disable_single_type, file: acceptance/notification-preferences/test_notification-preferences.py}
+      - {line: 3, kind: positive, test: test_disable_single_type, file: acceptance/notification-preferences/test_notification-preferences.py}
+  AC-notification-preferences-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_invalid_preferences_are_rejected, file: acceptance/notification-preferences/test_notification-preferences.py}
+      - {line: 2, kind: positive, test: test_invalid_preferences_are_rejected, file: acceptance/notification-preferences/test_notification-preferences.py}
+      - {line: 3, kind: negative, test: test_invalid_preferences_are_rejected, file: acceptance/notification-preferences/test_notification-preferences.py}
+  AC-notification-preferences-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_disabled_follow_reply_and_article, file: acceptance/notification-preferences/test_notification-preferences.py}
+      - {line: 2, kind: positive, test: test_disabled_follow_reply_and_article, file: acceptance/notification-preferences/test_notification-preferences.py}
+  AC-notification-preferences-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_disabled_favorite_comment_and_mention, file: acceptance/notification-preferences/test_notification-preferences.py}
+      - {line: 2, kind: positive, test: test_disabled_favorite_comment_and_mention, file: acceptance/notification-preferences/test_notification-preferences.py}
+  AC-notification-preferences-006:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_old_notifications_are_kept, file: acceptance/notification-preferences/test_notification-preferences.py}
+      - {line: 2, kind: positive, test: test_old_notifications_are_kept, file: acceptance/notification-preferences/test_notification-preferences.py}
+  AC-notification-preferences-007:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_reenabled_type_notifies_only_new_events, file: acceptance/notification-preferences/test_notification-preferences.py}
+      - {line: 2, kind: positive, test: test_reenabled_type_notifies_only_new_events, file: acceptance/notification-preferences/test_notification-preferences.py}
+  AC-notification-preferences-008:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_mentioned_author_with_comment_disabled, file: acceptance/notification-preferences/test_notification-preferences.py}
+      - {line: 2, kind: positive, test: test_mentioned_author_with_comment_disabled, file: acceptance/notification-preferences/test_notification-preferences.py}
+  AC-notification-preferences-009:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_mentioned_comment_owner_with_reply_disabled, file: acceptance/notification-preferences/test_notification-preferences.py}
+      - {line: 2, kind: positive, test: test_mentioned_comment_owner_with_reply_disabled, file: acceptance/notification-preferences/test_notification-preferences.py}
+  AC-notification-preferences-010:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_disabling_after_publish_time_keeps_article_notification, file: acceptance/notification-preferences/test_notification-preferences.py}
+      - {line: 2, kind: positive, test: test_disabling_after_publish_time_keeps_article_notification, file: acceptance/notification-preferences/test_notification-preferences.py}
+  AC-notification-preferences-011:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_settings_checkboxes_and_labels, file: acceptance/notification-preferences/test_notification-preferences.py}
+      - {line: 2, kind: positive, test: test_settings_checkboxes_and_labels, file: acceptance/notification-preferences/test_notification-preferences.py}
+  AC-notification-preferences-012:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_checkbox_change_is_saved_immediately, file: acceptance/notification-preferences/test_notification-preferences.py}
+      - {line: 2, kind: positive, test: test_checkbox_change_is_saved_immediately, file: acceptance/notification-preferences/test_notification-preferences.py}
+      - {line: 3, kind: negative, test: test_checkbox_change_is_saved_immediately, file: acceptance/notification-preferences/test_notification-preferences.py}
+      - {line: 4, kind: positive, test: test_checkbox_change_is_saved_immediately, file: acceptance/notification-preferences/test_notification-preferences.py}
+  AC-notification-preferences-013:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_checkbox_save_failure, file: acceptance/notification-preferences/test_notification-preferences.py}
+      - {line: 2, kind: positive, test: test_checkbox_save_failure, file: acceptance/notification-preferences/test_notification-preferences.py}
