@@ -1,0 +1,11 @@
+schema: factory/intent@1
+work_item: WI-01MAZCCQXFQPVS58Z1W4W46P9V
+issue: 457
+change_id: fix-card-button-and-toc-spacing
+repos: [conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
+depends_on: []
