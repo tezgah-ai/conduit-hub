@@ -151,6 +151,28 @@ Web uygulaması, yazı sayfasının `.article-series` bölümünde duruma göre 
 - **THEN** `ali` kullanıcısının sayfasında `.article-series` bölümü görünür
 - **AND** iki sayfada da `Seriyi takip et` ve `Seriyi takibi bırak` butonları bulunmaz
 
+### Requirement: Seri takip butonunun açıklaması
+Web uygulaması, seri takip butonu gösterildiği her durumda butonun yanında, `.article-series` içinde `Yeni yazı çıkınca bildirim gelir` metnini göstermelidir (SHALL). Metin takipten önce de sonra da görünmeli ve butonun adının parçası olmamalıdır (MUST). Butonun bulunmadığı sayfada metin de bulunmamalıdır (MUST NOT).
+
+#### Scenario: AC-series-following-027 Açıklama takipten önce ve sonra görünür
+- **GIVEN** `ayse` `ali` kullanıcısının seriye ait yazısının sayfasındadır ve seriyi takip etmemektedir
+- **WHEN** `.article-series` içindeki `Seriyi takip et` butonuna basar, sayfayı yeniler ve `Seriyi takibi bırak` butonuna basar
+- **THEN** ilk basıştan önce `.article-series` içinde `Yeni yazı çıkınca bildirim gelir` metni görünür
+- **AND** ilk basıştan sonra metin `Seriyi takibi bırak` butonunun yanında görünür
+- **AND** sayfa yenilendikten sonra metin görünür
+- **AND** ikinci basıştan sonra metin `Seriyi takip et` butonunun yanında görünür
+
+#### Scenario: AC-series-following-028 Oturumsuz ziyaretçi açıklamayı görür
+- **GIVEN** seriye ait yayımlanmış bir yazı vardır
+- **WHEN** ziyaretçi yazının sayfasını oturum açmadan açar
+- **THEN** `.article-series` içinde `Seriyi takip et` butonunun yanında `Yeni yazı çıkınca bildirim gelir` metni görünür
+
+#### Scenario: AC-series-following-029 Buton yoksa açıklama da yoktur
+- **GIVEN** `ali` kullanıcısının seriye ait bir yazısı ve seride olmayan bir yazısı vardır
+- **WHEN** `ali` seriye ait yazısını, `ayse` seride olmayan yazıyı açar
+- **THEN** `ali` kullanıcısının sayfasında `.article-series` bölümü görünür
+- **AND** iki sayfada da `Yeni yazı çıkınca bildirim gelir` metni bulunmaz
+
 ### Requirement: Seri takibi başarısız olduğunda hata
 Web uygulaması, seri takip ya da bırakma isteği başarısız olursa butonu değiştirmemeli ve `İstek tamamlanamadı` metnini göstermelidir (SHALL).
 
