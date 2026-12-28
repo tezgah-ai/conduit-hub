@@ -426,6 +426,39 @@ def test_list_and_table_size_on_phone(page, api, record_property):
     assert _sizes(page, _cells(page), 4, "18px") == ["18px"] * 4  # AC-reading-preferences-024/2
 
 
+# Kod yazısı
+
+CODE_BODY = "Paragrafta `satir ici` kod vardir.\n\n```\nblok satiri\n```"
+
+
+def _block_code(page):
+    return page.locator(".article-content pre code")
+
+
+def _inline_code(page):
+    return page.locator(".article-content p code")
+
+
+def test_code_size_at_normal(page, api, record_property):
+    record_property("wi", "AC-reading-preferences-026")
+    page.set_viewport_size({"width": 1280, "height": 720})
+    _open_body(page, api, CODE_BODY)
+    expect(_block_code(page)).to_have_css("font-size", "15px")  # AC-reading-preferences-026/1
+    expect(_inline_code(page)).to_have_css("font-size", "17.5px")  # AC-reading-preferences-026/2
+
+
+def test_largest_size_applies_to_code(page, api, record_property):
+    record_property("wi", "AC-reading-preferences-027")
+    page.set_viewport_size({"width": 1280, "height": 720})
+    _open_body(page, api, CODE_BODY)
+    _open_panel(page)
+    _size(page, "En büyük").click()
+    expect(_block_code(page)).to_have_css("font-size", "19px")  # AC-reading-preferences-027/1
+    expect(_inline_code(page)).to_have_css("font-size", "21.5px")  # AC-reading-preferences-027/2
+    # Küçük pay: piksele çevrilen satır yüksekliğinin kayan nokta yuvarlaması.
+    assert _line_height_ratio(_block_code(page)) >= 1.4 - 1e-6  # AC-reading-preferences-027/3
+
+
 # Makale yazı tipi
 
 
