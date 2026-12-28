@@ -1,0 +1,11 @@
+schema: factory/intent@1
+work_item: WI-01MAXQ6XP69C2CB3QD6JH1YYPG
+issue: 378
+change_id: improve-code-readability
+repos: [conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
+depends_on: []
