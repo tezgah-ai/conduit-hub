@@ -1,0 +1,95 @@
+schema: factory/trace@1
+scenarios:
+  AC-cover-visibility-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_new_account_shows_covers, file: acceptance/cover-visibility/test_cover_visibility.py}
+      - {line: 2, kind: positive, test: test_new_account_shows_covers, file: acceptance/cover-visibility/test_cover_visibility.py}
+  AC-cover-visibility-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_preference_is_saved_on_account, file: acceptance/cover-visibility/test_cover_visibility.py}
+      - {line: 2, kind: positive, test: test_preference_is_saved_on_account, file: acceptance/cover-visibility/test_cover_visibility.py}
+      - {line: 3, kind: positive, test: test_preference_is_saved_on_account, file: acceptance/cover-visibility/test_cover_visibility.py}
+  AC-cover-visibility-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_preference_not_sent_is_kept, file: acceptance/cover-visibility/test_cover_visibility.py}
+      - {line: 2, kind: positive, test: test_preference_not_sent_is_kept, file: acceptance/cover-visibility/test_cover_visibility.py}
+  AC-cover-visibility-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_non_boolean_preference_is_rejected, file: acceptance/cover-visibility/test_cover_visibility.py}
+      - {line: 2, kind: positive, test: test_non_boolean_preference_is_rejected, file: acceptance/cover-visibility/test_cover_visibility.py}
+      - {line: 3, kind: positive, test: test_non_boolean_preference_is_rejected, file: acceptance/cover-visibility/test_cover_visibility.py}
+  AC-cover-visibility-005:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_settings_checkbox, file: acceptance/cover-visibility/test_cover_visibility.py}
+      - {line: 2, kind: positive, test: test_settings_checkbox, file: acceptance/cover-visibility/test_cover_visibility.py}
+      - {line: 3, kind: negative, test: test_settings_checkbox, file: acceptance/cover-visibility/test_cover_visibility.py}
+  AC-cover-visibility-006:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_hide_covers_from_form, file: acceptance/cover-visibility/test_cover_visibility.py}
+      - {line: 2, kind: positive, test: test_hide_covers_from_form, file: acceptance/cover-visibility/test_cover_visibility.py}
+      - {line: 3, kind: positive, test: test_hide_covers_from_form, file: acceptance/cover-visibility/test_cover_visibility.py}
+  AC-cover-visibility-007:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_show_covers_again_from_form, file: acceptance/cover-visibility/test_cover_visibility.py}
+      - {line: 2, kind: positive, test: test_show_covers_again_from_form, file: acceptance/cover-visibility/test_cover_visibility.py}
+  AC-cover-visibility-008:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_no_covers_on_profile_and_article_page, file: acceptance/cover-visibility/test_cover_visibility.py}
+      - {line: 2, kind: negative, test: test_no_covers_on_profile_and_article_page, file: acceptance/cover-visibility/test_cover_visibility.py}
+      - {line: 3, kind: positive, test: test_no_covers_on_profile_and_article_page, file: acceptance/cover-visibility/test_cover_visibility.py}
+      - {line: 4, kind: negative, test: test_no_covers_on_profile_and_article_page, file: acceptance/cover-visibility/test_cover_visibility.py}
+  AC-cover-visibility-009:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_no_covers_on_home_tag_and_search, file: acceptance/cover-visibility/test_cover_visibility.py}
+      - {line: 2, kind: negative, test: test_no_covers_on_home_tag_and_search, file: acceptance/cover-visibility/test_cover_visibility.py}
+  AC-cover-visibility-010:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_no_covers_on_reading_list_and_drafts, file: acceptance/cover-visibility/test_cover_visibility.py}
+      - {line: 2, kind: negative, test: test_no_covers_on_reading_list_and_drafts, file: acceptance/cover-visibility/test_cover_visibility.py}
+  AC-cover-visibility-011:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_preference_applies_on_another_device, file: acceptance/cover-visibility/test_cover_visibility.py}
+  AC-cover-visibility-012:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_preference_applies_after_login, file: acceptance/cover-visibility/test_cover_visibility.py}
+  AC-cover-visibility-013:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_preference_does_not_affect_others, file: acceptance/cover-visibility/test_cover_visibility.py}
+  AC-cover-visibility-014:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_covers_return_after_logout, file: acceptance/cover-visibility/test_cover_visibility.py}
+  AC-cover-visibility-015:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_profile_art_and_editor_preview_stay, file: acceptance/cover-visibility/test_cover_visibility.py}
+      - {line: 2, kind: positive, test: test_profile_art_and_editor_preview_stay, file: acceptance/cover-visibility/test_cover_visibility.py}
+  AC-cover-visibility-016:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_lead_is_on_plain_background, file: acceptance/cover-visibility/test_cover_visibility.py}
+      - {line: 2, kind: positive, test: test_lead_is_on_plain_background, file: acceptance/cover-visibility/test_cover_visibility.py}
+      - {line: 3, kind: positive, test: test_lead_is_on_plain_background, file: acceptance/cover-visibility/test_cover_visibility.py}
+  AC-cover-visibility-017:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_article_banner_is_on_plain_background, file: acceptance/cover-visibility/test_cover_visibility.py}
+      - {line: 2, kind: positive, test: test_article_banner_is_on_plain_background, file: acceptance/cover-visibility/test_cover_visibility.py}
+      - {line: 3, kind: positive, test: test_article_banner_is_on_plain_background, file: acceptance/cover-visibility/test_cover_visibility.py}
+  AC-cover-visibility-018:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_list_rows_leave_no_room_for_cover, file: acceptance/cover-visibility/test_cover_visibility.py}

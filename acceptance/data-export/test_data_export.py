@@ -301,6 +301,19 @@ def test_export_reading_progress(api, record_property):
     assert _export(api, token).get("readingProgress") == [{**_ref(article), "progress": 40}]  # AC-data-export-016/1
 
 
+# Kapak tercihini dışa aktarma
+
+
+def test_export_cover_preference(api, record_property):
+    record_property("wi", "AC-data-export-017")
+    _, token = _register(api)
+    status, body = api.put("/api/user", {"user": {"hideCovers": True}}, token=token)
+    assert status == 200, f"ön koşul: kapak tercihi kaydedilemedi ({status}, {body})"
+    status, body = api.get(EXPORT_PATH, token=token)
+    assert status == 200  # AC-data-export-017/1
+    assert body.get("hideCovers") is True  # AC-data-export-017/2
+
+
 # Dışa aktarma yalnızca sahibine aittir
 
 
