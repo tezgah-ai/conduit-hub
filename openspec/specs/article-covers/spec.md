@@ -7,7 +7,7 @@ Her makalenin başlığından ve ilk etiketinden hesaplanan renkli kapağının 
 ## Requirements
 
 ### Requirement: Listelerde ve makale sayfasında kapak
-Web uygulaması, ekranda her `.article-preview` kartında ve makale sayfasının `.banner` alanında o makaleye ait tek bir `.cover` öğesi içinde SVG kapak göstermelidir (SHALL). Kapak süstür: `aria-hidden="true"` taşımalı ve metin içermemelidir (MUST).
+Web uygulaması, `hideCovers` açık değilse, ekranda her `.article-preview` kartında ve makale sayfasının `.banner` alanında o makaleye ait tek bir `.cover` öğesi içinde SVG kapak göstermelidir (SHALL). Kapak süstür: `aria-hidden="true"` taşımalı ve metin içermemelidir (MUST).
 
 #### Scenario: AC-article-covers-001 Kartta kapak vardır
 - **GIVEN** yeni bir kullanıcının etiketli bir makalesi vardır
@@ -63,7 +63,7 @@ Web uygulaması, kapağın desenini yalnızca başlıktan, renklerini yalnızca 
 - **AND** `.cover` zemin rengi öncekiyle aynıdır
 
 ### Requirement: Makale sayfasında kapak bandın içine sığar
-Web uygulaması, makale sayfasının kapağını `.article-page .banner` içinde, 360 px ve daha geniş ekranda yatayda taşmadan ve banddaki yazıların ve butonların üstüne binmeden göstermelidir (SHALL).
+Web uygulaması, `hideCovers` açık değilse, makale sayfasının kapağını `.article-page .banner` içinde, 360 px ve daha geniş ekranda yatayda taşmadan ve banddaki yazıların ve butonların üstüne binmeden göstermelidir (SHALL).
 
 #### Scenario: AC-article-covers-009 Kapak başlık ve butonlarla çakışmaz
 - **GIVEN** yazar uzun başlıklı, açıklamalı ve etiketli yayımlanmış makalesinin sayfasındadır
@@ -72,7 +72,7 @@ Web uygulaması, makale sayfasının kapağını `.article-page .banner` içinde
 - **AND** kapağın kutusu banddaki `h1`, açıklama, `.article-meta` ve `Makaleyi Düzenle` linkinin kutularıyla kesişmez
 
 ### Requirement: Makale sayfasının başlık bandı kapak rengindedir
-Web uygulaması, ekranda `.article-page .banner` zeminini açık, kâğıt ve koyu görünümde kapak renginde göstermelidir (SHALL). Banddaki yazıların ve butonların, üzerine gelince ve odaktayken de, görünen zeminlerine WCAG kontrast oranı en az 4.5 olmalıdır (MUST). Gövde ve sayfa zemini bu renge boyanmamalıdır (MUST NOT). Yazdırmada kapak görünmemeli, bant beyaz olmalıdır (MUST).
+Web uygulaması, `hideCovers` açık değilse, ekranda `.article-page .banner` zeminini açık, kâğıt ve koyu görünümde kapak renginde göstermelidir (SHALL). Banddaki yazıların ve butonların, üzerine gelince ve odaktayken de, görünen zeminlerine WCAG kontrast oranı en az 4.5 olmalıdır (MUST). Gövde ve sayfa zemini bu renge boyanmamalıdır (MUST NOT). Yazdırmada kapak görünmemeli, bant beyaz olmalıdır (MUST).
 
 #### Scenario: AC-article-covers-012 Bant iki temada kapak rengindedir
 - **GIVEN** açıklaması ve etiketi olan yayımlanmış bir makale vardır
@@ -110,7 +110,7 @@ Web uygulaması, ekranda `.article-page .banner` zeminini açık, kâğıt ve ko
 - **AND** iki temada da başlığın ve yazar adının o zemine kontrast oranı en az `4.5` olur
 
 ### Requirement: Profil ve okuma listesi satırlarında küçük kare kapak
-Web uygulaması, profil ve okuma listesindeki `.article-preview` satırlarında kapağı küçük bir kare olarak göstermelidir (SHALL): 900 px ve üstünde 148 px kenarlı ve başlığın solunda, altında 92 px kenarlı ve başlığın sağında. Satırda başlık, açıklama, yazar sırası korunmalı, kapak `.reading-progress` yazısının üstüne binmemelidir (MUST).
+Web uygulaması, `hideCovers` açık değilse, profil ve okuma listesindeki `.article-preview` satırlarında kapağı küçük bir kare olarak göstermelidir (SHALL): 900 px ve üstünde 148 px kenarlı ve başlığın solunda, altında 92 px kenarlı ve başlığın sağında. Satırda başlık, açıklama, yazar sırası korunmalı, kapak `.reading-progress` yazısının üstüne binmemelidir (MUST).
 
 #### Scenario: AC-article-covers-010 Geniş ekranda kapak soldadır
 - **GIVEN** kullanıcının etiketli, yayımlanmış bir makalesi okuma listesindedir ve görünüm 1280x720 px'tir

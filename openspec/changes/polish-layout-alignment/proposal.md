@@ -7,12 +7,12 @@ Yeni tasarımda göze takılan küçük kusurlar var: bazı yazılar logoyla ayn
 ## Ne değişiyor
 
 - Telefonda logo, arama kutusu ve sayfa yazılarıyla aynı yerden başlar.
-- Geniş ekranda makale ve profil sayfasının renkli bandındaki yazılar logoyla aynı yerden başlar.
+- Geniş ekranda makale ve profil sayfasının bandındaki yazılar logoyla aynı yerden başlar; kapaklar gizliyken makale bandı da.
 - Footer'daki API sürüm yazısı logoyla aynı hizaya gelir.
 - Ana sayfa sekmeleri telefonda tek satırda durur; sığmazsa yalnızca sekme satırı yana kayar.
 - Telefonda alt menüde `Okuma Listesi` yerine `Listem` yazar.
 - Bildirim sayısı varken `Bildirimler` yazısı diğer menü yazılarıyla aynı hizada kalır.
-- `Kaldığın yerden devam et` butonunun üstünde ve altında boşluk olur.
+- `Kaldığın yerden devam et` butonunun üstünde ve altında boşluk olur; kapaklar gizliyken de.
 - Geniş ekranda manşetin altındaki üç kartın üst çizgileri kalkar.
 - Makale kartlarındaki favori sayısının yanında kalp görünür.
 
@@ -53,7 +53,10 @@ Yok
 - Sekme satırı alt satıra sarar: `conduit-web:public/styles.css:797`
 - Alt menü linkinde her genişlikte `Okuma Listesi` yazar: `conduit-web:src/Navbar.tsx:84`, AC-responsive-layout-001
 - Bildirim sayısı `Bildirimler` linkinin içinde ayrı bir öğedir: `conduit-web:src/Navbar.tsx:96`
-- `Kaldığın yerden devam et` butonu başlığın üstündeki 3rem'lik boşluğa sabit konumla yerleşir: `conduit-web:src/ArticlePage.tsx:219`, `conduit-web:public/styles.css:2934`
+- `Kaldığın yerden devam et` butonu, bandın `.container` öğesinin üst kenarına sabit konumla yerleşir: `conduit-web:src/ArticlePage.tsx:224`
+- Kapaklar açıkken butona yer açan şey `.container` öğesinin 3rem'lik üst boşluğudur: `conduit-web:public/styles.css:2957`
+- Kapaklar gizliyken bu boşluk `.container` dışındadır; koda göre buton başlığın üstüne biner (çalıştırılmadı): `conduit-web:public/styles.css:1311`, `conduit-web:src/ArticlePage.tsx:224`
+- Kapaklar gizliyken makale bandı sade zemindedir ve `.container` yatayda ortalıdır: AC-cover-visibility-017
 - Her `.article-preview` kartının üst çizgisi vardır; yan yana duran üç kartta bu üç kopuk çizgi olur: `conduit-web:public/styles.css:1251`
 - Karttaki favori butonu yüklenmeyen bir simge fontuna (`ion-heart`) dayanır; yalnızca sayı görünür ve butonun adı bu sayıdır: `conduit-web:src/FavoriteButton.tsx:55`
 - Makale sayfasında aynı buton kalp simgesi ve `Favorilere Ekle (N)` adını taşır: `conduit-web:src/FavoriteButton.tsx:46`

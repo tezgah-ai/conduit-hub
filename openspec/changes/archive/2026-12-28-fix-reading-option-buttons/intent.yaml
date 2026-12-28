@@ -1,0 +1,10 @@
+schema: factory/intent@1
+work_item: WI-01MAX6T9GB4GE21MY7VDQ12XHQ
+issue: 342
+change_id: fix-reading-option-buttons
+repos: [conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []

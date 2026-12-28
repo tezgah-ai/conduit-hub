@@ -7,7 +7,7 @@ Giriş yapmış kullanıcının kendi bilgilerini API ve `/settings` sayfası ü
 ## Requirements
 
 ### Requirement: Kullanıcı bilgilerini güncelleme
-Sistem, geçerli token taşıyan `PUT /api/user` isteğinde yalnızca `user` nesnesinde gönderilen `email`, `username`, `password`, `image` ve `bio` alanlarını değiştirmeli ve güncel User döndürmelidir (SHALL). `bio` ve `image` için `null` ya da boş string değeri `null` olarak saklanmalıdır (MUST). Gönderilmeyen alanlar değişmemelidir (MUST NOT).
+Sistem, geçerli token taşıyan `PUT /api/user` isteğinde yalnızca `user` nesnesinde gönderilen `email`, `username`, `password`, `image`, `bio` ve `hideCovers` alanlarını değiştirmeli ve güncel User döndürmelidir (SHALL). `bio` ve `image` için `null` ya da boş string değeri `null` olarak saklanmalıdır (MUST). Gönderilmeyen alanlar değişmemelidir (MUST NOT).
 
 #### Scenario: AC-settings-001 Gönderilen alanlar değişir
 - **GIVEN** `jake` kullanıcısı giriş yapmıştır
@@ -48,7 +48,7 @@ Sistem, geçerli token taşıyan `PUT /api/user` isteğinde yalnızca `user` nes
 - **AND** `jakejake` ile `POST /api/users/login` 401 döner
 
 ### Requirement: Güncellemede alan doğrulaması
-Sistem, `PUT /api/user` isteğinde gönderilen `email`, `username` ya da `password` değeri `null` veya boş string ise `can't be blank`, gönderilen bir alan string değilse (`bio` ve `image` için `null` hariç) ya da `email` biçimi hatalıysa `is invalid` mesajıyla 422 döndürmelidir (SHALL). Reddedilen istek hiçbir alanı değiştirmemelidir (MUST NOT).
+Sistem, `PUT /api/user` isteğinde gönderilen `email`, `username` ya da `password` değeri `null` veya boş string ise `can't be blank`; bir metin alanı string değilse (`bio` ve `image` için `null` hariç), `hideCovers` boolean değilse ya da `email` biçimi hatalıysa `is invalid` mesajıyla 422 döndürmelidir (SHALL). Reddedilen istek hiçbir alanı değiştirmemelidir (MUST NOT).
 
 #### Scenario: AC-settings-006 Boş ve null zorunlu alanlar
 - **GIVEN** `jake` kullanıcısı giriş yapmıştır
