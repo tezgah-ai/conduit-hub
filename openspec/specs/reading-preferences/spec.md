@@ -70,7 +70,7 @@ Web uygulaması, `Düz` seçiliyken makale gövdesindeki paragraf ve listeleri t
 - **AND** `Tırnaklı` butonunun `aria-pressed` değeri `true` olur
 
 ### Requirement: Zemin seçimi
-`Zemin` grubu görünümü değiştirmelidir (SHALL): `Beyaz` açık temayı, `Kâğıt` açık temayı makale sayfasında `#f6efdf` zeminle, `Gece` koyu temayı göstermelidir. Seçim tema seçimini de saklamalıdır (MUST). Kâğıt zeminde sayfa, kart ve form zeminleri beyaz olmamalı, metin en az 4.5 kontrastla okunmalıdır (MUST). Başlık bandı her zeminde kapak renginde kalmalıdır (MUST).
+`Zemin` grubu görünümü değiştirmelidir (SHALL): `Beyaz` açık temayı, `Kâğıt` açık temayı makale sayfasında `#f6efdf` zeminle, `Gece` koyu temayı göstermelidir. Seçim tema seçimini de saklamalıdır (MUST). Kâğıt zeminde sayfa, kart ve form zeminleri beyaz olmamalı, metin en az 4.5 kontrastla okunmalıdır (MUST). `hideCovers` açık değilse başlık bandı her zeminde kapak renginde kalmalıdır (MUST).
 
 #### Scenario: AC-reading-preferences-006 Kâğıt zemini açma
 - **GIVEN** giriş yapmış kullanıcı açık temada, yorumu olan bir makalede paneli açmıştır

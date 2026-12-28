@@ -76,7 +76,7 @@ Web uygulaması, navbar'daki `Koyu tema` butonuyla açık ve koyu tema arasında
 - **AND** `localStorage`'daki `theme` değeri `light` olur
 
 ### Requirement: Koyu temada okunabilirlik
-Koyu temada web uygulaması, sayfa, kart ve form zeminlerini koyu göstermeli (SHALL; manşet, kapaklar ve makale sayfasının başlık bandı kapak rengini korur); metinlerin kendi zeminine WCAG kontrast oranı en az 4.5 olmalıdır (MUST).
+Koyu temada web uygulaması, sayfa, kart ve form zeminlerini koyu göstermeli (SHALL; `hideCovers` açık değilse manşet, kapaklar ve makale sayfasının başlık bandı kapak rengini korur); metinlerin kendi zeminine WCAG kontrast oranı en az 4.5 olmalıdır (MUST).
 
 #### Scenario: AC-theme-008 Ana sayfada koyu zeminler
 - **GIVEN** koyu tema seçilidir ve ana sayfada sayfalama gösterecek kadar makale vardır
