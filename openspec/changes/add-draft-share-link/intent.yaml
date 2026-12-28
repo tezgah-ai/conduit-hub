@@ -1,0 +1,11 @@
+schema: factory/intent@1
+work_item: WI-01MAYGNDCVVVG4ZMCCPWPEJMPR
+issue: 417
+change_id: add-draft-share-link
+repos: [conduit-api, conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
+depends_on: []
