@@ -189,3 +189,9 @@ scenarios:
       - {line: 2, kind: positive, test: test_deleted_article_buttons_shape, file: acceptance/article-trash/test_article_trash.py}
       - {line: 3, kind: positive, test: test_deleted_article_buttons_shape, file: acceptance/article-trash/test_article_trash.py}
       - {line: 4, kind: positive, test: test_deleted_article_buttons_shape, file: acceptance/article-trash/test_article_trash.py}
+  AC-article-trash-035:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_undo_error_is_aligned_with_content, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 2, kind: positive, test: test_undo_error_is_aligned_with_content, file: acceptance/article-trash/test_article_trash.py}
+      - {line: 3, kind: positive, test: test_undo_error_is_aligned_with_content, file: acceptance/article-trash/test_article_trash.py}
