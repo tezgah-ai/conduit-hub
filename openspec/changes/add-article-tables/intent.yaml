@@ -1,0 +1,12 @@
+schema: factory/intent@1
+work_item: WI-01MAXBHXSQ5QJARSBFGQFGSDXF
+issue: 355
+change_id: add-article-tables
+repos: [conduit-web]
+constraints: []
+criteria: []
+behavior_changes:
+  - {scenario: AC-articles-049, kind: modified}
+  - {scenario: AC-reading-preferences-003, kind: modified}
+nondeterministic: []
+open_questions: []
