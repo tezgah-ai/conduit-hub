@@ -537,3 +537,45 @@ def test_narrow_screen_save_button_does_not_overlap(page, api, record_property):
         or field["y"] + field["height"] <= save["y"] + EPSILON
     )
     assert apart, (save, field)  # AC-settings-035/2
+
+
+# Ayarlar sayfasının başlığı
+
+# Öğenin içindeki yazının sol kenarı; ortalanmış yazıda öğenin kutusu değil yazının kutusu ölçülür.
+_TEXT_LEFT_JS = """
+el => {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    return range.getBoundingClientRect().left;
+}
+"""
+
+
+def _page_heading(page, name):
+    heading = page.get_by_role("heading", level=1, name=name, exact=True)
+    expect(heading).to_be_visible()
+    return heading
+
+
+def _font(locator):
+    return locator.evaluate("e => [getComputedStyle(e).fontSize, getComputedStyle(e).fontWeight]")
+
+
+def test_page_heading_is_left_and_bold(page, api, record_property):
+    record_property("wi", "AC-settings-036")
+    user, token = _register(api)
+    _open_with_token(page, token, "/")
+    offsets, weights, sizes, expected_sizes = {}, {}, {}, {}
+    for viewport in (WIDE, NARROW):
+        width = viewport["width"]
+        page.set_viewport_size(viewport)
+        page.goto("/settings")
+        expect(page.locator('input[name="username"]')).to_have_value(user["username"])
+        title = _page_heading(page, "Ayarlarınız")
+        offsets[width] = abs(title.evaluate(_TEXT_LEFT_JS) - _box(_heading(page, "Profil"))["x"])
+        sizes[width], weights[width] = _font(title)
+        page.goto("/notifications")
+        expected_sizes[width] = _font(_page_heading(page, "Bildirimler"))[0]
+    assert max(offsets.values()) <= 1, offsets  # AC-settings-036/1
+    assert weights == {WIDE["width"]: "800", NARROW["width"]: "800"}  # AC-settings-036/2
+    assert sizes == expected_sizes  # AC-settings-036/3

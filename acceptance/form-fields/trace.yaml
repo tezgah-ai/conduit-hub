@@ -1,0 +1,32 @@
+schema: factory/trace@1
+scenarios:
+  AC-form-fields-001:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_editor_fields, file: acceptance/form-fields/test_form_fields.py}
+      - {line: 2, kind: positive, test: test_editor_fields, file: acceptance/form-fields/test_form_fields.py}
+      - {line: 3, kind: positive, test: test_editor_fields, file: acceptance/form-fields/test_form_fields.py}
+  AC-form-fields-002:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_settings_fields, file: acceptance/form-fields/test_form_fields.py}
+      - {line: 2, kind: positive, test: test_settings_fields, file: acceptance/form-fields/test_form_fields.py}
+      - {line: 3, kind: positive, test: test_settings_fields, file: acceptance/form-fields/test_form_fields.py}
+  AC-form-fields-003:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_auth_and_password_fields, file: acceptance/form-fields/test_form_fields.py}
+      - {line: 2, kind: positive, test: test_auth_and_password_fields, file: acceptance/form-fields/test_form_fields.py}
+      - {line: 3, kind: positive, test: test_auth_and_password_fields, file: acceptance/form-fields/test_form_fields.py}
+  AC-form-fields-004:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_search_field, file: acceptance/form-fields/test_form_fields.py}
+      - {line: 2, kind: positive, test: test_search_field, file: acceptance/form-fields/test_form_fields.py}
+      - {line: 3, kind: positive, test: test_search_field, file: acceptance/form-fields/test_form_fields.py}
+  AC-form-fields-005:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_multiline_fields_font_size, file: acceptance/form-fields/test_form_fields.py}
+      - {line: 2, kind: positive, test: test_multiline_fields_font_size, file: acceptance/form-fields/test_form_fields.py}
+      - {line: 3, kind: positive, test: test_multiline_fields_font_size, file: acceptance/form-fields/test_form_fields.py}
