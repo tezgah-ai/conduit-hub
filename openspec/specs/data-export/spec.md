@@ -80,7 +80,7 @@ Aynı cevap `favorites`, `readArticles` ve `readLaterArticles` (`{slug, title}`)
 - **AND** cevap metninde `ayse` kullanıcısının username'i geçmez
 
 ### Requirement: Dışa aktarma yalnızca sahibine aittir
-Sistem, `GET /api/user/export` isteğinde token yoksa ya da geçersizse veya hesabı silinmişse 401 döndürmelidir (SHALL). Cevap başkalarının e-postasını, taslaklarını, makale gövdelerini ve yorum metinlerini içermemelidir (MUST NOT).
+Sistem, `GET /api/user/export` isteğinde token yoksa ya da geçersizse veya hesabı silinmişse 401 döndürmelidir (SHALL). Hesap veriler okunurken silinirse de cevap 401 olmalı, yarım veriyle 200 ya da sunucu hatası dönmemelidir (MUST). Cevap başkalarının e-postasını, taslaklarını, makale gövdelerini ve yorum metinlerini içermemelidir (MUST NOT).
 
 #### Scenario: AC-data-export-009 Başkasının içeriği bulunmaz
 - **GIVEN** `veli` kullanıcısının bir taslağı ve yayımlanmış bir makalesi vardır, `ali` bu makaleyi favorilemiş ve `veli` de `ali` kullanıcısının makalesine yorum yazmıştır
@@ -102,6 +102,14 @@ Sistem, `GET /api/user/export` isteğinde token yoksa ya da geçersizse veya hes
 - **WHEN** istemci eski token ile `GET /api/user/export` çağırır
 - **THEN** HTTP status 401 döner
 - **AND** gövde `{"errors": {"token": ["is invalid"]}}` olur
+
+#### Scenario: AC-data-export-023 Dışa aktarma sırasında hesap silinir
+- **GIVEN** yeni bir kullanıcının bir makalesi ve bu makalede bir yorumu vardır
+- **WHEN** kullanıcı `GET /api/user/export` çağırırken aynı anda hesabını siler
+- **THEN** dışa aktarma isteği HTTP status 200 ya da 401 döner
+- **AND** 200 döndüğünde `articles` ve `comments` alanlarında makale ile yorum bulunur
+- **AND** 401 döndüğünde gövde `{"errors": {"token": ["is invalid"]}}` olur
+- **AND** hesap silme isteği HTTP status 204 döner
 
 ### Requirement: Ayarlar sayfasından veri indirme
 Web uygulaması, `/settings` sayfasında `Verilerimi İndir` butonu sunmalı ve basılınca dışa aktarma cevabını `conduit-verilerim.json` adlı dosya olarak indirmelidir (SHALL). İstek başarısızsa dosya inmemeli ve `.error-messages` listesinde `İstek tamamlanamadı` görünmelidir (MUST).
