@@ -25,3 +25,17 @@ scenarios:
     level: ui
     then:
       - {line: 1, kind: positive, test: test_save_and_cancel_are_apart, file: acceptance/button-style/test_button_style.py}
+  AC-button-style-006:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_reading_option_buttons, file: acceptance/button-style/test_button_style.py}
+      - {line: 2, kind: positive, test: test_reading_option_buttons, file: acceptance/button-style/test_button_style.py}
+      - {line: 3, kind: positive, test: test_reading_option_buttons, file: acceptance/button-style/test_button_style.py}
+      - {line: 4, kind: positive, test: test_reading_option_buttons, file: acceptance/button-style/test_button_style.py}
+      - {line: 5, kind: positive, test: test_reading_option_buttons, file: acceptance/button-style/test_button_style.py}
+      - {line: 6, kind: positive, test: test_reading_option_buttons, file: acceptance/button-style/test_button_style.py}
+  AC-button-style-007:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_bold_follows_selection, file: acceptance/button-style/test_button_style.py}
+      - {line: 2, kind: positive, test: test_bold_follows_selection, file: acceptance/button-style/test_button_style.py}
