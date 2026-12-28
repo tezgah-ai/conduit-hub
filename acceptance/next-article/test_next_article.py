@@ -497,3 +497,27 @@ def test_no_back_and_forth_between_two_articles(page, api, record_property):
     _next_link(page, first).click()
     expect(_banner_title(page)).to_have_text(first["title"])
     expect(_next_section(page)).to_contain_text(other["title"])  # AC-next-article-020/1
+
+
+# Sıradaki yazı okuma sütununda
+
+
+def test_suggestion_is_aligned_with_text_on_wide_screen(page, api, record_property):
+    record_property("wi", "AC-next-article-022")
+    tag = _unique("x")
+    _, token = _register(api)
+    expected = _create_article(api, token, tag)  # A
+    current = _create_article(api, token, tag)  # R
+    left, right = {}, {}
+    for width in (1000, 1280):
+        page.set_viewport_size({"width": width, "height": 800})
+        page.goto(f"/article/{current['slug']}")
+        content = page.locator(".article-content")
+        expect(content).to_be_visible()
+        expect(_next_link(page, expected)).to_be_visible()
+        page.wait_for_load_state("networkidle")
+        content_box, section_box = content.bounding_box(), _next_section(page).bounding_box()
+        left[width] = abs(section_box["x"] - content_box["x"])
+        right[width] = abs(section_box["x"] + section_box["width"] - content_box["x"] - content_box["width"])
+    assert all(difference <= 1 for difference in left.values()), f"sol kenar farkı: {left}"  # AC-next-article-022/1
+    assert all(difference <= 1 for difference in right.values()), f"sağ kenar farkı: {right}"  # AC-next-article-022/2

@@ -212,3 +212,14 @@ scenarios:
         kind: negative
         test: test_delete_dialog_says_it_can_be_undone
         file: acceptance/article-layout/test_article_layout.py
+  AC-article-layout-021:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_heading_does_not_stick_to_the_top
+        file: acceptance/article-layout/test_article_layout.py
+      - line: 2
+        kind: positive
+        test: test_heading_does_not_stick_to_the_top
+        file: acceptance/article-layout/test_article_layout.py
