@@ -92,7 +92,7 @@ jobs:
           tekrar() { for i in 1 2 3; do timeout 60 "$@" && return 0; echo "::warning::kurulum yinelendi ($i): $*"; done; return 1; }
           tekrar python -m pip install -q --disable-pip-version-check -r requirements-dev.txt
           tekrar python -m playwright install --only-shell chromium
-      - uses: tezgah-ai/factory-policy/.github/actions/ci@d1686c17c0e3b7028694c01b1fa66ddab00f331c  # factory-policy main
+      - uses: tezgah-ai/factory-policy/.github/actions/ci@129279a74597c226487f14ec4017285cef8d53c1  # factory-policy main
         with:
           commit: ${{ github.sha }}
           shard: ${{ matrix.part }}
@@ -103,7 +103,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - if: needs.part.result != 'skipped'
-        uses: tezgah-ai/factory-policy/.github/actions/merge-reports@d1686c17c0e3b7028694c01b1fa66ddab00f331c  # factory-policy main
+        uses: tezgah-ai/factory-policy/.github/actions/merge-reports@129279a74597c226487f14ec4017285cef8d53c1  # factory-policy main
         with:
           count: 4
       - env:
