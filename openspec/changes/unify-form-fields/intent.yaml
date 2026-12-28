@@ -1,0 +1,10 @@
+schema: factory/intent@1
+work_item: WI-01MAXBHWW7VF585FXRGW4S3MCH
+issue: 356
+change_id: unify-form-fields
+repos: [conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
