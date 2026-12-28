@@ -1,0 +1,11 @@
+schema: factory/intent@1
+work_item: WI-01MAZCCN9VVD92N0QDP3FNN5HN
+issue: 459
+change_id: fix-concurrent-deletion-errors
+repos: [conduit-api]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: [AC-comment-moderation-023, AC-comment-moderation-024, AC-data-export-023]
+open_questions: []
+depends_on: []
