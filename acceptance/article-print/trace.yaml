@@ -47,3 +47,12 @@ scenarios:
     then:
       - {line: 1, kind: negative, test: test_wide_table_fits_on_paper, file: acceptance/article-print/test_article_print.py}
       - {line: 2, kind: negative, test: test_wide_table_fits_on_paper, file: acceptance/article-print/test_article_print.py}
+  AC-article-print-010:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_missing_article_message_is_printed, file: acceptance/article-print/test_article_print.py}
+  AC-article-print-011:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_load_error_message_is_printed, file: acceptance/article-print/test_article_print.py}
+      - {line: 2, kind: negative, test: test_load_error_message_is_printed, file: acceptance/article-print/test_article_print.py}

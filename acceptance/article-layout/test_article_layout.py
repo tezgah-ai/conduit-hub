@@ -537,3 +537,103 @@ def test_heading_does_not_stick_to_the_top(page, api, record_property):
         tops[width] = _settled_top(page, heading)
     assert all(top >= 20 for top in tops.values()), f"başlığın üst kenarı: {tops}"  # AC-article-layout-021/1
     assert all(top <= 32 for top in tops.values()), f"başlığın üst kenarı: {tops}"  # AC-article-layout-021/2
+
+
+# Favori ve okuma listesi hatası görünür
+
+
+def _settled_scroll(page):
+    """Kaydırma bitince `scrollY`: art arda 5 okuma aynı kalana kadar en çok 10 sn bekler."""
+    position, same = page.evaluate("() => window.scrollY"), 0
+    for _ in range(100):
+        page.wait_for_timeout(100)
+        current = page.evaluate("() => window.scrollY")
+        same = same + 1 if current == position else 0
+        position = current
+        if same == 5:
+            break
+    return position
+
+
+def _open_long_article_as_reader(page, api, width, height):
+    """Yazar olmayan oturumlu kullanıcı uzun gövdeli makaleyi açar -> slug."""
+    _, _, article = _published_article(api, body=LONG_BODY)
+    reader, token = _register(api)
+    _set_width(page, width, height)
+    _open_as(page, reader, token, f"/article/{article['slug']}")
+    _wait_for_article(page)
+    return article["slug"]
+
+
+def _fail_with_500(page, path):
+    page.route(f"**{path}", lambda route: route.fulfill(status=500, body="error"))
+
+
+def _request_error(page):
+    return page.locator(".error-messages", has_text="İstek tamamlanamadı")
+
+
+def _scroll_near_the_end(page, button):
+    _scroll_to(page, 0.7)
+    # Ön koşul: düğme ekrandadır (tıklama sayfayı kaydırmaz), metnin başı ekranda değildir.
+    expect(button).to_be_in_viewport()
+    expect(_paragraph(page)).not_to_be_in_viewport()
+
+
+def _click_and_wait_for_response(page, button, path):
+    with page.expect_response(lambda r: r.url.endswith(path) and r.request.method == "POST"):
+        button.click()
+
+
+def test_favorite_error_is_brought_into_view_on_phone(page, api, record_property):
+    record_property("wi", "AC-article-layout-022")
+    slug = _open_long_article_as_reader(page, api, 360, 740)
+    path = f"/api/articles/{slug}/favorite"
+    _fail_with_500(page, path)
+    button = _toolbar(page).get_by_role("button", name="Favorilere Ekle")
+    _scroll_near_the_end(page, button)
+    _click_and_wait_for_response(page, button, path)
+    expect(_request_error(page)).to_be_in_viewport(ratio=0.99)  # AC-article-layout-022/1
+
+
+def test_read_later_error_is_brought_into_view_on_wide_screen(page, api, record_property):
+    record_property("wi", "AC-article-layout-023")
+    slug = _open_long_article_as_reader(page, api, 1280, 720)
+    path = f"/api/articles/{slug}/read-later"
+    _fail_with_500(page, path)
+    button = _toolbar(page).get_by_role("button", name="Sonra Oku")
+    _scroll_near_the_end(page, button)
+    _click_and_wait_for_response(page, button, path)
+    expect(_request_error(page)).to_be_in_viewport(ratio=0.99)  # AC-article-layout-023/1
+
+
+def test_same_error_is_brought_into_view_again(page, api, record_property):
+    record_property("wi", "AC-article-layout-024")
+    slug = _open_long_article_as_reader(page, api, 360, 740)
+    path = f"/api/articles/{slug}/favorite"
+    _fail_with_500(page, path)
+    button = _toolbar(page).get_by_role("button", name="Favorilere Ekle")
+    _scroll_near_the_end(page, button)
+    _click_and_wait_for_response(page, button, path)
+    expect(_request_error(page)).to_be_visible()
+    # İlk hatanın başlattığı kaydırma bitmeden yeniden kaydırılmaz.
+    _settled_scroll(page)
+    _scroll_near_the_end(page, button)
+    expect(_request_error(page)).not_to_be_in_viewport()
+    _click_and_wait_for_response(page, button, path)
+    expect(_request_error(page)).to_be_in_viewport(ratio=0.99)  # AC-article-layout-024/1
+
+
+def test_successful_action_does_not_scroll(page, api, record_property):
+    record_property("wi", "AC-article-layout-025")
+    slug = _open_long_article_as_reader(page, api, 1280, 720)
+    path = f"/api/articles/{slug}/favorite"
+    button = _toolbar(page).get_by_role("button", name="Favorilere Ekle")
+    _scroll_to(page, 0.5)
+    expect(button).to_be_in_viewport()
+    before = _settled_scroll(page)
+    assert before > 0, "ön koşul: sayfa ortasına kaydırılamadı"
+    _click_and_wait_for_response(page, button, path)
+    changed = _toolbar(page).get_by_role("button", name="Favorilerden Çıkar")
+    expect(changed).to_have_accessible_name("Favorilerden Çıkar (1)")  # AC-article-layout-025/1
+    assert _settled_scroll(page) == before  # AC-article-layout-025/2
