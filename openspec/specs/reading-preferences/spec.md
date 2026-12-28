@@ -25,7 +25,7 @@ Makale sayfası herkese `Okuma ayarları` butonu göstermelidir (SHALL). Buton, 
 - **AND** `Yazı boyutu` grubu görünmez
 
 ### Requirement: Makale yazı boyutu
-Web uygulaması makale gövdesindeki paragraf, liste, tablo, alıntı, başlık ve kod yazısını seçilen kademeye göre göstermelidir (SHALL). `Normal`de paragraf, liste, tablo ve alıntı yazısı 900 px ve üstünde 20 px, altında 18 px; başlık ve kod bloğu bugünkü boyuttur. `Küçük` bundan 2 px küçük, `Büyük` 2 px büyük, `En büyük` 4 px büyüktür. Satır yüksekliği yazıyla birlikte büyümelidir (MUST).
+Web uygulaması makale gövdesindeki paragraf, liste, tablo, alıntı, başlık ve kod yazısını seçilen kademeye göre göstermelidir (SHALL). `Normal`de paragraf, liste, tablo ve alıntı 900 px ve üstünde 20, altında 18 px; başlık bugünkü boyut, kod bloğu 15 px, satır içi kod çevre yazının 0,875 katıdır. `Küçük` bundan 2 px küçük, `Büyük` 2 px büyük, `En büyük` 4 px büyüktür. Satır yüksekliği yazıyla birlikte büyümelidir (MUST).
 
 #### Scenario: AC-reading-preferences-003 Yazıyı büyütme
 - **GIVEN** gövdesinde bir paragraf, bir liste ve bir `##` başlığı olan makalede panel açıktır
@@ -72,6 +72,19 @@ Web uygulaması makale gövdesindeki paragraf, liste, tablo, alıntı, başlık 
 - **WHEN** ziyaretçi makale sayfasını açar
 - **THEN** liste öğesinin hesaplanan `font-size` değeri `18px` olur
 - **AND** tablo hücresinin hesaplanan `font-size` değeri `18px` olur
+
+#### Scenario: AC-reading-preferences-026 Normal kademede kod boyu
+- **GIVEN** gövdesinde bir paragraf içinde satır içi kod ve ayrıca bir kod bloğu olan bir makale vardır, saklı seçim yoktur ve görünüm 1280 px genişliğindedir
+- **WHEN** ziyaretçi makale sayfasını açar
+- **THEN** `pre code` yazısının hesaplanan `font-size` değeri `15px` olur
+- **AND** satır içi `code` öğesinin hesaplanan `font-size` değeri `17.5px` olur
+
+#### Scenario: AC-reading-preferences-027 Büyütünce kod da büyür
+- **GIVEN** gövdesinde satır içi kod ve bir kod bloğu olan makalede 1280 px genişlikte panel açıktır
+- **WHEN** ziyaretçi `En büyük` butonuna basar
+- **THEN** `pre code` yazısının hesaplanan `font-size` değeri `19px` olur
+- **AND** satır içi `code` öğesinin hesaplanan `font-size` değeri `21.5px` olur
+- **AND** `pre code` yazısının hesaplanan `line-height` değeri yazı boyutunun en az `1.4` katı olur
 
 ### Requirement: Makale yazı tipi
 Web uygulaması, `Düz` seçiliyken makale gövdesindeki paragraf ve listeleri tırnaksız (`sans-serif`), `Tırnaklı` seçiliyken gövde paragraflarını tırnaklı (`serif`) yazı tipiyle göstermelidir (SHALL). Seçim yoksa `Tırnaklı` geçerli olmalıdır (MUST). Makale başlığı ve yorumlar etkilenmemelidir (MUST NOT).
