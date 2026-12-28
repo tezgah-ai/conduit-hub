@@ -1,6 +1,6 @@
 ## Purpose
 
-Kullanıcının yazarı takip etmeden bir yazı serisini takip etmesini ve serinin yeni yazılarından bildirimle haberdar olmasını tanımlar.
+Kullanıcının yazarı takip etmeden bir yazı serisini takip etmesini, serinin yeni yazılarından bildirimle haberdar olmasını ve yazarın serisinin takipçi sayısını görmesini tanımlar.
 
 ## ADDED Requirements
 
@@ -159,3 +159,37 @@ Web uygulaması, seri takip ya da bırakma isteği başarısız olursa butonu de
 - **WHEN** `Seriyi takip et` butonuna basar
 - **THEN** sayfada `İstek tamamlanamadı` metni görünür
 - **AND** `Seriyi takip et` butonu görünür
+
+### Requirement: İstatistik cevabında seri takipçi sayısı
+Sistem, `GET /api/user/article-stats` cevabının her öğesinde `seriesFollowersCount` alanını döndürmelidir (SHALL): yazı bir serideyse o serinin o andaki takipçi sayısı, serisizse `null`. Takibi bırakan, engelleme yüzünden takibi kaldırılan ve hesabını silen kullanıcı sayılmamalıdır (MUST NOT).
+
+#### Scenario: AC-series-following-023 Serinin takipçi sayısı
+- **GIVEN** `ali` kullanıcısının `series` değeri `İleri Go` olan `A`, `ileri  go` olan `B`, `Rust notları` olan `C` ve serisiz `D` yazısı yayımlanmıştır; `ayse` ve `veli` `A` yazısından seriyi takip etmektedir
+- **WHEN** `ali` `GET /api/user/article-stats` çağırır
+- **THEN** `A` öğesinin `seriesFollowersCount` değeri `2` olur
+- **AND** `B` öğesinin `seriesFollowersCount` değeri `2` olur
+- **AND** `C` öğesinin `seriesFollowersCount` değeri `0` olur
+- **AND** `D` öğesinin `seriesFollowersCount` değeri `null` olur
+
+#### Scenario: AC-series-following-024 Ayrılan takipçi sayılmaz
+- **GIVEN** `ali` kullanıcısının bir serisini üç kullanıcı takip etmektedir
+- **WHEN** biri takibi bırakır, `ali` ikincisini engeller, üçüncüsü hesabını siler ve `ali` `GET /api/user/article-stats` çağırır
+- **THEN** serideki yazının `seriesFollowersCount` değeri `0` olur
+
+### Requirement: İstatistik tablosunda seri takipçi sayısı
+Web uygulaması, `/stats` tablosunda seriye ait yazının `Yazı` hücresinde, başlık linkinin yanında `.series-followers` öğesiyle `Seri takipçisi: <n>` metnini göstermelidir (SHALL). Sayı sıfırsa da gösterilmeli, serisiz yazıda öğe bulunmamalıdır (MUST). Metin linkin parçası olmamalı ve tabloya sütun eklenmemelidir (MUST NOT).
+
+#### Scenario: AC-series-following-025 Tabloda takipçi sayısı
+- **GIVEN** yazarın iki serisinde birer yazısı ve serisiz bir yazısı vardır; serilerden yalnızca birinin bir takipçisi vardır
+- **WHEN** yazar `/stats` adresini açar
+- **THEN** takip edilen serideki yazının `Yazı` hücresinde `Seri takipçisi: 1` metni görünür
+- **AND** öteki serideki yazının `Yazı` hücresinde `Seri takipçisi: 0` metni görünür
+- **AND** serisiz yazının satırında `.series-followers` öğesi bulunmaz
+- **AND** takip edilen serideki yazının link metni yalnızca yazının başlığıdır
+- **AND** tablonun sütun başlıkları sırayla `Yazı`, `Okunma`, `Beğeni`, `Yorum` olur
+
+#### Scenario: AC-series-following-026 Telefonda takipçi sayısı sığar
+- **GIVEN** yazarın seriye ait, başlığı boşluksuz 100 karakter olan yayımlanmış bir yazısı vardır ve ekran 360x740 px'tir
+- **WHEN** yazar `/stats` adresini açar
+- **THEN** `.series-followers` öğesi tamamen ekranın içinde görünür
+- **AND** sayfa yatay kaydırılamaz
