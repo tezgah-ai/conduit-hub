@@ -563,7 +563,9 @@ def test_javascript_link_is_inert(page, api, record_property):
 def test_missing_article_page(page, record_property):
     record_property("wi", "AC-articles-040")
     page.goto("/article/no-such-article")
-    expect(page.get_by_text("Makale bulunamadı").first).to_be_visible()  # AC-articles-040/1
+    not_found = page.locator(".not-found-page")
+    expect(not_found.get_by_text("Sayfa bulunamadı", exact=True)).to_be_visible()  # AC-articles-040/1
+    expect(not_found.get_by_role("link", name="Ana sayfaya dön", exact=True)).to_be_visible()  # AC-articles-040/2
 
 
 # Makale sayfasında yazar işlemleri
