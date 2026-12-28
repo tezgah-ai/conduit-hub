@@ -1,0 +1,70 @@
+schema: factory/trace@1
+scenarios:
+  AC-article-stats-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_article_counts, file: acceptance/article-stats/test_article_stats.py}
+      - {line: 2, kind: positive, test: test_article_counts, file: acceptance/article-stats/test_article_stats.py}
+      - {line: 3, kind: positive, test: test_article_counts, file: acceptance/article-stats/test_article_stats.py}
+      - {line: 4, kind: positive, test: test_article_counts, file: acceptance/article-stats/test_article_stats.py}
+      - {line: 5, kind: positive, test: test_article_counts, file: acceptance/article-stats/test_article_stats.py}
+      - {line: 6, kind: positive, test: test_article_counts, file: acceptance/article-stats/test_article_stats.py}
+  AC-article-stats-002:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_only_own_published_articles_are_listed, file: acceptance/article-stats/test_article_stats.py}
+      - {line: 2, kind: positive, test: test_only_own_published_articles_are_listed, file: acceptance/article-stats/test_article_stats.py}
+  AC-article-stats-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_user_without_published_articles_gets_empty_list, file: acceptance/article-stats/test_article_stats.py}
+      - {line: 2, kind: positive, test: test_user_without_published_articles_gets_empty_list, file: acceptance/article-stats/test_article_stats.py}
+  AC-article-stats-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_stats_require_token, file: acceptance/article-stats/test_article_stats.py}
+      - {line: 2, kind: positive, test: test_stats_require_token, file: acceptance/article-stats/test_article_stats.py}
+  AC-article-stats-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_most_read_article_is_first, file: acceptance/article-stats/test_article_stats.py}
+  AC-article-stats-006:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_replies_are_counted_and_hidden_comments_are_not, file: acceptance/article-stats/test_article_stats.py}
+  AC-article-stats-007:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_table_shows_counts, file: acceptance/article-stats/test_article_stats.py}
+      - {line: 2, kind: positive, test: test_table_shows_counts, file: acceptance/article-stats/test_article_stats.py}
+      - {line: 3, kind: positive, test: test_table_shows_counts, file: acceptance/article-stats/test_article_stats.py}
+  AC-article-stats-008:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_title_leads_to_article, file: acceptance/article-stats/test_article_stats.py}
+  AC-article-stats-009:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_more_than_twenty_articles_are_on_one_page, file: acceptance/article-stats/test_article_stats.py}
+  AC-article-stats-010:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_user_without_articles_sees_empty_message, file: acceptance/article-stats/test_article_stats.py}
+      - {line: 2, kind: negative, test: test_user_without_articles_sees_empty_message, file: acceptance/article-stats/test_article_stats.py}
+  AC-article-stats-011:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_visitor_is_sent_to_login, file: acceptance/article-stats/test_article_stats.py}
+  AC-article-stats-012:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_table_fits_phone, file: acceptance/article-stats/test_article_stats.py}
+      - {line: 2, kind: positive, test: test_table_fits_phone, file: acceptance/article-stats/test_article_stats.py}
+  AC-article-stats-013:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_own_profile_link_opens_stats, file: acceptance/article-stats/test_article_stats.py}
+  AC-article-stats-014:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_other_profile_has_no_stats_link, file: acceptance/article-stats/test_article_stats.py}
