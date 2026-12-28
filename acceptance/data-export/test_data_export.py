@@ -347,7 +347,6 @@ def test_export_series_name(api, record_property):
     assert exported[without_series["slug"]].get("series", "alan yok") is None  # AC-data-export-019/2
 
 
-<<<<<<< HEAD
 # Takip edilen etiketleri dışa aktarma
 
 
@@ -360,7 +359,8 @@ def test_export_followed_tags(api, record_property):
         status, body = api.post(f"/api/tags/{tag}/follow", token=token)
         assert status == 200, f"ön koşul: etiket takip edilemedi ({status}, {body})"
     assert _export(api, token).get("followedTags") == [a, b]  # AC-data-export-020/1
-=======
+
+
 # Eski sürümleri dışa aktarma
 
 
@@ -376,7 +376,6 @@ def test_export_article_versions(api, record_property):
     assert [version.get("body") for version in versions] == ["birinci"]  # AC-data-export-022/1
     assert {"savedAt", "title", "description", "tagList"} <= set(versions[0])  # AC-data-export-022/2
     assert exported[untouched["slug"]].get("versions") == []  # AC-data-export-022/3
->>>>>>> origin/main
 
 
 # Dışa aktarma yalnızca sahibine aittir
