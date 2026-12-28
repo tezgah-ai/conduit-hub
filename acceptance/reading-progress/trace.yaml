@@ -114,3 +114,8 @@ scenarios:
       - {line: 2, kind: positive, test: test_resume_button_has_site_button_style, file: acceptance/reading-progress/test_reading_progress.py}
       - {line: 3, kind: positive, test: test_resume_button_has_site_button_style, file: acceptance/reading-progress/test_reading_progress.py}
       - {line: 4, kind: positive, test: test_resume_button_has_site_button_style, file: acceptance/reading-progress/test_reading_progress.py}
+  AC-reading-progress-025:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_restored_article_keeps_progress, file: acceptance/reading-progress/test_reading_progress.py}
+      - {line: 2, kind: positive, test: test_restored_article_keeps_progress, file: acceptance/reading-progress/test_reading_progress.py}
