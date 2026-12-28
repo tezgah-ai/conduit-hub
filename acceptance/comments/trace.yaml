@@ -355,3 +355,98 @@ scenarios:
       - {line: 1, kind: positive, test: test_comment_after_closed_while_page_open, file: acceptance/comments/test_comments.py}
       - {line: 2, kind: positive, test: test_comment_after_closed_while_page_open, file: acceptance/comments/test_comments.py}
       - {line: 3, kind: negative, test: test_comment_after_closed_while_page_open, file: acceptance/comments/test_comments.py}
+  AC-comments-063:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_most_liked_comment_is_first, file: acceptance/comments/test_comments.py}
+  AC-comments-064:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_newest_comment_wins_like_tie, file: acceptance/comments/test_comments.py}
+  AC-comments-065:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_replies_move_with_top_comment, file: acceptance/comments/test_comments.py}
+  AC-comments-066:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_liked_reply_stays_under_parent, file: acceptance/comments/test_comments.py}
+  AC-comments-067:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_hidden_comment_is_not_moved_to_top, file: acceptance/comments/test_comments.py}
+  AC-comments-068:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_new_comment_goes_below_top_comment, file: acceptance/comments/test_comments.py}
+  AC-comments-069:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_like_reorders_only_after_reload, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: positive, test: test_like_reorders_only_after_reload, file: acceptance/comments/test_comments.py}
+  AC-comments-070:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_orphan_reply_can_be_top_comment, file: acceptance/comments/test_comments.py}
+  AC-comments-071:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_written_url_is_a_link, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: positive, test: test_written_url_is_a_link, file: acceptance/comments/test_comments.py}
+  AC-comments-072:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_named_link, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: positive, test: test_named_link, file: acceptance/comments/test_comments.py}
+  AC-comments-073:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_unsafe_address_is_not_a_link, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: positive, test: test_unsafe_address_is_not_a_link, file: acceptance/comments/test_comments.py}
+  AC-comments-074:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_underscore_inside_address_is_kept, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: positive, test: test_underscore_inside_address_is_kept, file: acceptance/comments/test_comments.py}
+      - {line: 3, kind: negative, test: test_underscore_inside_address_is_kept, file: acceptance/comments/test_comments.py}
+  AC-comments-075:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_long_link_does_not_overflow_on_phone, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: positive, test: test_long_link_does_not_overflow_on_phone, file: acceptance/comments/test_comments.py}
+  AC-comments-076:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_send_bold_and_italic_comment, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: positive, test: test_send_bold_and_italic_comment, file: acceptance/comments/test_comments.py}
+      - {line: 3, kind: positive, test: test_send_bold_and_italic_comment, file: acceptance/comments/test_comments.py}
+      - {line: 4, kind: positive, test: test_send_bold_and_italic_comment, file: acceptance/comments/test_comments.py}
+  AC-comments-077:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_editor_shows_written_text, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: positive, test: test_editor_shows_written_text, file: acceptance/comments/test_comments.py}
+  AC-comments-078:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_reply_is_formatted, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: positive, test: test_reply_is_formatted, file: acceptance/comments/test_comments.py}
+  AC-comments-079:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_other_markdown_stays_plain, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: negative, test: test_other_markdown_stays_plain, file: acceptance/comments/test_comments.py}
+  AC-comments-080:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_image_syntax_shows_no_image, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: positive, test: test_image_syntax_shows_no_image, file: acceptance/comments/test_comments.py}
+  AC-comments-081:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_marks_that_are_not_formatting, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: negative, test: test_marks_that_are_not_formatting, file: acceptance/comments/test_comments.py}
+  AC-comments-082:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_address_is_shown_undecoded, file: acceptance/comments/test_comments.py}

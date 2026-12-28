@@ -367,3 +367,29 @@ scenarios:
         kind: positive
         test: test_sans_font_applies_to_table
         file: acceptance/reading-preferences/test_reading_preferences.py
+  AC-reading-preferences-026:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_code_size_at_normal
+        file: acceptance/reading-preferences/test_reading_preferences.py
+      - line: 2
+        kind: positive
+        test: test_code_size_at_normal
+        file: acceptance/reading-preferences/test_reading_preferences.py
+  AC-reading-preferences-027:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_largest_size_applies_to_code
+        file: acceptance/reading-preferences/test_reading_preferences.py
+      - line: 2
+        kind: positive
+        test: test_largest_size_applies_to_code
+        file: acceptance/reading-preferences/test_reading_preferences.py
+      - line: 3
+        kind: positive
+        test: test_largest_size_applies_to_code
+        file: acceptance/reading-preferences/test_reading_preferences.py

@@ -142,7 +142,7 @@ Sistem, silinen makalenin yorumlarını okunamaz yapmalıdır (SHALL). Yorumlar 
 - **AND** `GET /api/articles/:slug/comments` 404 döner
 
 ### Requirement: Makale sayfasında yorumları gösterme
-Web uygulaması, `/article/:slug` sayfasında oturum istemeden makalenin, ziyaretçinin ya da kullanıcının görebildiği yorumlarını göstermeli, üst düzey yorumları en yeniden eskiye sıralamalıdır (SHALL). Her yorum `.card` içinde, metni `.card-block` içinde, sahibinin username'i ve `.comment-author-img` avatarı ile gösterilmelidir (MUST). Yorum metni düz metin olarak gösterilmeli, içindeki HTML çalıştırılmamalıdır (MUST NOT).
+Web uygulaması, `/article/:slug` sayfasında oturum istemeden makalenin, ziyaretçinin ya da kullanıcının görebildiği yorumlarını göstermeli, öteki üst düzey yorumları en yeniden eskiye sıralamalıdır (SHALL). Her yorum `.card` içinde, metni `.card-block` içinde, sahibinin username'i ve `.comment-author-img` avatarı ile gösterilmelidir (MUST). Yorum metninde link, kalın ve eğik dışında biçim olmamalı, HTML çalışmamalıdır (MUST NOT).
 
 #### Scenario: AC-comments-019 Ziyaretçi yorumları görür
 - **GIVEN** bir makalede `jake` kullanıcısının `image` değeri olmadan eklediği bir yorum vardır
@@ -488,3 +488,130 @@ Web uygulaması, yorumları kapalı makalenin sayfasında ziyaretçiye ve oturum
 - **THEN** `.error-messages` listesinde `Yorumlar kapalı` görünür
 - **AND** yorum alanında `geç kaldım` metni durur
 - **AND** `GET /api/articles/:slug/comments` cevabında bu yorum bulunmaz
+
+### Requirement: Yorumdaki linkler tıklanır
+Web uygulaması, yorum metnindeki `http://` ya da `https://` ile başlayan adresleri ve `[metin](adres)` yazımını link olarak göstermelidir (SHALL). `http`, `https`, `mailto` dışında scheme taşıyan adres link olmamalıdır (MUST NOT). `http://` ya da `https://` ile başlamayan çıplak adres kendiliğinden linke dönüşmemelidir (MUST NOT). Çıplak adresin link metni yazıldığı gibi olmalıdır (MUST).
+
+#### Scenario: AC-comments-071 Yazılan adres tıklanır
+- **GIVEN** metni `Kaynak: https://example.com/yazi.` olan bir yorum vardır
+- **WHEN** oturumsuz ziyaretçi makale sayfasını açar
+- **THEN** yorum kartında metni ve `href` değeri `https://example.com/yazi` olan bir link vardır
+- **AND** yorum kartında metin `Kaynak: https://example.com/yazi.` olarak okunur ve sondaki nokta linkin dışındadır
+
+#### Scenario: AC-comments-072 Adlandırılmış link
+- **GIVEN** metni `[belge](https://example.com/docs) burada` olan bir yorum vardır
+- **WHEN** makale sayfası açılır
+- **THEN** yorum kartında metni `belge`, `href` değeri `https://example.com/docs` olan bir link vardır
+- **AND** yorum kartında metin `belge burada` olarak okunur
+
+#### Scenario: AC-comments-073 Güvensiz adresli link
+- **GIVEN** metni `[tıkla](javascript:window.__xss=1) ve [bak](data:text/html,x)` olan bir yorum vardır
+- **WHEN** makale sayfası açılır
+- **THEN** yorum kartının metin alanında link bulunmaz
+- **AND** yorum kartında metin `tıkla ve bak` olarak okunur
+
+#### Scenario: AC-comments-074 Adresin içindeki alt çizgi korunur
+- **GIVEN** metni `https://example.com/_ilk_/son_hali ve dosya_adi_son` olan bir yorum vardır
+- **WHEN** makale sayfası açılır
+- **THEN** yorum kartında metni ve `href` değeri `https://example.com/_ilk_/son_hali` olan bir link vardır
+- **AND** yorum kartında `dosya_adi_son` alt çizgileriyle görünür
+- **AND** yorum kartında `em` öğesi bulunmaz
+
+#### Scenario: AC-comments-075 Uzun link telefonda taşmaz
+- **GIVEN** metni `https://example.com/` adresine boşluksuz 300 karakter eklenerek yazılmış bir yorum vardır
+- **WHEN** 360 px genişlikteki ekranda makale sayfası açılır
+- **THEN** sayfada yatay kaydırma oluşmaz
+- **AND** link yorum kartının içinde kalır
+
+#### Scenario: AC-comments-082 Adres çözülmeden görünür
+- **GIVEN** metni `https://example.com/%73ayfa` olan bir yorum vardır
+- **WHEN** makale sayfası açılır
+- **THEN** yorum kartındaki linkin metni `https://example.com/%73ayfa` olur
+
+### Requirement: Yorumda kalın ve eğik yazı
+Web uygulaması, yorum metnindeki `**metin**` ve `__metin__` yazımını kalın, `*metin*` ve `_metin_` yazımını eğik göstermelidir (SHALL). Cevap yorumları da aynı biçimde gösterilmelidir (MUST). Düzenleme alanı metni yazıldığı gibi göstermelidir (MUST).
+
+#### Scenario: AC-comments-076 Kalın ve eğik yazı gönderme
+- **GIVEN** giriş yapmış kullanıcı makale sayfasındadır
+- **WHEN** yorum alanına `**bir** __iki__ *üç* _dört_` yazıp `Yorum Gönder` butonuna basar
+- **THEN** yorum kartında sayfa yenilenmeden `bir` ve `iki` metinli `strong` öğeleri görünür
+- **AND** yorum kartında `üç` ve `dört` metinli `em` öğeleri görünür
+- **AND** yorum kartında metin `bir iki üç dört` olarak okunur
+- **AND** `GET /api/articles/:slug/comments` cevabında yorumun `body` değeri `**bir** __iki__ *üç* _dört_` olur
+
+#### Scenario: AC-comments-077 Düzenlemede yazılan metin görünür
+- **GIVEN** yorum sahibinin metni `**eski**` olan bir yorumu vardır ve sahibi makale sayfasındadır
+- **WHEN** `Düzenle` düğmesine basar
+- **THEN** yorum kartındaki `textarea` değeri `**eski**` olur
+- **AND** metin `*yeni*` yapılıp `Kaydet` düğmesine basılınca kartta sayfa yenilenmeden `yeni` metinli bir `em` öğesi görünür
+
+#### Scenario: AC-comments-078 Cevapta biçim
+- **GIVEN** bir yoruma `**evet** https://example.com/a` metinli bir cevap yazılmıştır
+- **WHEN** makale sayfası açılır
+- **THEN** cevap kartında `evet` metinli bir `strong` öğesi vardır
+- **AND** cevap kartında `href` değeri `https://example.com/a` olan bir link vardır
+
+### Requirement: Yorumda başka biçim yoktur
+Web uygulaması, yorum metninde link, kalın ve eğik dışındaki Markdown yazımlarını biçime çevirmemelidir (SHALL). Yorumda başlık, resim, liste, alıntı, kod, tablo ve üstü çizili öğesi oluşmamalıdır (MUST NOT).
+
+#### Scenario: AC-comments-079 Başlık ve öteki yazımlar düz kalır
+- **GIVEN** metni ayrı satırlarda `# Başlık`, `- madde`, `> alıntı`, `~~çizik~~` ve `` `kod` `` olan bir yorum vardır
+- **WHEN** makale sayfası açılır
+- **THEN** yorum kartında `# Başlık`, `- madde`, `> alıntı`, `~~çizik~~` ve `` `kod` `` metinleri yazıldığı gibi görünür
+- **AND** yorum kartının metin alanında `h1`, `ul`, `blockquote`, `del`, `s` ve `code` öğeleri bulunmaz
+
+#### Scenario: AC-comments-080 Resim yazımı resim göstermez
+- **GIVEN** metni `![kedi](https://example.com/kedi.png)` olan bir yorum vardır
+- **WHEN** makale sayfası açılır
+- **THEN** yorum kartının metin alanında `img` öğesi bulunmaz
+- **AND** yorum kartında metni `kedi`, `href` değeri `https://example.com/kedi.png` olan bir link vardır
+
+#### Scenario: AC-comments-081 Biçim sayılmayan işaretler
+- **GIVEN** metni `2 * 3 * 4, **yarım, \*yıldız\*, www.example.com, notlar.md` olan bir yorum vardır
+- **WHEN** makale sayfası açılır
+- **THEN** yorum kartında metin `2 * 3 * 4, **yarım, *yıldız*, www.example.com, notlar.md` olarak okunur
+- **AND** yorum kartının metin alanında `a`, `strong` ve `em` öğeleri bulunmaz
+
+### Requirement: En çok beğenilen yorumun üstte gösterilmesi
+Web uygulaması, makale sayfası açılırken beğenisi olan, gizli olmayan üst düzey yorumlardan en çok beğenileni cevaplarıyla birlikte en üstte göstermelidir (SHALL). Eşitlikte en yeni yorum seçilmelidir (MUST). Sayfa açıkken beğeni değişse de yorumlar yer değiştirmemelidir (MUST NOT).
+
+#### Scenario: AC-comments-063 En çok beğenilen yorum üsttedir
+- **GIVEN** bir makaleye sırayla `eski`, `orta` ve `yeni` yorumları yazılmış, `eski` yorumunu iki, `orta` yorumunu bir kullanıcı beğenmiştir
+- **WHEN** oturumsuz ziyaretçi makale sayfasını açar
+- **THEN** yorum kartlarının metinleri sırasıyla `eski`, `yeni`, `orta` olur
+
+#### Scenario: AC-comments-064 Eşit beğenide yeni yorum üsttedir
+- **GIVEN** bir makaleye sırayla `ilk`, `ikinci` ve `üçüncü` yorumları yazılmış, `ilk` ve `ikinci` yorumlarını birer kullanıcı beğenmiştir
+- **WHEN** oturumsuz ziyaretçi makale sayfasını açar
+- **THEN** yorum kartlarının metinleri sırasıyla `ikinci`, `üçüncü`, `ilk` olur
+
+#### Scenario: AC-comments-065 Cevaplar üstteki yorumla birlikte taşınır
+- **GIVEN** bir makaleye sırayla `ilk` ve `ikinci` yorumları, sonra `ilk` yorumuna `cevap1` ve `cevap2` cevapları yazılmış, `ilk` yorumunu bir kullanıcı beğenmiştir
+- **WHEN** oturumsuz ziyaretçi makale sayfasını açar
+- **THEN** yorum kartlarının metinleri sırasıyla `ilk`, `cevap1`, `cevap2`, `ikinci` olur
+
+#### Scenario: AC-comments-066 Beğenilen cevap üst yorumundan ayrılmaz
+- **GIVEN** bir makaleye sırayla `ilk`, `ikinci` ve `üçüncü` yorumları, sonra `ikinci` yorumuna `cevap` yazılmış, `cevap` metnini iki, `ilk` yorumunu bir kullanıcı beğenmiştir
+- **WHEN** oturumsuz ziyaretçi makale sayfasını açar
+- **THEN** yorum kartlarının metinleri sırasıyla `ilk`, `üçüncü`, `ikinci`, `cevap` olur
+
+#### Scenario: AC-comments-067 Gizli yorum üste alınmaz
+- **GIVEN** bir makaleye sırayla `ilk` ve `ikinci` yorumları yazılmış, `ilk` yorumunu bir kullanıcı beğenmiş, sonra makale yazarı `ilk` yorumunu gizlemiştir
+- **WHEN** makale yazarı makale sayfasını açar
+- **THEN** yorum kartlarının metinleri sırasıyla `ikinci`, `ilk` olur
+
+#### Scenario: AC-comments-068 Yeni yorum üstteki yorumun altına gelir
+- **GIVEN** bir makaleye sırayla `eski` ve `yeni` yorumları yazılmış, `eski` yorumunu bir kullanıcı beğenmiştir ve oturumlu kullanıcı makale sayfasındadır
+- **WHEN** yorum alanına `taze` yazıp `Yorum Gönder` butonuna basar
+- **THEN** yorum kartlarının metinleri sayfa yenilenmeden sırasıyla `eski`, `taze`, `yeni` olur
+
+#### Scenario: AC-comments-069 Beğenince sıra yenilemeye kadar değişmez
+- **GIVEN** bir makaleye sırayla `ilk` ve `ikinci` yorumları yazılmıştır, beğeni yoktur ve başka bir kullanıcı makale sayfasındadır
+- **WHEN** `ilk` yorumunu beğenir, beğeninin kaydedildiğini görür ve sonra sayfayı yeniler
+- **THEN** yenilemeden önce yorum kartlarının metinleri sırasıyla `ikinci`, `ilk` olur
+- **AND** yenilemeden sonra sıra `ilk`, `ikinci` olur
+
+#### Scenario: AC-comments-070 Üst yorumu silinmiş cevap üste alınır
+- **GIVEN** bir makaleye `ilk` yorumu, ona `cevap` ve sonra `ikinci` yorumu yazılmış, `cevap` metnini bir kullanıcı beğenmiş ve `ilk` yorumu silinmiştir
+- **WHEN** oturumsuz ziyaretçi makale sayfasını açar
+- **THEN** yorum kartlarının metinleri sırasıyla `cevap`, `ikinci` olur

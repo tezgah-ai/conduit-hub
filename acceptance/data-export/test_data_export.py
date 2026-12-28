@@ -301,6 +301,26 @@ def test_export_reading_progress(api, record_property):
     assert _export(api, token).get("readingProgress") == [{**_ref(article), "progress": 40}]  # AC-data-export-016/1
 
 
+# Yorum beğenilerini dışa aktarma
+
+
+def test_export_liked_comments(api, record_property):
+    record_property("wi", "AC-data-export-018")
+    _, author_token = _register(api, "yazar")
+    _, ali_token = _register(api, "ali")
+    _, veli_token = _register(api, "veli")
+    _, ayse_token = _register(api, "ayse")
+    article = _create_article(api, author_token)
+    liked = _comment(api, veli_token, article["slug"])
+    other = _comment(api, veli_token, article["slug"])
+    for liker_token, comment in ((ali_token, liked), (ayse_token, other)):
+        status, body = api.post(f"/api/articles/{article['slug']}/comments/{comment['id']}/like", token=liker_token)
+        assert status == 200, f"ön koşul: yorum beğenilemedi ({status}, {body})"
+    exported = _export(api, ali_token)
+    assert exported.get("likedComments") == [{"id": liked["id"], "article": _ref(article)}]  # AC-data-export-018/1
+    assert liked["body"] not in _text(exported)  # AC-data-export-018/2
+
+
 # Kapak tercihini dışa aktarma
 
 
@@ -312,6 +332,19 @@ def test_export_cover_preference(api, record_property):
     status, body = api.get(EXPORT_PATH, token=token)
     assert status == 200  # AC-data-export-017/1
     assert body.get("hideCovers") is True  # AC-data-export-017/2
+
+
+# Seri adını dışa aktarma
+
+
+def test_export_series_name(api, record_property):
+    record_property("wi", "AC-data-export-019")
+    _, token = _register(api)
+    in_series = _create_article(api, token, series="Go dersleri")
+    without_series = _create_article(api, token)
+    exported = {article["slug"]: article for article in _export(api, token)["articles"]}
+    assert exported[in_series["slug"]].get("series") == "Go dersleri"  # AC-data-export-019/1
+    assert exported[without_series["slug"]].get("series", "alan yok") is None  # AC-data-export-019/2
 
 
 # Dışa aktarma yalnızca sahibine aittir
