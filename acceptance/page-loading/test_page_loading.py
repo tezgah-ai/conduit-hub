@@ -128,8 +128,8 @@ class _ScriptGate:
             route.continue_()
 
     def fail_held(self):
-        """Bekletilen dosyaları düşürür; sonraki istekler normal geçer."""
-        self.mode = "pass"
+        """Bekletilen dosyaları düşürür; sonraki istekler de düşürülür (JavaScript alınamaz kalır)."""
+        self.mode = "block"
         held, self.held = self.held, []
         for route in held:
             route.abort()
@@ -164,9 +164,15 @@ def _leave_waiting_article_for_login(page, article):
     gate = _ScriptGate(page)
     gate.mode = "hold"
     _nav_link(page, "Ana Sayfa").click()
+    expect(_card(page, article)).to_be_visible()
+    # Karta tıklamadan önce arkadan indirme istenmiş ve bekletiliyor olmalı (en çok 5 saniye beklenir).
+    for _ in range(50):
+        if gate.held:
+            break
+        page.wait_for_timeout(100)
+    assert gate.held, "ön koşul: karta tıklamadan önce arkadan indirme istenmedi"
     _card(page, article).locator(".preview-link").click()
     expect(page.get_by_text(LOADING, exact=True).first).to_be_visible()
-    assert gate.held, "ön koşul: makale sayfasının kodu istenmedi"
     _nav_link(page, "Giriş Yap").click()
     expect(_login_button(page)).to_be_visible()
     return gate
@@ -382,6 +388,7 @@ def test_article_opens_after_left_download_failure(page, api, record_property):
     gate.fail_held()
     page.wait_for_timeout(3000)
     _settle(page)
+    gate.mode = "pass"  # GIVEN: JavaScript dosyaları artık alınabilir
     _nav_link(page, "Ana Sayfa").click()
     _card(page, article).locator(".preview-link").click()
     expect(_title(page, article)).to_be_visible()  # AC-page-loading-018/1
