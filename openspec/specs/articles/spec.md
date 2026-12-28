@@ -244,7 +244,7 @@ Web uygulaması, `/editor` ve `/editor/:slug` adreslerini açan oturumsuz ziyare
 - **THEN** adres `/editor` olur
 
 ### Requirement: Makale sayfası
-Web uygulaması, `/article/:slug` adresinde oturum istemeden `.article-page` içinde makalenin başlığını, yazarını, etiketlerini ve `.article-content` içinde Markdown'dan üretilmiş HTML gövdesini göstermelidir (SHALL). Gövdedeki HTML ve script çalıştırılmamalıdır (MUST NOT). Olmayan `slug` için `Makale bulunamadı` metni gösterilmelidir (MUST).
+Web uygulaması, `/article/:slug` adresinde oturum istemeden `.article-page` içinde makalenin başlığını, yazarını, etiketlerini ve `.article-content` içinde Markdown'dan üretilmiş HTML gövdesini göstermelidir (SHALL). Gövdedeki HTML ve script çalıştırılmamalıdır (MUST NOT). Olmayan `slug` için `Sayfa bulunamadı` ekranı gösterilmelidir (MUST).
 
 #### Scenario: AC-articles-037 Markdown gövde
 - **GIVEN** gövdesi `## Başlık` satırı ve `**kalın**` metni içeren, `dragons` etiketli bir makale vardır
@@ -270,7 +270,8 @@ Web uygulaması, `/article/:slug` adresinde oturum istemeden `.article-page` iç
 #### Scenario: AC-articles-040 Olmayan makalenin sayfası
 - **GIVEN** `no-such-article` slug'lı bir makale yoktur
 - **WHEN** ziyaretçi `/article/no-such-article` adresini açar
-- **THEN** sayfada `Makale bulunamadı` metni görünür
+- **THEN** `.not-found-page` içinde `Sayfa bulunamadı` metni görünür
+- **AND** `.not-found-page` içinde `Ana sayfaya dön` linki görünür
 
 ### Requirement: Makale sayfasında yazar işlemleri
 Web uygulaması, makale sayfasında `Makaleyi Düzenle` linkini ve `Makaleyi Sil` butonunu yalnızca makalenin yazarına göstermelidir (SHALL). `Makaleyi Sil` `Diğer işlemler` menüsünde olmalı; onaylanınca makaleyi silip ana sayfayı açmalıdır (MUST).

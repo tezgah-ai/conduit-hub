@@ -11,8 +11,8 @@
 
 ## conduit-web
 
-- [ ] 2.1 Editor'e `Seri adı` yer tutuculu `input[name="series"]` alanını ekle; düzenlemede dolu aç, her kayıtta gönder
-- [ ] 2.2 Alanın altına `.series-suggestions` öneri listesini (`role="listbox"`, `role="option"`) ekle: adları `GET /api/user/series` ile al, API'deki anahtar kuralıyla süz, fare, dokunma ve klavyeyle seçtir; uzun listeyi kendi içinde kaydır; istek başarısız olursa listeyi gösterme ve alanı normal çalıştır
+- [ ] 2.1 Editor'e `Seri adı` yer tutuculu `input[name="series"]` alanını (`form-control`) etiket alanından sonra, yayın zamanı alanından önce ekle; düzenlemede dolu aç, her kayıtta gönder
+- [ ] 2.2 Alanın altına `.series-suggestions` öneri listesini (`role="listbox"`, `role="option"`) ekle: adları `GET /api/user/series` ile al, API'deki anahtar kuralıyla süz, fare, dokunma ve klavyeyle seçtir; uzun listeyi kendi içinde kaydır; öneriler yapışık yayım çubuğunun (`.publish-bar`) altında kalıp tıklanamaz olmasın; istek başarısız olursa listeyi gösterme ve alanı normal çalıştır
 - [ ] 2.3 `series` hata mesajlarını Türkçeye çevir (alan adı `Seri`)
 - [ ] 2.4 Makale sayfasında `.article-main` içinde gövdenin üstüne `.article-series` bölümünü ekle; seri isteği başarısız olursa bölümü gizle ve sayfanın kalanını göster
 - [ ] 2.5 Başka bölüme geçince bölümün yeni yazıya göre yenilenmesini sağla; önceki yazının listesi ekranda kalmasın

@@ -47,11 +47,11 @@ Yok
 - Makalede seriye ait bir alan yoktur: `conduit-api:src/conduit/models/article.py:36`.
 - Article cevabının alanları tek yerde üretilir ve `series` içermez: `conduit-api:src/conduit/api/articles.py:25`.
 - `POST` ve `PUT` isteklerinde tanınmayan `series` alanı bugün yok sayılır, istek başarılı olur: `conduit-api:src/conduit/services/validation.py:176`.
-- Yayımlanan taslağın `createdAt` değeri yayım anı olur: `conduit-api:src/conduit/services/articles.py:228`.
+- Yayımlanan taslağın `createdAt` değeri yayım anı olur: `conduit-api:src/conduit/services/articles.py:229`.
 - Editor'de başlık, açıklama, gövde, etiket ve yayın zamanı alanları vardır: `conduit-web:src/EditorPage.tsx:164`.
-- Makale sayfasında gövdeden önce yalnızca hata listesi bulunur: `conduit-web:src/ArticlePage.tsx:328`.
-- Yazdırmada `.article-main` içinde yalnızca gövde ve adres kalır: `conduit-web:public/styles.css:3066`.
-- Dışa aktarılan makale alanları arasında seri yoktur: `conduit-api:src/conduit/api/exports.py:26`.
+- Makale sayfasında `.article-main` içinde gövdeden önce yalnızca hata listesi bulunur: `conduit-web:src/ArticlePage.tsx:330`.
+- Yazdırmada `.article-main` içinde yalnızca gövde ve adres kalır: `conduit-web:public/styles.css:3083`.
+- Dışa aktarılan makale alanları arasında seri yoktur: `conduit-api:src/conduit/api/exports.py:20`.
 - Oturumlu kullanıcının `/api/user` altındaki adresleri arasında seri adı listesi yoktur: `conduit-api:src/conduit/api/users.py:44`, `conduit-api:src/conduit/api/articles.py:109`.
 - Editor'deki metin alanlarının hiçbirinde öneri listesi yoktur: `conduit-web:src/EditorPage.tsx:195`.
 
