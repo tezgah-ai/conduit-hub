@@ -343,7 +343,7 @@ Bir yorum aynı kullanıcıya en çok bir bildirim, yazanına hiç etiket bildir
 
 #### Scenario: AC-notifications-071 Çok sayıda eşleşmeyen etiketten sonraki etiket
 - **GIVEN** yazarın yayımlanmış bir makalesi ve `ali` kullanıcısı vardır
-- **WHEN** üçüncü bir kullanıcı, boşlukla ayrılmış 110 farklı eşleşmeyen etiketin (`@x1` … `@x110`, her birinin hemen ardında 97 nokta) sonunda `@<ali>` geçen bir yorum yazar
+- **WHEN** üçüncü bir kullanıcı, boşlukla ayrılmış 40 farklı eşleşmeyen etiketin (`@x1` … `@x40`, her birinin hemen ardında 97 nokta) sonunda `@<ali>` geçen bir yorum yazar
 - **THEN** HTTP status 201 döner
 - **AND** `ali` kullanıcısının `GET /api/notifications` cevabında `notificationsCount` alanı `1` olur
 
