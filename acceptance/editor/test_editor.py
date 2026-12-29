@@ -136,6 +136,17 @@ def _buttons(page):
     return buttons
 
 
+def _preview_button(page):
+    return page.get_by_role("button", name="Önizle", exact=True)
+
+
+def _layout_buttons(page):
+    """Alt çubuğun dört butonu: `_buttons` ve ardından `Önizle`."""
+    buttons = [*_buttons(page), _preview_button(page)]
+    expect(buttons[-1]).to_be_visible()
+    return buttons
+
+
 def _gap(first, second):
     """İki kutu arasındaki boşluk; üst üste biniyorlarsa negatiftir."""
     horizontal = max(second["x"] - (first["x"] + first["width"]), first["x"] - (second["x"] + second["width"]))
@@ -229,22 +240,22 @@ def test_wide_screen_buttons_are_apart(page, api, record_property):
     record_property("wi", "AC-editor-007")
     page.set_viewport_size(WIDE)
     _open_new_editor(page, _register(api))
-    buttons = _buttons(page)
+    buttons = _layout_buttons(page)
     boxes = [button.bounding_box() for button in buttons]
-    publish, draft, schedule = boxes
-    assert publish["x"] < draft["x"] < schedule["x"]  # AC-editor-007/1
+    publish, draft, schedule, preview = boxes
+    assert publish["x"] < draft["x"] < schedule["x"] < preview["x"]  # AC-editor-007/1
     gaps = [right["x"] - (left["x"] + left["width"]) for left, right in zip(boxes, boxes[1:])]
     assert min(gaps) >= 8 - EPSILON, gaps  # AC-editor-007/2
     assert min(box["height"] for box in boxes) >= 44 - EPSILON, boxes  # AC-editor-007/3
     primary = [button.evaluate("el => el.classList.contains('btn-primary')") for button in buttons]
-    assert primary == [True, False, False]  # AC-editor-007/4
+    assert primary == [True, False, False, False]  # AC-editor-007/4
 
 
 def test_narrow_screen_buttons_do_not_touch(page, api, record_property):
     record_property("wi", "AC-editor-008")
     page.set_viewport_size(NARROW)
     _open_new_editor(page, _register(api))
-    boxes = [button.bounding_box() for button in _buttons(page)]
+    boxes = [button.bounding_box() for button in _layout_buttons(page)]
     gaps = [_gap(first, second) for first, second in itertools.combinations(boxes, 2)]
     assert min(gaps) >= 8 - EPSILON, boxes  # AC-editor-008/1
     assert all(box["x"] >= -EPSILON and box["x"] + box["width"] <= NARROW["width"] + EPSILON and box["height"] >= 44 - EPSILON for box in boxes), boxes  # AC-editor-008/2
@@ -570,3 +581,226 @@ def test_author_finds_copy_after_login(page, api, record_property):
     _log_in(page, user)
     page.goto("/editor")
     expect(_notice(page)).to_be_visible()  # AC-editor-021/1
+
+
+# Yazının önizlemesi
+
+
+RAW_HTML = '<b id="ham">metin</b>'
+# Pencereden uzun bir gövde.
+LONG_BODY = "\n\n".join(f"Paragraf {n}" for n in range(1, 61))
+
+
+def _preview(page):
+    return page.locator(".editor-preview")
+
+
+def _back_button(page):
+    return page.get_by_role("button", name="Yazmaya dön", exact=True)
+
+
+def _open_preview(page):
+    """`Önizle` butonuna basar ve önizleme görünene kadar bekler."""
+    _preview_button(page).click()
+    expect(_preview(page)).to_be_visible()
+
+
+def _cover_paths(cover):
+    """Kapaktaki `path` öğelerinin `d` değerleri; kapak görünene kadar bekler."""
+    expect(cover).to_be_visible()
+    paths = cover.locator("svg path")
+    expect(paths.first).to_be_attached()
+    return paths.evaluate_all("elements => elements.map(el => el.getAttribute('d'))")
+
+
+def _cover_background(cover):
+    expect(cover).to_be_visible()
+    return cover.evaluate(_BACKGROUND_JS)
+
+
+def _scroll_y(page):
+    return page.evaluate("() => window.scrollY")
+
+
+def test_preview_shows_text_like_article(page, api, base_url, record_property):
+    record_property("wi", "AC-editor-022")
+    user, token = _register_user(api)
+    tag = f"etiket-{uuid.uuid4().hex[:10]}"
+    _open_new_editor(page, token)
+    page.fill('input[name="title"]', TITLE)
+    page.fill('input[name="description"]', DESCRIPTION)
+    page.fill('textarea[name="body"]', "## Ara başlık\n\n**kalın**")
+    _add_tag(page, tag)
+    _preview_button(page).click()
+    banner = page.locator(".editor-preview .banner")
+    expect(banner.locator("h1")).to_have_text(TITLE)
+    expect(banner).to_contain_text(DESCRIPTION)
+    expect(banner).to_contain_text(user["username"])  # AC-editor-022/1
+    expect(banner).to_contain_text("1 dk okuma")  # AC-editor-022/2
+    content = page.locator(".editor-preview .article-content")
+    expect(content.locator("h2")).to_have_text("Ara başlık")
+    expect(content.locator("strong")).to_have_text("kalın")  # AC-editor-022/3
+    expect(page.locator(".editor-preview .tag-list")).to_contain_text(tag)  # AC-editor-022/4
+    expect(_field(page, "title")).to_be_hidden()
+    expect(_field(page, "body")).to_be_hidden()  # AC-editor-022/5
+    expect(page).to_have_url(_url(base_url, "/editor"))  # AC-editor-022/6
+
+
+def test_preview_cover_matches_published_cover(page, api, record_property):
+    record_property("wi", "AC-editor-023")
+    _open_new_editor(page, _register(api))
+    page.fill('input[name="title"]', f"Önizlenen kapak {uuid.uuid4().hex[:10]}")
+    page.fill('input[name="description"]', DESCRIPTION)
+    page.fill('textarea[name="body"]', BODY)
+    _add_tag(page, _tag_with_index(1))
+    _open_preview(page)
+    preview_cover = page.locator(".editor-preview .banner .cover")
+    paths, color = _cover_paths(preview_cover), _cover_background(preview_cover)
+    assert paths and color is not None, "ön koşul: önizlemedeki kapağın deseni ve zemin rengi olmalı"
+    _back_button(page).click()
+    _publish_button(page).click()
+    expect(page).to_have_url(re.compile(r"/article/[^/]+$"))
+    expect(_preview(page)).to_have_count(0)
+    cover = page.locator(".banner .cover")
+    assert _eventually(page, lambda: _cover_paths(cover), lambda value: value == paths) == paths  # AC-editor-023/1
+    assert _eventually(page, lambda: _cover_background(cover), lambda value: value == color) == color  # AC-editor-023/2
+
+
+def test_preview_shows_cover_when_covers_are_hidden(page, api, record_property):
+    record_property("wi", "AC-editor-024")
+    user, token = _register_user(api)
+    status, body = api.put("/api/user", {"user": {"hideCovers": True}}, token=token)
+    assert status == 200 and body["user"].get("hideCovers") is True, f"ön koşul: kapaklar gizlenemedi ({status}, {body})"
+    _open_new_editor(page, token)
+    expect(page.locator(".navbar")).to_contain_text(user["username"])
+    page.fill('input[name="title"]', TITLE)
+    _preview_button(page).click()
+    expect(page.locator(".editor-preview .banner .cover")).to_be_visible()  # AC-editor-024/1
+
+
+def test_preview_shows_raw_html_as_text(page, api, record_property):
+    record_property("wi", "AC-editor-025")
+    _open_new_editor(page, _register(api))
+    page.fill('textarea[name="body"]', RAW_HTML)
+    _preview_button(page).click()
+    expect(page.locator(".editor-preview .article-content")).to_contain_text(RAW_HTML)  # AC-editor-025/1
+    expect(page.locator("#ham")).to_have_count(0)  # AC-editor-025/2
+
+
+def test_empty_form_can_be_previewed(page, api, record_property):
+    record_property("wi", "AC-editor-026")
+    _open_new_editor(page, _register(api))
+    _preview_button(page).click()
+    expect(_preview(page).get_by_role("button", name="Yazmaya dön", exact=True)).to_be_visible()
+    expect(page.locator(".editor-preview .cover")).to_be_visible()  # AC-editor-026/1
+    expect(page.locator(".error-messages:visible")).to_have_count(0)  # AC-editor-026/2
+
+
+def test_preview_is_disabled_while_copy_waits(page, api, record_property):
+    record_property("wi", "AC-editor-027")
+    _open_editor_with_notice(page, _register(api))
+    expect(_preview_button(page)).to_be_disabled()  # AC-editor-027/1
+
+
+def test_preview_link_opens_in_new_tab(page, api, base_url, record_property):
+    record_property("wi", "AC-editor-028")
+    target = _url(base_url, "/register")
+    _open_new_editor(page, _register(api))
+    page.fill('textarea[name="body"]', f"[örnek bağlantı]({target})")
+    _open_preview(page)
+    with page.context.expect_page() as opened:
+        page.locator(".editor-preview .article-content").get_by_role("link", name="örnek bağlantı").click()
+    expect(opened.value).to_have_url(target)  # AC-editor-028/1
+    expect(_preview(page)).to_be_visible()  # AC-editor-028/2
+
+
+# Önizlemeden yazmaya dönüş
+
+
+def test_back_to_writing_keeps_everything(page, api, record_property):
+    record_property("wi", "AC-editor-029")
+    _open_new_editor(page, _register(api))
+    tag, series = f"etiket-{uuid.uuid4().hex[:10]}", f"Seri {uuid.uuid4().hex[:10]}"
+    values = {
+        "title": TITLE,
+        "description": DESCRIPTION,
+        "body": BODY,
+        "series": series,
+        "publishAt": "2099-01-15T15:30",
+    }
+    _fill_required(page)
+    _add_tag(page, tag)
+    _field(page, "series").fill(series)
+    _field(page, "publishAt").fill(values["publishAt"])
+    tag_input = page.locator('input[placeholder="Etiket girin"]')
+    tag_input.fill("yarım")
+    _open_preview(page)
+    _back_button(page).click()
+    for name, value in values.items():
+        expect(_field(page, name), name).to_be_visible()
+        expect(_field(page, name), name).to_have_value(value)  # AC-editor-029/1
+    expect(page.locator(".editor-page .tag-list:visible")).to_contain_text(tag)  # AC-editor-029/2
+    expect(tag_input).to_have_value("yarım")  # AC-editor-029/3
+    expect(_preview(page)).to_be_hidden()  # AC-editor-029/4
+
+
+def test_back_to_writing_restores_scroll_position(page, api, record_property):
+    record_property("wi", "AC-editor-030")
+    page.set_viewport_size(WIDE)
+    _open_new_editor(page, _register(api))
+    page.fill('textarea[name="body"]', LONG_BODY)
+    body = _field(page, "body")
+    # Kullanıcının metin alanını büyütmesiyle aynı sonuç.
+    body.evaluate("el => { el.style.height = '1500px'; }")
+    assert body.bounding_box()["height"] > WIDE["height"], "ön koşul: gövde pencereden uzun olmalı"
+    page.evaluate("() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' })")
+    before = _scroll_y(page)
+    assert before > 0, "ön koşul: sayfa en alta kaydırılmalı"
+    _open_preview(page)
+    expect(_back_button(page)).to_be_in_viewport(ratio=1)
+    _back_button(page).click()
+    after = _eventually(page, lambda: _scroll_y(page), lambda value: abs(value - before) <= 1)
+    assert abs(after - before) <= 1, (before, after)  # AC-editor-030/1
+
+
+# Önizleme hiçbir şeyi kaydetmez
+
+
+def test_previewing_new_text_creates_no_article(page, api, record_property):
+    record_property("wi", "AC-editor-031")
+    user, token = _register_user(api)
+    title = f"Yalnızca önizlenen {uuid.uuid4().hex[:10]}"
+    _open_new_editor(page, token)
+    writes = []
+
+    def note_write(request):
+        if request.method in ("POST", "PUT") and "/api/articles" in request.url:
+            writes.append(f"{request.method} {request.url}")
+
+    page.on("request", note_write)
+    page.fill('input[name="title"]', title)
+    page.fill('input[name="description"]', DESCRIPTION)
+    page.fill('textarea[name="body"]', BODY)
+    _open_preview(page)
+    _back_button(page).click()
+    expect(_field(page, "title")).to_be_visible()
+    _wait_for_save(page)
+    assert writes == []  # AC-editor-031/1
+    page.goto(f"/profile/{user['username']}")
+    expect(page.locator(".profile-page")).to_contain_text(user["username"])
+    page.wait_for_load_state("networkidle")
+    expect(page.locator(".article-preview").filter(has_text=title)).to_have_count(0)  # AC-editor-031/2
+
+
+def test_previewing_edit_does_not_change_article(page, api, record_property):
+    record_property("wi", "AC-editor-032")
+    token = _register(api)
+    article = _create_published(api, token)
+    _open_with_token(page, token, f"/editor/{article['slug']}")
+    expect(_field(page, "body")).to_have_value(article["body"])
+    _field(page, "body").fill(NEW_BODY)
+    _preview_button(page).click()
+    expect(page.locator(".editor-preview .article-content")).to_contain_text(NEW_BODY)  # AC-editor-032/1
+    _wait_for_save(page)
+    status, body = api.get(f"/api/articles/{article['slug']}", token=token)
+    assert status == 200 and body["article"]["body"] == article["body"], (status, body)  # AC-editor-032/2
