@@ -1,0 +1,11 @@
+schema: factory/intent@1
+work_item: WI-01MB1ZJ5KC1NA2N9X1H47NXMH6
+issue: 573
+change_id: add-editor-format-toolbar
+repos: [conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
+depends_on: []
