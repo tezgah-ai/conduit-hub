@@ -1,0 +1,128 @@
+schema: factory/trace@1
+scenarios:
+  AC-tag-muting-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_mute_tag, file: acceptance/tag-muting/test_tag_muting.py}
+      - {line: 2, kind: positive, test: test_mute_tag, file: acceptance/tag-muting/test_tag_muting.py}
+      - {line: 3, kind: positive, test: test_mute_tag, file: acceptance/tag-muting/test_tag_muting.py}
+      - {line: 4, kind: negative, test: test_mute_tag, file: acceptance/tag-muting/test_tag_muting.py}
+  AC-tag-muting-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_unmute_tag, file: acceptance/tag-muting/test_tag_muting.py}
+      - {line: 2, kind: positive, test: test_unmute_tag, file: acceptance/tag-muting/test_tag_muting.py}
+      - {line: 3, kind: negative, test: test_unmute_tag, file: acceptance/tag-muting/test_tag_muting.py}
+      - {line: 4, kind: positive, test: test_unmute_tag, file: acceptance/tag-muting/test_tag_muting.py}
+  AC-tag-muting-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_repeated_mute_requests, file: acceptance/tag-muting/test_tag_muting.py}
+      - {line: 2, kind: positive, test: test_repeated_mute_requests, file: acceptance/tag-muting/test_tag_muting.py}
+  AC-tag-muting-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_mute_requests_without_token, file: acceptance/tag-muting/test_tag_muting.py}
+      - {line: 2, kind: positive, test: test_mute_requests_without_token, file: acceptance/tag-muting/test_tag_muting.py}
+  AC-tag-muting-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_too_long_and_unstorable_tags, file: acceptance/tag-muting/test_tag_muting.py}
+      - {line: 2, kind: positive, test: test_too_long_and_unstorable_tags, file: acceptance/tag-muting/test_tag_muting.py}
+      - {line: 3, kind: positive, test: test_too_long_and_unstorable_tags, file: acceptance/tag-muting/test_tag_muting.py}
+      - {line: 4, kind: negative, test: test_too_long_and_unstorable_tags, file: acceptance/tag-muting/test_tag_muting.py}
+  AC-tag-muting-006:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_muting_followed_tag_unfollows_it, file: acceptance/tag-muting/test_tag_muting.py}
+      - {line: 2, kind: negative, test: test_muting_followed_tag_unfollows_it, file: acceptance/tag-muting/test_tag_muting.py}
+  AC-tag-muting-007:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_following_muted_tag_unmutes_it, file: acceptance/tag-muting/test_tag_muting.py}
+      - {line: 2, kind: negative, test: test_following_muted_tag_unmutes_it, file: acceptance/tag-muting/test_tag_muting.py}
+  AC-tag-muting-008:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_muted_tag_articles_are_not_in_feed, file: acceptance/tag-muting/test_tag_muting.py}
+      - {line: 2, kind: positive, test: test_muted_tag_articles_are_not_in_feed, file: acceptance/tag-muting/test_tag_muting.py}
+  AC-tag-muting-009:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_hide_muted_removes_articles_from_list, file: acceptance/tag-muting/test_tag_muting.py}
+      - {line: 2, kind: positive, test: test_hide_muted_removes_articles_from_list, file: acceptance/tag-muting/test_tag_muting.py}
+  AC-tag-muting-010:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_list_without_hide_muted_is_unchanged, file: acceptance/tag-muting/test_tag_muting.py}
+  AC-tag-muting-011:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_own_article_is_not_hidden, file: acceptance/tag-muting/test_tag_muting.py}
+  AC-tag-muting-012:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_mute_match_is_case_sensitive, file: acceptance/tag-muting/test_tag_muting.py}
+  AC-tag-muting-013:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_home_and_your_feed_hide_muted_article, file: acceptance/tag-muting/test_tag_muting.py}
+      - {line: 2, kind: negative, test: test_home_and_your_feed_hide_muted_article, file: acceptance/tag-muting/test_tag_muting.py}
+  AC-tag-muting-014:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_most_favorited_hides_muted_article, file: acceptance/tag-muting/test_tag_muting.py}
+      - {line: 2, kind: negative, test: test_most_favorited_hides_muted_article, file: acceptance/tag-muting/test_tag_muting.py}
+  AC-tag-muting-015:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_mute_from_tag_page, file: acceptance/tag-muting/test_tag_muting.py}
+      - {line: 2, kind: positive, test: test_mute_from_tag_page, file: acceptance/tag-muting/test_tag_muting.py}
+      - {line: 3, kind: positive, test: test_mute_from_tag_page, file: acceptance/tag-muting/test_tag_muting.py}
+  AC-tag-muting-016:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_muting_updates_follow_button, file: acceptance/tag-muting/test_tag_muting.py}
+  AC-tag-muting-017:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_following_updates_mute_button, file: acceptance/tag-muting/test_tag_muting.py}
+  AC-tag-muting-018:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_visitor_mute_button_opens_login, file: acceptance/tag-muting/test_tag_muting.py}
+  AC-tag-muting-019:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_mute_request_fails, file: acceptance/tag-muting/test_tag_muting.py}
+      - {line: 2, kind: positive, test: test_mute_request_fails, file: acceptance/tag-muting/test_tag_muting.py}
+  AC-tag-muting-020:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_settings_lists_muted_tags, file: acceptance/tag-muting/test_tag_muting.py}
+      - {line: 2, kind: positive, test: test_settings_lists_muted_tags, file: acceptance/tag-muting/test_tag_muting.py}
+  AC-tag-muting-021:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_unmute_from_settings, file: acceptance/tag-muting/test_tag_muting.py}
+      - {line: 2, kind: positive, test: test_unmute_from_settings, file: acceptance/tag-muting/test_tag_muting.py}
+  AC-tag-muting-022:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_settings_without_muted_tags, file: acceptance/tag-muting/test_tag_muting.py}
+      - {line: 2, kind: negative, test: test_settings_without_muted_tags, file: acceptance/tag-muting/test_tag_muting.py}
+  AC-tag-muting-023:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_muted_list_request_fails, file: acceptance/tag-muting/test_tag_muting.py}
+      - {line: 2, kind: negative, test: test_muted_list_request_fails, file: acceptance/tag-muting/test_tag_muting.py}
+  AC-tag-muting-024:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_unmute_request_fails, file: acceptance/tag-muting/test_tag_muting.py}
+      - {line: 2, kind: positive, test: test_unmute_request_fails, file: acceptance/tag-muting/test_tag_muting.py}
+  AC-tag-muting-025:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_long_muted_tag_on_phone, file: acceptance/tag-muting/test_tag_muting.py}
+      - {line: 2, kind: negative, test: test_long_muted_tag_on_phone, file: acceptance/tag-muting/test_tag_muting.py}
