@@ -1,0 +1,11 @@
+schema: factory/intent@1
+work_item: WI-01MB0JYREXBB9T2827FYF389GF
+issue: 494
+change_id: add-image-zoom
+repos: [conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
+depends_on: []
