@@ -1,0 +1,13 @@
+schema: factory/intent@1
+work_item: WI-01MB19HS7W3MGSNX347BXVXA9P
+issue: 532
+change_id: add-article-preview
+repos: [conduit-web]
+constraints: []
+criteria: []
+behavior_changes:
+  - {scenario: AC-editor-007, kind: modified}
+  - {scenario: AC-editor-008, kind: modified}
+nondeterministic: []
+open_questions: []
+depends_on: []
