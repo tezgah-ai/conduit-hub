@@ -107,3 +107,61 @@ scenarios:
     level: ui
     then:
       - {line: 1, kind: positive, test: test_author_finds_copy_after_login, file: acceptance/editor/test_editor.py}
+  AC-editor-022:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_preview_shows_text_like_article, file: acceptance/editor/test_editor.py}
+      - {line: 2, kind: positive, test: test_preview_shows_text_like_article, file: acceptance/editor/test_editor.py}
+      - {line: 3, kind: positive, test: test_preview_shows_text_like_article, file: acceptance/editor/test_editor.py}
+      - {line: 4, kind: positive, test: test_preview_shows_text_like_article, file: acceptance/editor/test_editor.py}
+      - {line: 5, kind: negative, test: test_preview_shows_text_like_article, file: acceptance/editor/test_editor.py}
+      - {line: 6, kind: positive, test: test_preview_shows_text_like_article, file: acceptance/editor/test_editor.py}
+  AC-editor-023:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_preview_cover_matches_published_cover, file: acceptance/editor/test_editor.py}
+      - {line: 2, kind: positive, test: test_preview_cover_matches_published_cover, file: acceptance/editor/test_editor.py}
+  AC-editor-024:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_preview_shows_cover_when_covers_are_hidden, file: acceptance/editor/test_editor.py}
+  AC-editor-025:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_preview_shows_raw_html_as_text, file: acceptance/editor/test_editor.py}
+      - {line: 2, kind: negative, test: test_preview_shows_raw_html_as_text, file: acceptance/editor/test_editor.py}
+  AC-editor-026:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_empty_form_can_be_previewed, file: acceptance/editor/test_editor.py}
+      - {line: 2, kind: negative, test: test_empty_form_can_be_previewed, file: acceptance/editor/test_editor.py}
+  AC-editor-027:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_preview_is_disabled_while_copy_waits, file: acceptance/editor/test_editor.py}
+  AC-editor-028:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_preview_link_opens_in_new_tab, file: acceptance/editor/test_editor.py}
+      - {line: 2, kind: positive, test: test_preview_link_opens_in_new_tab, file: acceptance/editor/test_editor.py}
+  AC-editor-029:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_back_to_writing_keeps_everything, file: acceptance/editor/test_editor.py}
+      - {line: 2, kind: positive, test: test_back_to_writing_keeps_everything, file: acceptance/editor/test_editor.py}
+      - {line: 3, kind: positive, test: test_back_to_writing_keeps_everything, file: acceptance/editor/test_editor.py}
+      - {line: 4, kind: negative, test: test_back_to_writing_keeps_everything, file: acceptance/editor/test_editor.py}
+  AC-editor-030:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_back_to_writing_restores_scroll_position, file: acceptance/editor/test_editor.py}
+  AC-editor-031:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_previewing_new_text_creates_no_article, file: acceptance/editor/test_editor.py}
+      - {line: 2, kind: negative, test: test_previewing_new_text_creates_no_article, file: acceptance/editor/test_editor.py}
+  AC-editor-032:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_previewing_edit_does_not_change_article, file: acceptance/editor/test_editor.py}
+      - {line: 2, kind: positive, test: test_previewing_edit_does_not_change_article, file: acceptance/editor/test_editor.py}
