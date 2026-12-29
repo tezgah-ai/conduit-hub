@@ -595,6 +595,11 @@ def _preview(page):
     return page.locator(".editor-preview")
 
 
+def _visible_text(container, text):
+    """`container` içinde `text` metnini ekranda görünür halde taşıyan ilk öğe."""
+    return container.get_by_text(text).locator("visible=true").first
+
+
 def _back_button(page):
     return page.get_by_role("button", name="Yazmaya dön", exact=True)
 
@@ -634,13 +639,16 @@ def test_preview_shows_text_like_article(page, api, base_url, record_property):
     _preview_button(page).click()
     banner = page.locator(".editor-preview .banner")
     expect(banner.locator("h1")).to_have_text(TITLE)
-    expect(banner).to_contain_text(DESCRIPTION)
-    expect(banner).to_contain_text(user["username"])  # AC-editor-022/1
-    expect(banner).to_contain_text("1 dk okuma")  # AC-editor-022/2
+    expect(banner.locator("h1")).to_be_visible()
+    expect(_visible_text(banner, DESCRIPTION)).to_be_visible()
+    expect(_visible_text(banner, user["username"])).to_be_visible()  # AC-editor-022/1
+    expect(_visible_text(banner, "1 dk okuma")).to_be_visible()  # AC-editor-022/2
     content = page.locator(".editor-preview .article-content")
     expect(content.locator("h2")).to_have_text("Ara başlık")
-    expect(content.locator("strong")).to_have_text("kalın")  # AC-editor-022/3
-    expect(page.locator(".editor-preview .tag-list")).to_contain_text(tag)  # AC-editor-022/4
+    expect(content.locator("h2")).to_be_visible()
+    expect(content.locator("strong")).to_have_text("kalın")
+    expect(content.locator("strong")).to_be_visible()  # AC-editor-022/3
+    expect(_visible_text(page.locator(".editor-preview .tag-list"), tag)).to_be_visible()  # AC-editor-022/4
     expect(_field(page, "title")).to_be_hidden()
     expect(_field(page, "body")).to_be_hidden()  # AC-editor-022/5
     expect(page).to_have_url(_url(base_url, "/editor"))  # AC-editor-022/6
@@ -683,7 +691,7 @@ def test_preview_shows_raw_html_as_text(page, api, record_property):
     _open_new_editor(page, _register(api))
     page.fill('textarea[name="body"]', RAW_HTML)
     _preview_button(page).click()
-    expect(page.locator(".editor-preview .article-content")).to_contain_text(RAW_HTML)  # AC-editor-025/1
+    expect(_visible_text(page.locator(".editor-preview .article-content"), RAW_HTML)).to_be_visible()  # AC-editor-025/1
     expect(page.locator("#ham")).to_have_count(0)  # AC-editor-025/2
 
 
