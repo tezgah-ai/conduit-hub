@@ -1,0 +1,102 @@
+schema: factory/trace@1
+scenarios:
+  AC-my-notes-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_notes_are_listed_newest_first, file: acceptance/my-notes/test_my_notes.py}
+      - {line: 2, kind: positive, test: test_notes_are_listed_newest_first, file: acceptance/my-notes/test_my_notes.py}
+      - {line: 3, kind: positive, test: test_notes_are_listed_newest_first, file: acceptance/my-notes/test_my_notes.py}
+      - {line: 4, kind: positive, test: test_notes_are_listed_newest_first, file: acceptance/my-notes/test_my_notes.py}
+      - {line: 5, kind: positive, test: test_notes_are_listed_newest_first, file: acceptance/my-notes/test_my_notes.py}
+  AC-my-notes-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_edited_note_moves_to_top, file: acceptance/my-notes/test_my_notes.py}
+      - {line: 2, kind: positive, test: test_edited_note_moves_to_top, file: acceptance/my-notes/test_my_notes.py}
+  AC-my-notes-003:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_deleted_note_is_not_listed, file: acceptance/my-notes/test_my_notes.py}
+  AC-my-notes-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_list_is_paginated, file: acceptance/my-notes/test_my_notes.py}
+      - {line: 2, kind: positive, test: test_list_is_paginated, file: acceptance/my-notes/test_my_notes.py}
+  AC-my-notes-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_invalid_limit_and_offset, file: acceptance/my-notes/test_my_notes.py}
+      - {line: 2, kind: positive, test: test_invalid_limit_and_offset, file: acceptance/my-notes/test_my_notes.py}
+  AC-my-notes-006:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_author_and_others_do_not_see_note, file: acceptance/my-notes/test_my_notes.py}
+  AC-my-notes-007:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_list_requires_token, file: acceptance/my-notes/test_my_notes.py}
+      - {line: 2, kind: positive, test: test_list_requires_token, file: acceptance/my-notes/test_my_notes.py}
+  AC-my-notes-008:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_note_of_deleted_article_is_hidden_until_restore, file: acceptance/my-notes/test_my_notes.py}
+      - {line: 2, kind: positive, test: test_note_of_deleted_article_is_hidden_until_restore, file: acceptance/my-notes/test_my_notes.py}
+  AC-my-notes-009:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_search_requires_all_words_in_note_text, file: acceptance/my-notes/test_my_notes.py}
+      - {line: 2, kind: positive, test: test_search_requires_all_words_in_note_text, file: acceptance/my-notes/test_my_notes.py}
+  AC-my-notes-010:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_search_treats_special_characters_as_text, file: acceptance/my-notes/test_my_notes.py}
+  AC-my-notes-011:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_blank_search_does_not_filter, file: acceptance/my-notes/test_my_notes.py}
+  AC-my-notes-012:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_search_length_limit_and_nul_character, file: acceptance/my-notes/test_my_notes.py}
+      - {line: 2, kind: positive, test: test_search_length_limit_and_nul_character, file: acceptance/my-notes/test_my_notes.py}
+      - {line: 3, kind: negative, test: test_search_length_limit_and_nul_character, file: acceptance/my-notes/test_my_notes.py}
+  AC-my-notes-013:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_reading_list_links_to_notes, file: acceptance/my-notes/test_my_notes.py}
+      - {line: 2, kind: positive, test: test_reading_list_links_to_notes, file: acceptance/my-notes/test_my_notes.py}
+      - {line: 3, kind: positive, test: test_reading_list_links_to_notes, file: acceptance/my-notes/test_my_notes.py}
+  AC-my-notes-014:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_title_link_opens_article, file: acceptance/my-notes/test_my_notes.py}
+  AC-my-notes-015:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_empty_notes_page, file: acceptance/my-notes/test_my_notes.py}
+  AC-my-notes-016:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_visitor_is_sent_to_login, file: acceptance/my-notes/test_my_notes.py}
+  AC-my-notes-017:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_long_multiline_note_fits_phone, file: acceptance/my-notes/test_my_notes.py}
+      - {line: 2, kind: negative, test: test_long_multiline_note_fits_phone, file: acceptance/my-notes/test_my_notes.py}
+  AC-my-notes-018:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_typing_filters_notes, file: acceptance/my-notes/test_my_notes.py}
+      - {line: 2, kind: positive, test: test_typing_filters_notes, file: acceptance/my-notes/test_my_notes.py}
+      - {line: 3, kind: positive, test: test_typing_filters_notes, file: acceptance/my-notes/test_my_notes.py}
+      - {line: 4, kind: positive, test: test_typing_filters_notes, file: acceptance/my-notes/test_my_notes.py}
+  AC-my-notes-019:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_search_without_matching_note, file: acceptance/my-notes/test_my_notes.py}
+  AC-my-notes-020:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_second_page_and_search, file: acceptance/my-notes/test_my_notes.py}
+      - {line: 2, kind: negative, test: test_second_page_and_search, file: acceptance/my-notes/test_my_notes.py}
+      - {line: 3, kind: positive, test: test_second_page_and_search, file: acceptance/my-notes/test_my_notes.py}
