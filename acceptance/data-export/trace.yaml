@@ -129,17 +129,14 @@ scenarios:
       - {line: 2, kind: positive, test: test_account_deleted_while_exporting, file: acceptance/data-export/test_data_export.py}
       - {line: 3, kind: positive, test: test_account_deleted_while_exporting, file: acceptance/data-export/test_data_export.py}
       - {line: 4, kind: positive, test: test_account_deleted_while_exporting, file: acceptance/data-export/test_data_export.py}
-<<<<<<< HEAD
-  AC-data-export-024:
-    level: api
-    then:
-      - {line: 1, kind: positive, test: test_export_comment_reports, file: acceptance/data-export/test_data_export.py}
-      - {line: 2, kind: negative, test: test_export_comment_reports, file: acceptance/data-export/test_data_export.py}
-=======
   AC-data-export-025:
     level: api
     then:
       - {line: 1, kind: positive, test: test_export_lists, file: acceptance/data-export/test_data_export.py}
       - {line: 2, kind: positive, test: test_export_lists, file: acceptance/data-export/test_data_export.py}
       - {line: 3, kind: positive, test: test_export_lists, file: acceptance/data-export/test_data_export.py}
->>>>>>> origin/main
+  AC-data-export-024:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_export_comment_reports, file: acceptance/data-export/test_data_export.py}
+      - {line: 2, kind: negative, test: test_export_comment_reports, file: acceptance/data-export/test_data_export.py}
