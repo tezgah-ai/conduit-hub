@@ -1361,3 +1361,137 @@ def test_orphan_reply_can_be_top_comment(page, api, record_property):
     assert status == 204, f"ön koşul: yorum silinemedi ({status}, {body})"
     page.goto(f"/article/{slug}")
     expect(page.locator(COMMENT_BODIES)).to_have_text(["cevap", "ikinci"])  # AC-comments-070/1
+
+
+# Yorum uzunluk sınırı
+
+TOO_LONG_ERROR = {"errors": {"body": ["is too long (maximum is 5000 characters)"]}}
+TOO_LONG_TEXT = "Metin en fazla 5000 karakter olabilir"
+REPLY_INPUT = 'textarea[placeholder="Cevap yazın..."]'
+
+
+def test_comment_of_exactly_5000_characters(api, record_property):
+    record_property("wi", "AC-comments-083")
+    _, token, article = _author_with_article(api)
+    text = "a" * 5000
+    status, body = _post_comment(api, token, article["slug"], {"body": text})
+    assert status == 201  # AC-comments-083/1
+    assert body["comment"]["body"] == text  # AC-comments-083/2
+
+
+def test_comment_of_5001_characters(api, record_property):
+    record_property("wi", "AC-comments-084")
+    _, token, article = _author_with_article(api)
+    status, body = _post_comment(api, token, article["slug"], {"body": "a" * 5001})
+    assert status == 422  # AC-comments-084/1
+    assert body == TOO_LONG_ERROR  # AC-comments-084/2
+    assert _comments(api, article["slug"]) == []  # AC-comments-084/3
+
+
+def test_length_counts_code_points_and_whitespace(api, record_property):
+    record_property("wi", "AC-comments-085")
+    _, token, article = _author_with_article(api)
+    first_status, first_body = _post_comment(api, token, article["slug"], {"body": "😀" * 5000})
+    second_status, second_body = _post_comment(api, token, article["slug"], {"body": " " + "a" * 4999 + "\n"})
+    assert first_status == 201, first_body  # AC-comments-085/1
+    assert second_status == 422  # AC-comments-085/2
+    assert second_body == TOO_LONG_ERROR  # AC-comments-085/3
+
+
+def test_reply_length_limit(api, record_property):
+    record_property("wi", "AC-comments-086")
+    scene = _comment_scene(api)
+    slug, comment_id = scene["slug"], scene["comment"]["id"]
+    path = f"{_comment_path(slug, comment_id)}/replies"
+    token = scene["author_token"]
+    first_status, first_body = api.post(path, {"comment": {"body": "a" * 5001}}, token=token)
+    second_status, second_body = api.post(path, {"comment": {"body": "a" * 5000}}, token=token)
+    assert first_status == 422  # AC-comments-086/1
+    assert first_body == TOO_LONG_ERROR  # AC-comments-086/2
+    assert second_status == 201, second_body  # AC-comments-086/3
+    replies = [c for c in _comments(api, slug) if c.get("parentId") == comment_id]
+    assert len(replies) == 1  # AC-comments-086/4
+
+
+def test_edit_length_limit(api, record_property):
+    record_property("wi", "AC-comments-087")
+    scene = _comment_scene(api, "kısa")
+    slug, comment_id = scene["slug"], scene["comment"]["id"]
+    status, body = _edit_comment(api, scene["owner_token"], slug, comment_id, {"body": "a" * 5001})
+    assert status == 422  # AC-comments-087/1
+    assert body == TOO_LONG_ERROR  # AC-comments-087/2
+    listed = _find(_comments(api, slug), comment_id)
+    assert (listed.get("body"), listed.get("editedAt", "alan yok")) == ("kısa", None)  # AC-comments-087/3
+    status, body = _edit_comment(api, scene["owner_token"], slug, comment_id, {"body": "a" * 5000})
+    assert status == 200, body  # AC-comments-087/4
+
+
+def test_long_profane_comment_gets_length_error(api, record_property):
+    record_property("wi", "AC-comments-088")
+    _, token, article = _author_with_article(api)
+    status, body = _post_comment(api, token, article["slug"], {"body": "shit " + "a" * 5000})
+    assert status == 422  # AC-comments-088/1
+    assert body == TOO_LONG_ERROR  # AC-comments-088/2
+
+
+# Uzunluk hatasının makale sayfasında gösterilmesi
+
+
+def _too_long_errors(page):
+    """`Metin en fazla 5000 karakter olabilir` yazan `.error-messages` listesi."""
+    return page.locator(".error-messages").filter(has_text=TOO_LONG_TEXT)
+
+
+def _ten_comment_page(page, api):
+    """On yorumlu makaleyi 360x740 ekranda, yorumların sahibi olarak açar -> (scene, en alttaki yorum kartı)."""
+    scene = _comment_scene(api, "en eski yorum")
+    for number in range(2, 11):
+        _create_comment(api, scene["owner_token"], scene["slug"], f"sonraki yorum {number}")
+    page.set_viewport_size({"width": 360, "height": 740})
+    _open_with_token(page, scene["owner_token"], f"/article/{scene['slug']}")
+    cards = page.locator(COMMENT_CARDS)
+    expect(cards).to_have_count(10)
+    bottom = cards.last
+    expect(bottom).to_contain_text("en eski yorum")
+    return scene, bottom
+
+
+def test_long_comment_from_page(page, api, record_property):
+    record_property("wi", "AC-comments-089")
+    _, _, article = _author_with_article(api)
+    _, token = _register(api)
+    _open_with_token(page, token, f"/article/{article['slug']}")
+    comment_input = page.locator(COMMENT_INPUT)
+    expect(comment_input).to_be_visible()
+    text = "a" * 5001
+    comment_input.fill(text)
+    _post_button(page).click()
+    expect(_too_long_errors(page)).to_be_visible()  # AC-comments-089/1
+    expect(comment_input).to_have_value(text)  # AC-comments-089/2
+    expect(page.locator(COMMENT_CARDS)).to_have_count(0)  # AC-comments-089/3
+
+
+def test_long_reply_to_bottom_comment_shows_error_in_view(page, api, record_property):
+    record_property("wi", "AC-comments-090")
+    _, bottom = _ten_comment_page(page, api)
+    _button(bottom, "Cevapla").click()
+    form = page.locator(".reply-form")
+    reply_input = form.locator(REPLY_INPUT)
+    text = "a" * 5001
+    reply_input.fill(text)
+    _button(form, "Cevabı Gönder").click()
+    expect(_too_long_errors(page)).to_be_in_viewport(ratio=0.99)  # AC-comments-090/1
+    expect(reply_input).to_have_value(text)  # AC-comments-090/2
+
+
+def test_long_edit_of_bottom_comment_shows_error_in_view(page, api, record_property):
+    record_property("wi", "AC-comments-091")
+    scene, bottom = _ten_comment_page(page, api)
+    _button(bottom, "Düzenle").click()
+    textarea = bottom.locator("textarea")
+    text = "a" * 5001
+    textarea.fill(text)
+    _button(bottom, "Kaydet").click()
+    expect(_too_long_errors(page)).to_be_in_viewport(ratio=0.99)  # AC-comments-091/1
+    expect(textarea).to_have_value(text)  # AC-comments-091/2
+    assert _listed_body(api, scene["slug"], scene["comment"]["id"]) == "en eski yorum"  # AC-comments-091/3
