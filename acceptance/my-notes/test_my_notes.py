@@ -5,7 +5,7 @@ Senaryolardaki `A`, `B`, `C` yazıları, başlıkları benzersiz olan yeni makal
 """
 import re
 import uuid
-from urllib.parse import quote
+from urllib.parse import parse_qs, quote, urlsplit
 
 from playwright.sync_api import expect
 
@@ -141,6 +141,16 @@ def _row(page, article):
 def _search_box(page):
     name = "Notlarda ara"
     return page.get_by_role("textbox", name=name).or_(page.get_by_role("searchbox", name=name))
+
+
+def _is_elma_search(response):
+    """`q=elma` taşıyan not listesi isteğinin cevabı mı."""
+    url = urlsplit(response.url)
+    return (
+        response.request.method == "GET"
+        and url.path.endswith(NOTES_PATH)
+        and parse_qs(url.query).get("q") == ["elma"]
+    )
 
 
 # Kendi notlarını listeleme
@@ -379,10 +389,13 @@ def test_second_page_and_search(page, api, base_url, record_property):
     page.locator(".pagination").get_by_text("2", exact=True).click()
     expect(page).to_have_url(_url(base_url, "/notes?page=2"))
     expect(_title_links(page)).to_have_text([first["title"]])  # AC-my-notes-020/1
-    _search_box(page).fill("elma")
+    # Eski ikinci sayfa da yalnızca ilk notu gösterir: önce aramanın kendi cevabı beklenir.
+    with page.expect_response(_is_elma_search) as search:
+        _search_box(page).fill("elma")
     expect(page).not_to_have_url(re.compile(r"[?&]page="))  # AC-my-notes-020/2
-    # Eski ikinci sayfa da yalnızca ilk notu gösterir: adres aramayı taşıyınca sayfa yenilenir,
-    # böylece liste eski içerikten değil aramanın sonucundan gelir.
-    expect(page).to_have_url(re.compile(r"/notes\?(.*&)?q=elma(&|$)"))
-    page.reload()
+    found = search.value
+    assert found.status == 200 and _titles(found.json()) == [first["title"]], found.url
+    # Cevabın ekrana işlenmesi için iki kare beklenir.
+    page.evaluate("() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))")
     expect(_title_links(page)).to_have_text([first["title"]])  # AC-my-notes-020/3
+    expect(page.locator(".empty-feed-message")).to_be_hidden()
