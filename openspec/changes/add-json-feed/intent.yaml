@@ -1,0 +1,11 @@
+schema: factory/intent@1
+work_item: WI-01MB1ZJ7XTC6X3AWP6CMQPGK6B
+issue: 571
+change_id: add-json-feed
+repos: [conduit-api]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
+depends_on: []
