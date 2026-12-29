@@ -1,0 +1,120 @@
+schema: factory/trace@1
+scenarios:
+  AC-article-highlights-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_sentence_is_saved_and_listed, file: acceptance/article-highlights/test_article_highlights.py}
+      - {line: 2, kind: positive, test: test_sentence_is_saved_and_listed, file: acceptance/article-highlights/test_article_highlights.py}
+      - {line: 3, kind: positive, test: test_sentence_is_saved_and_listed, file: acceptance/article-highlights/test_article_highlights.py}
+  AC-article-highlights-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_same_sentence_is_not_saved_twice, file: acceptance/article-highlights/test_article_highlights.py}
+      - {line: 2, kind: positive, test: test_same_sentence_is_not_saved_twice, file: acceptance/article-highlights/test_article_highlights.py}
+  AC-article-highlights-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_remove_can_be_repeated, file: acceptance/article-highlights/test_article_highlights.py}
+      - {line: 2, kind: positive, test: test_remove_can_be_repeated, file: acceptance/article-highlights/test_article_highlights.py}
+  AC-article-highlights-004:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_author_cannot_see_or_remove_highlight, file: acceptance/article-highlights/test_article_highlights.py}
+      - {line: 2, kind: positive, test: test_author_cannot_see_or_remove_highlight, file: acceptance/article-highlights/test_article_highlights.py}
+      - {line: 3, kind: positive, test: test_author_cannot_see_or_remove_highlight, file: acceptance/article-highlights/test_article_highlights.py}
+  AC-article-highlights-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_highlights_require_token, file: acceptance/article-highlights/test_article_highlights.py}
+      - {line: 2, kind: positive, test: test_highlights_require_token, file: acceptance/article-highlights/test_article_highlights.py}
+  AC-article-highlights-006:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_blank_and_non_string_text_are_rejected, file: acceptance/article-highlights/test_article_highlights.py}
+      - {line: 2, kind: positive, test: test_blank_and_non_string_text_are_rejected, file: acceptance/article-highlights/test_article_highlights.py}
+  AC-article-highlights-007:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_text_length_limit, file: acceptance/article-highlights/test_article_highlights.py}
+      - {line: 2, kind: positive, test: test_text_length_limit, file: acceptance/article-highlights/test_article_highlights.py}
+  AC-article-highlights-008:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_nul_character_and_negative_occurrence_are_rejected, file: acceptance/article-highlights/test_article_highlights.py}
+      - {line: 2, kind: positive, test: test_nul_character_and_negative_occurrence_are_rejected, file: acceptance/article-highlights/test_article_highlights.py}
+  AC-article-highlights-009:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_highlight_count_limit, file: acceptance/article-highlights/test_article_highlights.py}
+      - {line: 2, kind: positive, test: test_highlight_count_limit, file: acceptance/article-highlights/test_article_highlights.py}
+  AC-article-highlights-010:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_draft_and_missing_article_are_not_found, file: acceptance/article-highlights/test_article_highlights.py}
+      - {line: 2, kind: positive, test: test_draft_and_missing_article_are_not_found, file: acceptance/article-highlights/test_article_highlights.py}
+  AC-article-highlights-011:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_highlight_survives_title_and_body_change, file: acceptance/article-highlights/test_article_highlights.py}
+  AC-article-highlights-012:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_highlight_survives_restore, file: acceptance/article-highlights/test_article_highlights.py}
+  AC-article-highlights-013:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_save_sentence_on_page, file: acceptance/article-highlights/test_article_highlights.py}
+      - {line: 2, kind: positive, test: test_save_sentence_on_page, file: acceptance/article-highlights/test_article_highlights.py}
+      - {line: 3, kind: positive, test: test_save_sentence_on_page, file: acceptance/article-highlights/test_article_highlights.py}
+  AC-article-highlights-014:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_no_save_button_outside_body_or_for_visitor, file: acceptance/article-highlights/test_article_highlights.py}
+      - {line: 2, kind: negative, test: test_no_save_button_outside_body_or_for_visitor, file: acceptance/article-highlights/test_article_highlights.py}
+  AC-article-highlights-015:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_formatted_selection_across_paragraphs, file: acceptance/article-highlights/test_article_highlights.py}
+      - {line: 2, kind: negative, test: test_formatted_selection_across_paragraphs, file: acceptance/article-highlights/test_article_highlights.py}
+  AC-article-highlights-016:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_selected_occurrence_is_marked, file: acceptance/article-highlights/test_article_highlights.py}
+      - {line: 2, kind: negative, test: test_selected_occurrence_is_marked, file: acceptance/article-highlights/test_article_highlights.py}
+  AC-article-highlights-017:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_remove_sentence_on_page, file: acceptance/article-highlights/test_article_highlights.py}
+      - {line: 2, kind: negative, test: test_remove_sentence_on_page, file: acceptance/article-highlights/test_article_highlights.py}
+      - {line: 3, kind: negative, test: test_remove_sentence_on_page, file: acceptance/article-highlights/test_article_highlights.py}
+  AC-article-highlights-018:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_removed_sentence_stays_in_list, file: acceptance/article-highlights/test_article_highlights.py}
+      - {line: 2, kind: positive, test: test_removed_sentence_stays_in_list, file: acceptance/article-highlights/test_article_highlights.py}
+      - {line: 3, kind: negative, test: test_removed_sentence_stays_in_list, file: acceptance/article-highlights/test_article_highlights.py}
+  AC-article-highlights-019:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_too_long_selection_shows_error, file: acceptance/article-highlights/test_article_highlights.py}
+      - {line: 2, kind: negative, test: test_too_long_selection_shows_error, file: acceptance/article-highlights/test_article_highlights.py}
+  AC-article-highlights-020:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_list_load_failure, file: acceptance/article-highlights/test_article_highlights.py}
+      - {line: 2, kind: positive, test: test_list_load_failure, file: acceptance/article-highlights/test_article_highlights.py}
+  AC-article-highlights-021:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_save_on_phone, file: acceptance/article-highlights/test_article_highlights.py}
+      - {line: 2, kind: positive, test: test_save_on_phone, file: acceptance/article-highlights/test_article_highlights.py}
+  AC-article-highlights-022:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_mark_is_readable_in_dark_theme, file: acceptance/article-highlights/test_article_highlights.py}
+      - {line: 2, kind: positive, test: test_mark_is_readable_in_dark_theme, file: acceptance/article-highlights/test_article_highlights.py}
+  AC-article-highlights-023:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_mark_is_not_printed, file: acceptance/article-highlights/test_article_highlights.py}
+      - {line: 2, kind: negative, test: test_mark_is_not_printed, file: acceptance/article-highlights/test_article_highlights.py}
