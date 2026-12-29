@@ -5,7 +5,7 @@ testler birbirinin verisine dayanmaz.
 """
 import re
 import uuid
-from urllib.parse import quote
+from urllib.parse import parse_qs, quote, urlsplit
 
 from playwright.sync_api import expect
 
@@ -339,6 +339,50 @@ def test_most_favorited_hides_muted_article(page, api, record_property):
     expect(_card(page, b)).to_be_visible()  # AC-tag-muting-014/1
     _settle(page)
     expect(_card(page, a)).to_have_count(0)  # AC-tag-muting-014/2
+
+
+def test_search_does_not_hide_muted_article(page, api, record_property):
+    record_property("wi", "AC-tag-muting-026")
+    username, token = _register(api)
+    tag = _unique("t")
+    u = f"kelime{uuid.uuid4().hex[:12]}"
+    _, author_token = _register(api)
+    _mute_tag(api, token, tag)
+    a = _create_article(api, author_token, title=f"A {u}", tagList=[tag])
+    _open_as(page, username, token, "/")
+
+    search_queries = []
+
+    def search_query(request):
+        """Aramanın `GET /api/articles` isteğiyse query parametreleri, değilse boş sözlük."""
+        url = urlsplit(request.url)
+        query = parse_qs(url.query, keep_blank_values=True)
+        is_search = request.method == "GET" and url.path.endswith("/api/articles") and query.get("q") == [u]
+        return query if is_search else {}
+
+    def record(request):
+        query = search_query(request)
+        if query:
+            search_queries.append(query)
+
+    page.on("request", record)
+    with page.expect_response(lambda response: bool(search_query(response.request))):
+        page.goto(f"/?q={u}")
+    _settle(page)
+    expect(_card(page, a)).to_be_visible()  # AC-tag-muting-026/1
+
+    selections = (
+        ("sort", "En çok beğenilen", {"sort": ["favorites"]}),
+        ("period", "Son bir hafta", {"sort": ["favorites"], "period": ["week"]}),
+    )
+    for name, label, params in selections:
+        # Eski listenin kartı sayılmasın: seçime ait isteğin cevabı beklenir.
+        with page.expect_response(lambda response: params.items() <= search_query(response.request).items()):
+            page.locator(f'.search-filters select[name="{name}"]').select_option(label=label)
+        _settle(page)
+        expect(_card(page, a)).to_be_visible()  # AC-tag-muting-026/2
+
+    assert [query for query in search_queries if "hideMuted" in query] == []  # AC-tag-muting-026/3
 
 
 # Etiket sayfasında susturma butonu

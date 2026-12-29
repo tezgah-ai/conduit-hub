@@ -126,3 +126,9 @@ scenarios:
     then:
       - {line: 1, kind: positive, test: test_long_muted_tag_on_phone, file: acceptance/tag-muting/test_tag_muting.py}
       - {line: 2, kind: negative, test: test_long_muted_tag_on_phone, file: acceptance/tag-muting/test_tag_muting.py}
+  AC-tag-muting-026:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_search_does_not_hide_muted_article, file: acceptance/tag-muting/test_tag_muting.py}
+      - {line: 2, kind: positive, test: test_search_does_not_hide_muted_article, file: acceptance/tag-muting/test_tag_muting.py}
+      - {line: 3, kind: negative, test: test_search_does_not_hide_muted_article, file: acceptance/tag-muting/test_tag_muting.py}
