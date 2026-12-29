@@ -1,0 +1,11 @@
+schema: factory/intent@1
+work_item: WI-01MB0JYSA55ZQ4VKMHR58X3Y3X
+issue: 493
+change_id: add-rss-feeds
+repos: [conduit-api]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
+depends_on: []
