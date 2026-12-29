@@ -1,0 +1,102 @@
+schema: factory/trace@1
+scenarios:
+  AC-my-sentences-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_sentences_are_listed_newest_first, file: acceptance/my-sentences/test_my_sentences.py}
+      - {line: 2, kind: positive, test: test_sentences_are_listed_newest_first, file: acceptance/my-sentences/test_my_sentences.py}
+      - {line: 3, kind: positive, test: test_sentences_are_listed_newest_first, file: acceptance/my-sentences/test_my_sentences.py}
+      - {line: 4, kind: positive, test: test_sentences_are_listed_newest_first, file: acceptance/my-sentences/test_my_sentences.py}
+  AC-my-sentences-002:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_removed_sentence_is_not_listed, file: acceptance/my-sentences/test_my_sentences.py}
+  AC-my-sentences-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_list_is_paginated, file: acceptance/my-sentences/test_my_sentences.py}
+      - {line: 2, kind: positive, test: test_list_is_paginated, file: acceptance/my-sentences/test_my_sentences.py}
+  AC-my-sentences-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_invalid_limit_and_offset, file: acceptance/my-sentences/test_my_sentences.py}
+      - {line: 2, kind: positive, test: test_invalid_limit_and_offset, file: acceptance/my-sentences/test_my_sentences.py}
+  AC-my-sentences-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_sentence_survives_title_and_body_change, file: acceptance/my-sentences/test_my_sentences.py}
+      - {line: 2, kind: positive, test: test_sentence_survives_title_and_body_change, file: acceptance/my-sentences/test_my_sentences.py}
+  AC-my-sentences-006:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_sentence_of_deleted_article_is_hidden_until_restore, file: acceptance/my-sentences/test_my_sentences.py}
+      - {line: 2, kind: positive, test: test_sentence_of_deleted_article_is_hidden_until_restore, file: acceptance/my-sentences/test_my_sentences.py}
+  AC-my-sentences-007:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_author_and_others_do_not_see_sentence, file: acceptance/my-sentences/test_my_sentences.py}
+  AC-my-sentences-008:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_list_requires_token, file: acceptance/my-sentences/test_my_sentences.py}
+      - {line: 2, kind: positive, test: test_list_requires_token, file: acceptance/my-sentences/test_my_sentences.py}
+  AC-my-sentences-009:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_search_requires_all_words_in_sentence_text, file: acceptance/my-sentences/test_my_sentences.py}
+      - {line: 2, kind: positive, test: test_search_requires_all_words_in_sentence_text, file: acceptance/my-sentences/test_my_sentences.py}
+  AC-my-sentences-010:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_search_treats_special_characters_as_text, file: acceptance/my-sentences/test_my_sentences.py}
+  AC-my-sentences-011:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_blank_search_does_not_filter, file: acceptance/my-sentences/test_my_sentences.py}
+  AC-my-sentences-012:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_search_length_limit_and_nul_character, file: acceptance/my-sentences/test_my_sentences.py}
+      - {line: 2, kind: positive, test: test_search_length_limit_and_nul_character, file: acceptance/my-sentences/test_my_sentences.py}
+      - {line: 3, kind: negative, test: test_search_length_limit_and_nul_character, file: acceptance/my-sentences/test_my_sentences.py}
+  AC-my-sentences-013:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_reading_list_links_to_sentences, file: acceptance/my-sentences/test_my_sentences.py}
+      - {line: 2, kind: positive, test: test_reading_list_links_to_sentences, file: acceptance/my-sentences/test_my_sentences.py}
+      - {line: 3, kind: positive, test: test_reading_list_links_to_sentences, file: acceptance/my-sentences/test_my_sentences.py}
+  AC-my-sentences-014:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_sentence_and_title_open_article, file: acceptance/my-sentences/test_my_sentences.py}
+      - {line: 2, kind: positive, test: test_sentence_and_title_open_article, file: acceptance/my-sentences/test_my_sentences.py}
+  AC-my-sentences-015:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_empty_sentences_page, file: acceptance/my-sentences/test_my_sentences.py}
+  AC-my-sentences-016:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_visitor_is_sent_to_login, file: acceptance/my-sentences/test_my_sentences.py}
+  AC-my-sentences-017:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_long_sentence_fits_phone, file: acceptance/my-sentences/test_my_sentences.py}
+      - {line: 2, kind: negative, test: test_long_sentence_fits_phone, file: acceptance/my-sentences/test_my_sentences.py}
+  AC-my-sentences-018:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_typing_filters_sentences, file: acceptance/my-sentences/test_my_sentences.py}
+      - {line: 2, kind: positive, test: test_typing_filters_sentences, file: acceptance/my-sentences/test_my_sentences.py}
+      - {line: 3, kind: positive, test: test_typing_filters_sentences, file: acceptance/my-sentences/test_my_sentences.py}
+      - {line: 4, kind: positive, test: test_typing_filters_sentences, file: acceptance/my-sentences/test_my_sentences.py}
+  AC-my-sentences-019:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_search_without_matching_sentence, file: acceptance/my-sentences/test_my_sentences.py}
+  AC-my-sentences-020:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_second_page_and_search, file: acceptance/my-sentences/test_my_sentences.py}
+      - {line: 2, kind: negative, test: test_second_page_and_search, file: acceptance/my-sentences/test_my_sentences.py}
+      - {line: 3, kind: positive, test: test_second_page_and_search, file: acceptance/my-sentences/test_my_sentences.py}
