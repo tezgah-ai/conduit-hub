@@ -1,0 +1,167 @@
+schema: factory/trace@1
+scenarios:
+  AC-reading-lists-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_create_list, file: acceptance/reading-lists/test_reading_lists.py}
+      - {line: 2, kind: positive, test: test_create_list, file: acceptance/reading-lists/test_reading_lists.py}
+      - {line: 3, kind: positive, test: test_create_list, file: acceptance/reading-lists/test_reading_lists.py}
+      - {line: 4, kind: positive, test: test_create_list, file: acceptance/reading-lists/test_reading_lists.py}
+  AC-reading-lists-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_lists_are_in_creation_order, file: acceptance/reading-lists/test_reading_lists.py}
+      - {line: 2, kind: positive, test: test_lists_are_in_creation_order, file: acceptance/reading-lists/test_reading_lists.py}
+  AC-reading-lists-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_invalid_names, file: acceptance/reading-lists/test_reading_lists.py}
+      - {line: 2, kind: positive, test: test_invalid_names, file: acceptance/reading-lists/test_reading_lists.py}
+      - {line: 3, kind: negative, test: test_invalid_names, file: acceptance/reading-lists/test_reading_lists.py}
+  AC-reading-lists-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_duplicate_name, file: acceptance/reading-lists/test_reading_lists.py}
+      - {line: 2, kind: positive, test: test_duplicate_name, file: acceptance/reading-lists/test_reading_lists.py}
+      - {line: 3, kind: positive, test: test_duplicate_name, file: acceptance/reading-lists/test_reading_lists.py}
+  AC-reading-lists-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_rename_list, file: acceptance/reading-lists/test_reading_lists.py}
+      - {line: 2, kind: positive, test: test_rename_list, file: acceptance/reading-lists/test_reading_lists.py}
+      - {line: 3, kind: negative, test: test_rename_list, file: acceptance/reading-lists/test_reading_lists.py}
+  AC-reading-lists-006:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_rename_to_taken_or_blank_name, file: acceptance/reading-lists/test_reading_lists.py}
+      - {line: 2, kind: positive, test: test_rename_to_taken_or_blank_name, file: acceptance/reading-lists/test_reading_lists.py}
+      - {line: 3, kind: negative, test: test_rename_to_taken_or_blank_name, file: acceptance/reading-lists/test_reading_lists.py}
+  AC-reading-lists-007:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_delete_list_keeps_articles, file: acceptance/reading-lists/test_reading_lists.py}
+      - {line: 2, kind: positive, test: test_delete_list_keeps_articles, file: acceptance/reading-lists/test_reading_lists.py}
+      - {line: 3, kind: negative, test: test_delete_list_keeps_articles, file: acceptance/reading-lists/test_reading_lists.py}
+      - {line: 4, kind: positive, test: test_delete_list_keeps_articles, file: acceptance/reading-lists/test_reading_lists.py}
+  AC-reading-lists-008:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_article_in_two_lists, file: acceptance/reading-lists/test_reading_lists.py}
+      - {line: 2, kind: positive, test: test_article_in_two_lists, file: acceptance/reading-lists/test_reading_lists.py}
+      - {line: 3, kind: negative, test: test_article_in_two_lists, file: acceptance/reading-lists/test_reading_lists.py}
+  AC-reading-lists-009:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_remove_from_one_list, file: acceptance/reading-lists/test_reading_lists.py}
+      - {line: 2, kind: positive, test: test_remove_from_one_list, file: acceptance/reading-lists/test_reading_lists.py}
+      - {line: 3, kind: negative, test: test_remove_from_one_list, file: acceptance/reading-lists/test_reading_lists.py}
+  AC-reading-lists-010:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_repeated_add_and_remove, file: acceptance/reading-lists/test_reading_lists.py}
+      - {line: 2, kind: positive, test: test_repeated_add_and_remove, file: acceptance/reading-lists/test_reading_lists.py}
+  AC-reading-lists-011:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_add_draft_or_missing_article, file: acceptance/reading-lists/test_reading_lists.py}
+      - {line: 2, kind: positive, test: test_add_draft_or_missing_article, file: acceptance/reading-lists/test_reading_lists.py}
+  AC-reading-lists-012:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_list_articles_order_and_pagination, file: acceptance/reading-lists/test_reading_lists.py}
+      - {line: 2, kind: positive, test: test_list_articles_order_and_pagination, file: acceptance/reading-lists/test_reading_lists.py}
+      - {line: 3, kind: positive, test: test_list_articles_order_and_pagination, file: acceptance/reading-lists/test_reading_lists.py}
+      - {line: 4, kind: negative, test: test_list_articles_order_and_pagination, file: acceptance/reading-lists/test_reading_lists.py}
+  AC-reading-lists-013:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_lists_say_whether_they_have_article, file: acceptance/reading-lists/test_reading_lists.py}
+      - {line: 2, kind: positive, test: test_lists_say_whether_they_have_article, file: acceptance/reading-lists/test_reading_lists.py}
+  AC-reading-lists-014:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_deleted_and_restored_article, file: acceptance/reading-lists/test_reading_lists.py}
+      - {line: 2, kind: positive, test: test_deleted_and_restored_article, file: acceptance/reading-lists/test_reading_lists.py}
+  AC-reading-lists-015:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_other_users_list, file: acceptance/reading-lists/test_reading_lists.py}
+      - {line: 2, kind: positive, test: test_other_users_list, file: acceptance/reading-lists/test_reading_lists.py}
+      - {line: 3, kind: negative, test: test_other_users_list, file: acceptance/reading-lists/test_reading_lists.py}
+      - {line: 4, kind: negative, test: test_other_users_list, file: acceptance/reading-lists/test_reading_lists.py}
+  AC-reading-lists-016:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_requests_without_token, file: acceptance/reading-lists/test_reading_lists.py}
+      - {line: 2, kind: positive, test: test_requests_without_token, file: acceptance/reading-lists/test_reading_lists.py}
+  AC-reading-lists-017:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_non_numeric_or_huge_list_id, file: acceptance/reading-lists/test_reading_lists.py}
+      - {line: 2, kind: positive, test: test_non_numeric_or_huge_list_id, file: acceptance/reading-lists/test_reading_lists.py}
+  AC-reading-lists-018:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_add_and_remove_from_panel, file: acceptance/reading-lists/test_reading_lists.py}
+      - {line: 2, kind: negative, test: test_add_and_remove_from_panel, file: acceptance/reading-lists/test_reading_lists.py}
+  AC-reading-lists-019:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_create_list_from_panel, file: acceptance/reading-lists/test_reading_lists.py}
+      - {line: 2, kind: positive, test: test_create_list_from_panel, file: acceptance/reading-lists/test_reading_lists.py}
+  AC-reading-lists-020:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_visitor_add_goes_to_login, file: acceptance/reading-lists/test_reading_lists.py}
+  AC-reading-lists-021:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_panel_errors, file: acceptance/reading-lists/test_reading_lists.py}
+      - {line: 2, kind: negative, test: test_panel_errors, file: acceptance/reading-lists/test_reading_lists.py}
+      - {line: 3, kind: positive, test: test_panel_errors, file: acceptance/reading-lists/test_reading_lists.py}
+  AC-reading-lists-022:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_panel_fits_on_phone, file: acceptance/reading-lists/test_reading_lists.py}
+      - {line: 2, kind: positive, test: test_panel_fits_on_phone, file: acceptance/reading-lists/test_reading_lists.py}
+  AC-reading-lists-023:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_my_lists_from_reading_list, file: acceptance/reading-lists/test_reading_lists.py}
+      - {line: 2, kind: positive, test: test_my_lists_from_reading_list, file: acceptance/reading-lists/test_reading_lists.py}
+  AC-reading-lists-024:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_create_list_on_my_lists, file: acceptance/reading-lists/test_reading_lists.py}
+      - {line: 2, kind: positive, test: test_create_list_on_my_lists, file: acceptance/reading-lists/test_reading_lists.py}
+  AC-reading-lists-025:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_visitor_opens_my_lists, file: acceptance/reading-lists/test_reading_lists.py}
+  AC-reading-lists-026:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_open_list_and_remove_article, file: acceptance/reading-lists/test_reading_lists.py}
+      - {line: 2, kind: positive, test: test_open_list_and_remove_article, file: acceptance/reading-lists/test_reading_lists.py}
+      - {line: 3, kind: positive, test: test_open_list_and_remove_article, file: acceptance/reading-lists/test_reading_lists.py}
+  AC-reading-lists-027:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_rename_from_list_page, file: acceptance/reading-lists/test_reading_lists.py}
+      - {line: 2, kind: positive, test: test_rename_from_list_page, file: acceptance/reading-lists/test_reading_lists.py}
+  AC-reading-lists-028:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_delete_from_list_page, file: acceptance/reading-lists/test_reading_lists.py}
+      - {line: 2, kind: positive, test: test_delete_from_list_page, file: acceptance/reading-lists/test_reading_lists.py}
+      - {line: 3, kind: negative, test: test_delete_from_list_page, file: acceptance/reading-lists/test_reading_lists.py}
+  AC-reading-lists-029:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_empty_list_and_second_page, file: acceptance/reading-lists/test_reading_lists.py}
+      - {line: 2, kind: positive, test: test_empty_list_and_second_page, file: acceptance/reading-lists/test_reading_lists.py}
+  AC-reading-lists-030:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_other_users_list_page, file: acceptance/reading-lists/test_reading_lists.py}
+      - {line: 2, kind: negative, test: test_other_users_list_page, file: acceptance/reading-lists/test_reading_lists.py}
