@@ -607,8 +607,9 @@ def _outside_comment_section(page, locators):
 def test_report_form_fits_on_phone(page, api, record_property):
     record_property("wi", "AC-comment-reports-027")
     scene = _scene(api, "telefonda şikâyet edilecek yorum")
-    page.set_viewport_size(PHONE)
+    # Oturum geniş ekranda açılır: 900 px'ten dar ekranda menüde username yerine `Profil` yazar, makalede menü yoktur.
     _open_as(page, scene["veli"], scene["veli_token"], f"/article/{scene['slug']}")
+    page.set_viewport_size(PHONE)
     card = _card(page, "telefonda şikâyet edilecek yorum")
     _button(card, REPORT_BUTTON).click()
     items = {name: _option(card, name) for name in REASON_NAMES}
