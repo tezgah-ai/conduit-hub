@@ -1,0 +1,65 @@
+schema: factory/trace@1
+scenarios:
+  AC-image-zoom-001:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_click_opens_full_screen_dialog, file: acceptance/image-zoom/test_image_zoom.py}
+      - {line: 2, kind: positive, test: test_click_opens_full_screen_dialog, file: acceptance/image-zoom/test_image_zoom.py}
+      - {line: 3, kind: positive, test: test_click_opens_full_screen_dialog, file: acceptance/image-zoom/test_image_zoom.py}
+  AC-image-zoom-002:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_large_image_fits_screen, file: acceptance/image-zoom/test_image_zoom.py}
+      - {line: 2, kind: positive, test: test_large_image_fits_screen, file: acceptance/image-zoom/test_image_zoom.py}
+      - {line: 3, kind: positive, test: test_large_image_fits_screen, file: acceptance/image-zoom/test_image_zoom.py}
+  AC-image-zoom-003:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_escape_closes_and_returns_focus, file: acceptance/image-zoom/test_image_zoom.py}
+      - {line: 2, kind: positive, test: test_escape_closes_and_returns_focus, file: acceptance/image-zoom/test_image_zoom.py}
+  AC-image-zoom-004:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_click_outside_image_closes, file: acceptance/image-zoom/test_image_zoom.py}
+      - {line: 2, kind: positive, test: test_click_outside_image_closes, file: acceptance/image-zoom/test_image_zoom.py}
+  AC-image-zoom-005:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_click_on_image_keeps_dialog, file: acceptance/image-zoom/test_image_zoom.py}
+  AC-image-zoom-006:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_close_button_closes, file: acceptance/image-zoom/test_image_zoom.py}
+  AC-image-zoom-007:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_enter_opens_dialog, file: acceptance/image-zoom/test_image_zoom.py}
+      - {line: 2, kind: positive, test: test_enter_opens_dialog, file: acceptance/image-zoom/test_image_zoom.py}
+  AC-image-zoom-008:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_space_opens_dialog_without_scrolling, file: acceptance/image-zoom/test_image_zoom.py}
+      - {line: 2, kind: negative, test: test_space_opens_dialog_without_scrolling, file: acceptance/image-zoom/test_image_zoom.py}
+  AC-image-zoom-009:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_tap_opens_and_closes_on_phone, file: acceptance/image-zoom/test_image_zoom.py}
+      - {line: 2, kind: positive, test: test_tap_opens_and_closes_on_phone, file: acceptance/image-zoom/test_image_zoom.py}
+      - {line: 3, kind: negative, test: test_tap_opens_and_closes_on_phone, file: acceptance/image-zoom/test_image_zoom.py}
+  AC-image-zoom-010:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_background_page_does_not_scroll, file: acceptance/image-zoom/test_image_zoom.py}
+  AC-image-zoom-011:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_linked_image_follows_link, file: acceptance/image-zoom/test_image_zoom.py}
+      - {line: 2, kind: negative, test: test_linked_image_follows_link, file: acceptance/image-zoom/test_image_zoom.py}
+  AC-image-zoom-012:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_small_image_keeps_natural_size, file: acceptance/image-zoom/test_image_zoom.py}
+  AC-image-zoom-013:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_image_without_alt_is_button, file: acceptance/image-zoom/test_image_zoom.py}
