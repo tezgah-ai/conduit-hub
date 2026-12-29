@@ -442,6 +442,32 @@ def test_export_muted_tags(api, record_property):
     assert _export(api, token).get("mutedTags") == [a, b]  # AC-data-export-026/1
 
 
+# Yazım önerilerini dışa aktarma
+
+
+def test_export_typo_suggestions(api, record_property):
+    record_property("wi", "AC-data-export-028")
+    _, ali_token = _register(api, "ali")
+    _, veli_token = _register(api, "veli")
+    _, ayse_token = _register(api, "ayse")
+    veli_article = _create_article(api, veli_token)
+    ali_article = _create_article(api, ali_token)
+    for token, article, original, correction in (
+        (ali_token, veli_article, "Herkez geldi.", "Herkes geldi."),
+        (ayse_token, ali_article, "Yanlız kaldık.", "Yalnız kaldık."),
+    ):
+        suggestion = {"original": original, "correction": correction}
+        status, body = api.post(
+            f"/api/articles/{article['slug']}/suggestions", {"suggestion": suggestion}, token=token
+        )
+        assert status == 201, f"ön koşul: öneri gönderilemedi ({status}, {body})"
+    items = _export(api, ali_token).get("typoSuggestions", [])
+    assert [item.get("original") for item in items] == ["Herkez geldi."]  # AC-data-export-028/1
+    values = [items[0].get(field) for field in ("original", "correction", "status")]
+    assert values == ["Herkez geldi.", "Herkes geldi.", "pending"]  # AC-data-export-028/2
+    assert items[0].get("article") == _ref(veli_article)  # AC-data-export-028/3
+
+
 # Eski sürümleri dışa aktarma
 
 
