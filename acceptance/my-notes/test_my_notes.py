@@ -381,4 +381,8 @@ def test_second_page_and_search(page, api, base_url, record_property):
     expect(_title_links(page)).to_have_text([first["title"]])  # AC-my-notes-020/1
     _search_box(page).fill("elma")
     expect(page).not_to_have_url(re.compile(r"[?&]page="))  # AC-my-notes-020/2
-    expect(_title_link(page, first)).to_be_visible()  # AC-my-notes-020/3
+    # Eski ikinci sayfa da yalnızca ilk notu gösterir: adres aramayı taşıyınca sayfa yenilenir,
+    # böylece liste eski içerikten değil aramanın sonucundan gelir.
+    expect(page).to_have_url(re.compile(r"/notes\?(.*&)?q=elma(&|$)"))
+    page.reload()
+    expect(_title_links(page)).to_have_text([first["title"]])  # AC-my-notes-020/3
