@@ -1,0 +1,93 @@
+schema: factory/trace@1
+scenarios:
+  AC-profile-years-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_years_with_article_counts, file: acceptance/profile-years/test_profile_years.py}
+      - {line: 2, kind: positive, test: test_years_with_article_counts, file: acceptance/profile-years/test_profile_years.py}
+  AC-profile-years-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_years_skip_draft_scheduled_and_deleted, file: acceptance/profile-years/test_profile_years.py}
+      - {line: 2, kind: positive, test: test_years_skip_draft_scheduled_and_deleted, file: acceptance/profile-years/test_profile_years.py}
+  AC-profile-years-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_years_of_author_without_published_articles, file: acceptance/profile-years/test_profile_years.py}
+      - {line: 2, kind: positive, test: test_years_of_author_without_published_articles, file: acceptance/profile-years/test_profile_years.py}
+  AC-profile-years-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_years_of_missing_user, file: acceptance/profile-years/test_profile_years.py}
+      - {line: 2, kind: positive, test: test_years_of_missing_user, file: acceptance/profile-years/test_profile_years.py}
+  AC-profile-years-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_list_filtered_by_year, file: acceptance/profile-years/test_profile_years.py}
+      - {line: 2, kind: positive, test: test_list_filtered_by_year, file: acceptance/profile-years/test_profile_years.py}
+      - {line: 3, kind: positive, test: test_list_filtered_by_year, file: acceptance/profile-years/test_profile_years.py}
+  AC-profile-years-006:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_invalid_year_is_ignored, file: acceptance/profile-years/test_profile_years.py}
+      - {line: 2, kind: positive, test: test_invalid_year_is_ignored, file: acceptance/profile-years/test_profile_years.py}
+  AC-profile-years-007:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_year_without_author_is_ignored, file: acceptance/profile-years/test_profile_years.py}
+  AC-profile-years-008:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_profile_shows_years_and_counts, file: acceptance/profile-years/test_profile_years.py}
+      - {line: 2, kind: positive, test: test_profile_shows_years_and_counts, file: acceptance/profile-years/test_profile_years.py}
+  AC-profile-years-009:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_profile_without_articles_has_no_year_filter, file: acceptance/profile-years/test_profile_years.py}
+      - {line: 2, kind: negative, test: test_profile_without_articles_has_no_year_filter, file: acceptance/profile-years/test_profile_years.py}
+  AC-profile-years-010:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_years_request_fails, file: acceptance/profile-years/test_profile_years.py}
+      - {line: 2, kind: negative, test: test_years_request_fails, file: acceptance/profile-years/test_profile_years.py}
+  AC-profile-years-011:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_favorites_tab_has_no_year_filter, file: acceptance/profile-years/test_profile_years.py}
+  AC-profile-years-012:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_many_years_on_phone, file: acceptance/profile-years/test_profile_years.py}
+      - {line: 2, kind: negative, test: test_many_years_on_phone, file: acceptance/profile-years/test_profile_years.py}
+  AC-profile-years-013:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_click_year, file: acceptance/profile-years/test_profile_years.py}
+      - {line: 2, kind: positive, test: test_click_year, file: acceptance/profile-years/test_profile_years.py}
+      - {line: 3, kind: positive, test: test_click_year, file: acceptance/profile-years/test_profile_years.py}
+  AC-profile-years-014:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_year_in_address_survives_reload, file: acceptance/profile-years/test_profile_years.py}
+      - {line: 2, kind: positive, test: test_year_in_address_survives_reload, file: acceptance/profile-years/test_profile_years.py}
+      - {line: 3, kind: positive, test: test_year_in_address_survives_reload, file: acceptance/profile-years/test_profile_years.py}
+  AC-profile-years-015:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_return_to_all_years, file: acceptance/profile-years/test_profile_years.py}
+      - {line: 2, kind: positive, test: test_return_to_all_years, file: acceptance/profile-years/test_profile_years.py}
+  AC-profile-years-016:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_change_page_within_year, file: acceptance/profile-years/test_profile_years.py}
+      - {line: 2, kind: positive, test: test_change_page_within_year, file: acceptance/profile-years/test_profile_years.py}
+  AC-profile-years-017:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_choosing_year_returns_to_first_page, file: acceptance/profile-years/test_profile_years.py}
+      - {line: 2, kind: positive, test: test_choosing_year_returns_to_first_page, file: acceptance/profile-years/test_profile_years.py}
+  AC-profile-years-018:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_invalid_year_in_address, file: acceptance/profile-years/test_profile_years.py}
+      - {line: 2, kind: positive, test: test_invalid_year_in_address, file: acceptance/profile-years/test_profile_years.py}
