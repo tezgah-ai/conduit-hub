@@ -1,0 +1,107 @@
+schema: factory/trace@1
+scenarios:
+  AC-article-sources-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_create_with_sources, file: acceptance/article-sources/test_article_sources.py}
+      - {line: 2, kind: positive, test: test_create_with_sources, file: acceptance/article-sources/test_article_sources.py}
+  AC-article-sources-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_article_without_sources, file: acceptance/article-sources/test_article_sources.py}
+  AC-article-sources-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_reorder_sources, file: acceptance/article-sources/test_article_sources.py}
+      - {line: 2, kind: positive, test: test_reorder_sources, file: acceptance/article-sources/test_article_sources.py}
+  AC-article-sources-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_update_without_sources_keeps_them, file: acceptance/article-sources/test_article_sources.py}
+  AC-article-sources-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_remove_all_sources, file: acceptance/article-sources/test_article_sources.py}
+  AC-article-sources-006:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_ten_source_limit, file: acceptance/article-sources/test_article_sources.py}
+      - {line: 2, kind: positive, test: test_ten_source_limit, file: acceptance/article-sources/test_article_sources.py}
+  AC-article-sources-007:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_blank_and_missing_fields, file: acceptance/article-sources/test_article_sources.py}
+      - {line: 2, kind: positive, test: test_blank_and_missing_fields, file: acceptance/article-sources/test_article_sources.py}
+      - {line: 3, kind: negative, test: test_blank_and_missing_fields, file: acceptance/article-sources/test_article_sources.py}
+  AC-article-sources-008:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_url_must_be_web_address, file: acceptance/article-sources/test_article_sources.py}
+  AC-article-sources-009:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_length_limits, file: acceptance/article-sources/test_article_sources.py}
+      - {line: 2, kind: positive, test: test_length_limits, file: acceptance/article-sources/test_article_sources.py}
+      - {line: 3, kind: positive, test: test_length_limits, file: acceptance/article-sources/test_article_sources.py}
+  AC-article-sources-010:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_wrong_types, file: acceptance/article-sources/test_article_sources.py}
+  AC-article-sources-011:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_surrounding_space_is_trimmed, file: acceptance/article-sources/test_article_sources.py}
+      - {line: 2, kind: positive, test: test_surrounding_space_is_trimmed, file: acceptance/article-sources/test_article_sources.py}
+  AC-article-sources-012:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_sources_and_versions, file: acceptance/article-sources/test_article_sources.py}
+      - {line: 2, kind: positive, test: test_sources_and_versions, file: acceptance/article-sources/test_article_sources.py}
+  AC-article-sources-013:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_shared_draft_shows_sources, file: acceptance/article-sources/test_article_sources.py}
+      - {line: 2, kind: positive, test: test_shared_draft_shows_sources, file: acceptance/article-sources/test_article_sources.py}
+  AC-article-sources-014:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_numbered_list_on_article_page, file: acceptance/article-sources/test_article_sources.py}
+      - {line: 2, kind: positive, test: test_numbered_list_on_article_page, file: acceptance/article-sources/test_article_sources.py}
+  AC-article-sources-015:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_no_section_without_sources, file: acceptance/article-sources/test_article_sources.py}
+  AC-article-sources-016:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_add_sources_in_editor, file: acceptance/article-sources/test_article_sources.py}
+  AC-article-sources-017:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_reorder_in_editor, file: acceptance/article-sources/test_article_sources.py}
+  AC-article-sources-018:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_remove_in_editor, file: acceptance/article-sources/test_article_sources.py}
+  AC-article-sources-019:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_ten_row_limit_in_editor, file: acceptance/article-sources/test_article_sources.py}
+      - {line: 2, kind: positive, test: test_ten_row_limit_in_editor, file: acceptance/article-sources/test_article_sources.py}
+  AC-article-sources-020:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_empty_and_half_rows, file: acceptance/article-sources/test_article_sources.py}
+      - {line: 2, kind: positive, test: test_empty_and_half_rows, file: acceptance/article-sources/test_article_sources.py}
+  AC-article-sources-021:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_restore_sources_from_copy, file: acceptance/article-sources/test_article_sources.py}
+  AC-article-sources-022:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_preview_shows_sources, file: acceptance/article-sources/test_article_sources.py}
+  AC-article-sources-024:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_long_source_on_phone, file: acceptance/article-sources/test_article_sources.py}
