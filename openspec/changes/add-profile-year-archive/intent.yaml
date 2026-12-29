@@ -1,0 +1,11 @@
+schema: factory/intent@1
+work_item: WI-01MB19HQJTF75XPQKEBHHP71P1
+issue: 534
+change_id: add-profile-year-archive
+repos: [conduit-api, conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
+depends_on: []
