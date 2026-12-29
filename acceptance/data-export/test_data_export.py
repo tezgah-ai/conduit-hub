@@ -431,6 +431,17 @@ def test_export_followed_tags(api, record_property):
     assert _export(api, token).get("followedTags") == [a, b]  # AC-data-export-020/1
 
 
+def test_export_muted_tags(api, record_property):
+    record_property("wi", "AC-data-export-026")
+    _, token = _register(api)
+    suffix = uuid.uuid4().hex[:10]
+    a, b = f"a-{suffix}", f"b-{suffix}"
+    for tag in (b, a):
+        status, body = api.post(f"/api/tags/{tag}/mute", token=token)
+        assert status == 200, f"ön koşul: etiket susturulamadı ({status}, {body})"
+    assert _export(api, token).get("mutedTags") == [a, b]  # AC-data-export-026/1
+
+
 # Eski sürümleri dışa aktarma
 
 
