@@ -89,3 +89,70 @@ scenarios:
     then:
       - {line: 1, kind: positive, test: test_changing_search_returns_to_first_page, file: acceptance/article-search/test_article_search.py}
       - {line: 2, kind: positive, test: test_changing_search_returns_to_first_page, file: acceptance/article-search/test_article_search.py}
+  AC-article-search-019:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_new_articles_are_in_every_period, file: acceptance/article-search/test_article_search.py}
+      - {line: 2, kind: positive, test: test_new_articles_are_in_every_period, file: acceptance/article-search/test_article_search.py}
+  AC-article-search-020:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_unknown_period_is_ignored, file: acceptance/article-search/test_article_search.py}
+      - {line: 2, kind: positive, test: test_unknown_period_is_ignored, file: acceptance/article-search/test_article_search.py}
+  AC-article-search-021:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_search_with_period_and_favorites_sort, file: acceptance/article-search/test_article_search.py}
+      - {line: 2, kind: positive, test: test_search_with_period_and_favorites_sort, file: acceptance/article-search/test_article_search.py}
+  AC-article-search-022:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_filters_are_shown_only_while_searching, file: acceptance/article-search/test_article_search.py}
+      - {line: 2, kind: positive, test: test_filters_are_shown_only_while_searching, file: acceptance/article-search/test_article_search.py}
+  AC-article-search-023:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_selecting_period, file: acceptance/article-search/test_article_search.py}
+      - {line: 2, kind: positive, test: test_selecting_period, file: acceptance/article-search/test_article_search.py}
+      - {line: 3, kind: positive, test: test_selecting_period, file: acceptance/article-search/test_article_search.py}
+  AC-article-search-024:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_sorting_by_favorites, file: acceptance/article-search/test_article_search.py}
+      - {line: 2, kind: positive, test: test_sorting_by_favorites, file: acceptance/article-search/test_article_search.py}
+  AC-article-search-025:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_shared_address_shows_same_results, file: acceptance/article-search/test_article_search.py}
+      - {line: 2, kind: positive, test: test_shared_address_shows_same_results, file: acceptance/article-search/test_article_search.py}
+      - {line: 3, kind: positive, test: test_shared_address_shows_same_results, file: acceptance/article-search/test_article_search.py}
+  AC-article-search-026:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_returning_to_defaults_removes_parameters, file: acceptance/article-search/test_article_search.py}
+  AC-article-search-027:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_pagination_keeps_selection, file: acceptance/article-search/test_article_search.py}
+      - {line: 2, kind: positive, test: test_pagination_keeps_selection, file: acceptance/article-search/test_article_search.py}
+  AC-article-search-028:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_changing_selection_returns_to_first_page, file: acceptance/article-search/test_article_search.py}
+      - {line: 2, kind: positive, test: test_changing_selection_returns_to_first_page, file: acceptance/article-search/test_article_search.py}
+  AC-article-search-029:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_changing_search_text_keeps_selection, file: acceptance/article-search/test_article_search.py}
+      - {line: 2, kind: positive, test: test_changing_search_text_keeps_selection, file: acceptance/article-search/test_article_search.py}
+  AC-article-search-030:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_clearing_search_removes_selection, file: acceptance/article-search/test_article_search.py}
+      - {line: 2, kind: negative, test: test_clearing_search_removes_selection, file: acceptance/article-search/test_article_search.py}
+  AC-article-search-031:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_unknown_values_in_address, file: acceptance/article-search/test_article_search.py}
+      - {line: 2, kind: positive, test: test_unknown_values_in_address, file: acceptance/article-search/test_article_search.py}
+      - {line: 3, kind: positive, test: test_unknown_values_in_address, file: acceptance/article-search/test_article_search.py}

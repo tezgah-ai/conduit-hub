@@ -4,7 +4,7 @@ Kullanıcılar ve aranan kelimeler her testte benzersiz üretilir; testler birbi
 """
 import re
 import uuid
-from urllib.parse import quote
+from urllib.parse import parse_qs, quote, urlsplit
 
 from playwright.sync_api import expect
 
@@ -311,3 +311,207 @@ def test_changing_search_returns_to_first_page(page, api, base_url, record_prope
     _search_input(page).fill(v)
     expect(page).to_have_url(_url(base_url, f"/?q={v}"))  # AC-article-search-018/1
     expect(_card(page, newest)).to_be_visible()  # AC-article-search-018/2
+
+
+# Makale listesinde tarih aralığı
+
+
+def _favorite(api, article):
+    """Makaleyi yeni bir kullanıcıyla bir kez favoriler."""
+    _, token = _register(api)
+    status, body = api.post(f"/api/articles/{article['slug']}/favorite", token=token)
+    assert status == 200, f"ön koşul: favorileme başarısız ({status}, {body})"
+
+
+def _favorited_older_pair(api, u):
+    """`u` içeren A ve B'yi sırayla yayımlar, yalnızca A'yı bir kez favoriler -> (A, B)."""
+    _, token = _register(api)
+    a = _create_article(api, token, title=f"{_unique('Makale')} {u}")
+    b = _create_article(api, token, title=f"{_unique('Makale')} {u}")
+    _favorite(api, a)
+    return a, b
+
+
+def test_new_articles_are_in_every_period(api, record_property):
+    record_property("wi", "AC-article-search-019")
+    username, token = _register(api)
+    _create_article(api, token)
+    _create_article(api, token)
+    responses = [api.get(f"/api/articles?author={username}&period={period}") for period in ("week", "month", "year")]
+    assert [status for status, _ in responses] == [200, 200, 200]  # AC-article-search-019/1
+    assert [body["articlesCount"] for _, body in responses] == [2, 2, 2]  # AC-article-search-019/2
+
+
+def test_unknown_period_is_ignored(api, record_property):
+    record_property("wi", "AC-article-search-020")
+    username, token = _register(api)
+    _create_article(api, token)
+    _create_article(api, token)
+    responses = [api.get(f"/api/articles?author={username}&period={period}") for period in ("abc", "")]
+    assert [status for status, _ in responses] == [200, 200]  # AC-article-search-020/1
+    assert [body["articlesCount"] for _, body in responses] == [2, 2]  # AC-article-search-020/2
+
+
+def test_search_with_period_and_favorites_sort(api, record_property):
+    record_property("wi", "AC-article-search-021")
+    u = _word()
+    a, _ = _favorited_older_pair(api, u)
+    body = _search(api, f"q={u}&period=week&sort=favorites&limit=1")
+    assert _slugs(body["articles"]) == [a["slug"]]  # AC-article-search-021/1
+    assert body["articlesCount"] == 2  # AC-article-search-021/2
+
+
+# Arama sonuçlarını daraltma ve sıralama seçimi
+
+
+def _filters(page):
+    return page.locator(".search-filters")
+
+
+def _period_select(page):
+    return page.locator('.search-filters select[name="period"]')
+
+
+def _sort_select(page):
+    return page.locator('.search-filters select[name="sort"]')
+
+
+def _selected(select):
+    return select.locator("option:checked")
+
+
+def _is_week_list_request(request):
+    url = urlsplit(request.url)
+    return (
+        request.method == "GET"
+        and url.path.endswith("/api/articles")
+        and parse_qs(url.query).get("period") == ["week"]
+    )
+
+
+def test_filters_are_shown_only_while_searching(page, api, record_property):
+    record_property("wi", "AC-article-search-022")
+    u = _word()
+    _, token = _register(api)
+    _create_article(api, token, title=f"Baslik {u}")
+    page.goto("/")
+    expect(_cards(page).first).to_be_visible()
+    expect(_filters(page)).to_have_count(0)
+    _search_input(page).press_sequentially(u)
+    expect(_selected(_period_select(page))).to_have_text("Tüm zamanlar")  # AC-article-search-022/1
+    expect(_selected(_sort_select(page))).to_have_text("En yeni")  # AC-article-search-022/2
+
+
+def test_selecting_period(page, api, base_url, record_property):
+    record_property("wi", "AC-article-search-023")
+    u = _word()
+    _, token = _register(api)
+    article = _create_article(api, token, title=f"Baslik {u}")
+    page.goto(f"/?q={u}")
+    expect(_card(page, article)).to_be_visible()
+    with page.expect_request(_is_week_list_request) as week_request:
+        _period_select(page).select_option(label="Son bir hafta")
+    expect(page).to_have_url(_url(base_url, f"/?q={u}&period=week"))  # AC-article-search-023/1
+    assert _is_week_list_request(week_request.value)  # AC-article-search-023/2
+    # Eski listenin kartı sayılmasın: süzülmüş isteğin cevabı beklenir.
+    week_request.value.response()
+    expect(_card(page, article)).to_be_visible()  # AC-article-search-023/3
+
+
+def test_sorting_by_favorites(page, api, base_url, record_property):
+    record_property("wi", "AC-article-search-024")
+    u = _word()
+    a, b = _favorited_older_pair(api, u)
+    page.goto(f"/?q={u}")
+    expect(_cards(page)).to_have_text(_card_texts([b, a]))
+    _sort_select(page).select_option(label="En çok beğenilen")
+    expect(page).to_have_url(_url(base_url, f"/?q={u}&sort=favorites"))  # AC-article-search-024/1
+    expect(_cards(page)).to_have_text(_card_texts([a, b]))  # AC-article-search-024/2
+
+
+# Arama seçimlerinin adreste saklanması
+
+
+def test_shared_address_shows_same_results(page, api, record_property):
+    record_property("wi", "AC-article-search-025")
+    u = _word()
+    a, b = _favorited_older_pair(api, u)
+    page.goto(f"/?q={u}&period=month&sort=favorites")
+    page.reload()
+    expect(_selected(_period_select(page))).to_have_text("Son bir ay")  # AC-article-search-025/1
+    expect(_selected(_sort_select(page))).to_have_text("En çok beğenilen")  # AC-article-search-025/2
+    expect(_cards(page)).to_have_text(_card_texts([a, b]))  # AC-article-search-025/3
+
+
+def test_returning_to_defaults_removes_parameters(page, api, base_url, record_property):
+    record_property("wi", "AC-article-search-026")
+    u = _word()
+    _, token = _register(api)
+    article = _create_article(api, token, title=f"Baslik {u}")
+    page.goto(f"/?q={u}&period=week&sort=favorites")
+    expect(_card(page, article)).to_be_visible()
+    _period_select(page).select_option(label="Tüm zamanlar")
+    _sort_select(page).select_option(label="En yeni")
+    expect(page).to_have_url(_url(base_url, f"/?q={u}"))  # AC-article-search-026/1
+
+
+def test_pagination_keeps_selection(page, api, base_url, record_property):
+    record_property("wi", "AC-article-search-027")
+    u = _word()
+    _, token = _register(api)
+    oldest = _create_article(api, token, title=f"{_unique('Makale')} {u}")
+    second_oldest = _create_article(api, token, title=f"{_unique('Makale')} {u}")
+    for _ in range(49):
+        _create_article(api, token, title=f"{_unique('Makale')} {u}")
+    _favorite(api, oldest)
+    page.goto(f"/?q={u}&sort=favorites")
+    # Beğeni sırasındaki ilk sayfa yüklenmeden sayfa değiştirilmesin.
+    expect(_card(page, oldest)).to_be_visible()
+    page.locator(".pagination .page-item").get_by_text("2", exact=True).click()
+    expect(page).to_have_url(_url(base_url, f"/?q={u}&sort=favorites&page=2"))  # AC-article-search-027/1
+    expect(_cards(page)).to_have_text(_card_texts([second_oldest]))  # AC-article-search-027/2
+
+
+def test_changing_selection_returns_to_first_page(page, api, base_url, record_property):
+    record_property("wi", "AC-article-search-028")
+    u = _word()
+    _, token = _register(api)
+    article = _create_article(api, token, title=f"Baslik {u}")
+    page.goto(f"/?q={u}&page=2")
+    _sort_select(page).select_option(label="En çok beğenilen")
+    expect(page).to_have_url(_url(base_url, f"/?q={u}&sort=favorites"))  # AC-article-search-028/1
+    expect(_card(page, article)).to_be_visible()  # AC-article-search-028/2
+
+
+def test_changing_search_text_keeps_selection(page, api, base_url, record_property):
+    record_property("wi", "AC-article-search-029")
+    v = _word("yeni")
+    _, token = _register(api)
+    article = _create_article(api, token, title=f"Baslik {v}")
+    query = _unique("no-match")
+    page.goto(f"/?q={query}&sort=favorites")
+    expect(_search_input(page)).to_have_value(query)
+    _search_input(page).fill(v)
+    expect(page).to_have_url(_url(base_url, f"/?q={v}&sort=favorites"))  # AC-article-search-029/1
+    expect(_card(page, article)).to_be_visible()  # AC-article-search-029/2
+
+
+def test_clearing_search_removes_selection(page, base_url, record_property):
+    record_property("wi", "AC-article-search-030")
+    query = _unique("no-match")
+    page.goto(f"/?q={query}&period=week&sort=favorites")
+    expect(_search_input(page)).to_have_value(query)
+    _search_input(page).fill("")
+    expect(page).to_have_url(_url(base_url, "/"))  # AC-article-search-030/1
+    expect(_filters(page)).to_have_count(0)  # AC-article-search-030/2
+
+
+def test_unknown_values_in_address(page, api, record_property):
+    record_property("wi", "AC-article-search-031")
+    u = _word()
+    _, token = _register(api)
+    article = _create_article(api, token, title=f"Baslik {u}")
+    page.goto(f"/?q={u}&period=abc&sort=abc")
+    expect(_selected(_period_select(page))).to_have_text("Tüm zamanlar")  # AC-article-search-031/1
+    expect(_selected(_sort_select(page))).to_have_text("En yeni")  # AC-article-search-031/2
+    expect(_card(page, article)).to_be_visible()  # AC-article-search-031/3
