@@ -1,0 +1,192 @@
+schema: factory/trace@1
+scenarios:
+  AC-keyboard-shortcuts-001:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_slash_focuses_search_on_home
+        file: acceptance/keyboard-shortcuts/test_keyboard_shortcuts.py
+      - line: 2
+        kind: negative
+        test: test_slash_focuses_search_on_home
+        file: acceptance/keyboard-shortcuts/test_keyboard_shortcuts.py
+  AC-keyboard-shortcuts-002:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_slash_from_article_page
+        file: acceptance/keyboard-shortcuts/test_keyboard_shortcuts.py
+      - line: 2
+        kind: positive
+        test: test_slash_from_article_page
+        file: acceptance/keyboard-shortcuts/test_keyboard_shortcuts.py
+  AC-keyboard-shortcuts-003:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_slash_from_tag_page
+        file: acceptance/keyboard-shortcuts/test_keyboard_shortcuts.py
+      - line: 2
+        kind: positive
+        test: test_slash_from_tag_page
+        file: acceptance/keyboard-shortcuts/test_keyboard_shortcuts.py
+  AC-keyboard-shortcuts-004:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_slash_keeps_search_text
+        file: acceptance/keyboard-shortcuts/test_keyboard_shortcuts.py
+      - line: 2
+        kind: positive
+        test: test_slash_keeps_search_text
+        file: acceptance/keyboard-shortcuts/test_keyboard_shortcuts.py
+  AC-keyboard-shortcuts-005:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_j_moves_forward
+        file: acceptance/keyboard-shortcuts/test_keyboard_shortcuts.py
+  AC-keyboard-shortcuts-006:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_shift_k_moves_back
+        file: acceptance/keyboard-shortcuts/test_keyboard_shortcuts.py
+  AC-keyboard-shortcuts-007:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_selection_stays_at_list_ends
+        file: acceptance/keyboard-shortcuts/test_keyboard_shortcuts.py
+      - line: 2
+        kind: negative
+        test: test_selection_stays_at_list_ends
+        file: acceptance/keyboard-shortcuts/test_keyboard_shortcuts.py
+  AC-keyboard-shortcuts-008:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_j_continues_from_button_in_card
+        file: acceptance/keyboard-shortcuts/test_keyboard_shortcuts.py
+  AC-keyboard-shortcuts-009:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_selected_card_scrolls_into_view
+        file: acceptance/keyboard-shortcuts/test_keyboard_shortcuts.py
+      - line: 2
+        kind: positive
+        test: test_selected_card_scrolls_into_view
+        file: acceptance/keyboard-shortcuts/test_keyboard_shortcuts.py
+  AC-keyboard-shortcuts-010:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_enter_opens_selected_article
+        file: acceptance/keyboard-shortcuts/test_keyboard_shortcuts.py
+  AC-keyboard-shortcuts-011:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_question_mark_shows_shortcut_list
+        file: acceptance/keyboard-shortcuts/test_keyboard_shortcuts.py
+      - line: 2
+        kind: positive
+        test: test_question_mark_shows_shortcut_list
+        file: acceptance/keyboard-shortcuts/test_keyboard_shortcuts.py
+  AC-keyboard-shortcuts-012:
+    level: ui
+    then:
+      - line: 1
+        kind: negative
+        test: test_escape_closes_list_and_keeps_selection
+        file: acceptance/keyboard-shortcuts/test_keyboard_shortcuts.py
+      - line: 2
+        kind: positive
+        test: test_escape_closes_list_and_keeps_selection
+        file: acceptance/keyboard-shortcuts/test_keyboard_shortcuts.py
+  AC-keyboard-shortcuts-013:
+    level: ui
+    then:
+      - line: 1
+        kind: negative
+        test: test_close_button_closes_list
+        file: acceptance/keyboard-shortcuts/test_keyboard_shortcuts.py
+  AC-keyboard-shortcuts-014:
+    level: ui
+    then:
+      - line: 1
+        kind: negative
+        test: test_other_shortcuts_ignored_while_list_is_open
+        file: acceptance/keyboard-shortcuts/test_keyboard_shortcuts.py
+      - line: 2
+        kind: positive
+        test: test_other_shortcuts_ignored_while_list_is_open
+        file: acceptance/keyboard-shortcuts/test_keyboard_shortcuts.py
+      - line: 3
+        kind: negative
+        test: test_other_shortcuts_ignored_while_list_is_open
+        file: acceptance/keyboard-shortcuts/test_keyboard_shortcuts.py
+  AC-keyboard-shortcuts-015:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_keys_are_typed_in_search_box
+        file: acceptance/keyboard-shortcuts/test_keyboard_shortcuts.py
+      - line: 2
+        kind: negative
+        test: test_keys_are_typed_in_search_box
+        file: acceptance/keyboard-shortcuts/test_keyboard_shortcuts.py
+      - line: 3
+        kind: positive
+        test: test_keys_are_typed_in_search_box
+        file: acceptance/keyboard-shortcuts/test_keyboard_shortcuts.py
+  AC-keyboard-shortcuts-016:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_keys_are_typed_in_comment_box
+        file: acceptance/keyboard-shortcuts/test_keyboard_shortcuts.py
+      - line: 2
+        kind: negative
+        test: test_keys_are_typed_in_comment_box
+        file: acceptance/keyboard-shortcuts/test_keyboard_shortcuts.py
+      - line: 3
+        kind: negative
+        test: test_keys_are_typed_in_comment_box
+        file: acceptance/keyboard-shortcuts/test_keyboard_shortcuts.py
+  AC-keyboard-shortcuts-017:
+    level: ui
+    then:
+      - line: 1
+        kind: negative
+        test: test_control_j_is_not_a_shortcut
+        file: acceptance/keyboard-shortcuts/test_keyboard_shortcuts.py
+  AC-keyboard-shortcuts-018:
+    level: ui
+    then:
+      - line: 1
+        kind: negative
+        test: test_shortcuts_ignored_while_delete_dialog_is_open
+        file: acceptance/keyboard-shortcuts/test_keyboard_shortcuts.py
+      - line: 2
+        kind: positive
+        test: test_shortcuts_ignored_while_delete_dialog_is_open
+        file: acceptance/keyboard-shortcuts/test_keyboard_shortcuts.py
+      - line: 3
+        kind: negative
+        test: test_shortcuts_ignored_while_delete_dialog_is_open
+        file: acceptance/keyboard-shortcuts/test_keyboard_shortcuts.py
