@@ -1,0 +1,109 @@
+schema: factory/trace@1
+scenarios:
+  AC-article-notes-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_note_is_saved_and_read, file: acceptance/article-notes/test_article_notes.py}
+      - {line: 2, kind: positive, test: test_note_is_saved_and_read, file: acceptance/article-notes/test_article_notes.py}
+  AC-article-notes-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_missing_note_is_null, file: acceptance/article-notes/test_article_notes.py}
+      - {line: 2, kind: positive, test: test_missing_note_is_null, file: acceptance/article-notes/test_article_notes.py}
+  AC-article-notes-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_second_save_replaces_note, file: acceptance/article-notes/test_article_notes.py}
+      - {line: 2, kind: positive, test: test_second_save_replaces_note, file: acceptance/article-notes/test_article_notes.py}
+  AC-article-notes-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_delete_can_be_repeated, file: acceptance/article-notes/test_article_notes.py}
+      - {line: 2, kind: positive, test: test_delete_can_be_repeated, file: acceptance/article-notes/test_article_notes.py}
+  AC-article-notes-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_author_cannot_see_note_of_reader, file: acceptance/article-notes/test_article_notes.py}
+      - {line: 2, kind: negative, test: test_author_cannot_see_note_of_reader, file: acceptance/article-notes/test_article_notes.py}
+  AC-article-notes-006:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_others_cannot_change_note, file: acceptance/article-notes/test_article_notes.py}
+  AC-article-notes-007:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_note_requires_token, file: acceptance/article-notes/test_article_notes.py}
+      - {line: 2, kind: positive, test: test_note_requires_token, file: acceptance/article-notes/test_article_notes.py}
+  AC-article-notes-008:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_blank_note_is_rejected, file: acceptance/article-notes/test_article_notes.py}
+      - {line: 2, kind: positive, test: test_blank_note_is_rejected, file: acceptance/article-notes/test_article_notes.py}
+  AC-article-notes-009:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_note_length_limit, file: acceptance/article-notes/test_article_notes.py}
+      - {line: 2, kind: positive, test: test_note_length_limit, file: acceptance/article-notes/test_article_notes.py}
+      - {line: 3, kind: positive, test: test_note_length_limit, file: acceptance/article-notes/test_article_notes.py}
+  AC-article-notes-010:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_malformed_body_is_rejected, file: acceptance/article-notes/test_article_notes.py}
+      - {line: 2, kind: positive, test: test_malformed_body_is_rejected, file: acceptance/article-notes/test_article_notes.py}
+  AC-article-notes-011:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_draft_and_missing_article_have_no_note, file: acceptance/article-notes/test_article_notes.py}
+      - {line: 2, kind: positive, test: test_draft_and_missing_article_have_no_note, file: acceptance/article-notes/test_article_notes.py}
+  AC-article-notes-012:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_note_survives_restore, file: acceptance/article-notes/test_article_notes.py}
+  AC-article-notes-013:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_add_note_on_page, file: acceptance/article-notes/test_article_notes.py}
+      - {line: 2, kind: positive, test: test_add_note_on_page, file: acceptance/article-notes/test_article_notes.py}
+  AC-article-notes-014:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_visitor_and_author_do_not_see_note, file: acceptance/article-notes/test_article_notes.py}
+      - {line: 2, kind: negative, test: test_visitor_and_author_do_not_see_note, file: acceptance/article-notes/test_article_notes.py}
+  AC-article-notes-015:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_draft_has_no_note_area, file: acceptance/article-notes/test_article_notes.py}
+  AC-article-notes-016:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_edit_note, file: acceptance/article-notes/test_article_notes.py}
+      - {line: 2, kind: positive, test: test_edit_note, file: acceptance/article-notes/test_article_notes.py}
+  AC-article-notes-017:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_cancel_keeps_note, file: acceptance/article-notes/test_article_notes.py}
+  AC-article-notes-018:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_delete_note_on_page, file: acceptance/article-notes/test_article_notes.py}
+      - {line: 2, kind: negative, test: test_delete_note_on_page, file: acceptance/article-notes/test_article_notes.py}
+  AC-article-notes-019:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_too_long_note_shows_error, file: acceptance/article-notes/test_article_notes.py}
+      - {line: 2, kind: positive, test: test_too_long_note_shows_error, file: acceptance/article-notes/test_article_notes.py}
+  AC-article-notes-020:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_note_load_failure, file: acceptance/article-notes/test_article_notes.py}
+      - {line: 2, kind: negative, test: test_note_load_failure, file: acceptance/article-notes/test_article_notes.py}
+  AC-article-notes-021:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_note_is_plain_text, file: acceptance/article-notes/test_article_notes.py}
+      - {line: 2, kind: positive, test: test_note_is_plain_text, file: acceptance/article-notes/test_article_notes.py}
+      - {line: 3, kind: negative, test: test_note_is_plain_text, file: acceptance/article-notes/test_article_notes.py}
+  AC-article-notes-022:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_note_is_not_printed, file: acceptance/article-notes/test_article_notes.py}

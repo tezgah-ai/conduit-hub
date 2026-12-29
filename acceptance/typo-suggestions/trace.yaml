@@ -1,0 +1,163 @@
+schema: factory/trace@1
+scenarios:
+  AC-typo-suggestions-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_send_suggestion, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+      - {line: 2, kind: positive, test: test_send_suggestion, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+      - {line: 3, kind: positive, test: test_send_suggestion, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+      - {line: 4, kind: positive, test: test_send_suggestion, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+      - {line: 5, kind: positive, test: test_send_suggestion, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+  AC-typo-suggestions-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_send_on_article_with_closed_comments, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+  AC-typo-suggestions-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_blocked_reader_cannot_send, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+      - {line: 2, kind: positive, test: test_blocked_reader_cannot_send, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+      - {line: 3, kind: negative, test: test_blocked_reader_cannot_send, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+      - {line: 4, kind: negative, test: test_blocked_reader_cannot_send, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+  AC-typo-suggestions-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_author_cannot_send_to_own_article, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+      - {line: 2, kind: positive, test: test_author_cannot_send_to_own_article, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+  AC-typo-suggestions-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_send_to_draft_without_and_with_token, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+      - {line: 2, kind: positive, test: test_send_to_draft_without_and_with_token, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+  AC-typo-suggestions-006:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_blank_and_wrong_type_fields, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+      - {line: 2, kind: positive, test: test_blank_and_wrong_type_fields, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+  AC-typo-suggestions-007:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_length_limit, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+      - {line: 2, kind: positive, test: test_length_limit, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+  AC-typo-suggestions-008:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_correction_same_as_original, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+      - {line: 2, kind: positive, test: test_correction_same_as_original, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+  AC-typo-suggestions-009:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_duplicate_suggestion, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+      - {line: 2, kind: positive, test: test_duplicate_suggestion, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+      - {line: 3, kind: negative, test: test_duplicate_suggestion, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+  AC-typo-suggestions-010:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_author_lists_suggestions, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+      - {line: 2, kind: positive, test: test_author_lists_suggestions, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+      - {line: 3, kind: positive, test: test_author_lists_suggestions, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+      - {line: 4, kind: positive, test: test_author_lists_suggestions, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+  AC-typo-suggestions-011:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_non_author_cannot_list, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+      - {line: 2, kind: positive, test: test_non_author_cannot_list, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+  AC-typo-suggestions-012:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_author_answers_fixed, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+      - {line: 2, kind: positive, test: test_author_answers_fixed, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+      - {line: 3, kind: negative, test: test_author_answers_fixed, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+  AC-typo-suggestions-013:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_answer_cannot_be_changed, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+      - {line: 2, kind: positive, test: test_answer_cannot_be_changed, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+      - {line: 3, kind: negative, test: test_answer_cannot_be_changed, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+  AC-typo-suggestions-014:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_non_author_cannot_answer, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+      - {line: 2, kind: negative, test: test_non_author_cannot_answer, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+  AC-typo-suggestions-015:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_missing_suggestion_and_invalid_status, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+      - {line: 2, kind: positive, test: test_missing_suggestion_and_invalid_status, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+  AC-typo-suggestions-016:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_author_is_notified_despite_preferences, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+      - {line: 2, kind: positive, test: test_author_is_notified_despite_preferences, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+      - {line: 3, kind: positive, test: test_author_is_notified_despite_preferences, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+      - {line: 4, kind: positive, test: test_author_is_notified_despite_preferences, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+  AC-typo-suggestions-017:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_sender_is_notified_of_answers, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+      - {line: 2, kind: positive, test: test_sender_is_notified_of_answers, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+      - {line: 3, kind: positive, test: test_sender_is_notified_of_answers, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+  AC-typo-suggestions-018:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_no_answer_notification_for_sender_who_blocked_author, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+      - {line: 2, kind: negative, test: test_no_answer_notification_for_sender_who_blocked_author, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+  AC-typo-suggestions-019:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_sender_deletes_account, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+      - {line: 2, kind: negative, test: test_sender_deletes_account, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+  AC-typo-suggestions-020:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_deleted_and_restored_article, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+      - {line: 2, kind: positive, test: test_deleted_and_restored_article, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+  AC-typo-suggestions-021:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_send_from_form, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+      - {line: 2, kind: negative, test: test_send_from_form, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+      - {line: 3, kind: positive, test: test_send_from_form, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+  AC-typo-suggestions-022:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_no_button_for_author_and_visitor, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+  AC-typo-suggestions-023:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_blocked_reader_sees_error_in_form, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+      - {line: 2, kind: positive, test: test_blocked_reader_sees_error_in_form, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+  AC-typo-suggestions-024:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_empty_form_errors, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+      - {line: 2, kind: positive, test: test_empty_form_errors, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+  AC-typo-suggestions-025:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_author_answers_on_page, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+      - {line: 2, kind: negative, test: test_author_answers_on_page, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+      - {line: 3, kind: positive, test: test_author_answers_on_page, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+  AC-typo-suggestions-026:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_others_do_not_see_section, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+  AC-typo-suggestions-027:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_long_suggestion_on_phone, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+      - {line: 2, kind: negative, test: test_long_suggestion_on_phone, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+  AC-typo-suggestions-028:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_section_hidden_in_print_view, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+  AC-typo-suggestions-029:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_author_notification_leads_to_article, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+      - {line: 2, kind: positive, test: test_author_notification_leads_to_article, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+  AC-typo-suggestions-030:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_sender_notifications_on_page, file: acceptance/typo-suggestions/test_typo_suggestions.py}
+      - {line: 2, kind: positive, test: test_sender_notifications_on_page, file: acceptance/typo-suggestions/test_typo_suggestions.py}

@@ -41,11 +41,13 @@ element => {
 }
 """
 
-# Görünen `.btn` öğelerinin kutusu, köşe yarıçapları (px) ve yazı kalınlığı.
+# Görünen `.btn` öğelerinin kutusu, köşe yarıçapları (px), yazı kalınlığı, `.btn` öğeleri
+# arasındaki sırası ve araç çubuğunda olup olmadığı.
 _BUTTONS_JS = """
 elements => elements
-    .filter(e => e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden')
-    .map(e => {
+    .map((e, index) => [e, index])
+    .filter(([e]) => e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden')
+    .map(([e, index]) => {
         const rect = e.getBoundingClientRect();
         const style = getComputedStyle(e);
         const radius = value => {
@@ -53,6 +55,8 @@ elements => elements
             return first.endsWith('%') ? parseFloat(first) * rect.height / 100 : parseFloat(first);
         };
         return {
+            index,
+            inBar: e.closest('[role="toolbar"]') !== null,
             label: `${e.tagName.toLowerCase()}.${e.className} "${e.textContent.trim().slice(0, 30)}"`,
             left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom, height: rect.height,
             radius: Math.min(...[style.borderTopLeftRadius, style.borderTopRightRadius,
@@ -126,6 +130,25 @@ def _gaps(first, second):
     return horizontal, vertical
 
 
+def _button_pairs(page):
+    """Görünen `.btn` çiftleri.
+
+    Sabit araç çubuğunun altından sayfa içeriği kayar. Bu yüzden biri çubukta, öteki içerikte olan
+    çift, içerikteki buton görünümün ortasına kaydırıldıktan sonra ölçülür.
+    """
+    pairs = []
+    for first, second in itertools.combinations(_buttons(page), 2):
+        if first["inBar"] != second["inBar"]:
+            content = second if first["inBar"] else first
+            page.locator(".btn").nth(content["index"]).evaluate(
+                "element => element.scrollIntoView({block: 'center', behavior: 'instant'})"
+            )
+            current = {button["index"]: button for button in _buttons(page)}
+            first, second = current[first["index"]], current[second["index"]]
+        pairs.append((first, second))
+    return pairs
+
+
 # Hap biçimi
 
 
@@ -189,9 +212,9 @@ def test_author_article_page_on_phone(page, api, record_property):
     page.set_viewport_size(PHONE)
     _login(page, token)
     _open_commented_article(page, slug)
-    pairs = list(itertools.combinations(_buttons(page), 2))
+    page.wait_for_load_state("networkidle")
     overlapping, close = [], []
-    for first, second in pairs:
+    for first, second in _button_pairs(page):
         horizontal, vertical = _gaps(first, second)
         names = f"{first['label']} / {second['label']}"
         if horizontal < -EPS and vertical < -EPS:
