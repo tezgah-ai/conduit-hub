@@ -1,0 +1,137 @@
+schema: factory/trace@1
+scenarios:
+  AC-list-links-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_create_share_link, file: acceptance/list-links/test_list-links.py}
+      - {line: 2, kind: positive, test: test_create_share_link, file: acceptance/list-links/test_list-links.py}
+  AC-list-links-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_second_request_returns_same_link, file: acceptance/list-links/test_list-links.py}
+  AC-list-links-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_list_without_link, file: acceptance/list-links/test_list-links.py}
+      - {line: 2, kind: positive, test: test_list_without_link, file: acceptance/list-links/test_list-links.py}
+  AC-list-links-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_manage_link_without_session, file: acceptance/list-links/test_list-links.py}
+      - {line: 2, kind: positive, test: test_manage_link_without_session, file: acceptance/list-links/test_list-links.py}
+  AC-list-links-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_other_user_cannot_manage_link, file: acceptance/list-links/test_list-links.py}
+      - {line: 2, kind: positive, test: test_other_user_cannot_manage_link, file: acceptance/list-links/test_list-links.py}
+      - {line: 3, kind: positive, test: test_other_user_cannot_manage_link, file: acceptance/list-links/test_list-links.py}
+  AC-list-links-006:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_read_without_session, file: acceptance/list-links/test_list-links.py}
+      - {line: 2, kind: positive, test: test_read_without_session, file: acceptance/list-links/test_list-links.py}
+      - {line: 3, kind: positive, test: test_read_without_session, file: acceptance/list-links/test_list-links.py}
+      - {line: 4, kind: positive, test: test_read_without_session, file: acceptance/list-links/test_list-links.py}
+      - {line: 5, kind: positive, test: test_read_without_session, file: acceptance/list-links/test_list-links.py}
+      - {line: 6, kind: negative, test: test_read_without_session, file: acceptance/list-links/test_list-links.py}
+      - {line: 7, kind: positive, test: test_read_without_session, file: acceptance/list-links/test_list-links.py}
+  AC-list-links-007:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_session_and_block_do_not_affect_reading, file: acceptance/list-links/test_list-links.py}
+  AC-list-links-008:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_link_shows_current_list, file: acceptance/list-links/test_list-links.py}
+      - {line: 2, kind: positive, test: test_link_shows_current_list, file: acceptance/list-links/test_list-links.py}
+      - {line: 3, kind: negative, test: test_link_shows_current_list, file: acceptance/list-links/test_list-links.py}
+  AC-list-links-009:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_deleted_article_is_hidden, file: acceptance/list-links/test_list-links.py}
+      - {line: 2, kind: positive, test: test_deleted_article_is_hidden, file: acceptance/list-links/test_list-links.py}
+      - {line: 3, kind: positive, test: test_deleted_article_is_hidden, file: acceptance/list-links/test_list-links.py}
+  AC-list-links-010:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_pagination, file: acceptance/list-links/test_list-links.py}
+      - {line: 2, kind: positive, test: test_pagination, file: acceptance/list-links/test_list-links.py}
+      - {line: 3, kind: positive, test: test_pagination, file: acceptance/list-links/test_list-links.py}
+  AC-list-links-011:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_invalid_limit_and_offset, file: acceptance/list-links/test_list-links.py}
+      - {line: 2, kind: positive, test: test_invalid_limit_and_offset, file: acceptance/list-links/test_list-links.py}
+  AC-list-links-012:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_link_is_read_only, file: acceptance/list-links/test_list-links.py}
+      - {line: 2, kind: positive, test: test_link_is_read_only, file: acceptance/list-links/test_list-links.py}
+  AC-list-links-013:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_cancel_link, file: acceptance/list-links/test_list-links.py}
+      - {line: 2, kind: positive, test: test_cancel_link, file: acceptance/list-links/test_list-links.py}
+  AC-list-links-014:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_new_link_after_cancel, file: acceptance/list-links/test_list-links.py}
+      - {line: 2, kind: positive, test: test_new_link_after_cancel, file: acceptance/list-links/test_list-links.py}
+  AC-list-links-015:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_unknown_token, file: acceptance/list-links/test_list-links.py}
+  AC-list-links-016:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_link_of_deleted_list, file: acceptance/list-links/test_list-links.py}
+  AC-list-links-017:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_link_of_deleted_account, file: acceptance/list-links/test_list-links.py}
+  AC-list-links-018:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_create_link_from_page, file: acceptance/list-links/test_list-links.py}
+      - {line: 2, kind: negative, test: test_create_link_from_page, file: acceptance/list-links/test_list-links.py}
+  AC-list-links-019:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_copy_link, file: acceptance/list-links/test_list-links.py}
+      - {line: 2, kind: positive, test: test_copy_link, file: acceptance/list-links/test_list-links.py}
+  AC-list-links-020:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_cancel_link_from_page, file: acceptance/list-links/test_list-links.py}
+      - {line: 2, kind: negative, test: test_cancel_link_from_page, file: acceptance/list-links/test_list-links.py}
+      - {line: 3, kind: positive, test: test_cancel_link_from_page, file: acceptance/list-links/test_list-links.py}
+  AC-list-links-021:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_visitor_sees_list, file: acceptance/list-links/test_list-links.py}
+      - {line: 2, kind: positive, test: test_visitor_sees_list, file: acceptance/list-links/test_list-links.py}
+      - {line: 3, kind: positive, test: test_visitor_sees_list, file: acceptance/list-links/test_list-links.py}
+      - {line: 4, kind: negative, test: test_visitor_sees_list, file: acceptance/list-links/test_list-links.py}
+      - {line: 5, kind: negative, test: test_visitor_sees_list, file: acceptance/list-links/test_list-links.py}
+      - {line: 6, kind: positive, test: test_visitor_sees_list, file: acceptance/list-links/test_list-links.py}
+  AC-list-links-022:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_card_opens_article, file: acceptance/list-links/test_list-links.py}
+  AC-list-links-023:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_second_page, file: acceptance/list-links/test_list-links.py}
+      - {line: 2, kind: positive, test: test_second_page, file: acceptance/list-links/test_list-links.py}
+  AC-list-links-024:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_empty_list, file: acceptance/list-links/test_list-links.py}
+  AC-list-links-025:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_unknown_link_page, file: acceptance/list-links/test_list-links.py}
+  AC-list-links-026:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_shared_list_on_phone, file: acceptance/list-links/test_list-links.py}
