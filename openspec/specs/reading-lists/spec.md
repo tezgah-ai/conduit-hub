@@ -115,7 +115,7 @@ Sistem, `POST /api/user/lists/:id/articles/:slug` isteğiyle yayımlanmış yaz�
 - **AND** geri getirmeden sonra `articles` alanında yazı bulunur
 
 ### Requirement: Listeler yalnızca sahibinindir
-Liste istekleri token yoksa ya da geçersizse 401 döndürmelidir (SHALL). Başkasının listesine yapılan her istek, olmayan liste gibi 404 `{"errors": {"list": ["not found"]}}` almalı ve listeyi değiştirmemelidir (MUST). Hiçbir cevap başka bir kullanıcının listelerini göstermemelidir (MUST NOT).
+Liste istekleri token yoksa ya da geçersizse 401 döndürmelidir (SHALL). Başkasının listesine yapılan her istek, olmayan liste gibi 404 `{"errors": {"list": ["not found"]}}` almalı ve listeyi değiştirmemelidir (MUST). Paylaşım linkiyle salt okunur okuma (`list-links`) dışında hiçbir cevap başka bir kullanıcının listelerini göstermemelidir (MUST NOT).
 
 #### Scenario: AC-reading-lists-015 Başkasının listesi
 - **GIVEN** birinci kullanıcının içinde bir yazı olan `Tatil` listesi vardır

@@ -166,7 +166,7 @@ Sistem, `GET /api/articles` isteğinde `favorited` parametresiyle yalnızca o us
 - **AND** `articlesCount` alanı `3` olur
 
 ### Requirement: Makale kartında favori düğmesi
-Web uygulaması, her `.article-preview` kartında favori sayısını gösteren bir favori düğmesi sunmalıdır (SHALL). Düğme favorilenmemişken `.btn-outline-primary`, favorilenmişken `.btn-primary` class'ını taşımalı ve basıldığında sayfayı yenilemeden durumu ve sayıyı değiştirmelidir (MUST). Oturumsuz ziyaretçi düğmeye basınca `/login` sayfasına gitmelidir (MUST). İstek başarısız olursa düğme ve sayı değişmemeli ve `İstek tamamlanamadı` metni görünmelidir (MUST).
+Web uygulaması, paylaşılan liste sayfası dışında her `.article-preview` kartında favori sayılı bir favori düğmesi sunmalıdır (SHALL). Düğme favorilenmemişken `.btn-outline-primary`, favorilenmişken `.btn-primary` taşımalı, basılınca durum ve sayı sayfa yenilenmeden değişmelidir (MUST). Oturumsuz ziyaretçi basınca `/login` açılmalıdır (MUST). Başarısız istekte ikisi değişmemeli, `İstek tamamlanamadı` görünmelidir (MUST).
 
 #### Scenario: AC-favorites-023 Karttan favoriye ekleme
 - **GIVEN** oturumlu kullanıcı hiç favorilenmemiş bir makalenin kartını görmektedir
