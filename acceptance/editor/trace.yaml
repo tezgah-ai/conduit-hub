@@ -165,3 +165,108 @@ scenarios:
     then:
       - {line: 1, kind: positive, test: test_previewing_edit_does_not_change_article, file: acceptance/editor/test_editor.py}
       - {line: 2, kind: positive, test: test_previewing_edit_does_not_change_article, file: acceptance/editor/test_editor.py}
+  AC-editor-033:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_format_buttons_are_above_body, file: acceptance/editor/test_editor.py}
+      - {line: 2, kind: positive, test: test_format_buttons_are_above_body, file: acceptance/editor/test_editor.py}
+  AC-editor-034:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_format_buttons_fit_phone_on_edit_page, file: acceptance/editor/test_editor.py}
+      - {line: 2, kind: positive, test: test_format_buttons_fit_phone_on_edit_page, file: acceptance/editor/test_editor.py}
+      - {line: 3, kind: negative, test: test_format_buttons_fit_phone_on_edit_page, file: acceptance/editor/test_editor.py}
+  AC-editor-035:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_format_buttons_are_disabled_while_copy_waits, file: acceptance/editor/test_editor.py}
+  AC-editor-036:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_bold_wraps_selected_word, file: acceptance/editor/test_editor.py}
+      - {line: 2, kind: positive, test: test_bold_wraps_selected_word, file: acceptance/editor/test_editor.py}
+      - {line: 3, kind: positive, test: test_bold_wraps_selected_word, file: acceptance/editor/test_editor.py}
+  AC-editor-037:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_second_bold_press_reverts, file: acceptance/editor/test_editor.py}
+      - {line: 2, kind: positive, test: test_second_bold_press_reverts, file: acceptance/editor/test_editor.py}
+  AC-editor-038:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_bold_removes_marks_inside_selection, file: acceptance/editor/test_editor.py}
+  AC-editor-039:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_italic_toggles_without_breaking_bold, file: acceptance/editor/test_editor.py}
+      - {line: 2, kind: positive, test: test_italic_toggles_without_breaking_bold, file: acceptance/editor/test_editor.py}
+  AC-editor-040:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_bold_keeps_selected_space_outside, file: acceptance/editor/test_editor.py}
+  AC-editor-041:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_bold_marks_each_paragraph, file: acceptance/editor/test_editor.py}
+      - {line: 2, kind: positive, test: test_bold_marks_each_paragraph, file: acceptance/editor/test_editor.py}
+  AC-editor-042:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_bold_on_empty_body_inserts_replaceable_text, file: acceptance/editor/test_editor.py}
+  AC-editor-043:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_italic_marks_word_at_cursor, file: acceptance/editor/test_editor.py}
+  AC-editor-044:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_heading_toggles_current_line, file: acceptance/editor/test_editor.py}
+      - {line: 2, kind: positive, test: test_heading_toggles_current_line, file: acceptance/editor/test_editor.py}
+  AC-editor-045:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_heading_removes_other_level, file: acceptance/editor/test_editor.py}
+  AC-editor-046:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_list_toggles_selected_lines, file: acceptance/editor/test_editor.py}
+      - {line: 2, kind: positive, test: test_list_toggles_selected_lines, file: acceptance/editor/test_editor.py}
+  AC-editor-047:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_list_completes_partial_list, file: acceptance/editor/test_editor.py}
+  AC-editor-048:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_list_mark_replaces_heading, file: acceptance/editor/test_editor.py}
+  AC-editor-049:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_list_on_empty_line_inserts_replaceable_text, file: acceptance/editor/test_editor.py}
+  AC-editor-050:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_link_wraps_selection_and_selects_address, file: acceptance/editor/test_editor.py}
+  AC-editor-051:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_second_link_press_removes_link, file: acceptance/editor/test_editor.py}
+      - {line: 2, kind: positive, test: test_second_link_press_removes_link, file: acceptance/editor/test_editor.py}
+  AC-editor-052:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_link_without_selection_inserts_template, file: acceptance/editor/test_editor.py}
+      - {line: 2, kind: positive, test: test_link_without_selection_inserts_template, file: acceptance/editor/test_editor.py}
+  AC-editor-053:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_link_ignores_multiline_selection, file: acceptance/editor/test_editor.py}
+  AC-editor-054:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_undo_reverts_button_change, file: acceptance/editor/test_editor.py}
+  AC-editor-055:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_preview_and_stored_copy_see_button_change, file: acceptance/editor/test_editor.py}
+      - {line: 2, kind: positive, test: test_preview_and_stored_copy_see_button_change, file: acceptance/editor/test_editor.py}
