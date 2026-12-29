@@ -529,8 +529,11 @@ def test_long_poll_text_on_phone(page, api, record_property):
     question, option = "s" * 200, "o" * 100
     _, _, article, _ = _poll_article(api, options=[option, "Rust"], question=question)
     reader, token = _register(api, "okur")
-    page.set_viewport_size(PHONE)
+    # Oturum geniş ekranda açılır: 900 px'ten dar ekranda menüde username yerine `Profil` yazar.
     _open_as(page, reader, token, article["slug"])
+    page.set_viewport_size(PHONE)
+    page.reload()
+    expect(_button(page, VOTE)).to_be_visible()
     _expect_texts(page, question, option)
     page.wait_for_load_state("networkidle")
     assert page.evaluate("() => document.documentElement.scrollWidth") <= PHONE["width"]  # AC-polls-025/1
