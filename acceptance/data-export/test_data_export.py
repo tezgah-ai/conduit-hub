@@ -355,6 +355,28 @@ def test_export_liked_comments(api, record_property):
     assert liked["body"] not in _text(exported)  # AC-data-export-018/2
 
 
+# Yorum şikâyetlerini dışa aktarma
+
+
+def test_export_comment_reports(api, record_property):
+    record_property("wi", "AC-data-export-024")
+    _, author_token = _register(api, "yazar")
+    _, ali_token = _register(api, "ali")
+    _, veli_token = _register(api, "veli")
+    _, ayse_token = _register(api, "ayse")
+    article = _create_article(api, author_token)
+    reported = _comment(api, veli_token, article["slug"])
+    other = _comment(api, veli_token, article["slug"])
+    for reporter_token, comment in ((ali_token, reported), (ayse_token, other)):
+        path = f"/api/articles/{article['slug']}/comments/{comment['id']}/reports"
+        status, body = api.post(path, {"report": {"reason": "insult"}}, token=reporter_token)
+        assert status == 201, f"ön koşul: yorum şikâyet edilemedi ({status}, {body})"
+    exported = _export(api, ali_token)
+    expected = [{"commentId": reported["id"], "reason": "insult", "article": _ref(article)}]
+    assert exported.get("commentReports") == expected  # AC-data-export-024/1
+    assert reported["body"] not in _text(exported)  # AC-data-export-024/2
+
+
 # Kapak tercihini dışa aktarma
 
 
@@ -407,6 +429,17 @@ def test_export_followed_tags(api, record_property):
         status, body = api.post(f"/api/tags/{tag}/follow", token=token)
         assert status == 200, f"ön koşul: etiket takip edilemedi ({status}, {body})"
     assert _export(api, token).get("followedTags") == [a, b]  # AC-data-export-020/1
+
+
+def test_export_muted_tags(api, record_property):
+    record_property("wi", "AC-data-export-026")
+    _, token = _register(api)
+    suffix = uuid.uuid4().hex[:10]
+    a, b = f"a-{suffix}", f"b-{suffix}"
+    for tag in (b, a):
+        status, body = api.post(f"/api/tags/{tag}/mute", token=token)
+        assert status == 200, f"ön koşul: etiket susturulamadı ({status}, {body})"
+    assert _export(api, token).get("mutedTags") == [a, b]  # AC-data-export-026/1
 
 
 # Eski sürümleri dışa aktarma
