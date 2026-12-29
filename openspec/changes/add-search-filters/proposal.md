@@ -21,6 +21,7 @@ Oturumlu ya da oturumsuz, ana sayfada arama yapan okuyucu.
 - En çok okunan, en çok yorumlanan ya da ilgililik sıralaması.
 - Beğeni sayısını yalnızca seçilen aralıktaki beğenilerden hesaplamak.
 - Seçimi kullanıcı ayarı olarak hatırlamak.
+- Aramada susturulan etiketli yazıları gizlemek (#490): tarihle daraltılmış ya da beğeniye göre sıralanmış arama da onları gösterir.
 
 ## Kısıtlar
 
