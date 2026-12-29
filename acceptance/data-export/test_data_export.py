@@ -306,6 +306,35 @@ def test_export_reading_progress(api, record_property):
     assert _export(api, token).get("readingProgress") == [{**_ref(article), "progress": 40}]  # AC-data-export-016/1
 
 
+# Okuma listelerini dışa aktarma
+
+
+def _create_list(api, token, name):
+    status, body = api.post("/api/user/lists", {"list": {"name": name}}, token=token)
+    assert status == 201, f"ön koşul: liste açılamadı ({status}, {body})"
+    return body["list"]["id"]
+
+
+def test_export_lists(api, record_property):
+    record_property("wi", "AC-data-export-025")
+    _, author_token = _register(api, "yazar")
+    _, token = _register(api)
+    _, other_token = _register(api, "okur")
+    # B, A'dan önce yayımlanır: beklenen sıra yayımlanma zamanına değil ekleme sırasına dayanır.
+    b = _create_article(api, author_token, title=_unique("B"))
+    a = _create_article(api, author_token, title=_unique("A"))
+    list_id = _create_list(api, token, "Tatil")
+    _create_list(api, token, "İş")
+    _create_list(api, other_token, _unique("Liste"))
+    for article in (a, b):
+        status, body = api.post(f"/api/user/lists/{list_id}/articles/{article['slug']}", token=token)
+        assert status == 200, f"ön koşul: yazı listeye eklenemedi ({status}, {body})"
+    lists = _export(api, token).get("lists") or []
+    assert [item.get("name") for item in lists] == ["Tatil", "İş"]  # AC-data-export-025/1
+    assert lists[0].get("articles") == [_ref(b), _ref(a)]  # AC-data-export-025/2
+    assert lists[1].get("articles") == []  # AC-data-export-025/3
+
+
 # Yorum beğenilerini dışa aktarma
 
 
