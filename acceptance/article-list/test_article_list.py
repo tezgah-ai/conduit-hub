@@ -616,3 +616,167 @@ def test_click_counted_tag(page, api, base_url, record_property):
     expect(page).to_have_url(_url(base_url, f"/tag/{tag}"))  # AC-article-list-041/1
     tab = page.locator(".feed-toggle a").filter(has_text=_exact(tag))
     expect(tab).to_have_class(ACTIVE)  # AC-article-list-041/2
+
+
+# Kenar çubuğunda etiket tek parçadır
+
+SIDEBAR_WIDTHS = (360, 900, 1280)
+
+# Linkin bütün metin parçaları aynı satırda mı (hepsi dikeyde birbiriyle örtüşüyor mu).
+_ONE_LINE_JS = """
+link => {
+    const walker = document.createTreeWalker(link, NodeFilter.SHOW_TEXT);
+    const rects = [];
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        if (!node.textContent.trim()) continue;
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        rects.push(...[...range.getClientRects()].filter(r => r.width > 0.5 && r.height > 0.5));
+    }
+    return rects.length > 0
+        && Math.max(...rects.map(r => r.top)) < Math.min(...rects.map(r => r.bottom)) - 1;
+}
+"""
+
+# Linkin kutusu yatayda tamamen `.sidebar` içinde mi.
+_IN_SIDEBAR_JS = """
+link => {
+    const side = link.closest('.sidebar').getBoundingClientRect();
+    const rects = [...link.getClientRects()].filter(r => r.width > 0 && r.height > 0);
+    return rects.length > 0 && rects.every(r => r.left >= side.left - 0.5 && r.right <= side.right + 0.5);
+}
+"""
+
+# Uzun adın tek satırda `…` ile kesilmesi ve `(1)` yazısının adla aynı satırda, tamamen görünmesi.
+_TRUNCATION_JS = """
+(link, name) => {
+    link.scrollIntoView({ block: 'center', behavior: 'instant' });
+    const walker = document.createTreeWalker(link, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) nodes.push(node);
+    const result = { nameCut: false, countShown: false };
+    const nameNode = nodes.find(node => node.textContent.includes(name));
+    if (!nameNode) return result;
+
+    // Adı kesen kutu: metni taşıyan en yakın, satır içi olmayan öğe.
+    let box = nameNode.parentElement;
+    while (['inline', 'contents'].includes(getComputedStyle(box).display)) box = box.parentElement;
+    const style = getComputedStyle(box);
+    const boxRect = box.getBoundingClientRect();
+    const nameRange = document.createRange();
+    nameRange.selectNodeContents(nameNode);
+    const lines = [...nameRange.getClientRects()].filter(r => r.width > 0.5 && r.height > 0.5
+        && r.top < boxRect.bottom - 1 && r.bottom > boxRect.top + 1);
+    const oneLine = lines.length > 0
+        && Math.max(...lines.map(r => r.top)) < Math.min(...lines.map(r => r.bottom)) - 1;
+    const ellipsis = style.textOverflow === 'ellipsis' && style.overflowX !== 'visible'
+        && !/flex|grid/.test(style.display) && box.scrollWidth > box.clientWidth;
+    const clamp = style.webkitLineClamp === '1' && style.overflowY !== 'visible'
+        && box.scrollHeight > box.clientHeight;
+    result.nameCut = oneLine && boxRect.width > 1 && (ellipsis || clamp);
+
+    const text = nodes.map(node => node.textContent).join('');
+    const start = text.lastIndexOf('(1)');
+    if (start < 0 || !oneLine) return result;
+    const locate = index => {
+        for (const node of nodes) {
+            if (index < node.textContent.length) return [node, index];
+            index -= node.textContent.length;
+        }
+    };
+    const [first, from] = locate(start);
+    const [last, to] = locate(start + 2);
+    const range = document.createRange();
+    range.setStart(first, from);
+    range.setEnd(last, to + 1);
+    const rect = range.getBoundingClientRect();
+    let shown = rect.width > 1 && rect.height > 1
+        && rect.left >= -0.5 && rect.right <= document.documentElement.clientWidth + 0.5;
+    for (let el = last.parentElement; el && el !== document.body; el = el.parentElement) {
+        const css = getComputedStyle(el);
+        const outer = el.getBoundingClientRect();
+        if (css.visibility === 'hidden' || Number(css.opacity) === 0) shown = false;
+        if (css.overflowX !== 'visible' && (rect.left < outer.left - 0.5 || rect.right > outer.right + 0.5)) shown = false;
+        if (css.overflowY !== 'visible' && (rect.top < outer.top - 1 || rect.bottom > outer.bottom + 1)) shown = false;
+    }
+    const y = rect.top + rect.height / 2;
+    const uncovered = [rect.left + 1, rect.left + rect.width / 2, rect.right - 1]
+        .every(x => link.contains(document.elementFromPoint(x, y)));
+    const sameLine = rect.top < lines[0].bottom - 1 && rect.bottom > lines[0].top + 1;
+    const afterName = rect.left >= boxRect.right - 0.5;
+    result.countShown = shown && uncovered && sameLine && afterName;
+    return result;
+}
+"""
+
+
+def _sidebar_tag(page, tag):
+    return page.locator(".sidebar .tag-pill").filter(has_text=tag)
+
+
+def _open_home_at(page, width):
+    page.set_viewport_size({"width": width, "height": 800})
+    page.goto("/")
+
+
+def _long_tag():
+    """Boşluksuz, benzersiz, 80 karakterlik etiket."""
+    return "".join(uuid.uuid4().hex for _ in range(3))[:80]
+
+
+def test_sidebar_tag_stays_on_one_line(page, api, record_property):
+    record_property("wi", "AC-article-list-042")
+    suffix = uuid.uuid4().hex
+    single = f"etiket-{suffix[:8]}"
+    words = f"{suffix[8:15]} {suffix[15:22]} {suffix[22:29]}"
+    _, token = _register(api)
+    for tag in (single, words):
+        _create_article(api, token, tagList=[tag])
+    one_line, inside, texts = {}, {}, {}
+    for width in SIDEBAR_WIDTHS:
+        _open_home_at(page, width)
+        for tag in (single, words):
+            link = _sidebar_tag(page, tag)
+            expect(link).to_be_visible()
+            page.evaluate("() => document.fonts.ready.then(() => true)")
+            one_line[width, tag] = link.evaluate(_ONE_LINE_JS)
+            inside[width, tag] = link.evaluate(_IN_SIDEBAR_JS)
+            texts[width, tag] = " ".join(link.text_content().split())
+    assert all(one_line.values()), one_line  # AC-article-list-042/1
+    assert all(inside.values()), inside  # AC-article-list-042/2
+    assert texts == {(width, tag): f"{tag} (1)" for width, tag in texts}  # AC-article-list-042/3
+
+
+def test_long_sidebar_tag_is_truncated(page, api, record_property):
+    record_property("wi", "AC-article-list-043")
+    tag = _long_tag()
+    _, token = _register(api)
+    _create_article(api, token, tagList=[tag])
+    name_cut, count_shown, inside, overflow, titles = {}, {}, {}, {}, {}
+    for width in SIDEBAR_WIDTHS:
+        _open_home_at(page, width)
+        link = _sidebar_tag(page, tag)
+        expect(link).to_be_visible()
+        page.evaluate("() => document.fonts.ready.then(() => true)")
+        measured = link.evaluate(_TRUNCATION_JS, tag)
+        name_cut[width], count_shown[width] = measured["nameCut"], measured["countShown"]
+        inside[width] = link.evaluate(_IN_SIDEBAR_JS)
+        overflow[width] = page.evaluate(
+            "() => document.documentElement.scrollWidth - document.documentElement.clientWidth"
+        )
+        titles[width] = link.get_attribute("title")
+    assert all(name_cut.values()), name_cut  # AC-article-list-043/1
+    assert all(count_shown.values()), count_shown  # AC-article-list-043/2
+    assert all(inside.values()), inside  # AC-article-list-043/3
+    assert all(extra <= 0 for extra in overflow.values()), overflow  # AC-article-list-043/4
+    assert titles == {width: tag for width in SIDEBAR_WIDTHS}  # AC-article-list-043/5
+
+
+def test_truncated_tag_opens_its_page(page, api, base_url, record_property):
+    record_property("wi", "AC-article-list-044")
+    tag = _long_tag()
+    _, token = _register(api)
+    _create_article(api, token, tagList=[tag])
+    _open_home_at(page, 900)
+    _sidebar_tag(page, tag).click()
+    expect(page).to_have_url(_url(base_url, f"/tag/{tag}"))  # AC-article-list-044/1
