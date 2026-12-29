@@ -1,0 +1,71 @@
+schema: factory/trace@1
+scenarios:
+  AC-common-followers-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_common_followers_are_returned, file: acceptance/common-followers/test_common_followers.py}
+      - {line: 2, kind: positive, test: test_common_followers_are_returned, file: acceptance/common-followers/test_common_followers.py}
+      - {line: 3, kind: positive, test: test_common_followers_are_returned, file: acceptance/common-followers/test_common_followers.py}
+  AC-common-followers-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_more_than_three_common_followers, file: acceptance/common-followers/test_common_followers.py}
+      - {line: 2, kind: positive, test: test_more_than_three_common_followers, file: acceptance/common-followers/test_common_followers.py}
+  AC-common-followers-003:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_no_common_follower, file: acceptance/common-followers/test_common_followers.py}
+      - {line: 2, kind: negative, test: test_no_common_follower, file: acceptance/common-followers/test_common_followers.py}
+  AC-common-followers-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_without_or_with_invalid_token, file: acceptance/common-followers/test_common_followers.py}
+      - {line: 2, kind: negative, test: test_without_or_with_invalid_token, file: acceptance/common-followers/test_common_followers.py}
+  AC-common-followers-005:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_own_profile, file: acceptance/common-followers/test_common_followers.py}
+      - {line: 2, kind: negative, test: test_own_profile, file: acceptance/common-followers/test_common_followers.py}
+  AC-common-followers-006:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_unfollowed_is_not_counted, file: acceptance/common-followers/test_common_followers.py}
+  AC-common-followers-007:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_block_between_viewer_and_follower, file: acceptance/common-followers/test_common_followers.py}
+      - {line: 2, kind: positive, test: test_block_between_viewer_and_follower, file: acceptance/common-followers/test_common_followers.py}
+  AC-common-followers-008:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_block_between_profile_owner_and_follower, file: acceptance/common-followers/test_common_followers.py}
+      - {line: 2, kind: positive, test: test_block_between_profile_owner_and_follower, file: acceptance/common-followers/test_common_followers.py}
+  AC-common-followers-009:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_block_between_viewer_and_profile_owner, file: acceptance/common-followers/test_common_followers.py}
+      - {line: 2, kind: negative, test: test_block_between_viewer_and_profile_owner, file: acceptance/common-followers/test_common_followers.py}
+  AC-common-followers-010:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_count_and_names_are_shown, file: acceptance/common-followers/test_common_followers.py}
+      - {line: 2, kind: negative, test: test_count_and_names_are_shown, file: acceptance/common-followers/test_common_followers.py}
+  AC-common-followers-011:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_clicking_name_opens_profile, file: acceptance/common-followers/test_common_followers.py}
+      - {line: 2, kind: positive, test: test_clicking_name_opens_profile, file: acceptance/common-followers/test_common_followers.py}
+  AC-common-followers-012:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_row_is_absent, file: acceptance/common-followers/test_common_followers.py}
+  AC-common-followers-013:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_blocking_profile_owner_removes_row, file: acceptance/common-followers/test_common_followers.py}
+      - {line: 2, kind: positive, test: test_blocking_profile_owner_removes_row, file: acceptance/common-followers/test_common_followers.py}
+  AC-common-followers-014:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_long_names_on_narrow_screen, file: acceptance/common-followers/test_common_followers.py}
+      - {line: 2, kind: negative, test: test_long_names_on_narrow_screen, file: acceptance/common-followers/test_common_followers.py}
