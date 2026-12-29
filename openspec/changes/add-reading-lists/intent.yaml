@@ -1,0 +1,11 @@
+schema: factory/intent@1
+work_item: WI-01MB0JXXA8T1YZ4HBVQNDT85F1
+issue: 489
+change_id: add-reading-lists
+repos: [conduit-api, conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
+depends_on: []
