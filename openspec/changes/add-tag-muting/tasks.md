@@ -10,7 +10,7 @@
 
 ## conduit-web
 
-- [ ] 2.1 `Genel Akış` (bütün sayfaları) ve `En Beğenilenler` listelerini `hideMuted=true` ile iste; etiket, profil ve arama listelerini değiştirme
+- [ ] 2.1 `Genel Akış` (bütün sayfaları) ve `En Beğenilenler` listelerini `hideMuted=true` ile iste; etiket ve profil listelerini değiştirme. Arama sonuçları `Genel Akış` içinde gösterilse de arama isteği, `period` ve `sort` seçimi ne olursa olsun (`En çok beğenilen` dahil), `hideMuted` göndermez
 - [ ] 2.2 Etiket sayfasına susturma butonunu ekle; takip ve susturma butonlarının durumunu birlikte güncel tut
 - [ ] 2.3 Ayarlara `Bildirimler`den sonra `Susturulan etiketler` bölümünü ekle; açıklaması `Bu etiketli yazılar ana sayfada ve akışınızda görünmez.` olsun
 - [ ] 2.4 Uzun etiketin telefonda yatay kaydırma yaratmaması için stilleri ekle
