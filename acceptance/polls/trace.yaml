@@ -1,0 +1,144 @@
+schema: factory/trace@1
+scenarios:
+  AC-polls-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_author_adds_poll, file: acceptance/polls/test_polls.py}
+      - {line: 2, kind: positive, test: test_author_adds_poll, file: acceptance/polls/test_polls.py}
+      - {line: 3, kind: positive, test: test_author_adds_poll, file: acceptance/polls/test_polls.py}
+      - {line: 4, kind: positive, test: test_author_adds_poll, file: acceptance/polls/test_polls.py}
+      - {line: 5, kind: positive, test: test_author_adds_poll, file: acceptance/polls/test_polls.py}
+  AC-polls-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_results_hidden_from_non_voters, file: acceptance/polls/test_polls.py}
+      - {line: 2, kind: positive, test: test_results_hidden_from_non_voters, file: acceptance/polls/test_polls.py}
+      - {line: 3, kind: negative, test: test_results_hidden_from_non_voters, file: acceptance/polls/test_polls.py}
+      - {line: 4, kind: negative, test: test_results_hidden_from_non_voters, file: acceptance/polls/test_polls.py}
+  AC-polls-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_article_without_poll, file: acceptance/polls/test_polls.py}
+      - {line: 2, kind: positive, test: test_article_without_poll, file: acceptance/polls/test_polls.py}
+  AC-polls-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_missing_and_blank_fields, file: acceptance/polls/test_polls.py}
+      - {line: 2, kind: positive, test: test_missing_and_blank_fields, file: acceptance/polls/test_polls.py}
+  AC-polls-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_option_count_limits, file: acceptance/polls/test_polls.py}
+      - {line: 2, kind: positive, test: test_option_count_limits, file: acceptance/polls/test_polls.py}
+  AC-polls-006:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_length_type_and_duplicate_errors, file: acceptance/polls/test_polls.py}
+      - {line: 2, kind: positive, test: test_length_type_and_duplicate_errors, file: acceptance/polls/test_polls.py}
+      - {line: 3, kind: negative, test: test_length_type_and_duplicate_errors, file: acceptance/polls/test_polls.py}
+  AC-polls-007:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_unauthorized_management, file: acceptance/polls/test_polls.py}
+      - {line: 2, kind: positive, test: test_unauthorized_management, file: acceptance/polls/test_polls.py}
+      - {line: 3, kind: positive, test: test_unauthorized_management, file: acceptance/polls/test_polls.py}
+      - {line: 4, kind: negative, test: test_unauthorized_management, file: acceptance/polls/test_polls.py}
+  AC-polls-008:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_change_and_remove_before_votes, file: acceptance/polls/test_polls.py}
+      - {line: 2, kind: positive, test: test_change_and_remove_before_votes, file: acceptance/polls/test_polls.py}
+      - {line: 3, kind: positive, test: test_change_and_remove_before_votes, file: acceptance/polls/test_polls.py}
+  AC-polls-009:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_poll_locked_after_vote, file: acceptance/polls/test_polls.py}
+      - {line: 2, kind: positive, test: test_poll_locked_after_vote, file: acceptance/polls/test_polls.py}
+      - {line: 3, kind: negative, test: test_poll_locked_after_vote, file: acceptance/polls/test_polls.py}
+  AC-polls-010:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_vote_and_percentages, file: acceptance/polls/test_polls.py}
+      - {line: 2, kind: positive, test: test_vote_and_percentages, file: acceptance/polls/test_polls.py}
+      - {line: 3, kind: positive, test: test_vote_and_percentages, file: acceptance/polls/test_polls.py}
+      - {line: 4, kind: positive, test: test_vote_and_percentages, file: acceptance/polls/test_polls.py}
+  AC-polls-011:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_vote_cannot_be_changed, file: acceptance/polls/test_polls.py}
+      - {line: 2, kind: positive, test: test_vote_cannot_be_changed, file: acceptance/polls/test_polls.py}
+      - {line: 3, kind: positive, test: test_vote_cannot_be_changed, file: acceptance/polls/test_polls.py}
+  AC-polls-012:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_author_sees_results_without_voting, file: acceptance/polls/test_polls.py}
+      - {line: 2, kind: positive, test: test_author_sees_results_without_voting, file: acceptance/polls/test_polls.py}
+      - {line: 3, kind: positive, test: test_author_sees_results_without_voting, file: acceptance/polls/test_polls.py}
+      - {line: 4, kind: negative, test: test_author_sees_results_without_voting, file: acceptance/polls/test_polls.py}
+  AC-polls-013:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_vote_anonymous_draft_and_without_poll, file: acceptance/polls/test_polls.py}
+      - {line: 2, kind: positive, test: test_vote_anonymous_draft_and_without_poll, file: acceptance/polls/test_polls.py}
+  AC-polls-014:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_invalid_option, file: acceptance/polls/test_polls.py}
+      - {line: 2, kind: positive, test: test_invalid_option, file: acceptance/polls/test_polls.py}
+  AC-polls-015:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_old_option_of_changed_poll, file: acceptance/polls/test_polls.py}
+      - {line: 2, kind: positive, test: test_old_option_of_changed_poll, file: acceptance/polls/test_polls.py}
+  AC-polls-016:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_deleted_and_restored_article, file: acceptance/polls/test_polls.py}
+      - {line: 2, kind: positive, test: test_deleted_and_restored_article, file: acceptance/polls/test_polls.py}
+  AC-polls-017:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_voter_account_deleted, file: acceptance/polls/test_polls.py}
+      - {line: 2, kind: positive, test: test_voter_account_deleted, file: acceptance/polls/test_polls.py}
+  AC-polls-018:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_vote_from_page, file: acceptance/polls/test_polls.py}
+      - {line: 2, kind: positive, test: test_vote_from_page, file: acceptance/polls/test_polls.py}
+      - {line: 3, kind: positive, test: test_vote_from_page, file: acceptance/polls/test_polls.py}
+      - {line: 4, kind: negative, test: test_vote_from_page, file: acceptance/polls/test_polls.py}
+  AC-polls-019:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_visitor_sees_poll_without_results, file: acceptance/polls/test_polls.py}
+      - {line: 2, kind: negative, test: test_visitor_sees_poll_without_results, file: acceptance/polls/test_polls.py}
+      - {line: 3, kind: positive, test: test_visitor_sees_poll_without_results, file: acceptance/polls/test_polls.py}
+  AC-polls-020:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_vote_given_elsewhere, file: acceptance/polls/test_polls.py}
+      - {line: 2, kind: positive, test: test_vote_given_elsewhere, file: acceptance/polls/test_polls.py}
+  AC-polls-021:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_author_adds_and_removes_poll_from_page, file: acceptance/polls/test_polls.py}
+      - {line: 2, kind: positive, test: test_author_adds_and_removes_poll_from_page, file: acceptance/polls/test_polls.py}
+  AC-polls-022:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_form_errors_and_option_limit, file: acceptance/polls/test_polls.py}
+      - {line: 2, kind: positive, test: test_form_errors_and_option_limit, file: acceptance/polls/test_polls.py}
+  AC-polls-023:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_author_page_of_voted_poll, file: acceptance/polls/test_polls.py}
+      - {line: 2, kind: positive, test: test_author_page_of_voted_poll, file: acceptance/polls/test_polls.py}
+      - {line: 3, kind: negative, test: test_author_page_of_voted_poll, file: acceptance/polls/test_polls.py}
+  AC-polls-024:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_poll_not_printed, file: acceptance/polls/test_polls.py}
+  AC-polls-025:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_long_poll_text_on_phone, file: acceptance/polls/test_polls.py}
