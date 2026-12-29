@@ -8,6 +8,7 @@ Kullanıcı ana sayfada ilgilenmediği konuları çok görüyor ve bunları gizl
 
 - Oturumlu kullanıcı bir etiketi etiketin sayfasından susturabilir.
 - Susturulan etiketi taşıyan yazılar `Genel Akış`, `En Beğenilenler` ve `Akışım` listelerinde çıkmaz. Etiketin kendi sayfasında görünmeye devam eder.
+- Arama sonuçları `Genel Akış` içinde gösterilse de susturulan etiketli yazıları gizlemez; tarih aralığı ve sıralama seçimi bunu değiştirmez.
 - Susturulan etiketler `/settings` sayfasındaki yeni `Susturulan etiketler` bölümünde listelenir ve oradan geri açılır.
 - Takip edilen etiket susturulursa takip bırakılır. Susturulan etiket takip edilirse susturma kalkar.
 - Susturulan etiketler veri dışa aktarma dosyasına girer.
@@ -42,6 +43,7 @@ Yok
 
 - Kişisel akış, takip edilen yazarların ya da etiketlerin yazılarını döndürür; etikete göre dışlama yoktur: `conduit-api:src/conduit/repositories/articles.py:120`
 - `GET /api/articles` ana sayfa, etiket sayfası, profil ve arama için ortaktır; yalnızca istekteki süzgeçleri uygular: `conduit-api:src/conduit/repositories/articles.py:92`
+- Arama sonuçları `Genel Akış` içinde gösterilir ve tarih aralığı ile `En çok beğenilen` sıralaması seçilebilir: `AC-article-search-011`, `AC-article-search-023`, `AC-article-search-024`
 - Ana sayfa ve etiket sayfası aynı liste bileşenini kullanır: `conduit-web:src/HomePage.tsx:414`
 - Etiket sayfasında yalnızca takip butonu vardır: `conduit-web:src/TagFollow.tsx:55`
 - Etiket takibi en fazla 100 karakterlik etiketi kabul eder: `conduit-api:src/conduit/services/validation.py:126`

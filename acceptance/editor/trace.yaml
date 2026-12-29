@@ -48,3 +48,62 @@ scenarios:
     then:
       - {line: 1, kind: positive, test: test_long_body_keeps_buttons_reachable, file: acceptance/editor/test_editor.py}
       - {line: 2, kind: positive, test: test_long_body_keeps_buttons_reachable, file: acceptance/editor/test_editor.py}
+  AC-editor-010:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_closed_tab_shows_notice, file: acceptance/editor/test_editor.py}
+      - {line: 2, kind: positive, test: test_closed_tab_shows_notice, file: acceptance/editor/test_editor.py}
+      - {line: 3, kind: positive, test: test_closed_tab_shows_notice, file: acceptance/editor/test_editor.py}
+  AC-editor-011:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_restore_fills_all_fields, file: acceptance/editor/test_editor.py}
+      - {line: 2, kind: positive, test: test_restore_fills_all_fields, file: acceptance/editor/test_editor.py}
+      - {line: 3, kind: positive, test: test_restore_fills_all_fields, file: acceptance/editor/test_editor.py}
+  AC-editor-012:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_discard_removes_copy, file: acceptance/editor/test_editor.py}
+      - {line: 2, kind: negative, test: test_discard_removes_copy, file: acceptance/editor/test_editor.py}
+  AC-editor-013:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_leaving_without_choice_keeps_copy, file: acceptance/editor/test_editor.py}
+      - {line: 2, kind: positive, test: test_leaving_without_choice_keeps_copy, file: acceptance/editor/test_editor.py}
+  AC-editor-014:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_emptied_form_is_not_stored, file: acceptance/editor/test_editor.py}
+  AC-editor-015:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_edited_article_has_its_own_copy, file: acceptance/editor/test_editor.py}
+      - {line: 2, kind: positive, test: test_edited_article_has_its_own_copy, file: acceptance/editor/test_editor.py}
+      - {line: 3, kind: negative, test: test_edited_article_has_its_own_copy, file: acceptance/editor/test_editor.py}
+  AC-editor-016:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_published_article_leaves_no_copy, file: acceptance/editor/test_editor.py}
+      - {line: 2, kind: positive, test: test_published_article_leaves_no_copy, file: acceptance/editor/test_editor.py}
+  AC-editor-017:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_saved_draft_leaves_no_copy, file: acceptance/editor/test_editor.py}
+  AC-editor-018:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_saved_edit_leaves_no_copy, file: acceptance/editor/test_editor.py}
+      - {line: 2, kind: positive, test: test_saved_edit_leaves_no_copy, file: acceptance/editor/test_editor.py}
+  AC-editor-019:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_rejected_save_keeps_copy, file: acceptance/editor/test_editor.py}
+  AC-editor-020:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_other_account_does_not_see_copy, file: acceptance/editor/test_editor.py}
+      - {line: 2, kind: positive, test: test_other_account_does_not_see_copy, file: acceptance/editor/test_editor.py}
+  AC-editor-021:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_author_finds_copy_after_login, file: acceptance/editor/test_editor.py}
