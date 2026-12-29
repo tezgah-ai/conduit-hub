@@ -808,7 +808,7 @@ def test_previewing_edit_does_not_change_article(page, api, record_property):
     expect(_field(page, "body")).to_have_value(article["body"])
     _field(page, "body").fill(NEW_BODY)
     _preview_button(page).click()
-    expect(page.locator(".editor-preview .article-content")).to_contain_text(NEW_BODY)  # AC-editor-032/1
+    expect(_visible_text(page.locator(".editor-preview .article-content"), NEW_BODY)).to_be_visible()  # AC-editor-032/1
     _wait_for_save(page)
     status, body = api.get(f"/api/articles/{article['slug']}", token=token)
     assert status == 200 and body["article"]["body"] == article["body"], (status, body)  # AC-editor-032/2
