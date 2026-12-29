@@ -217,3 +217,21 @@ Sistem, `GET /api/user/export` cevabında kullanıcının susturduğu etiketleri
 - **GIVEN** yeni bir kullanıcı sırayla `b-<benzersiz>` ve `a-<benzersiz>` etiketlerini susturmuştur
 - **WHEN** kullanıcı `GET /api/user/export` çağırır
 - **THEN** `mutedTags` alanı `["a-<benzersiz>", "b-<benzersiz>"]` olur
+
+### Requirement: Yazı notlarını dışa aktarma
+`GET /api/user/export` cevabı, `articleNotes` alanında kullanıcının silinmemiş makalelerdeki bütün notlarını `{slug, title, body}` öğeleri olarak makalenin `slug` sırasıyla içermelidir (SHALL). Başkalarının notları bulunmamalıdır (MUST NOT).
+
+#### Scenario: AC-data-export-029 Notlar dosyada bulunur
+- **GIVEN** yeni `ali` kullanıcısının bir makalede notu vardır, `ayse` kullanıcısının da `ali` kullanıcısının makalesinde notu vardır
+- **WHEN** `ali` `GET /api/user/export` çağırır
+- **THEN** `articleNotes` alanı yalnızca `{"slug": <slug>, "title": <title>, "body": <metin>}` öğesini içerir
+- **AND** cevap metninde `ayse` kullanıcısının not metni geçmez
+
+### Requirement: Anketleri ve oyları dışa aktarma
+`GET /api/user/export` cevabı, `articles` alanındaki her makalede `poll` alanını `{question, options}` ya da `null` olarak, `pollVotes` alanında da kullanıcının silinmemiş makalelerdeki oylarını `{question, option, article: {slug, title}}` olarak içermelidir (SHALL). Başkalarının oyları bulunmamalıdır (MUST NOT).
+
+#### Scenario: AC-data-export-027 Anket ve oy dosyada bulunur
+- **GIVEN** yeni `ali` kullanıcısının `Go`, `Rust` seçenekli anketli bir makalesi vardır ve `ali`, `veli` kullanıcısının anketinde `Evet` seçeneğine oy vermiştir
+- **WHEN** `ali` `GET /api/user/export` çağırır
+- **THEN** `ali` makalesinin `poll.options` alanı `["Go", "Rust"]` olur
+- **AND** `pollVotes` alanı yalnızca `veli` anketinin sorusunu, `Evet` seçeneğini ve makalenin `slug` ile `title` değerlerini içeren tek öğedir
