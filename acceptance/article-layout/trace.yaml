@@ -223,3 +223,35 @@ scenarios:
         kind: positive
         test: test_heading_does_not_stick_to_the_top
         file: acceptance/article-layout/test_article_layout.py
+  AC-article-layout-022:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_favorite_error_is_brought_into_view_on_phone
+        file: acceptance/article-layout/test_article_layout.py
+  AC-article-layout-023:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_read_later_error_is_brought_into_view_on_wide_screen
+        file: acceptance/article-layout/test_article_layout.py
+  AC-article-layout-024:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_same_error_is_brought_into_view_again
+        file: acceptance/article-layout/test_article_layout.py
+  AC-article-layout-025:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_successful_action_does_not_scroll
+        file: acceptance/article-layout/test_article_layout.py
+      - line: 2
+        kind: negative
+        test: test_successful_action_does_not_scroll
+        file: acceptance/article-layout/test_article_layout.py
