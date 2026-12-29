@@ -1,0 +1,11 @@
+schema: factory/intent@1
+work_item: WI-01MB0JYT69DB03KTY036F4YBNM
+issue: 492
+change_id: add-search-filters
+repos: [conduit-api, conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
+depends_on: []
