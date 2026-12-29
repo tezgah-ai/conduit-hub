@@ -334,9 +334,10 @@ def test_long_names_on_narrow_screen(page, api, record_property):
         _common_follower(api, ali_token, target, username=f"{uuid.uuid4().hex}uzunisim")[0]
         for _ in range(3)
     ]
-    page.set_viewport_size(PHONE)
-
+    # Dar ekranda menüde username yazmaz; oturum geniş ekranda beklenir, profil 360 px'te yeniden açılır.
     _open_as(page, ali, ali_token, f"/profile/{target}")
+    page.set_viewport_size(PHONE)
+    page.goto(f"/profile/{target}")
     links = [page.locator(ROW).get_by_role("link", name=name, exact=True) for name in names]
     for link in links:
         expect(link).to_be_visible()
