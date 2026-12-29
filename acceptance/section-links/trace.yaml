@@ -1,0 +1,127 @@
+schema: factory/trace@1
+scenarios:
+  AC-section-links-001:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_section_button_is_next_to_heading
+        file: acceptance/section-links/test_section_links.py
+      - line: 2
+        kind: negative
+        test: test_section_button_is_next_to_heading
+        file: acceptance/section-links/test_section_links.py
+      - line: 3
+        kind: positive
+        test: test_section_button_is_next_to_heading
+        file: acceptance/section-links/test_section_links.py
+      - line: 4
+        kind: positive
+        test: test_section_button_is_next_to_heading
+        file: acceptance/section-links/test_section_links.py
+  AC-section-links-002:
+    level: ui
+    then:
+      - line: 1
+        kind: negative
+        test: test_draft_page_has_no_section_button
+        file: acceptance/section-links/test_section_links.py
+  AC-section-links-003:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_section_button_can_be_tapped_on_phone
+        file: acceptance/section-links/test_section_links.py
+      - line: 2
+        kind: positive
+        test: test_section_button_can_be_tapped_on_phone
+        file: acceptance/section-links/test_section_links.py
+      - line: 3
+        kind: negative
+        test: test_section_button_can_be_tapped_on_phone
+        file: acceptance/section-links/test_section_links.py
+  AC-section-links-004:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_section_address_is_copied
+        file: acceptance/section-links/test_section_links.py
+      - line: 2
+        kind: negative
+        test: test_section_address_is_copied
+        file: acceptance/section-links/test_section_links.py
+      - line: 3
+        kind: negative
+        test: test_section_address_is_copied
+        file: acceptance/section-links/test_section_links.py
+      - line: 4
+        kind: positive
+        test: test_section_address_is_copied
+        file: acceptance/section-links/test_section_links.py
+  AC-section-links-005:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_repeated_headings_have_distinct_addresses
+        file: acceptance/section-links/test_section_links.py
+  AC-section-links-006:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_address_is_shown_when_clipboard_is_denied
+        file: acceptance/section-links/test_section_links.py
+      - line: 2
+        kind: negative
+        test: test_address_is_shown_when_clipboard_is_denied
+        file: acceptance/section-links/test_section_links.py
+  AC-section-links-007:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_section_address_goes_to_heading
+        file: acceptance/section-links/test_section_links.py
+      - line: 2
+        kind: positive
+        test: test_section_address_goes_to_heading
+        file: acceptance/section-links/test_section_links.py
+  AC-section-links-008:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_late_content_does_not_push_heading_away
+        file: acceptance/section-links/test_section_links.py
+  AC-section-links-009:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_fragment_added_on_open_page
+        file: acceptance/section-links/test_section_links.py
+  AC-section-links-010:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_old_address_goes_to_section
+        file: acceptance/section-links/test_section_links.py
+      - line: 2
+        kind: positive
+        test: test_old_address_goes_to_section
+        file: acceptance/section-links/test_section_links.py
+  AC-section-links-011:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_unknown_section_stays_at_top
+        file: acceptance/section-links/test_section_links.py
+      - line: 2
+        kind: positive
+        test: test_unknown_section_stays_at_top
+        file: acceptance/section-links/test_section_links.py
