@@ -1,0 +1,11 @@
+schema: factory/intent@1
+work_item: WI-01MB1ZGPVDH4B6JM1DS457VHPG
+issue: 568
+change_id: add-article-sources
+repos: [conduit-api, conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
+depends_on: []

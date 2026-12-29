@@ -812,3 +812,322 @@ def test_previewing_edit_does_not_change_article(page, api, record_property):
     _wait_for_save(page)
     status, body = api.get(f"/api/articles/{article['slug']}", token=token)
     assert status == 200 and body["article"]["body"] == article["body"], (status, body)  # AC-editor-032/2
+
+
+# Biçimlendirme düğmeleri
+
+
+FORMAT_NAMES = ("Kalın", "Eğik", "Başlık", "Liste", "Link")
+SENTENCE = "Bu kedi güzel"
+
+
+def _toolbar(page):
+    return page.get_by_role("toolbar", name="Biçimlendirme")
+
+
+def _format_button(page, name):
+    button = _toolbar(page).get_by_role("button", name=name, exact=True)
+    expect(button).to_be_visible()
+    return button
+
+
+def _press(page, name):
+    _format_button(page, name).click()
+
+
+def _select(page, start, end):
+    """Gövde alanına odaklanıp verilen aralığı seçer; `start == end` ise imleci koyar."""
+    _field(page, "body").evaluate(
+        "(el, range) => { el.focus(); el.setSelectionRange(range[0], range[1]); }", [start, end]
+    )
+
+
+def _select_text(page, text):
+    """Gövdede `text` metninin ilk geçtiği yeri seçer."""
+    start = _field(page, "body").input_value().index(text)
+    _select(page, start, start + len(text))
+
+
+def _selected(page):
+    return _field(page, "body").evaluate("el => el.value.substring(el.selectionStart, el.selectionEnd)")
+
+
+def _selected_after(page, expected):
+    """Seçili metin `expected` olana kadar bekler ve son değeri döner."""
+    return _eventually(page, lambda: _selected(page), lambda value: value == expected)
+
+
+def _open_editor_with_body(page, api, text):
+    _open_new_editor(page, _register(api))
+    _field(page, "body").fill(text)
+
+
+def _click_empty_body(page, api):
+    _open_new_editor(page, _register(api))
+    _field(page, "body").click()
+
+
+def _type_body(page, api, text):
+    """Gövdeyi kullanıcı gibi klavyeden yazar; geri alma geçmişi oluşur."""
+    _click_empty_body(page, api)
+    page.keyboard.type(text)
+    expect(_field(page, "body")).to_have_value(text)
+
+
+def test_format_buttons_are_above_body(page, api, record_property):
+    record_property("wi", "AC-editor-033")
+    page.set_viewport_size(WIDE)
+    _open_new_editor(page, _register(api))
+    lefts = [_format_button(page, name).bounding_box()["x"] for name in FORMAT_NAMES]
+    assert lefts == sorted(set(lefts)), lefts  # AC-editor-033/1
+    toolbar, body = _toolbar(page).bounding_box(), _field(page, "body").bounding_box()
+    assert toolbar["y"] + toolbar["height"] <= body["y"] + EPSILON, (toolbar, body)  # AC-editor-033/2
+
+
+def test_format_buttons_fit_phone_on_edit_page(page, api, record_property):
+    record_property("wi", "AC-editor-034")
+    token = _register(api)
+    article = _create_published(api, token)
+    page.set_viewport_size(NARROW)
+    _open_with_token(page, token, f"/editor/{article['slug']}")
+    expect(_field(page, "body")).to_have_value(article["body"])
+    boxes = [_format_button(page, name).bounding_box() for name in FORMAT_NAMES]
+    assert all(box["x"] >= -EPSILON and box["x"] + box["width"] <= NARROW["width"] + EPSILON for box in boxes), boxes  # AC-editor-034/1
+    assert all(min(box["width"], box["height"]) >= 44 - EPSILON for box in boxes), boxes  # AC-editor-034/2
+    gaps = [_gap(first, second) for first, second in itertools.combinations(boxes, 2)]
+    assert min(gaps) >= 8 - EPSILON, boxes  # AC-editor-034/3
+
+
+def test_format_buttons_are_disabled_while_copy_waits(page, api, record_property):
+    record_property("wi", "AC-editor-035")
+    _open_editor_with_notice(page, _register(api))
+    for name in FORMAT_NAMES:
+        expect(_format_button(page, name), name).to_be_disabled()  # AC-editor-035/1
+
+
+# Kalın ve eğik
+
+
+def test_bold_wraps_selected_word(page, api, base_url, record_property):
+    record_property("wi", "AC-editor-036")
+    _open_new_editor(page, _register(api))
+    # Diğer alanlar dolu: düğme formu gönderseydi makale yayımlanır ve adres değişirdi.
+    page.fill('input[name="title"]', TITLE)
+    page.fill('input[name="description"]', DESCRIPTION)
+    _field(page, "body").fill(SENTENCE)
+    _select_text(page, "kedi")
+    _press(page, "Kalın")
+    expect(_field(page, "body")).to_have_value("Bu **kedi** güzel")  # AC-editor-036/1
+    assert _selected_after(page, "kedi") == "kedi"  # AC-editor-036/2
+    page.wait_for_load_state("networkidle")
+    page.wait_for_timeout(500)
+    expect(page).to_have_url(_url(base_url, "/editor"))  # AC-editor-036/3
+
+
+def test_second_bold_press_reverts(page, api, record_property):
+    record_property("wi", "AC-editor-037")
+    _open_editor_with_body(page, api, SENTENCE)
+    _select_text(page, "kedi")
+    _press(page, "Kalın")
+    expect(_field(page, "body")).to_have_value("Bu **kedi** güzel")
+    _press(page, "Kalın")
+    expect(_field(page, "body")).to_have_value(SENTENCE)  # AC-editor-037/1
+    assert _selected_after(page, "kedi") == "kedi"  # AC-editor-037/2
+
+
+def test_bold_removes_marks_inside_selection(page, api, record_property):
+    record_property("wi", "AC-editor-038")
+    _open_editor_with_body(page, api, "Bu **kedi** güzel")
+    _select_text(page, "**kedi**")
+    _press(page, "Kalın")
+    expect(_field(page, "body")).to_have_value(SENTENCE)  # AC-editor-038/1
+
+
+def test_italic_toggles_without_breaking_bold(page, api, record_property):
+    record_property("wi", "AC-editor-039")
+    _open_editor_with_body(page, api, "Bu **kedi** güzel")
+    _select_text(page, "kedi")
+    _press(page, "Eğik")
+    expect(_field(page, "body")).to_have_value("Bu ***kedi*** güzel")  # AC-editor-039/1
+    _press(page, "Eğik")
+    expect(_field(page, "body")).to_have_value("Bu **kedi** güzel")  # AC-editor-039/2
+
+
+def test_bold_keeps_selected_space_outside(page, api, record_property):
+    record_property("wi", "AC-editor-040")
+    _open_editor_with_body(page, api, SENTENCE)
+    _select_text(page, "kedi ")
+    _press(page, "Kalın")
+    expect(_field(page, "body")).to_have_value("Bu **kedi** güzel")  # AC-editor-040/1
+
+
+def test_bold_marks_each_paragraph(page, api, record_property):
+    record_property("wi", "AC-editor-041")
+    text = "bir\n\niki"
+    _open_editor_with_body(page, api, text)
+    _select(page, 0, len(text))
+    _press(page, "Kalın")
+    expect(_field(page, "body")).to_have_value("**bir**\n\n**iki**")  # AC-editor-041/1
+    _press(page, "Kalın")
+    expect(_field(page, "body")).to_have_value(text)  # AC-editor-041/2
+
+
+# Seçim yokken kalın ve eğik
+
+
+def test_bold_on_empty_body_inserts_replaceable_text(page, api, record_property):
+    record_property("wi", "AC-editor-042")
+    _click_empty_body(page, api)
+    _press(page, "Kalın")
+    # Yazmadan önce düğmenin eklediği metin seçilmiş olmalı.
+    expect(_field(page, "body")).not_to_have_value("")
+    expect(_field(page, "body")).to_be_focused()
+    _eventually(page, lambda: _selected(page), bool)
+    page.keyboard.type("merhaba")
+    expect(_field(page, "body")).to_have_value("**merhaba**")  # AC-editor-042/1
+
+
+def test_italic_marks_word_at_cursor(page, api, record_property):
+    record_property("wi", "AC-editor-043")
+    _open_editor_with_body(page, api, SENTENCE)
+    cursor = SENTENCE.index("di")
+    _select(page, cursor, cursor)
+    _press(page, "Eğik")
+    expect(_field(page, "body")).to_have_value("Bu *kedi* güzel")  # AC-editor-043/1
+
+
+# Başlık ve liste
+
+
+def test_heading_toggles_current_line(page, api, record_property):
+    record_property("wi", "AC-editor-044")
+    _open_editor_with_body(page, api, "Giriş\nmetin")
+    _select_text(page, "ri")
+    _press(page, "Başlık")
+    expect(_field(page, "body")).to_have_value("## Giriş\nmetin")  # AC-editor-044/1
+    _press(page, "Başlık")
+    expect(_field(page, "body")).to_have_value("Giriş\nmetin")  # AC-editor-044/2
+
+
+def test_heading_removes_other_level(page, api, record_property):
+    record_property("wi", "AC-editor-045")
+    text = "### Alt başlık"
+    _open_editor_with_body(page, api, text)
+    cursor = text.index("başlık")
+    _select(page, cursor, cursor)
+    _press(page, "Başlık")
+    expect(_field(page, "body")).to_have_value("Alt başlık")  # AC-editor-045/1
+
+
+def test_list_toggles_selected_lines(page, api, record_property):
+    record_property("wi", "AC-editor-046")
+    text = "elma\narmut"
+    _open_editor_with_body(page, api, text)
+    _select(page, 0, len(text))
+    _press(page, "Liste")
+    expect(_field(page, "body")).to_have_value("- elma\n- armut")  # AC-editor-046/1
+    _press(page, "Liste")
+    expect(_field(page, "body")).to_have_value(text)  # AC-editor-046/2
+
+
+def test_list_completes_partial_list(page, api, record_property):
+    record_property("wi", "AC-editor-047")
+    text = "- elma\narmut"
+    _open_editor_with_body(page, api, text)
+    _select(page, 0, len(text))
+    _press(page, "Liste")
+    expect(_field(page, "body")).to_have_value("- elma\n- armut")  # AC-editor-047/1
+
+
+def test_list_mark_replaces_heading(page, api, record_property):
+    record_property("wi", "AC-editor-048")
+    text = "## Meyveler"
+    _open_editor_with_body(page, api, text)
+    cursor = text.index("veler")
+    _select(page, cursor, cursor)
+    _press(page, "Liste")
+    expect(_field(page, "body")).to_have_value("- Meyveler")  # AC-editor-048/1
+
+
+def test_list_on_empty_line_inserts_replaceable_text(page, api, record_property):
+    record_property("wi", "AC-editor-049")
+    _click_empty_body(page, api)
+    _press(page, "Liste")
+    expect(_field(page, "body")).not_to_have_value("")
+    expect(_field(page, "body")).to_be_focused()
+    _eventually(page, lambda: _selected(page), bool)
+    page.keyboard.type("elma")
+    expect(_field(page, "body")).to_have_value("- elma")  # AC-editor-049/1
+
+
+# Link
+
+
+def test_link_wraps_selection_and_selects_address(page, api, record_property):
+    record_property("wi", "AC-editor-050")
+    _open_editor_with_body(page, api, "Belgeye bak")
+    _select_text(page, "Belgeye")
+    _press(page, "Link")
+    expect(_field(page, "body")).not_to_have_value("Belgeye bak")
+    expect(_field(page, "body")).to_be_focused()
+    _selected_after(page, "https://")
+    page.keyboard.type("https://example.com")
+    expect(_field(page, "body")).to_have_value("[Belgeye](https://example.com) bak")  # AC-editor-050/1
+
+
+def test_second_link_press_removes_link(page, api, record_property):
+    record_property("wi", "AC-editor-051")
+    _open_editor_with_body(page, api, "Belgeye bak")
+    _select_text(page, "Belgeye")
+    _press(page, "Link")
+    expect(_field(page, "body")).to_have_value("[Belgeye](https://) bak")
+    _press(page, "Link")
+    expect(_field(page, "body")).to_have_value("Belgeye bak")  # AC-editor-051/1
+    assert _selected_after(page, "Belgeye") == "Belgeye"  # AC-editor-051/2
+
+
+def test_link_without_selection_inserts_template(page, api, record_property):
+    record_property("wi", "AC-editor-052")
+    _click_empty_body(page, api)
+    _press(page, "Link")
+    expect(_field(page, "body")).to_have_value("[link metni](https://)")  # AC-editor-052/1
+    assert _selected_after(page, "link metni") == "link metni"  # AC-editor-052/2
+
+
+def test_link_ignores_multiline_selection(page, api, record_property):
+    record_property("wi", "AC-editor-053")
+    text = "bir\niki"
+    _open_editor_with_body(page, api, text)
+    _select(page, 0, len(text))
+    _press(page, "Link")
+    # Değişiklik olmaması beklendiği için olası gecikmeli güncellemeye süre tanınır.
+    page.wait_for_timeout(500)
+    expect(_field(page, "body")).to_have_value(text)  # AC-editor-053/1
+
+
+# Düğmeyle yapılan değişiklik yazmak gibidir
+
+
+def test_undo_reverts_button_change(page, api, record_property):
+    record_property("wi", "AC-editor-054")
+    _type_body(page, api, SENTENCE)
+    _select_text(page, "kedi")
+    _press(page, "Kalın")
+    expect(_field(page, "body")).to_have_value("Bu **kedi** güzel")
+    page.keyboard.press("Control+z")
+    expect(_field(page, "body")).to_have_value(SENTENCE)  # AC-editor-054/1
+
+
+def test_preview_and_stored_copy_see_button_change(page, api, record_property):
+    record_property("wi", "AC-editor-055")
+    _type_body(page, api, "kedi")
+    _select_text(page, "kedi")
+    _press(page, "Kalın")
+    expect(_field(page, "body")).to_have_value("**kedi**")
+    _preview_button(page).click()
+    strong = page.locator(".editor-preview .article-content strong").filter(has_text=re.compile(r"^kedi$"))
+    expect(strong).to_be_visible()  # AC-editor-055/1
+    _wait_for_save(page)
+    page.reload()
+    _restore_button(page).click()
+    expect(_field(page, "body")).to_have_value("**kedi**")  # AC-editor-055/2

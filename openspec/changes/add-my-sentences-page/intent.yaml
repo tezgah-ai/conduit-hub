@@ -1,0 +1,12 @@
+schema: factory/intent@1
+work_item: WI-01MB1ZK7A8MGZMC59F809BEEK4
+issue: 574
+change_id: add-my-sentences-page
+repos: [conduit-api, conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
+depends_on:
+  - {issue: 567, reason: "Cümle saklama gelmeden listelenecek ve aranacak saklı cümle olmaz.", by: human}

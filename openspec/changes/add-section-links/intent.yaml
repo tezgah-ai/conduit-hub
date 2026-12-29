@@ -1,0 +1,11 @@
+schema: factory/intent@1
+work_item: WI-01MB1ZJ75W8G77X16EXGB6R69X
+issue: 570
+change_id: add-section-links
+repos: [conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
+depends_on: []

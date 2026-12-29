@@ -6,7 +6,7 @@
 - [ ] 1.4 `GET /api/announcements/latest?author=` ve `DELETE /api/announcements/:id` endpoint'lerini ekle; silmede metni ve bildirimleri sil, günlük sınır için yalnızca zaman kaydını tut; sayı olmayan ya da aralık dışı `id` 404 alsın
 - [ ] 1.5 Yazarın engellediği alıcıdan duyuruyu ve duyuru bildirimlerini (liste, sayılar, okunmuş yapma, dışa aktarma) okuma anında gizle
 - [ ] 1.6 `notificationPreferences` ve dışa aktarmaya `announcement` türünü, dışa aktarmaya `announcements` listesini ekle; hesap silmede duyuruları sil
-- [ ] 1.7 Unit test'ler: 24 saat dolunca yeni duyuruya izin verilir ve 24 saatten önce verilmez; ikinci duyurudan sonra `latest` yenisini döner; sonuncu silinince eskisi geri gelmeyip `null` döner; silinen duyurunun metni veritabanında kalmaz; yayımlama sırasında silinen takipçi hesabı sunucu hatası üretmez
+- [ ] 1.7 Unit test'ler: 24 saat dolunca yeni duyuruya izin verilir ve 24 saatten önce verilmez; ikinci duyurudan sonra `latest` yenisini döner; sonuncu silinince eskisi geri gelmeyip `null` döner; dışa aktarmada `announcements` en yeni başta gelir; silinen duyurunun metni veritabanında kalmaz; yayımlama sırasında silinen takipçi hesabı sunucu hatası üretmez
 
 ## conduit-web
 

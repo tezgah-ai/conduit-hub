@@ -43,21 +43,23 @@ Yok
 ### Mevcut durum
 
 - Bildirim tercihi altı türdür: `conduit-api:src/conduit/models/user.py:7`.
-- `PUT /api/user` içindeki bilinmeyen tercih anahtarı (bugün `announcement` dahil) yok sayılır: `conduit-api:src/conduit/services/validation.py:232`.
+- `PUT /api/user` içindeki bilinmeyen tercih anahtarı (bugün `announcement` dahil) yok sayılır: `conduit-api:src/conduit/services/validation.py:272`.
+- Dışa aktarma cevabında `highlights` dahil kullanıcı verileri vardır, duyuru alanı yoktur: `conduit-api:src/conduit/api/exports.py:146`.
 - Bildirim cevabında `type`, `actor`, `article`, `createdAt`, `read` alanları vardır; ek alan yalnızca öneri cevaplarındadır: `conduit-api:src/conduit/api/notifications.py:18`.
 - Bildirim listesi ve sayılar yalnızca silinmiş makaleninkileri gizler; engele göre süzmez: `conduit-api:src/conduit/repositories/notifications.py:86`.
-- Profil adresleri username'i `:path` ile alır; bu yüzden yeni okuma adresi `/api/profiles` altında değildir: `conduit-api:src/conduit/api/profiles.py:23`.
+- Profil adresleri username'i `:path` ile alır; bu yüzden yeni okuma adresi `/api/profiles` altında değildir: `conduit-api:src/conduit/api/profiles.py:35`.
 - Hesap silinirken kullanıcının aldığı ve ürettiği bildirimler silinir: `conduit-api:src/conduit/repositories/users.py:112`.
 - Makalesiz bildirimin linki web'de profile gider: `conduit-web:src/NotificationsPage.tsx:11`.
 - Ayarlardaki bildirim kutuları altı türdür: `conduit-web:src/NotificationSettings.tsx:7`.
-- Profil sayfasında duyuruya ait bir alan yoktur: `conduit-web:src/ProfilePage.tsx:81`.
+- Profil sayfasında duyuruya ait bir alan yoktur: `conduit-web:src/ProfilePage.tsx:83`.
 
 ### Değişecekler ve eklenecekler
 
 - Yeni: `POST /api/announcements`, `DELETE /api/announcements/:id`, `GET /api/announcements/latest?author=`.
 - Yeni: `announcement` bildirim türü ve bildirimde `announcement.body` alanı.
 - Değişen: bildirim tercihleri altı türden yediye çıkar (User cevapları, ayarlar, dışa aktarma).
-- Yeni: dışa aktarmada `announcements` alanı.
+- Yeni: dışa aktarmada `announcements` alanı; `highlights` dahil mevcut alanlar değişmez.
+- Değişen: `PUT /api/user` içindeki `announcement` tercih anahtarı artık yok sayılmaz; boolean değilse 422 döner.
 - Yeni: profilde duyuru bölümü ve bildirimler sayfasında duyuru öğesi.
 
 ### Etkilenen mevcut acceptance example'ler

@@ -245,3 +245,21 @@ Sistem, `GET /api/user/export` cevabında kullanıcının susturduğu etiketleri
 - **THEN** `typoSuggestions` alanında yalnızca `ali` kullanıcısının gönderdiği öneri bulunur
 - **AND** bu öğenin `original`, `correction` ve `status` alanları o önerinin değerleridir
 - **AND** bu öğenin `article` alanı `{"slug": <slug>, "title": <title>}` olur
+
+### Requirement: Yazı kaynaklarını dışa aktarma
+`GET /api/user/export` cevabında `articles` alanındaki her makale, kaynaklarını kayıtlı sırayla `sources` dizisinde (`name`, `url`) taşımalıdır (SHALL).
+
+#### Scenario: AC-data-export-030 Kaynaklar dışa aktarılır
+- **GIVEN** kullanıcının iki kaynaklı bir makalesi ve kaynaksız bir makalesi vardır
+- **WHEN** kullanıcı `GET /api/user/export` çağırır
+- **THEN** ilk makalenin `sources` dizisi iki kaynağın `name` ve `url` değerlerini kayıtlı sırayla içerir
+- **AND** ikinci makalenin `sources` değeri boş bir dizidir
+
+### Requirement: Saklanan cümleleri dışa aktarma
+`GET /api/user/export` cevabı, `highlights` alanında kullanıcının silinmemiş makalelerde sakladığı bütün cümleleri `{slug, title, text}` öğeleri olarak, makalenin `slug` ve sonra saklanma sırasıyla içermelidir (SHALL). Başkalarının sakladıkları bulunmamalıdır (MUST NOT).
+
+#### Scenario: AC-data-export-031 Saklanan cümleler dosyada bulunur
+- **GIVEN** yeni `ali` kullanıcısı bir makaleden cümle saklamış, yazar sonra cümleyi gövdeden çıkarmış, `ayse` de başka bir cümle saklamıştır
+- **WHEN** `ali` `GET /api/user/export` çağırır
+- **THEN** `highlights` alanı yalnızca `{"slug": <slug>, "title": <title>, "text": <cümle>}` öğesini içerir
+- **AND** cevap metninde `ayse` kullanıcısının sakladığı cümle geçmez
