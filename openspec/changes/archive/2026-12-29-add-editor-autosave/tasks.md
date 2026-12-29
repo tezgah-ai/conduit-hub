@@ -1,0 +1,7 @@
+## conduit-web
+
+- [ ] 1.1 Editör kopyası için `localStorage` okuma, yazma ve silme modülü ekle. Anahtar token'ın `sub` alanındaki kullanıcı id'sini ve yazıyı (yeni makale ya da makalenin değişmeyen `createdAt` değeri) içersin; `username` ya da `slug` kullanılmasın. Ayrıştırılamayan ya da yanlış tipte alan taşıyan kopya yok sayılsın; `localStorage` hata verirse (kota dolu, kapalı) editör hatasız çalışmaya devam etsin. Unit test'lerini yaz (kullanıcı adı değişince kopyanın bulunması dahil).
+- [ ] 1.2 `EditorForm`'da başlık, açıklama, gövde, etiketler, seri adı ve yayın zamanı açılış değerinden farklıyken kopyayı her değişiklikte yaz; hepsi açılış değerine dönünce sil. Etiket alanında henüz Enter'a basılmamış metin saklanmaz. Aynı yazı iki sekmede açıksa son yazan kazanır.
+- [ ] 1.3 Açılışta kopya formdaki değerlerden farklıysa `Kaydedilmemiş yazın var` uyarısını `Geri getir` ve `At` butonlarıyla göster; seçim yapılana kadar form alanlarını ve yayım butonlarını devre dışı bırak. Kopya değerlerle aynıysa uyarı göstermeden sil. Uyarı açık ve koyu temada okunur olsun, 360 px'te taşmasın, butonları en az 44 px yüksek olsun.
+- [ ] 1.4 Başarılı yayımlama, taslak kaydı ve zamanlamada kopyayı sil (cevap gelmeden sayfadan ayrılınmış olsa da); reddedilen ya da tamamlanamayan kayıtta koru. Zamanlama ve ağ hatası için unit test yaz.
+- [ ] 1.5 Ayarlar sayfasından hesap silme başarılı olunca o hesabın bu tarayıcıdaki bütün editör kopyalarını sil; çıkışta silme. Unit test yaz.

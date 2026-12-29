@@ -5,11 +5,11 @@ Kullanıcının okuma listelerinden birini iptal edilebilir bir linkle, giriş y
 ## ADDED Requirements
 
 ### Requirement: Liste paylaşım linki oluşturma
-Sistem, sahibin listenin API adresine `/share-link` ekleyerek gönderdiği `POST` isteğine 200 ve tahmin edilemez token taşıyan `{"shareLink": {"token": ...}}` döndürmelidir (SHALL). Link varsa aynı token dönmelidir (MUST). `GET` linki, link yoksa `{"shareLink": null}` döndürmelidir (MUST).
+Sistem, sahibin `POST /api/user/lists/:id/share-link` isteğine 200 ve tahmin edilemez token taşıyan `{"shareLink": {"token": ...}}` döndürmelidir (SHALL). Link varsa aynı token dönmelidir (MUST). Aynı adreste `GET` linki, link yoksa `{"shareLink": null}` döndürmelidir (MUST).
 
 #### Scenario: AC-list-links-001 Link oluşturma
 - **GIVEN** kullanıcının paylaşılmamış bir okuma listesi vardır
-- **WHEN** sahibi listenin `share-link` adresine `POST` gönderir
+- **WHEN** sahibi `POST /api/user/lists/<id>/share-link` gönderir
 - **THEN** HTTP status 200 döner
 - **AND** `shareLink.token` en az 22 karakterlik, yalnızca harf, rakam, `-` ve `_` içeren bir metindir
 
@@ -20,12 +20,12 @@ Sistem, sahibin listenin API adresine `/share-link` ekleyerek gönderdiği `POST
 
 #### Scenario: AC-list-links-003 Paylaşılmamış liste
 - **GIVEN** kullanıcının paylaşılmamış bir okuma listesi vardır
-- **WHEN** sahibi listenin `share-link` adresine `GET` gönderir
+- **WHEN** sahibi `GET /api/user/lists/<id>/share-link` gönderir
 - **THEN** HTTP status 200 döner
 - **AND** gövde `{"shareLink": null}` olur
 
 ### Requirement: Liste paylaşımını yalnızca sahibi yönetir
-Sistem, listenin `share-link` adresindeki isteklerde token yoksa ya da geçersizse 401, liste başkasınınsa ya da yoksa 404 döndürmeli, linki değiştirmemelidir (SHALL).
+Sistem, `/api/user/lists/:id/share-link` isteklerinde token yoksa ya da geçersizse 401, liste başkasınınsa ya da yoksa 404 `{"errors": {"list": ["not found"]}}` döndürmeli, linki değiştirmemelidir (SHALL).
 
 #### Scenario: AC-list-links-004 Oturumsuz yönetim isteği
 - **GIVEN** bir kullanıcının paylaşılan bir listesi vardır
@@ -37,18 +37,19 @@ Sistem, listenin `share-link` adresindeki isteklerde token yoksa ya da geçersiz
 - **GIVEN** bir kullanıcının paylaşılan bir listesi vardır ve başka bir kullanıcı token'ı bilmektedir
 - **WHEN** öteki kullanıcı listenin `share-link` adresine `GET`, `POST` ve `DELETE` gönderir
 - **THEN** üç cevapta da HTTP status 404 döner
+- **AND** üç cevapta da gövde `{"errors": {"list": ["not found"]}}` olur
 - **AND** `GET /api/shared-lists/<token>` 200 döner
 
 ### Requirement: Linkle liste okuma
-Sistem, geçerli token'lı `GET /api/shared-lists/:token` isteğine, `Authorization` header'ına bakmadan 200 ile `list.name`, `list.owner` (`username`, `image`), `articles` (`body` olmadan) ve `articlesCount` döndürmelidir (SHALL). Yazılar sahibin listesindeki sırada olmalıdır (MUST). Cevap `X-Robots-Tag: noindex` header'ı taşımalıdır (MUST).
+Sistem, geçerli token'lı `GET /api/shared-lists/:token` isteğine, `Authorization` header'ına bakmadan 200 ile `list.name`, `list.owner` (`username`, `image`), `articles` (`body` olmadan) ve `articlesCount` döndürmelidir (SHALL). Yazılar son eklenen başta olmalıdır (MUST). Cevap `X-Robots-Tag: noindex` header'ı taşımalıdır (MUST).
 
 #### Scenario: AC-list-links-006 Oturumsuz okuma
-- **GIVEN** `Tatil` adlı, iki yazılı bir liste paylaşılmıştır
+- **GIVEN** `Tatil` adlı bir listeye sırayla `A` ve `B` yazıları eklenmiş ve liste paylaşılmıştır
 - **WHEN** istemci `GET /api/shared-lists/<token>` isteğini `Authorization` header'ı olmadan gönderir
 - **THEN** HTTP status 200 döner
 - **AND** `list.name` alanı `Tatil` olur
 - **AND** `list.owner.username` sahibin adıdır
-- **AND** `articles` alanındaki başlıklar sahibin listesindeki sıradadır
+- **AND** `articles` alanındaki başlıklar sırasıyla `B`, `A` olur
 - **AND** `articlesCount` alanı `2` olur
 - **AND** hiçbir makalede `body` alanı bulunmaz
 - **AND** `X-Robots-Tag` header'ı `noindex` içerir
@@ -70,6 +71,7 @@ Sistem, geçerli token'lı `GET /api/shared-lists/:token` isteğine, `Authorizat
 - **WHEN** istemci `GET /api/shared-lists/<token>` çağırır
 - **THEN** `articles` boş dizi olur
 - **AND** `articlesCount` alanı `0` olur
+- **AND** yazar yazıyı geri getirdikten sonra aynı isteğin `articles` alanında yazı bulunur
 
 #### Scenario: AC-list-links-010 Sayfalama
 - **GIVEN** paylaşılan listede 21 yazı vardır
@@ -94,7 +96,7 @@ Sistem, paylaşım token'ı ile listeyi değiştirmeye izin vermemelidir (MUST N
 - **AND** ardından yapılan `GET` aynı ad ve yazıları döndürür
 
 ### Requirement: Liste paylaşımını kapatma
-Sistem, sahibin listenin `share-link` adresine gönderdiği `DELETE` isteğine, link olsa da olmasa da 204 döndürmelidir (SHALL). İptal edilen ya da tanınmayan token 404 ve `{"errors": {"shareLink": ["not found"]}}` almalıdır (MUST). Sonradan oluşturulan link yeni bir token taşımalıdır (MUST).
+Sistem, sahibin `DELETE /api/user/lists/:id/share-link` isteğine, link olsa da olmasa da 204 döndürmelidir (SHALL). İptal edilen ya da tanınmayan token 404 ve `{"errors": {"shareLink": ["not found"]}}` almalıdır (MUST). Sonradan oluşturulan link yeni bir token taşımalıdır (MUST).
 
 #### Scenario: AC-list-links-013 Paylaşımı kapatma
 - **GIVEN** bir liste paylaşılmıştır
@@ -127,10 +129,10 @@ Sistem, liste ya da sahibinin hesabı silindikten sonra listenin token'ına 404 
 - **THEN** `GET /api/shared-lists/<token>` 404 döner
 
 ### Requirement: Liste sayfasında paylaşım
-Web uygulaması, listenin sayfasında sahibine `Paylaşım Linki Oluştur` butonunu; link varsa bunun yerine tam `/shared-list/<token>` adresini taşıyan salt okunur `Paylaşım linki` alanını, `Paylaşım Linkini Kopyala` ve `Paylaşım Linkini İptal Et` butonlarını göstermelidir (SHALL).
+Web uygulaması, `/lists/:id` sayfasında sahibine `Paylaşım Linki Oluştur` butonunu; link varsa bunun yerine tam `/shared-list/<token>` adresini taşıyan salt okunur `Paylaşım linki` alanını, `Paylaşım Linkini Kopyala` ve `Paylaşım Linkini İptal Et` butonlarını göstermelidir (SHALL).
 
 #### Scenario: AC-list-links-018 Sayfadan link oluşturma
-- **GIVEN** sahibi paylaşılmamış listesinin sayfasındadır
+- **GIVEN** sahibi paylaşılmamış listesinin `/lists/<id>` sayfasındadır
 - **WHEN** `Paylaşım Linki Oluştur` butonuna basar ve sayfayı yeniler
 - **THEN** `Paylaşım linki` alanı sitenin adresi ile `/shared-list/<token>` yolundan oluşan tam adresi gösterir
 - **AND** sayfada `Paylaşım Linki Oluştur` butonu bulunmaz
@@ -158,7 +160,7 @@ Web uygulaması, `/shared-list/:token` adresinde listenin adını, sahibinin ad�
 - **AND** `.article-preview` kartı yazının başlığını gösterir
 - **AND** adres `/shared-list/<token>` olarak kalır
 - **AND** sayfada favori düğmesi bulunmaz
-- **AND** sayfada listeyi yeniden adlandıran, silen ya da listeden yazı çıkaran düğme bulunmaz
+- **AND** sayfada `Adını Değiştir`, `Listeyi Sil` ve `Listeden Çıkar` düğmeleri bulunmaz
 - **AND** belgede `meta[name="robots"]` etiketinin `content` değeri `noindex` içerir
 
 #### Scenario: AC-list-links-022 Karttan yazıya geçiş
@@ -175,7 +177,7 @@ Web uygulaması, `/shared-list/:token` adresinde listenin adını, sahibinin ad�
 #### Scenario: AC-list-links-024 Boş liste
 - **GIVEN** yazısı olmayan bir liste paylaşılmıştır
 - **WHEN** ziyaretçi link adresini açar
-- **THEN** `Bu listede yazı yok.` metni görünür
+- **THEN** `.empty-feed-message` metni `Bu listede yazı yok.` olur
 
 #### Scenario: AC-list-links-025 Kapalı ya da tanınmayan link
 - **GIVEN** web uygulaması çalışıyor

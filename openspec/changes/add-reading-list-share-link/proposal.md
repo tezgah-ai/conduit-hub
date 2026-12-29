@@ -21,6 +21,7 @@ Kullanıcı, okuma listelerinden birini arkadaşına göstermek istiyor. Arkada�
 - Bütün paylaşılan listeleri gösteren bir sayfa, profilde listeler ya da arama.
 - Belirli kişilere paylaşma, linke parola ya da son kullanma tarihi.
 - `Sonra Oku` listesini (`/reading-list`) paylaşma.
+- Paylaşılan listenin RSS adresi.
 - Görüntülenme sayısı, listeyi takip etme ya da kendi listelerine kopyalama.
 
 ## Kısıtlar
@@ -40,20 +41,23 @@ Yok
 
 ### Mevcut durum
 
-- Adlandırılmış okuma listeleri bugün yok; tek liste kişiye özel `Sonra Oku` listesidir (`openspec/specs/read-later/spec.md`, AC-read-later-010). [tahmin] Adlandırılmış listeleri #489 getirecek; spec'i henüz yazılmadı.
-- Taslaklar için iptal edilebilir paylaşım linki var: token üretimi `conduit-api:src/conduit/services/share_links.py:17`, oturumsuz okuma `conduit-api:src/conduit/api/share_links.py:56`.
-- O link makaleye bağlıdır, listeye kullanılamaz (`conduit-api:src/conduit/models/share_link.py:13`).
-- Web'de link yönetimi bölümü `conduit-web:src/ShareLinkSection.tsx:16`, paylaşılan sayfanın route'u `conduit-web:src/App.tsx:231`.
-- `/shared-list/<token>` adresi bugün bulunamadı sayfasını gösterir (`conduit-web:src/App.tsx:244`).
-- Makale kartı yayımlanmış her yazıda favori düğmesi gösterir (`conduit-web:src/HomePage.tsx:75`).
-- Kapakların gizlenmesi okuyanın oturumuna göre belirlenir (`conduit-web:src/App.tsx:130`).
+- Liste adresleri `/api/user/lists/...` altındadır ve oturum ister; başkasının listesi 404 alır (`conduit-api:src/conduit/services/reading_lists.py:42`, AC-reading-lists-015).
+- Listedeki yazılar son eklenen başta gelir, taslaklar süzülür (`conduit-api:src/conduit/repositories/articles.py:161`, AC-reading-lists-012).
+- Taslaklar için iptal edilebilir paylaşım linki var; oturumsuz okuma `conduit-api:src/conduit/api/share_links.py:56`. O link makaleye bağlıdır, listeye kullanılamaz (`openspec/specs/draft-links/spec.md`).
+- Liste sayfası `/lists/:id` adresindedir ve oturumsuz ziyaretçiyi `/login` sayfasına yönlendirir (`conduit-web:src/App.tsx:80`).
+- Web'de link yönetimi bölümü yalnızca taslak içindir (`conduit-web:src/ShareLinkSection.tsx:16`).
+- `/shared-list/<token>` adresi bugün bulunamadı sayfasını gösterir (`conduit-web:src/App.tsx:273`).
+- Makale kartı yayımlanmış her yazıda favori düğmesi gösterir (`conduit-web:src/HomePage.tsx:80`, `openspec/specs/favorites/spec.md`).
+- Kapakların gizlenmesi okuyanın oturumuna göre belirlenir (`conduit-web:src/App.tsx:144`).
 
 ### Değişecekler ve eklenecekler
 
 - Liste başına en çok bir paylaşım linki tutan yeni tablo ve migration.
-- Listenin API adresine eklenen `share-link` yönetim adresi (`GET`, `POST`, `DELETE`).
+- `/api/user/lists/:id/share-link` yönetim adresi (`GET`, `POST`, `DELETE`).
 - Oturumsuz `GET /api/shared-lists/<token>` adresi.
 - Liste sayfasında paylaşım bölümü ve yeni `/shared-list/:token` sayfası.
+- "Listeler yalnızca sahibinindir" gereksinimine paylaşım linki istisnası eklenir.
+- "Makale kartında favori düğmesi" gereksinimine paylaşılan liste sayfası istisnası eklenir.
 
 ### Etkilenen mevcut acceptance example'ler
 
@@ -65,4 +69,5 @@ Yok
 
 ## Davranış değişiklikleri
 
-Yok
+- Listeler yalnızca sahibinindir: bugün bir listeyi sahibinden başkası göremez → bu işten sonra sahibi link açarsa linki olan herkes o listeyi salt okunur görür.
+- Makale kartında favori düğmesi: bugün gereksinim her kartta favori düğmesi ister → bu işten sonra paylaşılan liste sayfasındaki kartlarda düğme yoktur; öteki kartlar değişmez.
