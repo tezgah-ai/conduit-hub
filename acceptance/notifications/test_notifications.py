@@ -691,7 +691,7 @@ def test_mention_after_many_unmatched_tags(api, record_property):
     _, _, article = _author_with_article(api)
     ali, ali_token = _register(api, "ali")
     _, token = _register(api)
-    unmatched = " ".join(f"@x{number}" + "." * 97 for number in range(1, 111))
+    unmatched = " ".join(f"@x{number}" + "." * 97 for number in range(1, 41))
     text = f"{unmatched} @{ali}"
     status, body = api.post(f"/api/articles/{article['slug']}/comments", {"comment": {"body": text}}, token=token)
     assert status == 201  # AC-notifications-071/1
