@@ -280,3 +280,293 @@ def test_long_body_keeps_buttons_reachable(page, api, record_property):
         return inside and above and publish_at.evaluate(_UNCOVERED_JS)
 
     assert _eventually(page, publish_at_is_above_buttons, bool)  # AC-editor-009/2
+
+
+# Yazılanın tarayıcıda saklanması
+
+
+NOTICE = "Kaydedilmemiş yazın var"
+# Yazılan en geç bu süre içinde saklanır (ms).
+SAVE_DELAY = 1000
+DESCRIPTION = "Ever wonder how?"
+BODY = "Kaydedilmeden yazılan gövde"
+NEW_BODY = "Düzenlenirken değiştirilen gövde"
+
+
+def _register_user(api):
+    """Yeni bir kullanıcı kaydeder -> (gönderilen bilgiler, token); giriş formunu kullanan testler için."""
+    username = f"jake-{uuid.uuid4().hex[:10]}"
+    user = {"username": username, "email": f"{username}@jake.jake", "password": PASSWORD}
+    status, body = api.post("/api/users", {"user": user})
+    assert status == 201, f"ön koşul: kayıt başarısız ({status}, {body})"
+    return user, body["user"]["token"]
+
+
+def _create_published(api, token):
+    fields = {"title": f"Makale {uuid.uuid4().hex[:10]}", "description": DESCRIPTION, "body": "Kayıtlı gövde"}
+    status, body = api.post("/api/articles", {"article": fields}, token=token)
+    assert status == 201, f"ön koşul: makale oluşturulamadı ({status}, {body})"
+    return body["article"]
+
+
+def _field(page, name):
+    selector = f'textarea[name="{name}"]' if name == "body" else f'input[name="{name}"]'
+    return page.locator(selector)
+
+
+def _notice(page):
+    return page.get_by_text(NOTICE)
+
+
+def _restore_button(page):
+    return page.get_by_role("button", name="Geri getir", exact=True)
+
+
+def _discard_button(page):
+    return page.get_by_role("button", name="At", exact=True)
+
+
+def _publish_button(page):
+    return page.get_by_role("button", name="Makaleyi Yayımla")
+
+
+def _wait_for_save(page):
+    page.wait_for_timeout(SAVE_DELAY)
+
+
+def _wait_for_open_editor(page):
+    """Form açılıp yazılabilir olana kadar bekler; geç çizilen bir uyarıya da süre tanır."""
+    expect(_field(page, "title")).to_be_editable()
+    page.wait_for_timeout(500)
+
+
+def _fill_required(page):
+    page.fill('input[name="title"]', TITLE)
+    page.fill('input[name="description"]', DESCRIPTION)
+    page.fill('textarea[name="body"]', BODY)
+
+
+def _assert_copy_is_stored(page, path):
+    """Ön koşul: aynı tarayıcıda ikinci bir sekme uyarıyı görür; seçim yapılmadığı için kopya değişmez.
+
+    Bu adım olmadan "uyarı görünmez" satırları, hiç kopya saklanmasa da geçerdi.
+    """
+    other = page.context.new_page()
+    other.goto(path)
+    expect(_notice(other), "ön koşul: yazılan kopya saklanmalı").to_be_visible()
+    other.close()
+
+
+def _open_editor_with_notice(page, token):
+    """`/editor` sayfasında yazıp yeniler; uyarı görünür halde bırakır."""
+    _open_new_editor(page, token)
+    _fill_required(page)
+    _wait_for_save(page)
+    page.reload()
+    expect(_notice(page)).to_be_visible()
+
+
+def _log_out(page):
+    page.goto("/settings")
+    page.get_by_role("button", name="Çıkış Yap").click()
+    expect(page.locator(".navbar").get_by_role("link", name="Giriş Yap")).to_be_visible()
+
+
+def _log_in(page, user):
+    page.goto("/login")
+    page.fill('input[name="email"]', user["email"])
+    page.fill('input[name="password"]', user["password"])
+    page.get_by_role("button", name="Giriş Yap", exact=True).click()
+    expect(page.locator(".navbar")).to_contain_text(user["username"])
+
+
+def test_closed_tab_shows_notice(page, api, record_property):
+    record_property("wi", "AC-editor-010")
+    _open_new_editor(page, _register(api))
+    _fill_required(page)
+    _wait_for_save(page)
+    context = page.context
+    page.close()
+    reopened = context.new_page()
+    reopened.goto("/editor")
+    expect(_notice(reopened)).to_be_visible()
+    expect(_restore_button(reopened)).to_be_visible()
+    expect(_discard_button(reopened)).to_be_visible()  # AC-editor-010/1
+    expect(_field(reopened, "title")).to_have_value("")  # AC-editor-010/2
+    expect(_field(reopened, "title")).to_be_disabled()
+    expect(_field(reopened, "body")).to_be_disabled()
+    expect(_publish_button(reopened)).to_be_disabled()  # AC-editor-010/3
+
+
+def test_restore_fills_all_fields(page, api, record_property):
+    record_property("wi", "AC-editor-011")
+    _open_new_editor(page, _register(api))
+    tag, series = f"etiket-{uuid.uuid4().hex[:10]}", f"Seri {uuid.uuid4().hex[:10]}"
+    values = {
+        "title": TITLE,
+        "description": DESCRIPTION,
+        "body": BODY,
+        "series": series,
+        "publishAt": "2099-01-15T15:30",
+    }
+    _fill_required(page)
+    _add_tag(page, tag)
+    _field(page, "series").fill(series)
+    _field(page, "publishAt").fill(values["publishAt"])
+    _wait_for_save(page)
+    page.reload()
+    _restore_button(page).click()
+    for name, value in values.items():
+        expect(_field(page, name), name).to_have_value(value)  # AC-editor-011/1
+    expect(page.locator(".editor-page .tag-list")).to_contain_text(tag)  # AC-editor-011/2
+    expect(_notice(page)).to_have_count(0)
+    for name in values:
+        expect(_field(page, name), name).to_be_editable()
+    expect(page.locator('input[placeholder="Etiket girin"]')).to_be_editable()  # AC-editor-011/3
+
+
+def test_discard_removes_copy(page, api, record_property):
+    record_property("wi", "AC-editor-012")
+    _open_editor_with_notice(page, _register(api))
+    _discard_button(page).click()
+    expect(_notice(page)).to_have_count(0)
+    for name in ("title", "description", "body"):
+        expect(_field(page, name), name).to_have_value("")
+        expect(_field(page, name), name).to_be_editable()  # AC-editor-012/1
+    page.reload()
+    _wait_for_open_editor(page)
+    expect(_notice(page)).to_have_count(0)  # AC-editor-012/2
+
+
+def test_leaving_without_choice_keeps_copy(page, api, record_property):
+    record_property("wi", "AC-editor-013")
+    _open_editor_with_notice(page, _register(api))
+    page.reload()
+    expect(_notice(page)).to_be_visible()  # AC-editor-013/1
+    _restore_button(page).click()
+    expect(_field(page, "body")).to_have_value(BODY)  # AC-editor-013/2
+
+
+def test_emptied_form_is_not_stored(page, api, record_property):
+    record_property("wi", "AC-editor-014")
+    _open_new_editor(page, _register(api))
+    page.fill('input[name="title"]', TITLE)
+    _wait_for_save(page)
+    _assert_copy_is_stored(page, "/editor")
+    page.fill('input[name="title"]', "")
+    _wait_for_save(page)
+    page.reload()
+    _wait_for_open_editor(page)
+    expect(_notice(page)).to_have_count(0)  # AC-editor-014/1
+
+
+def test_edited_article_has_its_own_copy(page, api, record_property):
+    record_property("wi", "AC-editor-015")
+    token = _register(api)
+    article = _create_published(api, token)
+    path = f"/editor/{article['slug']}"
+    _open_with_token(page, token, path)
+    expect(_field(page, "body")).to_have_value(article["body"])
+    _field(page, "body").fill(NEW_BODY)
+    _wait_for_save(page)
+    context = page.context
+    page.close()
+    reopened = context.new_page()
+    reopened.goto(path)
+    expect(_notice(reopened)).to_be_visible()
+    expect(_field(reopened, "body")).to_have_value(article["body"])  # AC-editor-015/1
+    _restore_button(reopened).click()
+    expect(_field(reopened, "body")).to_have_value(NEW_BODY)  # AC-editor-015/2
+    reopened.goto("/editor")
+    _wait_for_open_editor(reopened)
+    expect(_notice(reopened)).to_have_count(0)  # AC-editor-015/3
+
+
+# Kaydedilen yazının kopyasının silinmesi
+
+
+def test_published_article_leaves_no_copy(page, api, record_property):
+    record_property("wi", "AC-editor-016")
+    _open_new_editor(page, _register(api))
+    _fill_required(page)
+    _wait_for_save(page)
+    _assert_copy_is_stored(page, "/editor")
+    _publish_button(page).click()
+    expect(page).to_have_url(re.compile(r"/article/[^/]+$"))
+    page.goto("/editor")
+    _wait_for_open_editor(page)
+    expect(_notice(page)).to_have_count(0)  # AC-editor-016/1
+    expect(_field(page, "title")).to_have_value("")  # AC-editor-016/2
+
+
+def test_saved_draft_leaves_no_copy(page, api, record_property):
+    record_property("wi", "AC-editor-017")
+    _open_new_editor(page, _register(api))
+    _fill_required(page)
+    _wait_for_save(page)
+    _assert_copy_is_stored(page, "/editor")
+    page.get_by_role("button", name="Taslak Kaydet").click()
+    expect(page).to_have_url(re.compile(r"/article/[^/]+$"))
+    page.goto("/editor")
+    _wait_for_open_editor(page)
+    expect(_notice(page)).to_have_count(0)  # AC-editor-017/1
+
+
+def test_saved_edit_leaves_no_copy(page, api, record_property):
+    record_property("wi", "AC-editor-018")
+    token = _register(api)
+    article = _create_published(api, token)
+    path = f"/editor/{article['slug']}"
+    _open_with_token(page, token, path)
+    expect(_field(page, "body")).to_have_value(article["body"])
+    _field(page, "body").fill(NEW_BODY)
+    _wait_for_save(page)
+    _assert_copy_is_stored(page, path)
+    _publish_button(page).click()
+    expect(page).to_have_url(re.compile(r"/article/[^/]+$"))
+    page.goto(path)
+    _wait_for_open_editor(page)
+    expect(_notice(page)).to_have_count(0)  # AC-editor-018/1
+    expect(_field(page, "body")).to_have_value(NEW_BODY)  # AC-editor-018/2
+
+
+def test_rejected_save_keeps_copy(page, api, record_property):
+    record_property("wi", "AC-editor-019")
+    _open_new_editor(page, _register(api))
+    page.fill('input[name="title"]', TITLE)
+    page.fill('textarea[name="body"]', BODY)
+    _wait_for_save(page)
+    _publish_button(page).click()
+    expect(page.locator(".error-messages")).to_be_visible()
+    page.reload()
+    expect(_notice(page)).to_be_visible()  # AC-editor-019/1
+
+
+# Saklanan kopya yalnızca yazan hesaba aittir
+
+
+def test_other_account_does_not_see_copy(page, api, record_property):
+    record_property("wi", "AC-editor-020")
+    other_user, _ = _register_user(api)
+    _open_new_editor(page, _register(api))
+    page.fill('input[name="title"]', TITLE)
+    _wait_for_save(page)
+    _assert_copy_is_stored(page, "/editor")
+    _log_out(page)
+    _log_in(page, other_user)
+    page.goto("/editor")
+    _wait_for_open_editor(page)
+    expect(_notice(page)).to_have_count(0)  # AC-editor-020/1
+    expect(_field(page, "title")).to_have_value("")  # AC-editor-020/2
+
+
+def test_author_finds_copy_after_login(page, api, record_property):
+    record_property("wi", "AC-editor-021")
+    user, token = _register_user(api)
+    _open_new_editor(page, token)
+    page.fill('input[name="title"]', TITLE)
+    _wait_for_save(page)
+    _log_out(page)
+    _log_in(page, user)
+    page.goto("/editor")
+    expect(_notice(page)).to_be_visible()  # AC-editor-021/1
