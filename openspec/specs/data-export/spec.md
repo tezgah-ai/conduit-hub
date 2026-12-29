@@ -226,3 +226,22 @@ Sistem, `GET /api/user/export` cevabında kullanıcının susturduğu etiketleri
 - **WHEN** `ali` `GET /api/user/export` çağırır
 - **THEN** `articleNotes` alanı yalnızca `{"slug": <slug>, "title": <title>, "body": <metin>}` öğesini içerir
 - **AND** cevap metninde `ayse` kullanıcısının not metni geçmez
+
+### Requirement: Anketleri ve oyları dışa aktarma
+`GET /api/user/export` cevabı, `articles` alanındaki her makalede `poll` alanını `{question, options}` ya da `null` olarak, `pollVotes` alanında da kullanıcının silinmemiş makalelerdeki oylarını `{question, option, article: {slug, title}}` olarak içermelidir (SHALL). Başkalarının oyları bulunmamalıdır (MUST NOT).
+
+#### Scenario: AC-data-export-027 Anket ve oy dosyada bulunur
+- **GIVEN** yeni `ali` kullanıcısının `Go`, `Rust` seçenekli anketli bir makalesi vardır ve `ali`, `veli` kullanıcısının anketinde `Evet` seçeneğine oy vermiştir
+- **WHEN** `ali` `GET /api/user/export` çağırır
+- **THEN** `ali` makalesinin `poll.options` alanı `["Go", "Rust"]` olur
+- **AND** `pollVotes` alanı yalnızca `veli` anketinin sorusunu, `Evet` seçeneğini ve makalenin `slug` ile `title` değerlerini içeren tek öğedir
+
+### Requirement: Yazım önerilerini dışa aktarma
+`GET /api/user/export` cevabı, `typoSuggestions` alanında kullanıcının gönderdiği, silinmemiş makalelerdeki bütün yazım önerilerini `{original, correction, status, createdAt, article: {slug, title}}` öğeleri olarak içermelidir (SHALL). Başkalarının gönderdiği öneriler bulunmamalıdır (MUST NOT).
+
+#### Scenario: AC-data-export-028 Gönderilen öneriler dosyada bulunur
+- **GIVEN** yeni `ali` kullanıcısı `veli` kullanıcısının makalesine bir öneri göndermiş, `ayse` de `ali` kullanıcısının makalesine bir öneri göndermiştir
+- **WHEN** `ali` `GET /api/user/export` çağırır
+- **THEN** `typoSuggestions` alanında yalnızca `ali` kullanıcısının gönderdiği öneri bulunur
+- **AND** bu öğenin `original`, `correction` ve `status` alanları o önerinin değerleridir
+- **AND** bu öğenin `article` alanı `{"slug": <slug>, "title": <title>}` olur

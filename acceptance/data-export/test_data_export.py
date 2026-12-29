@@ -442,6 +442,32 @@ def test_export_muted_tags(api, record_property):
     assert _export(api, token).get("mutedTags") == [a, b]  # AC-data-export-026/1
 
 
+# Yazım önerilerini dışa aktarma
+
+
+def test_export_typo_suggestions(api, record_property):
+    record_property("wi", "AC-data-export-028")
+    _, ali_token = _register(api, "ali")
+    _, veli_token = _register(api, "veli")
+    _, ayse_token = _register(api, "ayse")
+    veli_article = _create_article(api, veli_token)
+    ali_article = _create_article(api, ali_token)
+    for token, article, original, correction in (
+        (ali_token, veli_article, "Herkez geldi.", "Herkes geldi."),
+        (ayse_token, ali_article, "Yanlız kaldık.", "Yalnız kaldık."),
+    ):
+        suggestion = {"original": original, "correction": correction}
+        status, body = api.post(
+            f"/api/articles/{article['slug']}/suggestions", {"suggestion": suggestion}, token=token
+        )
+        assert status == 201, f"ön koşul: öneri gönderilemedi ({status}, {body})"
+    items = _export(api, ali_token).get("typoSuggestions", [])
+    assert [item.get("original") for item in items] == ["Herkez geldi."]  # AC-data-export-028/1
+    values = [items[0].get(field) for field in ("original", "correction", "status")]
+    assert values == ["Herkez geldi.", "Herkes geldi.", "pending"]  # AC-data-export-028/2
+    assert items[0].get("article") == _ref(veli_article)  # AC-data-export-028/3
+
+
 # Eski sürümleri dışa aktarma
 
 
@@ -476,6 +502,40 @@ def test_export_article_notes(api, record_property):
     exported = _export(api, ali_token)
     assert exported.get("articleNotes") == [{**_ref(article), "body": ali_note}]  # AC-data-export-029/1
     assert ayse_note not in _text(exported)  # AC-data-export-029/2
+
+
+# Anketleri ve oyları dışa aktarma
+
+
+def _put_poll(api, token, slug, options):
+    """Ön koşul: anket kaydedilir -> (soru, seçenek id'leri)."""
+    question = _unique("Soru")
+    status, body = api.put(f"/api/articles/{slug}/poll", {"poll": {"question": question, "options": options}}, token=token)
+    assert status == 200, f"ön koşul: anket kaydedilemedi ({status}, {body})"
+    return question, [option["id"] for option in body["poll"]["options"]]
+
+
+def _vote(api, token, slug, option_id):
+    status, body = api.post(f"/api/articles/{slug}/poll/vote", {"vote": {"optionId": option_id}}, token=token)
+    assert status == 200, f"ön koşul: oy verilemedi ({status}, {body})"
+
+
+def test_export_polls_and_votes(api, record_property):
+    record_property("wi", "AC-data-export-027")
+    _, ali_token = _register(api, "ali")
+    _, veli_token = _register(api, "veli")
+    _, ayse_token = _register(api, "ayse")
+    own = _create_article(api, ali_token)
+    voted = _create_article(api, veli_token)
+    _, own_ids = _put_poll(api, ali_token, own["slug"], ["Go", "Rust"])
+    question, voted_ids = _put_poll(api, veli_token, voted["slug"], ["Evet", "Hayır"])
+    _vote(api, ali_token, voted["slug"], voted_ids[0])
+    _vote(api, ayse_token, voted["slug"], voted_ids[1])
+    _vote(api, ayse_token, own["slug"], own_ids[0])
+    exported = _export(api, ali_token)
+    articles = {article["slug"]: article for article in exported["articles"]}
+    assert (articles[own["slug"]].get("poll") or {}).get("options") == ["Go", "Rust"]  # AC-data-export-027/1
+    assert exported.get("pollVotes") == [{"question": question, "option": "Evet", "article": _ref(voted)}]  # AC-data-export-027/2
 
 
 # Dışa aktarma yalnızca sahibine aittir
