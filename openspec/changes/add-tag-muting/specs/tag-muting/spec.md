@@ -94,7 +94,7 @@ Sistem, token'lı `GET /api/articles?hideMuted=true` isteğinde token sahibinin 
 - **THEN** `articlesCount` alanı `1` olur
 
 ### Requirement: Ana sayfa listelerinde susturma
-Web uygulaması, `Genel Akış`, `En Beğenilenler` ve `Akışım` listelerinde oturumlu kullanıcının susturduğu etiketleri taşıyan başkalarının makalelerini göstermemelidir (SHALL NOT). `/tag/:tag` sayfası susturulan etiketin makalelerini göstermeye devam etmelidir (MUST).
+Web uygulaması, `Genel Akış`, `En Beğenilenler` ve `Akışım` listelerinde oturumlu kullanıcının susturduğu etiketleri taşıyan başkalarının makalelerini göstermemelidir (SHALL NOT). `/tag/:tag` sayfası susturulan etiketin makalelerini göstermeye devam etmelidir (MUST). Arama sonuçları her tarih aralığında ve sıralamada bu makaleleri de göstermeli (MUST), arama isteği `hideMuted=true` taşımamalıdır (MUST NOT).
 
 #### Scenario: AC-tag-muting-013 Genel Akış ve Akışım yazıyı gizler
 - **GIVEN** oturumlu kullanıcı `x` yazarını takip etmekte ve `t` etiketini susturmuştur; `x` az önce `t` etiketli `A` ve etiketsiz `B` makalesini yayımlamıştır
@@ -107,6 +107,13 @@ Web uygulaması, `Genel Akış`, `En Beğenilenler` ve `Akışım` listelerinde 
 - **WHEN** `/?feed=popular` adresini açar
 - **THEN** `B` makalesinin `.article-preview` kartı görünür
 - **AND** `A` makalesinin kartı bulunmaz
+
+#### Scenario: AC-tag-muting-026 Arama susturulan etiketli yazıyı gizlemez
+- **GIVEN** oturumlu kullanıcı `t` etiketini susturmuştur ve başka bir yazar, başlığında benzersiz `u` kelimesi olan `t` etiketli `A` makalesini az önce yayımlamıştır
+- **WHEN** kullanıcı `/?q=<u>` adresini açar, ardından `En çok beğenilen` ve `Son bir hafta` seçeneklerini seçer
+- **THEN** `A` makalesinin `.article-preview` kartı açılışta görünür
+- **AND** kart iki seçimden sonra da görünür
+- **AND** aramanın `GET /api/articles` isteklerinin hiçbiri `hideMuted` parametresi taşımaz
 
 ### Requirement: Etiket sayfasında susturma butonu
 Web uygulaması, `/tag/:tag` sayfasında duruma göre `Sustur: {etiket}` ya da `Susturmayı kaldır: {etiket}` butonunu göstermeli, buton sayfa yenilenmeden çalışmalı ve takip butonunun durumunu da güncel tutmalıdır (SHALL). Ziyaretçi butona basınca `/login` açılmalıdır (MUST). İstek başarısızsa buton değişmemeli, `İstek tamamlanamadı` görünmelidir (MUST).
