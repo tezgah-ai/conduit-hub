@@ -504,6 +504,7 @@ def test_export_article_notes(api, record_property):
     assert ayse_note not in _text(exported)  # AC-data-export-029/2
 
 
+<<<<<<< HEAD
 # Saklanan cümleleri dışa aktarma
 
 
@@ -523,6 +524,20 @@ def test_export_highlights(api, record_property):
     exported = _export(api, ali_token)
     assert exported.get("highlights") == [{**_ref(article), "text": ali_sentence}]  # AC-data-export-031/1
     assert ayse_sentence not in _text(exported)  # AC-data-export-031/2
+=======
+# Yazı kaynaklarını dışa aktarma
+
+
+def test_export_article_sources(api, record_property):
+    record_property("wi", "AC-data-export-030")
+    _, token = _register(api)
+    sources = [{"name": name, "url": f"https://ornek.test/{_unique('kaynak')}"} for name in ("Vikipedi", "Arşiv")]
+    with_sources = _create_article(api, token, sources=sources)
+    without_sources = _create_article(api, token)
+    exported = {article["slug"]: article for article in _export(api, token)["articles"]}
+    assert exported[with_sources["slug"]].get("sources") == sources  # AC-data-export-030/1
+    assert exported[without_sources["slug"]].get("sources", "alan yok") == []  # AC-data-export-030/2
+>>>>>>> origin/main
 
 
 # Anketleri ve oyları dışa aktarma
