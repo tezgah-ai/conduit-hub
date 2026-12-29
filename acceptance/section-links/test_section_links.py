@@ -96,6 +96,27 @@ def _copied_notice(page):
     return page.get_by_text(COPIED_TEXT).locator("visible=true")
 
 
+def _opacity(page, locator):
+    """`to_be_visible` saydam öğede de geçer; saydamlık ayrıca ölçülür.
+
+    Öğenin kendisi ve bütün atalarının `opacity` çarpımıdır (birden çok eşleşmede en büyüğü).
+    Geçiş animasyonu olabileceği için 0'dan büyük olması en çok 5 sn beklenir.
+    """
+    value = 0
+    for _ in range(50):
+        value = locator.evaluate_all(
+            """elements => Math.max(0, ...elements.map(element => {
+                let product = 1;
+                for (let node = element; node; node = node.parentElement) product *= Number(getComputedStyle(node).opacity);
+                return product;
+            }))"""
+        )
+        if value > 0:
+            break
+        page.wait_for_timeout(100)
+    return value
+
+
 def _origin(page):
     return page.evaluate("() => window.location.origin")
 
@@ -151,7 +172,8 @@ def test_section_button_is_next_to_heading(page, api, record_property):
         button_box["y"] < heading_box["y"] + heading_box["height"]
         and heading_box["y"] < button_box["y"] + button_box["height"]
     )
-    assert same_row, f"düğme: {button_box}, başlık: {heading_box}"  # AC-section-links-001/1
+    opacity = _opacity(page, button)  # fare düğmenin ve başlığın üzerine götürülmeden
+    assert same_row and opacity > 0, f"saydamlık: {opacity}, düğme: {button_box}, başlık: {heading_box}"  # AC-section-links-001/1
     expect(_section_button(page, "Ayrıntı")).to_have_count(0)  # AC-section-links-001/2
     expect(heading).to_have_text("Kurulum")  # AC-section-links-001/3
     expect(page.get_by_role("link", name="Kurulum", exact=True)).to_have_text("Kurulum")  # AC-section-links-001/4
@@ -181,14 +203,7 @@ def test_section_button_can_be_tapped_on_phone(page, api, record_property):
     _open_article(page, article)
     button = _section_button(page, title)
     expect(button).to_be_visible()
-    # `to_be_visible` saydam öğede de geçer; atalarıyla birlikte saydamlık ayrıca ölçülür.
-    opacity = button.evaluate(
-        """element => {
-            let value = 1;
-            for (let node = element; node; node = node.parentElement) value *= Number(getComputedStyle(node).opacity);
-            return value;
-        }"""
-    )
+    opacity = _opacity(page, button)
     box = button.bounding_box()
     on_screen = box["x"] >= 0 and box["x"] + box["width"] <= SMALL_PHONE["width"] + 0.5
     assert opacity > 0 and on_screen, f"saydamlık: {opacity}, kutu: {box}"  # AC-section-links-003/1
@@ -216,7 +231,8 @@ def test_section_address_is_copied(page, api, record_property):
     page.wait_for_timeout(500)  # yumuşak kaydırma başladıysa fark görünsün
     assert page.url == address  # AC-section-links-004/2
     assert _scroll_y(page) == position  # AC-section-links-004/3
-    expect(_copied_notice(page).first).to_be_visible()  # AC-section-links-004/4
+    expect(_copied_notice(page).first).to_be_visible()
+    assert _opacity(page, _copied_notice(page)) > 0, "`Link Kopyalandı` yazısı saydam"  # AC-section-links-004/4
 
 
 def test_repeated_headings_have_distinct_addresses(page, api, record_property):
@@ -239,7 +255,8 @@ def test_address_is_shown_when_clipboard_is_denied(page, api, record_property):
     field = page.get_by_role("textbox", name="Bölüm linki", exact=True)
     expect(field).to_be_visible()
     expect(field).to_have_js_property("readOnly", True)
-    expect(field).to_have_value(f"{_origin(page)}/article/{article['slug']}#kurulum")  # AC-section-links-006/1
+    expect(field).to_have_value(f"{_origin(page)}/article/{article['slug']}#kurulum")
+    assert _opacity(page, field) > 0, "`Bölüm linki` alanı saydam"  # AC-section-links-006/1
     expect(_copied_notice(page)).to_have_count(0)  # AC-section-links-006/2
 
 
@@ -331,7 +348,8 @@ def test_unknown_section_stays_at_top(page, api, record_property):
         page.goto("about:blank")  # her adres baştan açılsın
         _open_article(page, article, fragment)
         title = page.locator(".article-page h1").filter(has_text=article["title"]).first
-        expect(title).to_be_visible()  # AC-section-links-011/1
+        expect(title).to_be_visible()
+        assert _opacity(page, title) > 0, f"{fragment}: makale başlığı saydam"  # AC-section-links-011/1
         page.wait_for_timeout(1000)  # gecikmeli bir kaydırma varsa görünsün
         positions[fragment] = _scroll_y(page)
     assert positions == {"#yok": 0, "#%E0%A4%A": 0}  # AC-section-links-011/2
