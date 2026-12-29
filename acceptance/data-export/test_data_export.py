@@ -459,6 +459,25 @@ def test_export_article_versions(api, record_property):
     assert exported[untouched["slug"]].get("versions") == []  # AC-data-export-022/3
 
 
+# Yazı notlarını dışa aktarma
+
+
+def test_export_article_notes(api, record_property):
+    record_property("wi", "AC-data-export-029")
+    _, author_token = _register(api, "yazar")
+    _, ali_token = _register(api, "ali")
+    _, ayse_token = _register(api, "ayse")
+    article = _create_article(api, author_token)
+    own = _create_article(api, ali_token)
+    ali_note, ayse_note = _unique("ali-notu"), _unique("ayse-notu")
+    for token, noted, text in ((ali_token, article, ali_note), (ayse_token, own, ayse_note)):
+        status, body = api.put(f"/api/articles/{noted['slug']}/note", {"note": {"body": text}}, token=token)
+        assert status == 200, f"ön koşul: not kaydedilemedi ({status}, {body})"
+    exported = _export(api, ali_token)
+    assert exported.get("articleNotes") == [{**_ref(article), "body": ali_note}]  # AC-data-export-029/1
+    assert ayse_note not in _text(exported)  # AC-data-export-029/2
+
+
 # Dışa aktarma yalnızca sahibine aittir
 
 
