@@ -287,6 +287,38 @@ def test_resume_button_is_not_printed(page, api, record_property):
     assert _eventually(page, lambda: _shown(texts), lambda shown: len(shown) == 2) == list(texts)  # AC-article-print-008/2
 
 
+def test_missing_article_message_is_printed(page, record_property):
+    record_property("wi", "AC-article-print-010")
+    page.goto("/article/no-such-article")
+    message = page.get_by_text("Sayfa bulunamadı", exact=True)
+    expect(_visible(message).first).to_be_visible()
+
+    _print_view(page)
+
+    expect(_visible(message).first).to_be_visible()  # AC-article-print-010/1
+
+
+def test_load_error_message_is_printed(page, api, record_property):
+    record_property("wi", "AC-article-print-011")
+    _, _, article = _published_article(api)
+    page.route(
+        re.compile(rf"/api/articles/{re.escape(article['slug'])}(\?.*)?$"),
+        lambda route: route.fulfill(status=500, body="error"),
+    )
+    page.goto(f"/article/{article['slug']}")
+    message = _visible(page.get_by_text("İstek tamamlanamadı"))
+    chrome = {".navbar": page.locator(".navbar"), "footer": page.locator("footer")}
+    # Ön koşul: hepsi ekranda görünür; yoksa "görünmez" satırı boş yere geçerdi.
+    expect(message.first).to_be_visible()
+    for locator in chrome.values():
+        expect(_visible(locator).first).to_be_visible()
+
+    _print_view(page)
+
+    expect(message.first).to_be_visible()  # AC-article-print-011/1
+    assert _still_shown(page, chrome) == []  # AC-article-print-011/2
+
+
 # Çıktının altında yazının adresi
 
 
