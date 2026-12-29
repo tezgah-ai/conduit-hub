@@ -450,3 +450,56 @@ scenarios:
     level: ui
     then:
       - {line: 1, kind: positive, test: test_address_is_shown_undecoded, file: acceptance/comments/test_comments.py}
+  AC-comments-083:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_comment_of_exactly_5000_characters, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: positive, test: test_comment_of_exactly_5000_characters, file: acceptance/comments/test_comments.py}
+  AC-comments-084:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_comment_of_5001_characters, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: positive, test: test_comment_of_5001_characters, file: acceptance/comments/test_comments.py}
+      - {line: 3, kind: negative, test: test_comment_of_5001_characters, file: acceptance/comments/test_comments.py}
+  AC-comments-085:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_length_counts_code_points_and_whitespace, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: positive, test: test_length_counts_code_points_and_whitespace, file: acceptance/comments/test_comments.py}
+      - {line: 3, kind: positive, test: test_length_counts_code_points_and_whitespace, file: acceptance/comments/test_comments.py}
+  AC-comments-086:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_reply_length_limit, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: positive, test: test_reply_length_limit, file: acceptance/comments/test_comments.py}
+      - {line: 3, kind: positive, test: test_reply_length_limit, file: acceptance/comments/test_comments.py}
+      - {line: 4, kind: positive, test: test_reply_length_limit, file: acceptance/comments/test_comments.py}
+  AC-comments-087:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_edit_length_limit, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: positive, test: test_edit_length_limit, file: acceptance/comments/test_comments.py}
+      - {line: 3, kind: negative, test: test_edit_length_limit, file: acceptance/comments/test_comments.py}
+      - {line: 4, kind: positive, test: test_edit_length_limit, file: acceptance/comments/test_comments.py}
+  AC-comments-088:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_long_profane_comment_gets_length_error, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: positive, test: test_long_profane_comment_gets_length_error, file: acceptance/comments/test_comments.py}
+  AC-comments-089:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_long_comment_from_page, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: positive, test: test_long_comment_from_page, file: acceptance/comments/test_comments.py}
+      - {line: 3, kind: negative, test: test_long_comment_from_page, file: acceptance/comments/test_comments.py}
+  AC-comments-090:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_long_reply_to_bottom_comment_shows_error_in_view, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: positive, test: test_long_reply_to_bottom_comment_shows_error_in_view, file: acceptance/comments/test_comments.py}
+  AC-comments-091:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_long_edit_of_bottom_comment_shows_error_in_view, file: acceptance/comments/test_comments.py}
+      - {line: 2, kind: positive, test: test_long_edit_of_bottom_comment_shows_error_in_view, file: acceptance/comments/test_comments.py}
+      - {line: 3, kind: negative, test: test_long_edit_of_bottom_comment_shows_error_in_view, file: acceptance/comments/test_comments.py}
