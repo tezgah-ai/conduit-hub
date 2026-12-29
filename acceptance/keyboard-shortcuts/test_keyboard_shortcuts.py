@@ -28,28 +28,39 @@ el => {
 }
 """
 
-# Penceredeki her tuş için: tuş tek başına bir metin olarak yazılı mı ve yanında (başlık ile `Kapat` butonunu
-# içermeyen en yakın kapsayıcıda) bir açıklama var mı. Sorunlu tuşları döner.
+# Penceredeki her tuş için: tuş tek başına bir metin olarak yazılı mı ve kendi açıklaması var mı. Açıklama, yalnızca
+# o tuşu içeren kapsayıcıda ya da (`dt`/`dd` gibi çiftlerde) başka tuş içermeyen hemen sonraki kardeşte aranır;
+# başlık ve `Kapat` butonu açıklama sayılmaz. Sorunlu tuşları döner.
 _UNDESCRIBED_KEYS_JS = """
 (dialog, keys) => {
     const textNodes = root => {
+        if (root.nodeType === Node.TEXT_NODE) return [root];
         const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
         const nodes = [];
         while (walker.nextNode()) nodes.push(walker.currentNode);
         return nodes;
     };
-    const described = element => textNodes(element)
-        .map(node => node.textContent.trim())
-        .some(text => !keys.includes(text) && /\\p{L}{2,}/u.test(text));
-    const isRow = element => element !== dialog
-        && !element.textContent.includes('Klavye kısayolları')
-        && !textNodes(element).some(node => node.textContent.trim() === 'Kapat');
+    const texts = root => textNodes(root).map(node => node.textContent.trim()).filter(Boolean);
+    const described = node => texts(node).some(text => !keys.includes(text) && /\\p{L}{2,}/u.test(text));
+    const isRow = node => node !== dialog
+        && !node.textContent.includes('Klavye kısayolları')
+        && !texts(node).includes('Kapat');
+    const hasOtherKey = (node, key) => texts(node).some(text => text !== key && keys.includes(text));
+    const nextSibling = node => {
+        let sibling = node.nextSibling;
+        while (sibling && (sibling.nodeType === Node.COMMENT_NODE || !sibling.textContent.trim())) {
+            sibling = sibling.nextSibling;
+        }
+        return sibling;
+    };
+    const belongsTo = (node, key) => isRow(node) && !hasOtherKey(node, key) && described(node);
     return keys.filter(key => !textNodes(dialog)
         .filter(node => node.textContent.trim() === key)
         .some(node => {
             let element = node.parentElement;
-            while (element && isRow(element)) {
-                if (described(element)) return true;
+            while (element && isRow(element) && !hasOtherKey(element, key)) {
+                const sibling = nextSibling(element);
+                if (described(element) || (sibling && belongsTo(sibling, key))) return true;
                 element = element.parentElement;
             }
             return false;
