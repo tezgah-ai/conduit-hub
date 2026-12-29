@@ -1,0 +1,12 @@
+schema: factory/intent@1
+work_item: WI-01MB19JPHMJSWPJKS6VMQZMZEB
+issue: 535
+change_id: add-my-notes-page
+repos: [conduit-api, conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
+depends_on:
+  - {issue: 528, reason: "Yazılara not düşme işi olmadan listelenecek ve aranacak not yoktur; issue da bu işin ondan sonra yapılmasını istiyor.", by: human}

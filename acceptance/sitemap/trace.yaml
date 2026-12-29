@@ -1,0 +1,40 @@
+schema: factory/trace@1
+scenarios:
+  AC-sitemap-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_published_articles_are_listed, file: acceptance/sitemap/test_sitemap.py}
+      - {line: 2, kind: positive, test: test_published_articles_are_listed, file: acceptance/sitemap/test_sitemap.py}
+      - {line: 3, kind: positive, test: test_published_articles_are_listed, file: acceptance/sitemap/test_sitemap.py}
+      - {line: 4, kind: positive, test: test_published_articles_are_listed, file: acceptance/sitemap/test_sitemap.py}
+      - {line: 5, kind: positive, test: test_published_articles_are_listed, file: acceptance/sitemap/test_sitemap.py}
+  AC-sitemap-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_retitled_article_is_listed_with_new_slug, file: acceptance/sitemap/test_sitemap.py}
+      - {line: 2, kind: negative, test: test_retitled_article_is_listed_with_new_slug, file: acceptance/sitemap/test_sitemap.py}
+  AC-sitemap-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_more_than_twenty_articles_are_listed, file: acceptance/sitemap/test_sitemap.py}
+  AC-sitemap-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_draft_scheduled_and_deleted_are_not_listed, file: acceptance/sitemap/test_sitemap.py}
+      - {line: 2, kind: negative, test: test_draft_scheduled_and_deleted_are_not_listed, file: acceptance/sitemap/test_sitemap.py}
+  AC-sitemap-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_due_article_is_listed, file: acceptance/sitemap/test_sitemap.py}
+  AC-sitemap-006:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_restored_article_is_listed, file: acceptance/sitemap/test_sitemap.py}
+  AC-sitemap-007:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_robots_txt_points_to_sitemap, file: acceptance/sitemap/test_sitemap.py}
+      - {line: 2, kind: positive, test: test_robots_txt_points_to_sitemap, file: acceptance/sitemap/test_sitemap.py}
+      - {line: 3, kind: positive, test: test_robots_txt_points_to_sitemap, file: acceptance/sitemap/test_sitemap.py}
+      - {line: 4, kind: positive, test: test_robots_txt_points_to_sitemap, file: acceptance/sitemap/test_sitemap.py}
+      - {line: 5, kind: negative, test: test_robots_txt_points_to_sitemap, file: acceptance/sitemap/test_sitemap.py}
