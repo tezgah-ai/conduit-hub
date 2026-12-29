@@ -355,6 +355,28 @@ def test_export_liked_comments(api, record_property):
     assert liked["body"] not in _text(exported)  # AC-data-export-018/2
 
 
+# Yorum şikâyetlerini dışa aktarma
+
+
+def test_export_comment_reports(api, record_property):
+    record_property("wi", "AC-data-export-024")
+    _, author_token = _register(api, "yazar")
+    _, ali_token = _register(api, "ali")
+    _, veli_token = _register(api, "veli")
+    _, ayse_token = _register(api, "ayse")
+    article = _create_article(api, author_token)
+    reported = _comment(api, veli_token, article["slug"])
+    other = _comment(api, veli_token, article["slug"])
+    for reporter_token, comment in ((ali_token, reported), (ayse_token, other)):
+        path = f"/api/articles/{article['slug']}/comments/{comment['id']}/reports"
+        status, body = api.post(path, {"report": {"reason": "insult"}}, token=reporter_token)
+        assert status == 201, f"ön koşul: yorum şikâyet edilemedi ({status}, {body})"
+    exported = _export(api, ali_token)
+    expected = [{"commentId": reported["id"], "reason": "insult", "article": _ref(article)}]
+    assert exported.get("commentReports") == expected  # AC-data-export-024/1
+    assert reported["body"] not in _text(exported)  # AC-data-export-024/2
+
+
 # Kapak tercihini dışa aktarma
 
 

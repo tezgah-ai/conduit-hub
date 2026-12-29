@@ -1,0 +1,144 @@
+schema: factory/trace@1
+scenarios:
+  AC-comment-reports-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_report_others_comment, file: acceptance/comment-reports/test_comment_reports.py}
+      - {line: 2, kind: positive, test: test_report_others_comment, file: acceptance/comment-reports/test_comment_reports.py}
+      - {line: 3, kind: positive, test: test_report_others_comment, file: acceptance/comment-reports/test_comment_reports.py}
+      - {line: 4, kind: negative, test: test_report_others_comment, file: acceptance/comment-reports/test_comment_reports.py}
+  AC-comment-reports-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_report_other_reasons_and_reply, file: acceptance/comment-reports/test_comment_reports.py}
+  AC-comment-reports-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_second_report_is_rejected, file: acceptance/comment-reports/test_comment_reports.py}
+      - {line: 2, kind: positive, test: test_second_report_is_rejected, file: acceptance/comment-reports/test_comment_reports.py}
+      - {line: 3, kind: positive, test: test_second_report_is_rejected, file: acceptance/comment-reports/test_comment_reports.py}
+  AC-comment-reports-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_concurrent_reports, file: acceptance/comment-reports/test_comment_reports.py}
+      - {line: 2, kind: positive, test: test_concurrent_reports, file: acceptance/comment-reports/test_comment_reports.py}
+  AC-comment-reports-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_missing_and_invalid_reason, file: acceptance/comment-reports/test_comment_reports.py}
+      - {line: 2, kind: positive, test: test_missing_and_invalid_reason, file: acceptance/comment-reports/test_comment_reports.py}
+      - {line: 3, kind: positive, test: test_missing_and_invalid_reason, file: acceptance/comment-reports/test_comment_reports.py}
+      - {line: 4, kind: negative, test: test_missing_and_invalid_reason, file: acceptance/comment-reports/test_comment_reports.py}
+  AC-comment-reports-006:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_report_without_token, file: acceptance/comment-reports/test_comment_reports.py}
+      - {line: 2, kind: positive, test: test_report_without_token, file: acceptance/comment-reports/test_comment_reports.py}
+  AC-comment-reports-007:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_owner_and_author_cannot_report, file: acceptance/comment-reports/test_comment_reports.py}
+      - {line: 2, kind: positive, test: test_owner_and_author_cannot_report, file: acceptance/comment-reports/test_comment_reports.py}
+      - {line: 3, kind: negative, test: test_owner_and_author_cannot_report, file: acceptance/comment-reports/test_comment_reports.py}
+  AC-comment-reports-008:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_report_missing_comment_or_article, file: acceptance/comment-reports/test_comment_reports.py}
+      - {line: 2, kind: positive, test: test_report_missing_comment_or_article, file: acceptance/comment-reports/test_comment_reports.py}
+  AC-comment-reports-009:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_report_invisible_hidden_comment, file: acceptance/comment-reports/test_comment_reports.py}
+      - {line: 2, kind: positive, test: test_report_invisible_hidden_comment, file: acceptance/comment-reports/test_comment_reports.py}
+  AC-comment-reports-010:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_report_on_closed_article_while_blocked, file: acceptance/comment-reports/test_comment_reports.py}
+  AC-comment-reports-011:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_author_sees_anonymous_reports, file: acceptance/comment-reports/test_comment_reports.py}
+      - {line: 2, kind: positive, test: test_author_sees_anonymous_reports, file: acceptance/comment-reports/test_comment_reports.py}
+      - {line: 3, kind: negative, test: test_author_sees_anonymous_reports, file: acceptance/comment-reports/test_comment_reports.py}
+  AC-comment-reports-012:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_author_dismisses_reports, file: acceptance/comment-reports/test_comment_reports.py}
+      - {line: 2, kind: positive, test: test_author_dismisses_reports, file: acceptance/comment-reports/test_comment_reports.py}
+      - {line: 3, kind: positive, test: test_author_dismisses_reports, file: acceptance/comment-reports/test_comment_reports.py}
+  AC-comment-reports-013:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_report_after_dismissal, file: acceptance/comment-reports/test_comment_reports.py}
+      - {line: 2, kind: positive, test: test_report_after_dismissal, file: acceptance/comment-reports/test_comment_reports.py}
+      - {line: 3, kind: positive, test: test_report_after_dismissal, file: acceptance/comment-reports/test_comment_reports.py}
+  AC-comment-reports-014:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_only_author_manages_reports, file: acceptance/comment-reports/test_comment_reports.py}
+      - {line: 2, kind: positive, test: test_only_author_manages_reports, file: acceptance/comment-reports/test_comment_reports.py}
+      - {line: 3, kind: positive, test: test_only_author_manages_reports, file: acceptance/comment-reports/test_comment_reports.py}
+  AC-comment-reports-015:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_manage_reports_of_missing_article_or_comment, file: acceptance/comment-reports/test_comment_reports.py}
+      - {line: 2, kind: positive, test: test_manage_reports_of_missing_article_or_comment, file: acceptance/comment-reports/test_comment_reports.py}
+  AC-comment-reports-016:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_delete_reported_comment, file: acceptance/comment-reports/test_comment_reports.py}
+      - {line: 2, kind: positive, test: test_delete_reported_comment, file: acceptance/comment-reports/test_comment_reports.py}
+  AC-comment-reports-017:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_reporter_account_deleted, file: acceptance/comment-reports/test_comment_reports.py}
+      - {line: 2, kind: positive, test: test_reporter_account_deleted, file: acceptance/comment-reports/test_comment_reports.py}
+  AC-comment-reports-018:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_edit_and_hide_keep_reports, file: acceptance/comment-reports/test_comment_reports.py}
+  AC-comment-reports-019:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_report_from_page, file: acceptance/comment-reports/test_comment_reports.py}
+      - {line: 2, kind: negative, test: test_report_from_page, file: acceptance/comment-reports/test_comment_reports.py}
+      - {line: 3, kind: positive, test: test_report_from_page, file: acceptance/comment-reports/test_comment_reports.py}
+  AC-comment-reports-020:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_cannot_send_without_reason_and_can_cancel, file: acceptance/comment-reports/test_comment_reports.py}
+      - {line: 2, kind: positive, test: test_cannot_send_without_reason_and_can_cancel, file: acceptance/comment-reports/test_comment_reports.py}
+      - {line: 3, kind: negative, test: test_cannot_send_without_reason_and_can_cancel, file: acceptance/comment-reports/test_comment_reports.py}
+  AC-comment-reports-021:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_no_report_button_for_author_owner_and_visitor, file: acceptance/comment-reports/test_comment_reports.py}
+  AC-comment-reports-022:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_already_reported_elsewhere, file: acceptance/comment-reports/test_comment_reports.py}
+  AC-comment-reports-023:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_author_sees_reports_on_page, file: acceptance/comment-reports/test_comment_reports.py}
+      - {line: 2, kind: negative, test: test_author_sees_reports_on_page, file: acceptance/comment-reports/test_comment_reports.py}
+  AC-comment-reports-024:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_others_do_not_see_reports_on_page, file: acceptance/comment-reports/test_comment_reports.py}
+      - {line: 2, kind: negative, test: test_others_do_not_see_reports_on_page, file: acceptance/comment-reports/test_comment_reports.py}
+  AC-comment-reports-025:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_author_dismisses_from_page, file: acceptance/comment-reports/test_comment_reports.py}
+      - {line: 2, kind: positive, test: test_author_dismisses_from_page, file: acceptance/comment-reports/test_comment_reports.py}
+  AC-comment-reports-026:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_author_deletes_reported_comment_from_page, file: acceptance/comment-reports/test_comment_reports.py}
+      - {line: 2, kind: positive, test: test_author_deletes_reported_comment_from_page, file: acceptance/comment-reports/test_comment_reports.py}
+  AC-comment-reports-027:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_report_form_fits_on_phone, file: acceptance/comment-reports/test_comment_reports.py}
+      - {line: 2, kind: negative, test: test_report_form_fits_on_phone, file: acceptance/comment-reports/test_comment_reports.py}
