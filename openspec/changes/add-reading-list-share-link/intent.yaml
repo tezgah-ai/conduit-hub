@@ -1,0 +1,12 @@
+schema: factory/intent@1
+work_item: WI-01MB0K049KXQ3QKH0CKKK8FQKC
+issue: 496
+change_id: add-reading-list-share-link
+repos: [conduit-api, conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
+depends_on:
+  - {issue: 489, reason: "Okuma listeleri henüz yok; o iş bitmeden paylaşılacak bir liste de olmaz.", by: human}
