@@ -18,11 +18,11 @@ Giriş yapmış ve yazılara not düşen okuyucu.
 
 ## Kapsam dışı
 
-- Not yazmak, düzeltmek ve silmek (#528'in işi); `/notes` sayfasından da düzeltme ve silme yapılmaz.
+- Not yazma, düzeltme ve silmenin bugünkü davranışını değiştirmek; `/notes` sayfasından düzeltme ve silme yapılmaz.
 - Yazı başlığında, gövdesinde ya da yazar adında arama.
 - Sıralama seçimi, tarih ya da yazar süzgeci.
 - Navbar'a ve alt menüye yeni link.
-- Veri indirme ve hesap silmede notlar (#528'in işi).
+- Veri indirme ve hesap silmenin notlarla ilgili davranışını değiştirmek.
 
 ## Kısıtlar
 
@@ -36,24 +36,25 @@ Yok
 
 ### Etkilenen repolar ve sıra
 
-1. `conduit-api`: not listeleme ve arama endpoint'i.
+1. `conduit-api`: notun kayıt zamanı, not listeleme ve arama endpoint'i.
 2. `conduit-web`: `/notes` sayfası ve link.
-
-İkisi de #528 bittikten sonra yapılır.
 
 ### Mevcut durum
 
-- API'de not modeli yoktur. `conduit-api:src/conduit/models/__init__.py:1`
-- Kişiye özel listeler `/api/user/...` altındadır; örnek `GET /api/user/read-later`. `conduit-api:src/conduit/api/articles.py:129`
-- Okuma listesi taslakları ve silinen yazıları göstermez. `conduit-api:src/conduit/repositories/articles.py:165`, `AC-read-later-015`
+- Kullanıcının yazı başına bir notu vardır; API bunu yalnızca tek yazının adresinden verir, notları listeleyen endpoint yoktur. `conduit-api:src/conduit/api/articles.py:402`
+- Not tablosunda yalnızca kullanıcı, yazı ve metin tutulur; kayıt ya da oluşturulma zamanı yoktur. `conduit-api:src/conduit/models/article_note.py:18`
+- Not değiştirilince yalnızca metin güncellenir. `conduit-api:src/conduit/repositories/article_notes.py:17`
+- Not yalnızca yayımlanmış yazıya yazılır; silinen yazının notu saklanır ve yazı geri gelince görünür. `AC-article-notes-011`, `AC-article-notes-012`
+- Yayımlanmış yazı taslağa çevrilemez. `conduit-api:src/conduit/services/validation.py:238`
+- Veri indirme notları zaten içerir. `AC-data-export-029`
+- Kişiye özel listeler `/api/user/...` altındadır; örnek `GET /api/user/read-later`. `conduit-api:src/conduit/api/articles.py:130`
 - Yazı araması kelimelere ayırır, büyük/küçük harfe bakmaz ve en çok 100 karakter alır. `openspec/specs/article-search/spec.md`
 - `Okuma Listesi` sayfasında `Listelerim` linki vardır. `conduit-web:src/ReadingListPage.tsx:16`
 - Web'de `/notes` adresi tanımlı değildir; bilinmeyen adres bulunamadı sayfasını açar. `conduit-web:src/App.tsx:286`
-- Notun kayıt zamanının ve API biçiminin #528'de nasıl tanımlanacağı belli değildir. [tahmin]
 
 ### Değişecekler ve eklenecekler
 
-- `conduit-api`: `GET /api/user/notes` (`q`, `limit`, `offset`); #528 notun son kaydedilme zamanını tutmuyorsa bu alan.
+- `conduit-api`: `GET /api/user/notes` (`q`, `limit`, `offset`) ve notun son kaydedilme zamanını tutan alan; var olan notlar bu alanın eklendiği zamanı alır.
 - `conduit-web`: `/notes` sayfası, arama kutusu, sayfalama ve `Notlarım` linki.
 - Yeni capability: `my-notes`.
 

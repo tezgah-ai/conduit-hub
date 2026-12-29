@@ -1,0 +1,11 @@
+schema: factory/intent@1
+work_item: WI-01MB19GAEHMY3R6GGTEHR4QYKY
+issue: 529
+change_id: add-typo-suggestions
+repos: [conduit-api, conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
+depends_on: []

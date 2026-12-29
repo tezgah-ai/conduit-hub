@@ -1,0 +1,11 @@
+schema: factory/intent@1
+work_item: WI-01MB19HRDRJP26JEGCFG9NAY5Y
+issue: 533
+change_id: add-keyboard-shortcuts
+repos: [conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
+depends_on: []
