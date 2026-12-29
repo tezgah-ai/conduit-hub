@@ -7,7 +7,7 @@ Makale sayfası kâğıda ya da PDF'e yazdırılırken çıktıda neyin, hangi r
 ## Requirements
 
 ### Requirement: Çıktıda yalnızca yazı vardır
-Web uygulaması, makale sayfasının yazdırma görünümünde (`print` medya türü) yalnızca makalenin başlığını, yazarın adını, gövdesini ve adresini göstermelidir (SHALL). Menü, footer, butonlar, içindekiler, etiketler, sıradaki yazı, yorumlar ve başlık alanının öteki bilgileri görünmemelidir (MUST NOT).
+Web uygulaması, makale sayfasının yazdırma görünümünde (`print` medya türü) yalnızca makalenin başlığını, yazarın adını, gövdesini ve adresini göstermelidir (SHALL). Menü, footer, butonlar, içindekiler, etiketler, sıradaki yazı, yorumlar ve başlık alanının öteki bilgileri görünmemelidir (MUST NOT). Makale gösterilemiyorsa ekrandaki bulunamadı ya da yükleme hatası mesajı çıktıda da görünmelidir (MUST).
 
 #### Scenario: AC-article-print-001 Ziyaretçinin çıktısı
 - **GIVEN** açıklaması, etiketi, `##` başlığı ve bir yorumu olan, altında `Sıradaki yazı` önerilen bir makalenin sayfası oturumsuz ziyaretçide açıktır
@@ -30,6 +30,17 @@ Web uygulaması, makale sayfasının yazdırma görünümünde (`print` medya t�
 - **WHEN** sayfa yazdırma görünümünde gösterilir
 - **THEN** `Kaldığın yerden devam et` butonu görünmez
 - **AND** makale başlığı ve gövde görünür
+
+#### Scenario: AC-article-print-010 Olmayan makalenin çıktısı
+- **GIVEN** ziyaretçi `/article/no-such-article` adresinde `Sayfa bulunamadı` ekranını görmektedir
+- **WHEN** sayfa yazdırma görünümünde gösterilir
+- **THEN** `Sayfa bulunamadı` metni görünür
+
+#### Scenario: AC-article-print-011 Yüklenemeyen makalenin çıktısı
+- **GIVEN** makale isteği 500 döndüğü için ziyaretçinin makale sayfasında `İstek tamamlanamadı` metni görünmektedir
+- **WHEN** sayfa yazdırma görünümünde gösterilir
+- **THEN** `İstek tamamlanamadı` metni görünür
+- **AND** `.navbar` ve `footer` görünmez
 
 ### Requirement: Çıktının altında yazının adresi
 Web uygulaması, yazdırma görünümünde gövdenin altında makalenin tam adresini (sitenin kökü ve `/article/<slug>`) bir kez yazı olarak göstermelidir (SHALL). Bu adres satırı ekran görünümünde görünmemelidir (MUST NOT).
