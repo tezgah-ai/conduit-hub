@@ -17,7 +17,7 @@ Sistem, `/api/json-feed/authors/<username>` adresinde yazarın, `/api/json-feed/
 - **AND** gövdedeki `version` değeri `https://jsonfeed.org/version/1.1` olur
 - **AND** `items` başlıkları yalnızca o yazarın iki yazısıdır, yeni yayımlanan önce
 - **AND** `title` aynı yazarın RSS `channel` `title` değerine eşittir
-- **AND** `description` aynı yazarın RSS `channel` `description` değerine eşittir
+- **AND** `description` aynı yazarın RSS `channel` `description` değerinin HTML entity'leri çözülmüş haline eşittir
 - **AND** `home_page_url` web adresinin `/profile/<username>` sayfasıdır
 - **AND** `feed_url` web adresinin `/api/json-feed/authors/<username>` adresidir
 
@@ -27,7 +27,7 @@ Sistem, `/api/json-feed/authors/<username>` adresinde yazarın, `/api/json-feed/
 - **THEN** cevap 200 döner
 - **AND** `items` başlıkları yalnızca etiketi taşıyan iki yazıdır, yeni yayımlanan önce
 - **AND** `title` aynı etiketin RSS `channel` `title` değerine eşittir
-- **AND** `description` aynı etiketin RSS `channel` `description` değerine eşittir
+- **AND** `description` aynı etiketin RSS `channel` `description` değerinin HTML entity'leri çözülmüş haline eşittir
 - **AND** `home_page_url` web adresinin `/tag/<etiket>` sayfasıdır
 - **AND** `feed_url` web adresinin `/api/json-feed/tags/<etiket>` adresidir
 
@@ -61,6 +61,12 @@ Sistem, `/api/json-feed/authors/<username>` adresinde yazarın, `/api/json-feed/
 - **WHEN** yazarın JSON Feed adresi geçersiz bir `Authorization` header'ı ile istenir
 - **THEN** cevap 200 döner
 - **AND** yazı `items` listesindedir
+
+#### Scenario: AC-json-feed-014 HTML içeren kullanıcı adı ve etiket
+- **GIVEN** kullanıcı adında `<b>ada</b> &` bulunan bir yazar ve `<b>gezi</b> &amp; not` etiketli yayımlanmış yazısı
+- **WHEN** yazarın ve etiketin JSON Feed adresleri istenir
+- **THEN** yazar adresindeki `description` tam olarak `<username> adlı yazarın son yazıları` olur
+- **AND** etiket adresindeki `description` tam olarak `<b>gezi</b> &amp; not etiketli son yazılar` olur
 
 ### Requirement: JSON Feed listesindeki yazılar
 JSON Feed adresleri, aynı yazarın ya da etiketin RSS adresiyle aynı yazıları aynı sırayla listelemelidir (SHALL): yalnızca yayımlanmış ve silinmemiş yazılar, yeniden eskiye, en çok 20 tane. Yazarın oturumuyla istense de liste değişmez.
