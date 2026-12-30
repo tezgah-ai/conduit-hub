@@ -183,13 +183,13 @@ Sistem, `GET /api/user/export` cevabında kullanıcının takip ettiği etiketle
 - **THEN** `followedTags` alanı `["a-<benzersiz>", "b-<benzersiz>"]` olur
 
 ### Requirement: Dışa aktarmada bildirim tercihleri
-`GET /api/user/export` cevabı, kullanıcının bildirim tercihlerini en üst düzeydeki `notificationPreferences` nesnesinde altı boolean alanla içermelidir (SHALL).
+`GET /api/user/export` cevabı, kullanıcının bildirim tercihlerini en üst düzeydeki `notificationPreferences` nesnesinde yedi boolean alanla içermelidir (SHALL).
 
 #### Scenario: AC-data-export-021 Tercihler dışa aktarılır
 - **GIVEN** kullanıcı yalnızca `favorite` türünü kapatmıştır
 - **WHEN** kullanıcı `GET /api/user/export` çağırır
 - **THEN** `notificationPreferences.favorite` alanı `false` olur
-- **AND** `follow`, `comment`, `reply`, `mention` ve `article` alanları `true` olur
+- **AND** `follow`, `comment`, `reply`, `mention`, `article` ve `announcement` alanları `true` olur
 
 ### Requirement: Okuma listelerini dışa aktarma
 `GET /api/user/export` cevabı, `lists` alanında kullanıcının listelerini ilk açılan başta `{name, articles}` öğeleri olarak içermelidir (SHALL). `articles`, silinmemiş yazıların `{slug, title}` öğelerini son eklenen başta taşımalıdır (MUST). Başkalarının listeleri bulunmamalıdır (MUST NOT).
@@ -263,3 +263,12 @@ Sistem, `GET /api/user/export` cevabında kullanıcının susturduğu etiketleri
 - **WHEN** `ali` `GET /api/user/export` çağırır
 - **THEN** `highlights` alanı yalnızca `{"slug": <slug>, "title": <title>, "text": <cümle>}` öğesini içerir
 - **AND** cevap metninde `ayse` kullanıcısının sakladığı cümle geçmez
+
+### Requirement: Duyuruları dışa aktarma
+`GET /api/user/export` cevabı, en üst düzeydeki `announcements` alanında kullanıcının silinmemiş bütün duyurularını `{body, createdAt}` öğeleri olarak, en yeni başta içermelidir (SHALL). Başkalarının duyuru metinleri cevapta bulunmamalıdır (MUST NOT).
+
+#### Scenario: AC-data-export-032 Duyurular dosyada bulunur
+- **GIVEN** yeni `ali` kullanıcısının bir duyurusu vardır, takip ettiği `ayse` kullanıcısı da duyuru yayımlamıştır
+- **WHEN** `ali` `GET /api/user/export` çağırır
+- **THEN** `announcements` alanında yalnızca `ali` kullanıcısının duyurusu `body` ve `createdAt` alanlarıyla bulunur
+- **AND** cevap metninde `ayse` kullanıcısının duyuru metni geçmez
