@@ -1,0 +1,123 @@
+schema: factory/trace@1
+scenarios:
+  AC-reading-history-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_history_lists_newest_first, file: acceptance/reading-history/test_reading_history.py}
+      - {line: 2, kind: positive, test: test_history_lists_newest_first, file: acceptance/reading-history/test_reading_history.py}
+      - {line: 3, kind: positive, test: test_history_lists_newest_first, file: acceptance/reading-history/test_reading_history.py}
+      - {line: 4, kind: positive, test: test_history_lists_newest_first, file: acceptance/reading-history/test_reading_history.py}
+      - {line: 5, kind: positive, test: test_history_lists_newest_first, file: acceptance/reading-history/test_reading_history.py}
+  AC-reading-history-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_reread_article_moves_to_top, file: acceptance/reading-history/test_reading_history.py}
+      - {line: 2, kind: positive, test: test_reread_article_moves_to_top, file: acceptance/reading-history/test_reading_history.py}
+  AC-reading-history-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_own_article_is_not_recorded, file: acceptance/reading-history/test_reading_history.py}
+      - {line: 2, kind: negative, test: test_own_article_is_not_recorded, file: acceptance/reading-history/test_reading_history.py}
+  AC-reading-history-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_history_is_paginated, file: acceptance/reading-history/test_reading_history.py}
+      - {line: 2, kind: positive, test: test_history_is_paginated, file: acceptance/reading-history/test_reading_history.py}
+  AC-reading-history-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_invalid_limit_and_offset, file: acceptance/reading-history/test_reading_history.py}
+      - {line: 2, kind: positive, test: test_invalid_limit_and_offset, file: acceptance/reading-history/test_reading_history.py}
+  AC-reading-history-006:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_deleted_article_is_hidden_until_restore, file: acceptance/reading-history/test_reading_history.py}
+      - {line: 2, kind: positive, test: test_deleted_article_is_hidden_until_restore, file: acceptance/reading-history/test_reading_history.py}
+  AC-reading-history-007:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_delete_one_article_from_history, file: acceptance/reading-history/test_reading_history.py}
+      - {line: 2, kind: negative, test: test_delete_one_article_from_history, file: acceptance/reading-history/test_reading_history.py}
+      - {line: 3, kind: positive, test: test_delete_one_article_from_history, file: acceptance/reading-history/test_reading_history.py}
+  AC-reading-history-008:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_delete_whole_history, file: acceptance/reading-history/test_reading_history.py}
+      - {line: 2, kind: negative, test: test_delete_whole_history, file: acceptance/reading-history/test_reading_history.py}
+      - {line: 3, kind: positive, test: test_delete_whole_history, file: acceptance/reading-history/test_reading_history.py}
+  AC-reading-history-009:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_delete_history_keeps_read_count, file: acceptance/reading-history/test_reading_history.py}
+  AC-reading-history-010:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_disabled_history_records_nothing, file: acceptance/reading-history/test_reading_history.py}
+      - {line: 2, kind: positive, test: test_disabled_history_records_nothing, file: acceptance/reading-history/test_reading_history.py}
+      - {line: 3, kind: positive, test: test_disabled_history_records_nothing, file: acceptance/reading-history/test_reading_history.py}
+      - {line: 4, kind: positive, test: test_disabled_history_records_nothing, file: acceptance/reading-history/test_reading_history.py}
+  AC-reading-history-011:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_enabled_history_records_again, file: acceptance/reading-history/test_reading_history.py}
+      - {line: 2, kind: negative, test: test_enabled_history_records_again, file: acceptance/reading-history/test_reading_history.py}
+  AC-reading-history-012:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_invalid_enabled_value, file: acceptance/reading-history/test_reading_history.py}
+      - {line: 2, kind: positive, test: test_invalid_enabled_value, file: acceptance/reading-history/test_reading_history.py}
+      - {line: 3, kind: positive, test: test_invalid_enabled_value, file: acceptance/reading-history/test_reading_history.py}
+  AC-reading-history-013:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_author_and_others_do_not_see_history, file: acceptance/reading-history/test_reading_history.py}
+  AC-reading-history-014:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_history_requires_token, file: acceptance/reading-history/test_reading_history.py}
+      - {line: 2, kind: positive, test: test_history_requires_token, file: acceptance/reading-history/test_reading_history.py}
+  AC-reading-history-015:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_account_with_history_can_be_deleted, file: acceptance/reading-history/test_reading_history.py}
+  AC-reading-history-016:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_read_article_can_be_purged, file: acceptance/reading-history/test_reading_history.py}
+      - {line: 2, kind: negative, test: test_read_article_can_be_purged, file: acceptance/reading-history/test_reading_history.py}
+  AC-reading-history-017:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_reading_list_links_to_history, file: acceptance/reading-history/test_reading_history.py}
+      - {line: 2, kind: positive, test: test_reading_list_links_to_history, file: acceptance/reading-history/test_reading_history.py}
+      - {line: 3, kind: positive, test: test_reading_list_links_to_history, file: acceptance/reading-history/test_reading_history.py}
+      - {line: 4, kind: positive, test: test_reading_list_links_to_history, file: acceptance/reading-history/test_reading_history.py}
+  AC-reading-history-018:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_second_history_page, file: acceptance/reading-history/test_reading_history.py}
+      - {line: 2, kind: negative, test: test_second_history_page, file: acceptance/reading-history/test_reading_history.py}
+  AC-reading-history-019:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_delete_one_article_from_page, file: acceptance/reading-history/test_reading_history.py}
+      - {line: 2, kind: negative, test: test_delete_one_article_from_page, file: acceptance/reading-history/test_reading_history.py}
+  AC-reading-history-020:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_delete_all_needs_confirmation, file: acceptance/reading-history/test_reading_history.py}
+      - {line: 2, kind: negative, test: test_delete_all_needs_confirmation, file: acceptance/reading-history/test_reading_history.py}
+  AC-reading-history-021:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_disable_history_from_page, file: acceptance/reading-history/test_reading_history.py}
+      - {line: 2, kind: negative, test: test_disable_history_from_page, file: acceptance/reading-history/test_reading_history.py}
+  AC-reading-history-022:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_visitor_is_sent_to_login, file: acceptance/reading-history/test_reading_history.py}
+  AC-reading-history-023:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_long_title_fits_phone, file: acceptance/reading-history/test_reading_history.py}
+      - {line: 2, kind: negative, test: test_long_title_fits_phone, file: acceptance/reading-history/test_reading_history.py}

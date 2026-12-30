@@ -81,3 +81,8 @@ scenarios:
       - {line: 1, kind: positive, test: test_html_and_special_characters, file: acceptance/json-feed/test_json-feed.py}
       - {line: 2, kind: positive, test: test_html_and_special_characters, file: acceptance/json-feed/test_json-feed.py}
       - {line: 3, kind: negative, test: test_html_and_special_characters, file: acceptance/json-feed/test_json-feed.py}
+  AC-json-feed-014:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_descriptions_with_html_stay_plain_text, file: acceptance/json-feed/test_json-feed.py}
+      - {line: 2, kind: positive, test: test_descriptions_with_html_stay_plain_text, file: acceptance/json-feed/test_json-feed.py}
