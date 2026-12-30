@@ -330,6 +330,16 @@ def test_html_and_special_characters(api, record_property):
     assert "content_html" not in item  # AC-json-feed-013/3
 
 
+def test_content_text_starts_with_warning(api, record_property):
+    record_property("wi", "AC-json-feed-015")
+    author, token = _register(api)
+    _create_article(api, token, description="Bir veda", contentWarning="<b>yas</b>")
+
+    item = _only_item(_feed(api, _author_path(author)))
+
+    assert item.get("content_text") == "İçerik uyarısı: <b>yas</b> — Bir veda"  # AC-json-feed-015/1
+
+
 # JSON Feed metinleri
 
 

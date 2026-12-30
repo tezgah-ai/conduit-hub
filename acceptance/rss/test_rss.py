@@ -308,6 +308,18 @@ def test_forbidden_control_character(api, record_property):
     assert _only_item(_channel_of(raw)).findtext("title") == f"{prefix}{suffix}"  # AC-rss-013/3
 
 
+def test_description_starts_with_warning(api, record_property):
+    record_property("wi", "AC-rss-017")
+    author, token = _register(api)
+    _create_article(api, token, description="Bir veda", contentWarning="<b>yas</b>")
+
+    item = _only_item(_channel(api, _author_path(author)))
+
+    text = item.findtext("description") or ""
+    assert "<" not in text  # AC-rss-017/1
+    assert html.unescape(text) == "İçerik uyarısı: <b>yas</b> — Bir veda"  # AC-rss-017/2
+
+
 # RSS kanal metinleri
 
 
