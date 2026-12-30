@@ -400,8 +400,33 @@ def test_export_notification_preferences(api, record_property):
     assert status == 200, f"ön koşul: bildirim tercihi kaydedilemedi ({status}, {body})"
     preferences = _export(api, token).get("notificationPreferences") or {}
     assert preferences.get("favorite") is False  # AC-data-export-021/1
-    others = ("follow", "comment", "reply", "mention", "article", "announcement")
-    assert [preferences.get(kind) for kind in others] == [True] * 6  # AC-data-export-021/2
+    others = ("follow", "comment", "reply", "mention", "article", "announcement", "recommendation")
+    assert [preferences.get(kind) for kind in others] == [True] * 7  # AC-data-export-021/2
+
+
+# Gönderilen yazı önerilerini dışa aktarma
+
+
+def _recommend(api, token, slug, recipient, note):
+    payload = {"recommendation": {"recipient": recipient, "note": note}}
+    status, body = api.post(f"/api/articles/{slug}/recommendations", payload, token=token)
+    assert status == 201, f"ön koşul: öneri gönderilemedi ({status}, {body})"
+
+
+def test_export_recommendations(api, record_property):
+    record_property("wi", "AC-data-export-035")
+    ali, ali_token = _register(api, "ali")
+    veli, veli_token = _register(api, "veli")
+    _follow(api, veli_token, ali["username"])
+    _follow(api, ali_token, veli["username"])
+    article = _create_article(api, ali_token)
+    other = _create_article(api, veli_token)
+    _recommend(api, ali_token, article["slug"], veli["username"], "Oku")
+    _recommend(api, veli_token, other["slug"], ali["username"], _unique("veli-notu"))
+    items = _export(api, ali_token).get("recommendations") or []
+    assert len(items) == 1  # AC-data-export-035/1
+    assert (items[0].get("recipient"), items[0].get("note")) == (veli["username"], "Oku")  # AC-data-export-035/2
+    assert items[0].get("article") == _ref(article)  # AC-data-export-035/3
 
 
 # Duyuruları dışa aktarma
