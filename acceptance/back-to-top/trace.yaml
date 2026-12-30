@@ -1,0 +1,126 @@
+schema: factory/trace@1
+scenarios:
+  AC-back-to-top-001:
+    level: ui
+    then:
+      - line: 1
+        kind: negative
+        test: test_hidden_near_the_top
+        file: acceptance/back-to-top/test_back_to_top.py
+      - line: 2
+        kind: negative
+        test: test_hidden_near_the_top
+        file: acceptance/back-to-top/test_back_to_top.py
+  AC-back-to-top-002:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_appears_at_the_bottom_right
+        file: acceptance/back-to-top/test_back_to_top.py
+      - line: 2
+        kind: negative
+        test: test_appears_at_the_bottom_right
+        file: acceptance/back-to-top/test_back_to_top.py
+  AC-back-to-top-003:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_click_goes_back_to_the_top
+        file: acceptance/back-to-top/test_back_to_top.py
+      - line: 2
+        kind: negative
+        test: test_click_goes_back_to_the_top
+        file: acceptance/back-to-top/test_back_to_top.py
+      - line: 3
+        kind: negative
+        test: test_click_goes_back_to_the_top
+        file: acceptance/back-to-top/test_back_to_top.py
+  AC-back-to-top-004:
+    level: ui
+    then:
+      - line: 1
+        kind: negative
+        test: test_hides_when_reader_scrolls_up
+        file: acceptance/back-to-top/test_back_to_top.py
+  AC-back-to-top-005:
+    level: ui
+    then:
+      - line: 1
+        kind: negative
+        test: test_hidden_on_page_with_little_to_scroll
+        file: acceptance/back-to-top/test_back_to_top.py
+  AC-back-to-top-006:
+    level: ui
+    then:
+      - line: 1
+        kind: negative
+        test: test_hidden_in_print_view
+        file: acceptance/back-to-top/test_back_to_top.py
+  AC-back-to-top-007:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_enter_goes_back_and_focuses_title
+        file: acceptance/back-to-top/test_back_to_top.py
+      - line: 2
+        kind: positive
+        test: test_enter_goes_back_and_focuses_title
+        file: acceptance/back-to-top/test_back_to_top.py
+  AC-back-to-top-008:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_space_goes_back
+        file: acceptance/back-to-top/test_back_to_top.py
+  AC-back-to-top-009:
+    level: ui
+    then:
+      - line: 1
+        kind: negative
+        test: test_hidden_button_is_never_focused
+        file: acceptance/back-to-top/test_back_to_top.py
+  AC-back-to-top-010:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_button_is_in_the_bottom_bar_on_phone
+        file: acceptance/back-to-top/test_back_to_top.py
+      - line: 2
+        kind: positive
+        test: test_button_is_in_the_bottom_bar_on_phone
+        file: acceptance/back-to-top/test_back_to_top.py
+      - line: 3
+        kind: positive
+        test: test_button_is_in_the_bottom_bar_on_phone
+        file: acceptance/back-to-top/test_back_to_top.py
+      - line: 4
+        kind: positive
+        test: test_button_is_in_the_bottom_bar_on_phone
+        file: acceptance/back-to-top/test_back_to_top.py
+      - line: 5
+        kind: negative
+        test: test_button_is_in_the_bottom_bar_on_phone
+        file: acceptance/back-to-top/test_back_to_top.py
+  AC-back-to-top-011:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_bottom_bar_does_not_move
+        file: acceptance/back-to-top/test_back_to_top.py
+      - line: 2
+        kind: positive
+        test: test_bottom_bar_does_not_move
+        file: acceptance/back-to-top/test_back_to_top.py
+  AC-back-to-top-012:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_page_end_is_not_covered
+        file: acceptance/back-to-top/test_back_to_top.py
