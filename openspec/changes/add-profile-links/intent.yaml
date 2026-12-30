@@ -1,0 +1,11 @@
+schema: factory/intent@1
+work_item: WI-01MB4GWS96CAJ2WKA70RSXCVE9
+issue: 644
+change_id: add-profile-links
+repos: [conduit-api, conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
+depends_on: []
