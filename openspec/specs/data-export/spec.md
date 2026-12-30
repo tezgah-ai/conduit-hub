@@ -300,3 +300,31 @@ Sistem, `GET /api/user/export` cevabında kullanıcının susturduğu etiketleri
 - **THEN** `recommendations` alanında tek öğe bulunur
 - **AND** öğenin `recipient` değeri `<veli>`, `note` değeri `Oku` olur
 - **AND** öğenin `article` alanı `{"slug": <slug>, "title": <title>}` olur
+
+### Requirement: Okuma hedefini dışa aktarma
+`GET /api/user/export` cevabı, en üst düzeydeki `weeklyReadingGoal` alanında kullanıcının haftalık okuma hedefini, hedef yoksa `null` olarak içermelidir (SHALL).
+
+#### Scenario: AC-data-export-036 Hedef dosyada bulunur
+- **GIVEN** yeni `ali` kullanıcısının hedefi `5` değeridir, yeni `ayse` kullanıcısının hedefi yoktur
+- **WHEN** ikisi de `GET /api/user/export` çağırır
+- **THEN** `ali` cevabında `weeklyReadingGoal` `5` olur
+- **AND** `ayse` cevabında `weeklyReadingGoal` `null` olur
+
+### Requirement: Profil adreslerini dışa aktarma
+`GET /api/user/export` cevabı, en üst düzeydeki `links` alanında kullanıcının profil adreslerini kayıtlı sırayla `{name, url}` öğeleri olarak içermelidir (SHALL). Adresi olmayan kullanıcıda alan boş dizi olmalıdır (MUST).
+
+#### Scenario: AC-data-export-038 Profil adresleri dosyada bulunur
+- **GIVEN** yeni `ali` kullanıcısının iki profil adresi vardır, yeni `veli` kullanıcısının hiç adresi yoktur
+- **WHEN** iki kullanıcı da `GET /api/user/export` çağırır
+- **THEN** `ali` cevabındaki `links` alanı iki adresin `name` ve `url` değerlerini kayıtlı sırayla içerir
+- **AND** `veli` cevabındaki `links` alanı `[]` olur
+
+### Requirement: Yazı tepkilerini dışa aktarma
+`GET /api/user/export` cevabı, `reactions` alanında kullanıcının silinmemiş makalelere verdiği bütün tepkileri `{type, article: {slug, title}}` öğeleri olarak içermelidir (SHALL). Başkalarının tepkileri bu alanda bulunmamalıdır (MUST NOT).
+
+#### Scenario: AC-data-export-037 Tepkiler dosyada bulunur
+- **GIVEN** `ali`, `veli` kullanıcısının makalesine `moved` tepkisi, `ayse` de aynı makaleye `funny` tepkisi vermiştir
+- **WHEN** `ali` `GET /api/user/export` çağırır
+- **THEN** `reactions` alanında tek öğe bulunur
+- **AND** öğenin `type` değeri `moved` olur
+- **AND** öğenin `article` alanı `{"slug": <slug>, "title": <title>}` olur
