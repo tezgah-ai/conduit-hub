@@ -323,3 +323,44 @@ scenarios:
       - {line: 1, kind: positive, test: test_export_includes_due_article_notification, file: acceptance/notifications/test_notifications.py}
       - {line: 2, kind: positive, test: test_export_includes_due_article_notification, file: acceptance/notifications/test_notifications.py}
       - {line: 3, kind: positive, test: test_export_includes_due_article_notification, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-073:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_read_reaching_goal_notifies, file: acceptance/notifications/test_notifications.py}
+      - {line: 2, kind: positive, test: test_read_reaching_goal_notifies, file: acceptance/notifications/test_notifications.py}
+      - {line: 3, kind: positive, test: test_read_reaching_goal_notifies, file: acceptance/notifications/test_notifications.py}
+      - {line: 4, kind: positive, test: test_read_reaching_goal_notifies, file: acceptance/notifications/test_notifications.py}
+      - {line: 5, kind: positive, test: test_read_reaching_goal_notifies, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-074:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_rereading_same_article_does_not_reach_goal, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-075:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_setting_already_passed_goal_does_not_notify, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-076:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_user_without_goal_is_not_notified, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-077:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_disabled_history_does_not_notify, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-078:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_raising_goal_does_not_notify_again, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-079:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_resetting_goal_does_not_notify_again, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-080:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_goal_reached_while_disabled_is_not_notified, file: acceptance/notifications/test_notifications.py}
+  AC-notifications-081:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_goal_item_links_to_reading_summary, file: acceptance/notifications/test_notifications.py}
+      - {line: 2, kind: positive, test: test_goal_item_links_to_reading_summary, file: acceptance/notifications/test_notifications.py}

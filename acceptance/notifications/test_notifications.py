@@ -977,3 +977,145 @@ def test_article_item_links_to_article(page, api, base_url, record_property):
     expect(link).to_have_text(f"{author}, {article['title']} makalesini yayımladı")  # AC-notifications-069/1
     link.click()
     expect(page).to_have_url(_url(base_url, f"/article/{article['slug']}"))  # AC-notifications-069/2
+
+
+# Haftalık hedef bildirimi
+
+
+def _set_goal(api, token, goal):
+    status, body = api.put("/api/user/reading-goal", {"goal": goal}, token=token)
+    assert status == 200, f"ön koşul: hedef kaydedilemedi ({status}, {body})"
+
+
+def _remove_goal(api, token):
+    status, body = api.delete("/api/user/reading-goal", token=token)
+    assert status == 204, f"ön koşul: hedef kaldırılamadı ({status}, {body})"
+
+
+def _read_article(api, token, article):
+    status, body = api.post(f"/api/articles/{article['slug']}/reads", token=token)
+    assert status == 204, f"ön koşul: okuma kaydedilemedi ({status}, {body})"
+
+
+def _other_articles(api, count):
+    """Başka bir yazarın `count` yayımlanmış yazısı."""
+    _, author_token = _register(api, "yazar")
+    return [_create_article(api, author_token) for _number in range(count)]
+
+
+def _reader_with_goal_notification(api):
+    """Hedefi `1` olan, bir yazı okuyup `goal` bildirimini almış kullanıcı -> (token, okunmamış ikinci yazı)."""
+    first, second = _other_articles(api, 2)
+    _, token = _register(api, "okur")
+    _set_goal(api, token, 1)
+    _read_article(api, token, first)
+    assert _types(_notifications(api, token)) == ["goal"], "ön koşul: hedef bildirimi oluşmadı"
+    return token, second
+
+
+def test_read_reaching_goal_notifies(api, record_property):
+    record_property("wi", "AC-notifications-073")
+    first_article, second_article = _other_articles(api, 2)
+    username, token = _register(api, "okur")
+    _set_goal(api, token, 2)
+    _read_article(api, token, first_article)
+    first = _notifications(api, token)
+    _read_article(api, token, second_article)
+    second = _notifications(api, token)
+    assert first["notificationsCount"] == 0  # AC-notifications-073/1
+    assert (second["notificationsCount"], second["unreadCount"]) == (1, 1)  # AC-notifications-073/2
+    notification = second["notifications"][0]
+    assert notification["type"] == "goal"  # AC-notifications-073/3
+    assert notification["actor"]["username"] == username  # AC-notifications-073/4
+    assert notification.get("article", "alan yok") is None  # AC-notifications-073/5
+
+
+def test_rereading_same_article_does_not_reach_goal(api, record_property):
+    record_property("wi", "AC-notifications-074")
+    (article,) = _other_articles(api, 1)
+    _, token = _register(api, "okur")
+    _set_goal(api, token, 2)
+    _read_article(api, token, article)
+    _read_article(api, token, article)
+    assert _notifications(api, token)["notificationsCount"] == 0  # AC-notifications-074/1
+
+
+def test_setting_already_passed_goal_does_not_notify(api, record_property):
+    record_property("wi", "AC-notifications-075")
+    first, second, third = _other_articles(api, 3)
+    _, token = _register(api, "okur")
+    _read_article(api, token, first)
+    _read_article(api, token, second)
+    _set_goal(api, token, 2)
+    _read_article(api, token, third)
+    assert _notifications(api, token)["notificationsCount"] == 0  # AC-notifications-075/1
+
+
+def test_user_without_goal_is_not_notified(api, record_property):
+    record_property("wi", "AC-notifications-076")
+    (article,) = _other_articles(api, 1)
+    _, token = _register(api, "okur")
+    _read_article(api, token, article)
+    assert _notifications(api, token)["notificationsCount"] == 0  # AC-notifications-076/1
+
+
+def test_disabled_history_does_not_notify(api, record_property):
+    record_property("wi", "AC-notifications-077")
+    (article,) = _other_articles(api, 1)
+    _, token = _register(api, "okur")
+    _set_goal(api, token, 1)
+    status, body = api.put("/api/user/history", {"enabled": False}, token=token)
+    assert status == 200, f"ön koşul: okuma geçmişi kapatılamadı ({status}, {body})"
+    _read_article(api, token, article)
+    assert _notifications(api, token)["notificationsCount"] == 0  # AC-notifications-077/1
+
+
+# Haftada en çok bir hedef bildirimi
+
+
+def test_raising_goal_does_not_notify_again(api, record_property):
+    record_property("wi", "AC-notifications-078")
+    token, second_article = _reader_with_goal_notification(api)
+    _set_goal(api, token, 2)
+    _read_article(api, token, second_article)
+    assert _notifications(api, token)["notificationsCount"] == 1  # AC-notifications-078/1
+
+
+def test_resetting_goal_does_not_notify_again(api, record_property):
+    record_property("wi", "AC-notifications-079")
+    token, second_article = _reader_with_goal_notification(api)
+    _remove_goal(api, token)
+    _set_goal(api, token, 2)
+    _read_article(api, token, second_article)
+    assert _notifications(api, token)["notificationsCount"] == 1  # AC-notifications-079/1
+
+
+# Hedef bildiriminin kapatılması
+
+
+def test_goal_reached_while_disabled_is_not_notified(api, record_property):
+    record_property("wi", "AC-notifications-080")
+    first, second = _other_articles(api, 2)
+    _, token = _register(api, "okur")
+    _set_goal(api, token, 1)
+    status, body = api.put("/api/user", {"user": {"notificationPreferences": {"goal": False}}}, token=token)
+    assert status == 200, f"ön koşul: tür kapatılamadı ({status}, {body})"
+    _read_article(api, token, first)
+    status, body = api.put("/api/user", {"user": {"notificationPreferences": {"goal": True}}}, token=token)
+    assert status == 200, f"ön koşul: tür açılamadı ({status}, {body})"
+    _read_article(api, token, second)
+    assert _notifications(api, token)["notificationsCount"] == 0  # AC-notifications-080/1
+
+
+# Bildirimler sayfasında hedef bildirimi
+
+
+def test_goal_item_links_to_reading_summary(page, api, base_url, record_property):
+    record_property("wi", "AC-notifications-081")
+    token, _ = _reader_with_goal_notification(api)
+    _open_with_token(page, token, "/notifications")
+    link = _items(page).get_by_role("link")
+    expect(link).to_be_visible()
+    expect(link).to_have_text("Haftalık okuma hedefinize ulaştınız")  # AC-notifications-081/1
+    link.click()
+    expect(page).to_have_url(_url(base_url, "/reading-summary"))  # AC-notifications-081/2

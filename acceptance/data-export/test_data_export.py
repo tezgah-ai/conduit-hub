@@ -400,8 +400,8 @@ def test_export_notification_preferences(api, record_property):
     assert status == 200, f"ön koşul: bildirim tercihi kaydedilemedi ({status}, {body})"
     preferences = _export(api, token).get("notificationPreferences") or {}
     assert preferences.get("favorite") is False  # AC-data-export-021/1
-    others = ("follow", "comment", "reply", "mention", "article", "announcement", "recommendation")
-    assert [preferences.get(kind) for kind in others] == [True] * 7  # AC-data-export-021/2
+    others = ("follow", "comment", "reply", "mention", "article", "announcement", "recommendation", "goal")
+    assert [preferences.get(kind) for kind in others] == [True] * 8  # AC-data-export-021/2
 
 
 # Okuma hedefini dışa aktarma
