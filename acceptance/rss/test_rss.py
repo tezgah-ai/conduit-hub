@@ -29,12 +29,13 @@ def _unique(prefix):
     return f"{prefix}-{uuid.uuid4().hex[:10]}"
 
 
-def _register(api):
+def _register(api, username=None):
     """Yeni bir kullanıcı kaydeder -> (username, token)."""
-    username = _unique("jake")
-    user = {"username": username, "email": f"{username}@jake.jake", "password": PASSWORD}
+    username = username or _unique("jake")
+    user = {"username": username, "email": f"{_unique('jake')}@jake.jake", "password": PASSWORD}
     status, body = api.post("/api/users", {"user": user})
     assert status == 201, f"ön koşul: kayıt başarısız ({status}, {body})"
+    assert body["user"]["username"] == username, f"ön koşul: kullanıcı adı değişti ({body})"
     return username, body["user"]["token"]
 
 
@@ -305,3 +306,49 @@ def test_forbidden_control_character(api, record_property):
     assert status == 200  # AC-rss-013/1
     assert _parse(raw) is not None  # AC-rss-013/2
     assert _only_item(_channel_of(raw)).findtext("title") == f"{prefix}{suffix}"  # AC-rss-013/3
+
+
+# RSS kanal metinleri
+
+
+def test_channel_texts_with_html_username(api, record_property):
+    record_property("wi", "AC-rss-014")
+    author, _token = _register(api, username=f"{_unique('ada')} <img src=x onerror=alert(1)>")
+
+    status, _headers, raw = _fetch(api, _author_path(author))
+
+    assert status == 200  # AC-rss-014/1
+    channel = _channel_of(raw)
+    description = channel.findtext("description") or ""
+    assert "<" not in description  # AC-rss-014/2
+    assert html.unescape(description) == f"{author} adlı yazarın son yazıları"  # AC-rss-014/3
+    assert channel.findtext("title") == f"Conduit: {author}"  # AC-rss-014/4
+
+
+def test_channel_texts_with_html_and_entity_tag(api, record_property):
+    record_property("wi", "AC-rss-015")
+    tag = "<b>gezi</b> &amp; not"
+    _author, token = _register(api)
+    article = _create_article(api, token, tagList=[tag])
+    assert article["tagList"] == [tag], f"ön koşul: etiket değişti ({article['tagList']})"
+
+    status, _headers, raw = _fetch(api, _tag_path(tag))
+
+    assert status == 200  # AC-rss-015/1
+    channel = _channel_of(raw)
+    description = channel.findtext("description") or ""
+    assert "<" not in description  # AC-rss-015/2
+    assert html.unescape(description) == f"{tag} etiketli son yazılar"  # AC-rss-015/3
+    assert channel.findtext("title") == f"Conduit: {tag}"  # AC-rss-015/4
+
+
+def test_channel_description_keeps_quotes(api, record_property):
+    record_property("wi", "AC-rss-016")
+    tag = "Ankara'da \"kış\""
+    _author, token = _register(api)
+    article = _create_article(api, token, tagList=[tag])
+    assert article["tagList"] == [tag], f"ön koşul: etiket değişti ({article['tagList']})"
+
+    channel = _channel(api, _tag_path(tag))
+
+    assert channel.findtext("description") == f"{tag} etiketli son yazılar"  # AC-rss-016/1
