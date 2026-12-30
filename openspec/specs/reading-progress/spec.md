@@ -112,7 +112,7 @@ Web uygulaması, yayımlanmış makalede oturumlu kullanıcının görünen alt 
 - **THEN** tarayıcı `/progress` ile biten bir adrese istek göndermez
 
 ### Requirement: Kaldığı yerden devam butonu
-`readingProgress` 1-99 ise ve o nokta açılışta görünen alt sınırın altında kalıyorsa web uygulaması makalenin üstünde `Kaldığın yerden devam et` butonu göstermelidir (SHALL). Sayfa kendiliğinden kaydırılmamalıdır (MUST NOT). Buton, o noktayı görünen alt sınıra getirmelidir (MUST). Butona basılınca ya da sayfa başından ekran yüksekliğinin yarısından fazla inilince buton kalkmalıdır (MUST). Buton bir `.btn` olmalıdır (MUST).
+`readingProgress` 1-99 ise ve o nokta açılışta görünen alt sınırın altında kalıyorsa web uygulaması makalenin üstünde `Kaldığın yerden devam et` butonu göstermelidir (SHALL). Sayfa kalınan yere kendiliğinden kaydırılmamalıdır (MUST NOT). Buton, o noktayı görünen alt sınıra getirmelidir (MUST). Butona basılınca ya da sayfa başından ekran yüksekliğinin yarısından fazla inilince buton kalkmalıdır (MUST). Buton bir `.btn` olmalıdır (MUST).
 
 #### Scenario: AC-reading-progress-016 Başka cihazda buton çıkar, sayfa kaymaz
 - **GIVEN** kullanıcı telefon boyutlu ekranda uzun bir makalenin yarısına kadar okumuştur
