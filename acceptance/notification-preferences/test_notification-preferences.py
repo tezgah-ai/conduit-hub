@@ -11,7 +11,7 @@ from datetime import datetime, timedelta, timezone
 from playwright.sync_api import expect
 
 PASSWORD = "jakejake"
-KINDS = ("follow", "comment", "reply", "mention", "favorite", "article")
+KINDS = ("follow", "comment", "reply", "mention", "favorite", "article", "announcement")
 LABELS = {
     "follow": "Yeni takipçi",
     "comment": "Makalelerime yorum",
@@ -19,6 +19,7 @@ LABELS = {
     "mention": "Yorumda benden bahsedilmesi",
     "favorite": "Makalelerimin favorilenmesi",
     "article": "Takip ettiklerimden yeni makale",
+    "announcement": "Takip ettiklerimden duyuru",
 }
 INVALID_PREFERENCES = {"errors": {"notificationPreferences": ["is invalid"]}}
 SOON_SECONDS = 8
@@ -47,7 +48,7 @@ def _current_user(api, token):
 
 
 def _preferences(user):
-    """User nesnesindeki altı türün değeri; eksik alan `None` olur."""
+    """User nesnesindeki yedi türün değeri; eksik alan `None` olur."""
     preferences = user.get("notificationPreferences") or {}
     return {kind: preferences.get(kind) for kind in KINDS}
 
