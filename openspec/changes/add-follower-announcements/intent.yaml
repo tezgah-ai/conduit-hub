@@ -1,0 +1,16 @@
+schema: factory/intent@1
+work_item: WI-01MB1ZHFNJ1N4C082VFPR8KBKC
+issue: 569
+change_id: add-follower-announcements
+repos: [conduit-api, conduit-web]
+constraints: []
+criteria: []
+behavior_changes:
+  - {scenario: AC-notification-preferences-001, kind: modified}
+  - {scenario: AC-notification-preferences-002, kind: modified}
+  - {scenario: AC-notification-preferences-003, kind: modified}
+  - {scenario: AC-notification-preferences-011, kind: modified}
+  - {scenario: AC-data-export-021, kind: modified}
+nondeterministic: []
+open_questions: []
+depends_on: []

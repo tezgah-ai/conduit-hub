@@ -504,6 +504,41 @@ def test_export_article_notes(api, record_property):
     assert ayse_note not in _text(exported)  # AC-data-export-029/2
 
 
+# Yazı kaynaklarını dışa aktarma
+
+
+def test_export_article_sources(api, record_property):
+    record_property("wi", "AC-data-export-030")
+    _, token = _register(api)
+    sources = [{"name": name, "url": f"https://ornek.test/{_unique('kaynak')}"} for name in ("Vikipedi", "Arşiv")]
+    with_sources = _create_article(api, token, sources=sources)
+    without_sources = _create_article(api, token)
+    exported = {article["slug"]: article for article in _export(api, token)["articles"]}
+    assert exported[with_sources["slug"]].get("sources") == sources  # AC-data-export-030/1
+    assert exported[without_sources["slug"]].get("sources", "alan yok") == []  # AC-data-export-030/2
+
+
+# Saklanan cümleleri dışa aktarma
+
+
+def test_export_highlights(api, record_property):
+    record_property("wi", "AC-data-export-031")
+    _, author_token = _register(api, "yazar")
+    _, ali_token = _register(api, "ali")
+    _, ayse_token = _register(api, "ayse")
+    ali_sentence, ayse_sentence = f"{_unique('ali-cumlesi')}.", f"{_unique('ayse-cumlesi')}."
+    article = _create_article(api, author_token, body=f"{ali_sentence}\n\n{ayse_sentence}")
+    for token, text in ((ali_token, ali_sentence), (ayse_token, ayse_sentence)):
+        payload = {"highlight": {"text": text, "occurrence": 0}}
+        status, body = api.post(f"/api/articles/{article['slug']}/highlights", payload, token=token)
+        assert status == 201, f"ön koşul: cümle saklanamadı ({status}, {body})"
+    status, body = api.put(f"/api/articles/{article['slug']}", {"article": {"body": ayse_sentence}}, token=author_token)
+    assert status == 200, f"ön koşul: makale güncellenemedi ({status}, {body})"
+    exported = _export(api, ali_token)
+    assert exported.get("highlights") == [{**_ref(article), "text": ali_sentence}]  # AC-data-export-031/1
+    assert ayse_sentence not in _text(exported)  # AC-data-export-031/2
+
+
 # Anketleri ve oyları dışa aktarma
 
 
