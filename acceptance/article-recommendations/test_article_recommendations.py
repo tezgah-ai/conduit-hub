@@ -67,11 +67,15 @@ def _block(api, token, username):
 
 
 def _scene(api):
-    """`ali`, takipçisi `veli` ve `ali`'nin yayımlanmış makalesi."""
+    """`ali`, takipçisi `veli` ve `ali`'nin yayımlanmış makalesi.
+
+    Makale takipten önce yayımlanır: böylece `veli`'nin bu makale için `article` bildirimi olmaz ve
+    bildirim listesinde yalnızca senaryonun ürettiği bildirimler bulunur.
+    """
     ali, ali_token = _register(api, "ali")
     veli, veli_token = _register(api, "veli")
-    _follow(api, veli_token, ali)
     article = _create_article(api, ali_token)
+    _follow(api, veli_token, ali)
     return {
         "ali": ali,
         "ali_token": ali_token,
