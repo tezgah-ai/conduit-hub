@@ -148,5 +148,5 @@ Web uygulaması, editörde yer tutucusu `İçerik uyarısı (isteğe bağlı)` o
 #### Scenario: AC-content-warnings-022 Uzun uyarı editörde reddedilir
 - **GIVEN** yazar editörde zorunlu alanları doldurmuştur
 - **WHEN** 201 karakterlik bir uyarıyla yayımlamayı dener
-- **THEN** `contentWarning is too long (maximum is 200 characters)` hatası görünür
+- **THEN** `.error-messages` listesinde `İçerik uyarısı en fazla 200 karakter olabilir` görünür
 - **AND** adres editörde kalır
