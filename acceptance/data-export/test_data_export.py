@@ -404,6 +404,21 @@ def test_export_notification_preferences(api, record_property):
     assert [preferences.get(kind) for kind in others] == [True] * 7  # AC-data-export-021/2
 
 
+# Okuma hedefini dışa aktarma
+
+
+def test_export_weekly_reading_goal(api, record_property):
+    record_property("wi", "AC-data-export-036")
+    _, ali_token = _register(api, "ali")
+    _, ayse_token = _register(api, "ayse")
+    status, body = api.put("/api/user/reading-goal", {"goal": 5}, token=ali_token)
+    assert status == 200, f"ön koşul: okuma hedefi kaydedilemedi ({status}, {body})"
+    ali = _export(api, ali_token)
+    ayse = _export(api, ayse_token)
+    assert ali.get("weeklyReadingGoal") == 5  # AC-data-export-036/1
+    assert ayse.get("weeklyReadingGoal", "alan yok") is None  # AC-data-export-036/2
+
+
 # Gönderilen yazı önerilerini dışa aktarma
 
 
@@ -627,6 +642,21 @@ def test_export_reading_history(api, record_property):
     keys = ["readAt", "slug", "title"]
     assert items == [(keys, x["slug"], x["title"], read_at[x["slug"]]) for x in (b, a)]  # AC-data-export-033/1
     assert exported.get("keepReadingHistory") is False  # AC-data-export-033/2
+
+
+# Profil adreslerini dışa aktarma
+
+
+def test_export_profile_links(api, record_property):
+    record_property("wi", "AC-data-export-038")
+    _, ali_token = _register(api, "ali")
+    _, veli_token = _register(api, "veli")
+    links = [{"name": name, "url": f"https://ornek.test/{_unique('adres')}"} for name in ("Blog", "Kod")]
+    status, body = api.put("/api/user", {"user": {"links": links}}, token=ali_token)
+    assert status == 200, f"ön koşul: profil adresleri kaydedilemedi ({status}, {body})"
+    ali, veli = _export(api, ali_token), _export(api, veli_token)
+    assert ali.get("links") == links  # AC-data-export-038/1
+    assert veli.get("links", "alan yok") == []  # AC-data-export-038/2
 
 
 # Anketleri ve oyları dışa aktarma
