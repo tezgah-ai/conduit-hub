@@ -1,0 +1,117 @@
+schema: factory/trace@1
+scenarios:
+  AC-article-recommendations-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_recommendation_with_note_notifies_recipient, file: acceptance/article-recommendations/test_article_recommendations.py}
+      - {line: 2, kind: positive, test: test_recommendation_with_note_notifies_recipient, file: acceptance/article-recommendations/test_article_recommendations.py}
+      - {line: 3, kind: positive, test: test_recommendation_with_note_notifies_recipient, file: acceptance/article-recommendations/test_article_recommendations.py}
+      - {line: 4, kind: positive, test: test_recommendation_with_note_notifies_recipient, file: acceptance/article-recommendations/test_article_recommendations.py}
+  AC-article-recommendations-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_note_is_optional, file: acceptance/article-recommendations/test_article_recommendations.py}
+      - {line: 2, kind: positive, test: test_note_is_optional, file: acceptance/article-recommendations/test_article_recommendations.py}
+  AC-article-recommendations-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_recipient_must_be_follower, file: acceptance/article-recommendations/test_article_recommendations.py}
+      - {line: 2, kind: positive, test: test_recipient_must_be_follower, file: acceptance/article-recommendations/test_article_recommendations.py}
+      - {line: 3, kind: negative, test: test_recipient_must_be_follower, file: acceptance/article-recommendations/test_article_recommendations.py}
+  AC-article-recommendations-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_recommendation_with_block, file: acceptance/article-recommendations/test_article_recommendations.py}
+      - {line: 2, kind: negative, test: test_recommendation_with_block, file: acceptance/article-recommendations/test_article_recommendations.py}
+  AC-article-recommendations-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_second_recommendation_is_rejected, file: acceptance/article-recommendations/test_article_recommendations.py}
+      - {line: 2, kind: positive, test: test_second_recommendation_is_rejected, file: acceptance/article-recommendations/test_article_recommendations.py}
+      - {line: 3, kind: positive, test: test_second_recommendation_is_rejected, file: acceptance/article-recommendations/test_article_recommendations.py}
+  AC-article-recommendations-006:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_concurrent_recommendations, file: acceptance/article-recommendations/test_article_recommendations.py}
+      - {line: 2, kind: positive, test: test_concurrent_recommendations, file: acceptance/article-recommendations/test_article_recommendations.py}
+  AC-article-recommendations-007:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_daily_limit, file: acceptance/article-recommendations/test_article_recommendations.py}
+      - {line: 2, kind: positive, test: test_daily_limit, file: acceptance/article-recommendations/test_article_recommendations.py}
+  AC-article-recommendations-008:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_missing_and_wrong_type_fields, file: acceptance/article-recommendations/test_article_recommendations.py}
+      - {line: 2, kind: positive, test: test_missing_and_wrong_type_fields, file: acceptance/article-recommendations/test_article_recommendations.py}
+  AC-article-recommendations-009:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_note_length_limit, file: acceptance/article-recommendations/test_article_recommendations.py}
+      - {line: 2, kind: positive, test: test_note_length_limit, file: acceptance/article-recommendations/test_article_recommendations.py}
+  AC-article-recommendations-010:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_draft_and_missing_article, file: acceptance/article-recommendations/test_article_recommendations.py}
+      - {line: 2, kind: positive, test: test_draft_and_missing_article, file: acceptance/article-recommendations/test_article_recommendations.py}
+  AC-article-recommendations-011:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_requests_without_session, file: acceptance/article-recommendations/test_article_recommendations.py}
+      - {line: 2, kind: positive, test: test_requests_without_session, file: acceptance/article-recommendations/test_article_recommendations.py}
+  AC-article-recommendations-012:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_follower_list, file: acceptance/article-recommendations/test_article_recommendations.py}
+      - {line: 2, kind: positive, test: test_follower_list, file: acceptance/article-recommendations/test_article_recommendations.py}
+      - {line: 3, kind: positive, test: test_follower_list, file: acceptance/article-recommendations/test_article_recommendations.py}
+  AC-article-recommendations-013:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_recipient_with_recommendations_disabled, file: acceptance/article-recommendations/test_article_recommendations.py}
+      - {line: 2, kind: positive, test: test_recipient_with_recommendations_disabled, file: acceptance/article-recommendations/test_article_recommendations.py}
+      - {line: 3, kind: negative, test: test_recipient_with_recommendations_disabled, file: acceptance/article-recommendations/test_article_recommendations.py}
+  AC-article-recommendations-014:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_sender_deletes_account, file: acceptance/article-recommendations/test_article_recommendations.py}
+      - {line: 2, kind: negative, test: test_sender_deletes_account, file: acceptance/article-recommendations/test_article_recommendations.py}
+  AC-article-recommendations-015:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_send_from_panel, file: acceptance/article-recommendations/test_article_recommendations.py}
+      - {line: 2, kind: positive, test: test_send_from_panel, file: acceptance/article-recommendations/test_article_recommendations.py}
+      - {line: 3, kind: positive, test: test_send_from_panel, file: acceptance/article-recommendations/test_article_recommendations.py}
+      - {line: 4, kind: positive, test: test_send_from_panel, file: acceptance/article-recommendations/test_article_recommendations.py}
+  AC-article-recommendations-016:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_no_button_for_visitor_and_draft, file: acceptance/article-recommendations/test_article_recommendations.py}
+  AC-article-recommendations-017:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_user_without_followers, file: acceptance/article-recommendations/test_article_recommendations.py}
+      - {line: 2, kind: negative, test: test_user_without_followers, file: acceptance/article-recommendations/test_article_recommendations.py}
+  AC-article-recommendations-018:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_panel_on_phone, file: acceptance/article-recommendations/test_article_recommendations.py}
+      - {line: 2, kind: negative, test: test_panel_on_phone, file: acceptance/article-recommendations/test_article_recommendations.py}
+  AC-article-recommendations-019:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_long_note_message, file: acceptance/article-recommendations/test_article_recommendations.py}
+      - {line: 2, kind: positive, test: test_long_note_message, file: acceptance/article-recommendations/test_article_recommendations.py}
+  AC-article-recommendations-020:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_notification_leads_to_article, file: acceptance/article-recommendations/test_article_recommendations.py}
+      - {line: 2, kind: positive, test: test_notification_leads_to_article, file: acceptance/article-recommendations/test_article_recommendations.py}
+      - {line: 3, kind: positive, test: test_notification_leads_to_article, file: acceptance/article-recommendations/test_article_recommendations.py}
+  AC-article-recommendations-021:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_panel_spacing, file: acceptance/article-recommendations/test_article_recommendations.py}
+      - {line: 2, kind: positive, test: test_panel_spacing, file: acceptance/article-recommendations/test_article_recommendations.py}
+      - {line: 3, kind: positive, test: test_panel_spacing, file: acceptance/article-recommendations/test_article_recommendations.py}
+      - {line: 4, kind: positive, test: test_panel_spacing, file: acceptance/article-recommendations/test_article_recommendations.py}
