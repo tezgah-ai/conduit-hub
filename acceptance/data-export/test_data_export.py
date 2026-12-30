@@ -441,6 +441,20 @@ def test_export_series_name(api, record_property):
     assert exported[without_series["slug"]].get("series", "alan yok") is None  # AC-data-export-019/2
 
 
+# İçerik uyarısını dışa aktarma
+
+
+def test_export_content_warning(api, record_property):
+    record_property("wi", "AC-data-export-034")
+    _, token = _register(api)
+    warning = _unique("uyari")
+    warned = _create_article(api, token, contentWarning=warning)
+    plain = _create_article(api, token)
+    exported = {article["slug"]: article for article in _export(api, token)["articles"]}
+    assert exported[warned["slug"]].get("contentWarning") == warning  # AC-data-export-034/1
+    assert exported[plain["slug"]].get("contentWarning", "alan yok") is None  # AC-data-export-034/2
+
+
 # Takip edilen etiketleri dışa aktarma
 
 
