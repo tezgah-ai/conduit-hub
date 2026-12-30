@@ -404,6 +404,21 @@ def test_export_notification_preferences(api, record_property):
     assert [preferences.get(kind) for kind in others] == [True] * 7  # AC-data-export-021/2
 
 
+# Okuma hedefini dışa aktarma
+
+
+def test_export_weekly_reading_goal(api, record_property):
+    record_property("wi", "AC-data-export-036")
+    _, ali_token = _register(api, "ali")
+    _, ayse_token = _register(api, "ayse")
+    status, body = api.put("/api/user/reading-goal", {"goal": 5}, token=ali_token)
+    assert status == 200, f"ön koşul: okuma hedefi kaydedilemedi ({status}, {body})"
+    ali = _export(api, ali_token)
+    ayse = _export(api, ayse_token)
+    assert ali.get("weeklyReadingGoal") == 5  # AC-data-export-036/1
+    assert ayse.get("weeklyReadingGoal", "alan yok") is None  # AC-data-export-036/2
+
+
 # Gönderilen yazı önerilerini dışa aktarma
 
 
@@ -629,6 +644,21 @@ def test_export_reading_history(api, record_property):
     assert exported.get("keepReadingHistory") is False  # AC-data-export-033/2
 
 
+# Profil adreslerini dışa aktarma
+
+
+def test_export_profile_links(api, record_property):
+    record_property("wi", "AC-data-export-038")
+    _, ali_token = _register(api, "ali")
+    _, veli_token = _register(api, "veli")
+    links = [{"name": name, "url": f"https://ornek.test/{_unique('adres')}"} for name in ("Blog", "Kod")]
+    status, body = api.put("/api/user", {"user": {"links": links}}, token=ali_token)
+    assert status == 200, f"ön koşul: profil adresleri kaydedilemedi ({status}, {body})"
+    ali, veli = _export(api, ali_token), _export(api, veli_token)
+    assert ali.get("links") == links  # AC-data-export-038/1
+    assert veli.get("links", "alan yok") == []  # AC-data-export-038/2
+
+
 # Anketleri ve oyları dışa aktarma
 
 
@@ -661,6 +691,26 @@ def test_export_polls_and_votes(api, record_property):
     articles = {article["slug"]: article for article in exported["articles"]}
     assert (articles[own["slug"]].get("poll") or {}).get("options") == ["Go", "Rust"]  # AC-data-export-027/1
     assert exported.get("pollVotes") == [{"question": question, "option": "Evet", "article": _ref(voted)}]  # AC-data-export-027/2
+
+
+# Yazı tepkilerini dışa aktarma
+
+
+def test_export_reactions(api, record_property):
+    record_property("wi", "AC-data-export-037")
+    _, ali_token = _register(api, "ali")
+    _, veli_token = _register(api, "veli")
+    _, ayse_token = _register(api, "ayse")
+    article = _create_article(api, veli_token)
+    for token, reaction_type in ((ali_token, "moved"), (ayse_token, "funny")):
+        status, body = api.put(
+            f"/api/articles/{article['slug']}/reactions", {"reaction": {"type": reaction_type}}, token=token
+        )
+        assert status == 200, f"ön koşul: tepki verilemedi ({status}, {body})"
+    items = _export(api, ali_token).get("reactions") or []
+    assert len(items) == 1  # AC-data-export-037/1
+    assert items[0].get("type") == "moved"  # AC-data-export-037/2
+    assert items[0].get("article") == _ref(article)  # AC-data-export-037/3
 
 
 # Dışa aktarma yalnızca sahibine aittir
