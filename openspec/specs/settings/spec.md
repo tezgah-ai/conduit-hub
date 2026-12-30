@@ -7,7 +7,7 @@ Giriş yapmış kullanıcının kendi bilgilerini API ve `/settings` sayfası ü
 ## Requirements
 
 ### Requirement: Kullanıcı bilgilerini güncelleme
-Sistem, geçerli token taşıyan `PUT /api/user` isteğinde yalnızca `user` nesnesinde gönderilen `email`, `username`, `password`, `image`, `bio` ve `hideCovers` alanlarını değiştirmeli ve güncel User döndürmelidir (SHALL). `bio` ve `image` için `null` ya da boş string değeri `null` olarak saklanmalıdır (MUST). Gönderilmeyen alanlar değişmemelidir (MUST NOT).
+Sistem, geçerli token taşıyan `PUT /api/user` isteğinde yalnızca `user` nesnesinde gönderilen `email`, `username`, `password`, `image`, `bio`, `hideCovers` ve `links` alanlarını değiştirmeli ve güncel User döndürmelidir (SHALL). `bio` ve `image` için `null` ya da boş string değeri `null` olarak saklanmalıdır (MUST). Gönderilmeyen alanlar değişmemelidir (MUST NOT).
 
 #### Scenario: AC-settings-001 Gönderilen alanlar değişir
 - **GIVEN** `jake` kullanıcısı giriş yapmıştır
