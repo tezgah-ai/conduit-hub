@@ -261,6 +261,21 @@ scenarios:
     level: ui
     then:
       - {line: 1, kind: negative, test: test_link_ignores_multiline_selection, file: acceptance/editor/test_editor.py}
+  AC-editor-061:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_link_with_brackets_returns_to_text, file: acceptance/editor/test_editor.py}
+      - {line: 2, kind: positive, test: test_link_with_brackets_returns_to_text, file: acceptance/editor/test_editor.py}
+  AC-editor-062:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_link_on_address_of_image_link_keeps_image, file: acceptance/editor/test_editor.py}
+      - {line: 2, kind: positive, test: test_link_on_address_of_image_link_keeps_image, file: acceptance/editor/test_editor.py}
+  AC-editor-063:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_link_on_image_of_image_link_keeps_image, file: acceptance/editor/test_editor.py}
+      - {line: 2, kind: positive, test: test_link_on_image_of_image_link_keeps_image, file: acceptance/editor/test_editor.py}
   AC-editor-054:
     level: ui
     then:

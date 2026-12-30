@@ -125,3 +125,21 @@ scenarios:
         kind: positive
         test: test_unknown_section_stays_at_top
         file: acceptance/section-links/test_section_links.py
+  AC-section-links-012:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_reader_scrolled_up_is_not_pulled_back
+        file: acceptance/section-links/test_section_links.py
+  AC-section-links-013:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_reader_scrolled_down_is_not_pulled_back
+        file: acceptance/section-links/test_section_links.py
+      - line: 2
+        kind: negative
+        test: test_reader_scrolled_down_is_not_pulled_back
+        file: acceptance/section-links/test_section_links.py
