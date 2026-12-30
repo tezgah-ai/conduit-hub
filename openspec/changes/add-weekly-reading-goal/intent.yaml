@@ -1,0 +1,11 @@
+schema: factory/intent@1
+work_item: WI-01MB4GWSZ8M4D89R719MVK854K
+issue: 643
+change_id: add-weekly-reading-goal
+repos: [conduit-api, conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
+depends_on: []
