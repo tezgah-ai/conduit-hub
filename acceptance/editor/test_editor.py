@@ -1107,6 +1107,38 @@ def test_link_ignores_multiline_selection(page, api, record_property):
     expect(_field(page, "body")).to_have_value(text)  # AC-editor-053/1
 
 
+# Köşeli parantezli ve resimli linkler
+
+
+def _press_link_inside(page, api, text, word):
+    """Gövdeye `text` yazar, imleci `word` metninin ortasına koyar ve `Link` butonuna basar."""
+    _open_editor_with_body(page, api, text)
+    cursor = text.index(word) + len(word) // 2
+    _select(page, cursor, cursor)
+    _press(page, "Link")
+
+
+def test_link_with_brackets_returns_to_text(page, api, record_property):
+    record_property("wi", "AC-editor-061")
+    _press_link_inside(page, api, "Bak [[1] kaynak](https://a.com) burada", "kaynak")
+    expect(_field(page, "body")).to_have_value("Bak [1] kaynak burada")  # AC-editor-061/1
+    assert _selected_after(page, "[1] kaynak") == "[1] kaynak"  # AC-editor-061/2
+
+
+def test_link_on_address_of_image_link_keeps_image(page, api, record_property):
+    record_property("wi", "AC-editor-062")
+    _press_link_inside(page, api, "[![kedi](r.png)](https://b.com)", "https://b.com")
+    expect(_field(page, "body")).to_have_value("![kedi](r.png)")  # AC-editor-062/1
+    assert _selected_after(page, "![kedi](r.png)") == "![kedi](r.png)"  # AC-editor-062/2
+
+
+def test_link_on_image_of_image_link_keeps_image(page, api, record_property):
+    record_property("wi", "AC-editor-063")
+    _press_link_inside(page, api, "[![kedi](r.png)](https://b.com)", "kedi")
+    expect(_field(page, "body")).to_have_value("![kedi](r.png)")  # AC-editor-063/1
+    assert _selected_after(page, "![kedi](r.png)") == "![kedi](r.png)"  # AC-editor-063/2
+
+
 # Düğmeyle yapılan değişiklik yazmak gibidir
 
 
