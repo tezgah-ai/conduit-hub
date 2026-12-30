@@ -386,7 +386,8 @@ def test_publish_from_profile(page, api, record_property):
     page.evaluate("() => { window.__sameDocument = true; }")
     _textarea(page).fill(TEXT)
     _publish_button(page).click()
-    expect(_announcement(page).filter(has_text=TEXT)).to_be_visible()  # AC-announcements-017/1
+    expect(_announcement(page)).to_be_visible()
+    expect(_announcement(page)).to_contain_text(TEXT, use_inner_text=True)  # AC-announcements-017/1
     assert page.evaluate("() => window.__sameDocument === true"), "sayfa yenilendi"
     expect(_textarea(page)).to_have_value("")  # AC-announcements-017/2
     expect(page.get_by_text(HELP, exact=True)).to_be_visible()  # AC-announcements-017/3
@@ -397,7 +398,8 @@ def test_delete_from_profile(page, api, record_property):
     username, token = _register(api)
     _publish(api, token)
     _open_with_token(page, token, f"/profile/{username}")
-    expect(_announcement(page).filter(has_text=TEXT)).to_be_visible()
+    expect(_announcement(page)).to_be_visible()
+    expect(_announcement(page)).to_contain_text(TEXT, use_inner_text=True)
     with page.expect_response(_is_delete_response):
         _delete_button(page).click()
     expect(_announcement(page)).to_have_count(0)  # AC-announcements-018/1
@@ -416,16 +418,21 @@ def test_limit_and_length_messages(page, api, record_property):
     username, token = _register(api)
     _publish(api, token)
     _open_with_token(page, token, f"/profile/{username}")
-    expect(_announcement(page).filter(has_text=TEXT)).to_be_visible()
+    expect(_announcement(page)).to_be_visible()
+    expect(_announcement(page)).to_contain_text(TEXT, use_inner_text=True)
     _textarea(page).fill("ikinci")
     with page.expect_response(_is_publish_response):
         _publish_button(page).click()
-    expect(_error(page, "24 saatte en fazla bir duyuru yazabilirsiniz")).to_be_visible()  # AC-announcements-019/1
+    daily_limit = "24 saatte en fazla bir duyuru yazabilirsiniz"
+    expect(_error(page, daily_limit)).to_be_visible()
+    expect(_error(page, daily_limit)).to_have_text(daily_limit, use_inner_text=True)  # AC-announcements-019/1
     expect(_textarea(page)).to_have_value("ikinci")  # AC-announcements-019/2
     _textarea(page).fill("a" * 281)
     with page.expect_response(_is_publish_response):
         _publish_button(page).click()
-    expect(_error(page, "Metin en fazla 280 karakter olabilir")).to_be_visible()  # AC-announcements-019/3
+    too_long = "Metin en fazla 280 karakter olabilir"
+    expect(_error(page, too_long)).to_be_visible()
+    expect(_error(page, too_long)).to_have_text(too_long, use_inner_text=True)  # AC-announcements-019/3
 
 
 # Başkasının profilinde duyuru
@@ -454,7 +461,8 @@ def test_long_text_on_narrow_screen(page, api, record_property):
     _publish(api, author_token, text)
     page.set_viewport_size({"width": 360, "height": 800})
     page.goto(f"/profile/{author}")
-    expect(_announcement(page).filter(has_text=text)).to_be_visible()
+    expect(_announcement(page)).to_be_visible()
+    expect(_announcement(page)).to_contain_text(text, use_inner_text=True)
     page.wait_for_timeout(500)  # yerleşim otursun
     overflow = page.evaluate("() => document.documentElement.scrollWidth - document.documentElement.clientWidth")
     assert overflow <= 0  # AC-announcements-021/1
@@ -469,7 +477,7 @@ def test_notification_item_links_to_profile(page, api, base_url, record_property
     _publish(api, author_token, TEXT)
     _open_with_token(page, follower_token, "/notifications")
     link = page.locator(".notification-item a")
-    expect(link).to_have_text(f"{author} bir duyuru yayımladı: {TEXT}")  # AC-announcements-022/1
     expect(link).to_be_visible()
+    expect(link).to_have_text(f"{author} bir duyuru yayımladı: {TEXT}", use_inner_text=True)  # AC-announcements-022/1
     link.click()
     expect(page).to_have_url(_url(base_url, f"/profile/{author}"))  # AC-announcements-022/2
