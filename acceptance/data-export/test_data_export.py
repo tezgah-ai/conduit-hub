@@ -693,6 +693,26 @@ def test_export_polls_and_votes(api, record_property):
     assert exported.get("pollVotes") == [{"question": question, "option": "Evet", "article": _ref(voted)}]  # AC-data-export-027/2
 
 
+# Yazı tepkilerini dışa aktarma
+
+
+def test_export_reactions(api, record_property):
+    record_property("wi", "AC-data-export-037")
+    _, ali_token = _register(api, "ali")
+    _, veli_token = _register(api, "veli")
+    _, ayse_token = _register(api, "ayse")
+    article = _create_article(api, veli_token)
+    for token, reaction_type in ((ali_token, "moved"), (ayse_token, "funny")):
+        status, body = api.put(
+            f"/api/articles/{article['slug']}/reactions", {"reaction": {"type": reaction_type}}, token=token
+        )
+        assert status == 200, f"ön koşul: tepki verilemedi ({status}, {body})"
+    items = _export(api, ali_token).get("reactions") or []
+    assert len(items) == 1  # AC-data-export-037/1
+    assert items[0].get("type") == "moved"  # AC-data-export-037/2
+    assert items[0].get("article") == _ref(article)  # AC-data-export-037/3
+
+
 # Dışa aktarma yalnızca sahibine aittir
 
 
