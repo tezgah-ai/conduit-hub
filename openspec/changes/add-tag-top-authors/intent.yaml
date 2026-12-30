@@ -1,0 +1,11 @@
+schema: factory/intent@1
+work_item: WI-01MB4GXKZ772DNHZX2YHRKS482
+issue: 647
+change_id: add-tag-top-authors
+repos: [conduit-api, conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
+depends_on: []
