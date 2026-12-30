@@ -1,0 +1,81 @@
+schema: factory/trace@1
+scenarios:
+  AC-reading-goal-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_set_goal, file: acceptance/reading-goal/test_reading_goal.py}
+      - {line: 2, kind: positive, test: test_set_goal, file: acceptance/reading-goal/test_reading_goal.py}
+  AC-reading-goal-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_user_without_goal, file: acceptance/reading-goal/test_reading_goal.py}
+      - {line: 2, kind: positive, test: test_user_without_goal, file: acceptance/reading-goal/test_reading_goal.py}
+  AC-reading-goal-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_reads_after_disabling_history_are_not_counted, file: acceptance/reading-goal/test_reading_goal.py}
+      - {line: 2, kind: positive, test: test_reads_after_disabling_history_are_not_counted, file: acceptance/reading-goal/test_reading_goal.py}
+  AC-reading-goal-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_count_follows_reading_history, file: acceptance/reading-goal/test_reading_goal.py}
+      - {line: 2, kind: positive, test: test_count_follows_reading_history, file: acceptance/reading-goal/test_reading_goal.py}
+  AC-reading-goal-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_change_and_remove_goal, file: acceptance/reading-goal/test_reading_goal.py}
+      - {line: 2, kind: positive, test: test_change_and_remove_goal, file: acceptance/reading-goal/test_reading_goal.py}
+      - {line: 3, kind: positive, test: test_change_and_remove_goal, file: acceptance/reading-goal/test_reading_goal.py}
+  AC-reading-goal-006:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_boundary_values, file: acceptance/reading-goal/test_reading_goal.py}
+      - {line: 2, kind: positive, test: test_boundary_values, file: acceptance/reading-goal/test_reading_goal.py}
+  AC-reading-goal-007:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_invalid_values, file: acceptance/reading-goal/test_reading_goal.py}
+      - {line: 2, kind: positive, test: test_invalid_values, file: acceptance/reading-goal/test_reading_goal.py}
+      - {line: 3, kind: positive, test: test_invalid_values, file: acceptance/reading-goal/test_reading_goal.py}
+  AC-reading-goal-008:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_others_cannot_see_goal, file: acceptance/reading-goal/test_reading_goal.py}
+      - {line: 2, kind: negative, test: test_others_cannot_see_goal, file: acceptance/reading-goal/test_reading_goal.py}
+  AC-reading-goal-009:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_goal_requires_token, file: acceptance/reading-goal/test_reading_goal.py}
+      - {line: 2, kind: positive, test: test_goal_requires_token, file: acceptance/reading-goal/test_reading_goal.py}
+  AC-reading-goal-010:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_set_goal_from_page, file: acceptance/reading-goal/test_reading_goal.py}
+      - {line: 2, kind: positive, test: test_set_goal_from_page, file: acceptance/reading-goal/test_reading_goal.py}
+      - {line: 3, kind: negative, test: test_set_goal_from_page, file: acceptance/reading-goal/test_reading_goal.py}
+  AC-reading-goal-011:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_goal_reached, file: acceptance/reading-goal/test_reading_goal.py}
+      - {line: 2, kind: positive, test: test_goal_reached, file: acceptance/reading-goal/test_reading_goal.py}
+  AC-reading-goal-012:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_change_and_remove_goal_from_page, file: acceptance/reading-goal/test_reading_goal.py}
+      - {line: 2, kind: negative, test: test_change_and_remove_goal_from_page, file: acceptance/reading-goal/test_reading_goal.py}
+      - {line: 3, kind: positive, test: test_change_and_remove_goal_from_page, file: acceptance/reading-goal/test_reading_goal.py}
+  AC-reading-goal-013:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_invalid_value_on_page, file: acceptance/reading-goal/test_reading_goal.py}
+      - {line: 2, kind: positive, test: test_invalid_value_on_page, file: acceptance/reading-goal/test_reading_goal.py}
+  AC-reading-goal-014:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_disabled_history_note, file: acceptance/reading-goal/test_reading_goal.py}
+      - {line: 2, kind: positive, test: test_disabled_history_note, file: acceptance/reading-goal/test_reading_goal.py}
+  AC-reading-goal-015:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_no_note_when_history_enabled, file: acceptance/reading-goal/test_reading_goal.py}
+      - {line: 2, kind: negative, test: test_no_note_when_history_enabled, file: acceptance/reading-goal/test_reading_goal.py}

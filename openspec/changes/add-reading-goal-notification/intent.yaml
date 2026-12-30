@@ -1,0 +1,17 @@
+schema: factory/intent@1
+work_item: WI-01MB4GZ4MQEK7PR4CQ4S057V2A
+issue: 649
+change_id: add-reading-goal-notification
+repos: [conduit-api, conduit-web]
+constraints: []
+criteria: []
+behavior_changes:
+  - {scenario: AC-notification-preferences-001, kind: modified}
+  - {scenario: AC-notification-preferences-002, kind: modified}
+  - {scenario: AC-notification-preferences-003, kind: modified}
+  - {scenario: AC-notification-preferences-011, kind: modified}
+  - {scenario: AC-data-export-021, kind: modified}
+nondeterministic: []
+open_questions: []
+depends_on:
+  - {issue: 643, reason: "Haftalık okuma hedefi olmadan ulaşılacak bir hedef ve bildirilecek bir an yoktur; issue de bu işin ondan sonra yapılmasını istiyor.", by: human}

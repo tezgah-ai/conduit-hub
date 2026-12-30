@@ -1,0 +1,105 @@
+schema: factory/trace@1
+scenarios:
+  AC-profile-links-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_add_links, file: acceptance/profile-links/test_profile-links.py}
+      - {line: 2, kind: positive, test: test_add_links, file: acceptance/profile-links/test_profile-links.py}
+  AC-profile-links-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_user_without_links, file: acceptance/profile-links/test_profile-links.py}
+      - {line: 2, kind: positive, test: test_user_without_links, file: acceptance/profile-links/test_profile-links.py}
+  AC-profile-links-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_reorder_links, file: acceptance/profile-links/test_profile-links.py}
+  AC-profile-links-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_remove_links, file: acceptance/profile-links/test_profile-links.py}
+      - {line: 2, kind: positive, test: test_remove_links, file: acceptance/profile-links/test_profile-links.py}
+  AC-profile-links-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_update_without_links_field, file: acceptance/profile-links/test_profile-links.py}
+  AC-profile-links-006:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_five_link_limit, file: acceptance/profile-links/test_profile-links.py}
+      - {line: 2, kind: positive, test: test_five_link_limit, file: acceptance/profile-links/test_profile-links.py}
+  AC-profile-links-007:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_blank_or_missing_fields, file: acceptance/profile-links/test_profile-links.py}
+      - {line: 2, kind: positive, test: test_blank_or_missing_fields, file: acceptance/profile-links/test_profile-links.py}
+  AC-profile-links-008:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_malformed_url, file: acceptance/profile-links/test_profile-links.py}
+  AC-profile-links-009:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_length_limits, file: acceptance/profile-links/test_profile-links.py}
+      - {line: 2, kind: positive, test: test_length_limits, file: acceptance/profile-links/test_profile-links.py}
+      - {line: 3, kind: positive, test: test_length_limits, file: acceptance/profile-links/test_profile-links.py}
+  AC-profile-links-010:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_wrong_type, file: acceptance/profile-links/test_profile-links.py}
+  AC-profile-links-011:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_edges_are_trimmed, file: acceptance/profile-links/test_profile-links.py}
+      - {line: 2, kind: positive, test: test_edges_are_trimmed, file: acceptance/profile-links/test_profile-links.py}
+  AC-profile-links-012:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_rejected_update_is_not_partially_applied, file: acceptance/profile-links/test_profile-links.py}
+      - {line: 2, kind: positive, test: test_rejected_update_is_not_partially_applied, file: acceptance/profile-links/test_profile-links.py}
+  AC-profile-links-013:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_visitor_sees_links, file: acceptance/profile-links/test_profile-links.py}
+      - {line: 2, kind: positive, test: test_visitor_sees_links, file: acceptance/profile-links/test_profile-links.py}
+  AC-profile-links-014:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_no_list_without_links, file: acceptance/profile-links/test_profile-links.py}
+  AC-profile-links-015:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_long_name_on_phone, file: acceptance/profile-links/test_profile-links.py}
+  AC-profile-links-016:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_add_links_in_settings, file: acceptance/profile-links/test_profile-links.py}
+      - {line: 2, kind: positive, test: test_add_links_in_settings, file: acceptance/profile-links/test_profile-links.py}
+  AC-profile-links-017:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_reorder_in_settings, file: acceptance/profile-links/test_profile-links.py}
+  AC-profile-links-018:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_remove_in_settings, file: acceptance/profile-links/test_profile-links.py}
+  AC-profile-links-019:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_no_more_rows_after_fifth, file: acceptance/profile-links/test_profile-links.py}
+      - {line: 2, kind: positive, test: test_no_more_rows_after_fifth, file: acceptance/profile-links/test_profile-links.py}
+  AC-profile-links-020:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_malformed_url_in_form, file: acceptance/profile-links/test_profile-links.py}
+      - {line: 2, kind: positive, test: test_malformed_url_in_form, file: acceptance/profile-links/test_profile-links.py}
+  AC-profile-links-021:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_empty_row_is_not_saved, file: acceptance/profile-links/test_profile-links.py}
+      - {line: 2, kind: negative, test: test_empty_row_is_not_saved, file: acceptance/profile-links/test_profile-links.py}
+  AC-profile-links-022:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_link_rows_on_phone, file: acceptance/profile-links/test_profile-links.py}
+      - {line: 2, kind: positive, test: test_link_rows_on_phone, file: acceptance/profile-links/test_profile-links.py}

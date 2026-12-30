@@ -1,0 +1,123 @@
+schema: factory/trace@1
+scenarios:
+  AC-article-reactions-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_react_to_article, file: acceptance/article-reactions/test_article_reactions.py}
+      - {line: 2, kind: positive, test: test_react_to_article, file: acceptance/article-reactions/test_article_reactions.py}
+      - {line: 3, kind: positive, test: test_react_to_article, file: acceptance/article-reactions/test_article_reactions.py}
+  AC-article-reactions-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_same_reaction_twice, file: acceptance/article-reactions/test_article_reactions.py}
+      - {line: 2, kind: positive, test: test_same_reaction_twice, file: acceptance/article-reactions/test_article_reactions.py}
+  AC-article-reactions-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_change_reaction, file: acceptance/article-reactions/test_article_reactions.py}
+      - {line: 2, kind: positive, test: test_change_reaction, file: acceptance/article-reactions/test_article_reactions.py}
+      - {line: 3, kind: positive, test: test_change_reaction, file: acceptance/article-reactions/test_article_reactions.py}
+  AC-article-reactions-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_remove_reaction_twice, file: acceptance/article-reactions/test_article_reactions.py}
+      - {line: 2, kind: positive, test: test_remove_reaction_twice, file: acceptance/article-reactions/test_article_reactions.py}
+      - {line: 3, kind: positive, test: test_remove_reaction_twice, file: acceptance/article-reactions/test_article_reactions.py}
+  AC-article-reactions-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_counts_are_public_and_mine_is_personal, file: acceptance/article-reactions/test_article_reactions.py}
+      - {line: 2, kind: positive, test: test_counts_are_public_and_mine_is_personal, file: acceptance/article-reactions/test_article_reactions.py}
+      - {line: 3, kind: positive, test: test_counts_are_public_and_mine_is_personal, file: acceptance/article-reactions/test_article_reactions.py}
+      - {line: 4, kind: negative, test: test_counts_are_public_and_mine_is_personal, file: acceptance/article-reactions/test_article_reactions.py}
+  AC-article-reactions-006:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_reaction_requires_token, file: acceptance/article-reactions/test_article_reactions.py}
+      - {line: 2, kind: positive, test: test_reaction_requires_token, file: acceptance/article-reactions/test_article_reactions.py}
+  AC-article-reactions-007:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_author_cannot_react_to_own_article, file: acceptance/article-reactions/test_article_reactions.py}
+      - {line: 2, kind: positive, test: test_author_cannot_react_to_own_article, file: acceptance/article-reactions/test_article_reactions.py}
+      - {line: 3, kind: negative, test: test_author_cannot_react_to_own_article, file: acceptance/article-reactions/test_article_reactions.py}
+  AC-article-reactions-008:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_draft_and_missing_article_are_not_found, file: acceptance/article-reactions/test_article_reactions.py}
+      - {line: 2, kind: positive, test: test_draft_and_missing_article_are_not_found, file: acceptance/article-reactions/test_article_reactions.py}
+  AC-article-reactions-009:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_missing_and_invalid_type, file: acceptance/article-reactions/test_article_reactions.py}
+      - {line: 2, kind: positive, test: test_missing_and_invalid_type, file: acceptance/article-reactions/test_article_reactions.py}
+      - {line: 3, kind: positive, test: test_missing_and_invalid_type, file: acceptance/article-reactions/test_article_reactions.py}
+  AC-article-reactions-010:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_cannot_react_to_blocked_author, file: acceptance/article-reactions/test_article_reactions.py}
+      - {line: 2, kind: positive, test: test_cannot_react_to_blocked_author, file: acceptance/article-reactions/test_article_reactions.py}
+      - {line: 3, kind: negative, test: test_cannot_react_to_blocked_author, file: acceptance/article-reactions/test_article_reactions.py}
+  AC-article-reactions-011:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_reaction_before_block_can_only_be_removed, file: acceptance/article-reactions/test_article_reactions.py}
+      - {line: 2, kind: positive, test: test_reaction_before_block_can_only_be_removed, file: acceptance/article-reactions/test_article_reactions.py}
+      - {line: 3, kind: positive, test: test_reaction_before_block_can_only_be_removed, file: acceptance/article-reactions/test_article_reactions.py}
+  AC-article-reactions-012:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_user_blocked_by_author_can_react, file: acceptance/article-reactions/test_article_reactions.py}
+      - {line: 2, kind: positive, test: test_user_blocked_by_author_can_react, file: acceptance/article-reactions/test_article_reactions.py}
+  AC-article-reactions-013:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_reaction_creates_no_notification, file: acceptance/article-reactions/test_article_reactions.py}
+  AC-article-reactions-014:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_deleted_account_reaction_is_not_counted, file: acceptance/article-reactions/test_article_reactions.py}
+  AC-article-reactions-015:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_react_on_page, file: acceptance/article-reactions/test_article_reactions.py}
+      - {line: 2, kind: positive, test: test_react_on_page, file: acceptance/article-reactions/test_article_reactions.py}
+      - {line: 3, kind: positive, test: test_react_on_page, file: acceptance/article-reactions/test_article_reactions.py}
+  AC-article-reactions-016:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_change_and_remove_on_page, file: acceptance/article-reactions/test_article_reactions.py}
+      - {line: 2, kind: positive, test: test_change_and_remove_on_page, file: acceptance/article-reactions/test_article_reactions.py}
+  AC-article-reactions-017:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_visitor_is_sent_to_login, file: acceptance/article-reactions/test_article_reactions.py}
+  AC-article-reactions-018:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_author_sees_counts_only_and_draft_has_no_area, file: acceptance/article-reactions/test_article_reactions.py}
+      - {line: 2, kind: negative, test: test_author_sees_counts_only_and_draft_has_no_area, file: acceptance/article-reactions/test_article_reactions.py}
+      - {line: 3, kind: negative, test: test_author_sees_counts_only_and_draft_has_no_area, file: acceptance/article-reactions/test_article_reactions.py}
+  AC-article-reactions-019:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_blocked_reaction_on_page, file: acceptance/article-reactions/test_article_reactions.py}
+      - {line: 2, kind: negative, test: test_blocked_reaction_on_page, file: acceptance/article-reactions/test_article_reactions.py}
+  AC-article-reactions-020:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_failed_reaction_on_page, file: acceptance/article-reactions/test_article_reactions.py}
+      - {line: 2, kind: positive, test: test_failed_reaction_on_page, file: acceptance/article-reactions/test_article_reactions.py}
+  AC-article-reactions-021:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_reactions_on_phone, file: acceptance/article-reactions/test_article_reactions.py}
+      - {line: 2, kind: negative, test: test_reactions_on_phone, file: acceptance/article-reactions/test_article_reactions.py}
+  AC-article-reactions-022:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_reactions_are_readable_in_dark_theme, file: acceptance/article-reactions/test_article_reactions.py}
+  AC-article-reactions-023:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_reactions_are_not_printed, file: acceptance/article-reactions/test_article_reactions.py}
