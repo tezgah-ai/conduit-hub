@@ -261,6 +261,21 @@ scenarios:
     level: ui
     then:
       - {line: 1, kind: negative, test: test_link_ignores_multiline_selection, file: acceptance/editor/test_editor.py}
+  AC-editor-061:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_link_with_brackets_returns_to_text, file: acceptance/editor/test_editor.py}
+      - {line: 2, kind: positive, test: test_link_with_brackets_returns_to_text, file: acceptance/editor/test_editor.py}
+  AC-editor-062:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_link_on_address_of_image_link_keeps_image, file: acceptance/editor/test_editor.py}
+      - {line: 2, kind: positive, test: test_link_on_address_of_image_link_keeps_image, file: acceptance/editor/test_editor.py}
+  AC-editor-063:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_link_on_image_of_image_link_keeps_image, file: acceptance/editor/test_editor.py}
+      - {line: 2, kind: positive, test: test_link_on_image_of_image_link_keeps_image, file: acceptance/editor/test_editor.py}
   AC-editor-054:
     level: ui
     then:
@@ -270,3 +285,29 @@ scenarios:
     then:
       - {line: 1, kind: positive, test: test_preview_and_stored_copy_see_button_change, file: acceptance/editor/test_editor.py}
       - {line: 2, kind: positive, test: test_preview_and_stored_copy_see_button_change, file: acceptance/editor/test_editor.py}
+  AC-editor-056:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_manually_published_draft_text_comes_back, file: acceptance/editor/test_editor.py}
+      - {line: 2, kind: positive, test: test_manually_published_draft_text_comes_back, file: acceptance/editor/test_editor.py}
+      - {line: 3, kind: positive, test: test_manually_published_draft_text_comes_back, file: acceptance/editor/test_editor.py}
+  AC-editor-057:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_text_of_due_scheduled_article_comes_back, file: acceptance/editor/test_editor.py}
+      - {line: 2, kind: negative, test: test_text_of_due_scheduled_article_comes_back, file: acceptance/editor/test_editor.py}
+  AC-editor-058:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_restored_text_is_saved_to_published_article, file: acceptance/editor/test_editor.py}
+      - {line: 2, kind: negative, test: test_restored_text_is_saved_to_published_article, file: acceptance/editor/test_editor.py}
+  AC-editor-059:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_discard_keeps_published_text, file: acceptance/editor/test_editor.py}
+      - {line: 2, kind: negative, test: test_discard_keeps_published_text, file: acceptance/editor/test_editor.py}
+  AC-editor-060:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_publish_time_difference_alone_shows_no_notice, file: acceptance/editor/test_editor.py}
+      - {line: 2, kind: positive, test: test_publish_time_difference_alone_shows_no_notice, file: acceptance/editor/test_editor.py}

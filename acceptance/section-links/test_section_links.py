@@ -353,3 +353,71 @@ def test_unknown_section_stays_at_top(page, api, record_property):
         page.wait_for_timeout(1000)  # gecikmeli bir kaydırma varsa görünsün
         positions[fragment] = _scroll_y(page)
     assert positions == {"#yok": 0, "#%E0%A4%A": 0}  # AC-section-links-011/2
+
+
+# Okuyan kaydırma çubuğuyla uzaklaşır
+
+
+def _open_section_with_held_image(page, api):
+    """Başlığın üstündeki resim bekletilirken bölüm adresini açar -> resmi yükleten fonksiyon."""
+    path = f"/{_unique('resim')}.svg"
+    article = _new_article(api, body=f"![Harita]({path})\n\n## Kurulum\n\n{FILLER}")
+    svg = (
+        '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1200" viewBox="0 0 800 1200">'
+        '<rect width="800" height="1200" fill="#2a7"/></svg>'
+    )
+    held = []
+    page.route(f"**{path}", lambda route: held.append(route))
+    page.set_viewport_size(DESKTOP)
+    page.goto(f"/article/{article['slug']}#kurulum", wait_until="domcontentloaded")
+    heading = _heading(page)
+    expect(heading).to_be_in_viewport()
+    page.wait_for_timeout(1000)  # resim dışındaki içerik ve ilk hizalama tamamlansın
+    _settled_top(page, heading)
+    expect(heading).to_be_in_viewport()
+    assert _scroll_y(page) > 0, "ön koşul: sayfa başlığa kaydırılmadı"
+    assert held, "ön koşul: gövde resmi istenmedi"
+
+    def load_image():
+        height = page.evaluate("() => document.documentElement.scrollHeight")
+        for route in held:
+            route.fulfill(status=200, content_type="image/svg+xml", body=svg)
+        page.wait_for_function(
+            "before => document.documentElement.scrollHeight > before + 400", arg=height
+        )
+
+    return load_image
+
+
+def _drag_scrollbar_to(page, top):
+    """Kaydırma çubuğu gibi kaydırır: sayfaya tekerlek, dokunma, fare ya da tuş olayı gitmez, yalnızca `scroll`.
+
+    Headless tarayıcıda sürüklenebilen bir kaydırma çubuğu yoktur.
+    """
+    page.evaluate("top => window.scrollTo({top, behavior: 'instant'})", top)
+
+
+def test_reader_scrolled_up_is_not_pulled_back(page, api, record_property):
+    record_property("wi", "AC-section-links-012")
+    load_image = _open_section_with_held_image(page, api)
+    _drag_scrollbar_to(page, 0)
+    page.wait_for_timeout(500)
+    assert _scroll_y(page) == 0, "ön koşul: sayfa en üste gitmedi"
+    load_image()
+    page.wait_for_timeout(1000)
+    assert _scroll_y(page) == 0  # AC-section-links-012/1
+
+
+def test_reader_scrolled_down_is_not_pulled_back(page, api, record_property):
+    record_property("wi", "AC-section-links-013")
+    load_image = _open_section_with_held_image(page, api)
+    last = page.locator(".article-content p").last
+    target = last.evaluate("element => element.getBoundingClientRect().top + window.scrollY - window.innerHeight / 3")
+    _drag_scrollbar_to(page, target)
+    page.wait_for_timeout(500)
+    expect(last).to_be_in_viewport()
+    expect(_heading(page)).not_to_be_in_viewport()
+    load_image()
+    page.wait_for_timeout(1000)
+    expect(last).to_be_in_viewport(timeout=1000)  # AC-section-links-013/1
+    expect(_heading(page)).not_to_be_in_viewport(timeout=1000)  # AC-section-links-013/2

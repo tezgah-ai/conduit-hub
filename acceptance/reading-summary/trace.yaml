@@ -1,0 +1,71 @@
+schema: factory/trace@1
+scenarios:
+  AC-reading-summary-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_current_week_and_eight_weeks, file: acceptance/reading-summary/test_reading_summary.py}
+      - {line: 2, kind: positive, test: test_current_week_and_eight_weeks, file: acceptance/reading-summary/test_reading_summary.py}
+      - {line: 3, kind: positive, test: test_current_week_and_eight_weeks, file: acceptance/reading-summary/test_reading_summary.py}
+      - {line: 4, kind: positive, test: test_current_week_and_eight_weeks, file: acceptance/reading-summary/test_reading_summary.py}
+      - {line: 5, kind: positive, test: test_current_week_and_eight_weeks, file: acceptance/reading-summary/test_reading_summary.py}
+  AC-reading-summary-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_reread_article_counts_once, file: acceptance/reading-summary/test_reading_summary.py}
+      - {line: 2, kind: positive, test: test_reread_article_counts_once, file: acceptance/reading-summary/test_reading_summary.py}
+  AC-reading-summary-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_top_three_tags_with_ties, file: acceptance/reading-summary/test_reading_summary.py}
+  AC-reading-summary-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_top_three_authors, file: acceptance/reading-summary/test_reading_summary.py}
+  AC-reading-summary-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_user_without_reads, file: acceptance/reading-summary/test_reading_summary.py}
+      - {line: 2, kind: positive, test: test_user_without_reads, file: acceptance/reading-summary/test_reading_summary.py}
+  AC-reading-summary-006:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_article_removed_from_history_is_not_counted, file: acceptance/reading-summary/test_reading_summary.py}
+  AC-reading-summary-007:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_deleted_article_is_not_counted, file: acceptance/reading-summary/test_reading_summary.py}
+      - {line: 2, kind: negative, test: test_deleted_article_is_not_counted, file: acceptance/reading-summary/test_reading_summary.py}
+  AC-reading-summary-008:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_disabled_history_keeps_existing_reads, file: acceptance/reading-summary/test_reading_summary.py}
+      - {line: 2, kind: positive, test: test_disabled_history_keeps_existing_reads, file: acceptance/reading-summary/test_reading_summary.py}
+  AC-reading-summary-009:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_summary_requires_token, file: acceptance/reading-summary/test_reading_summary.py}
+      - {line: 2, kind: positive, test: test_summary_requires_token, file: acceptance/reading-summary/test_reading_summary.py}
+  AC-reading-summary-010:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_author_does_not_see_readers_summary, file: acceptance/reading-summary/test_reading_summary.py}
+  AC-reading-summary-011:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_history_links_to_summary, file: acceptance/reading-summary/test_reading_summary.py}
+      - {line: 2, kind: positive, test: test_history_links_to_summary, file: acceptance/reading-summary/test_reading_summary.py}
+      - {line: 3, kind: positive, test: test_history_links_to_summary, file: acceptance/reading-summary/test_reading_summary.py}
+      - {line: 4, kind: positive, test: test_history_links_to_summary, file: acceptance/reading-summary/test_reading_summary.py}
+  AC-reading-summary-012:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_disabled_history_note, file: acceptance/reading-summary/test_reading_summary.py}
+  AC-reading-summary-013:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_visitor_is_sent_to_login, file: acceptance/reading-summary/test_reading_summary.py}
+  AC-reading-summary-014:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_long_tag_fits_phone, file: acceptance/reading-summary/test_reading_summary.py}
+      - {line: 2, kind: negative, test: test_long_tag_fits_phone, file: acceptance/reading-summary/test_reading_summary.py}

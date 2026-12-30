@@ -30,3 +30,29 @@ scenarios:
       - {line: 1, kind: positive, test: test_multiline_fields_font_size, file: acceptance/form-fields/test_form_fields.py}
       - {line: 2, kind: positive, test: test_multiline_fields_font_size, file: acceptance/form-fields/test_form_fields.py}
       - {line: 3, kind: positive, test: test_multiline_fields_font_size, file: acceptance/form-fields/test_form_fields.py}
+  AC-form-fields-006:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_new_list_form_spacing_on_my_lists, file: acceptance/form-fields/test_form_fields.py}
+      - {line: 2, kind: positive, test: test_new_list_form_spacing_on_my_lists, file: acceptance/form-fields/test_form_fields.py}
+      - {line: 3, kind: positive, test: test_new_list_form_spacing_on_my_lists, file: acceptance/form-fields/test_form_fields.py}
+  AC-form-fields-007:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_new_list_form_spacing_in_panel, file: acceptance/form-fields/test_form_fields.py}
+  AC-form-fields-008:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_rename_list_form_spacing, file: acceptance/form-fields/test_form_fields.py}
+      - {line: 2, kind: positive, test: test_rename_list_form_spacing, file: acceptance/form-fields/test_form_fields.py}
+  AC-form-fields-009:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_typo_form_spacing, file: acceptance/form-fields/test_form_fields.py}
+      - {line: 2, kind: positive, test: test_typo_form_spacing, file: acceptance/form-fields/test_form_fields.py}
+      - {line: 3, kind: positive, test: test_typo_form_spacing, file: acceptance/form-fields/test_form_fields.py}
+  AC-form-fields-010:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_typo_errors_and_confirmation_spacing, file: acceptance/form-fields/test_form_fields.py}
+      - {line: 2, kind: positive, test: test_typo_errors_and_confirmation_spacing, file: acceptance/form-fields/test_form_fields.py}

@@ -1,0 +1,11 @@
+schema: factory/intent@1
+work_item: WI-01MB3DW7EXY9A93AP076ZZXX59
+issue: 609
+change_id: fix-link-button-and-section-scroll
+repos: [conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
+depends_on: []
