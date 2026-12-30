@@ -1,0 +1,83 @@
+schema: factory/trace@1
+scenarios:
+  AC-json-feed-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_author_feed, file: acceptance/json-feed/test_json-feed.py}
+      - {line: 2, kind: positive, test: test_author_feed, file: acceptance/json-feed/test_json-feed.py}
+      - {line: 3, kind: positive, test: test_author_feed, file: acceptance/json-feed/test_json-feed.py}
+      - {line: 4, kind: positive, test: test_author_feed, file: acceptance/json-feed/test_json-feed.py}
+      - {line: 5, kind: positive, test: test_author_feed, file: acceptance/json-feed/test_json-feed.py}
+      - {line: 6, kind: positive, test: test_author_feed, file: acceptance/json-feed/test_json-feed.py}
+      - {line: 7, kind: positive, test: test_author_feed, file: acceptance/json-feed/test_json-feed.py}
+      - {line: 8, kind: positive, test: test_author_feed, file: acceptance/json-feed/test_json-feed.py}
+  AC-json-feed-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_tag_feed, file: acceptance/json-feed/test_json-feed.py}
+      - {line: 2, kind: positive, test: test_tag_feed, file: acceptance/json-feed/test_json-feed.py}
+      - {line: 3, kind: positive, test: test_tag_feed, file: acceptance/json-feed/test_json-feed.py}
+      - {line: 4, kind: positive, test: test_tag_feed, file: acceptance/json-feed/test_json-feed.py}
+      - {line: 5, kind: positive, test: test_tag_feed, file: acceptance/json-feed/test_json-feed.py}
+      - {line: 6, kind: positive, test: test_tag_feed, file: acceptance/json-feed/test_json-feed.py}
+  AC-json-feed-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_tag_with_space_and_turkish_characters, file: acceptance/json-feed/test_json-feed.py}
+      - {line: 2, kind: positive, test: test_tag_with_space_and_turkish_characters, file: acceptance/json-feed/test_json-feed.py}
+      - {line: 3, kind: positive, test: test_tag_with_space_and_turkish_characters, file: acceptance/json-feed/test_json-feed.py}
+  AC-json-feed-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_unknown_author, file: acceptance/json-feed/test_json-feed.py}
+      - {line: 2, kind: positive, test: test_unknown_author, file: acceptance/json-feed/test_json-feed.py}
+  AC-json-feed-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_unused_tag, file: acceptance/json-feed/test_json-feed.py}
+      - {line: 2, kind: negative, test: test_unused_tag, file: acceptance/json-feed/test_json-feed.py}
+  AC-json-feed-006:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_author_with_only_draft, file: acceptance/json-feed/test_json-feed.py}
+      - {line: 2, kind: negative, test: test_author_with_only_draft, file: acceptance/json-feed/test_json-feed.py}
+  AC-json-feed-007:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_invalid_token, file: acceptance/json-feed/test_json-feed.py}
+      - {line: 2, kind: positive, test: test_invalid_token, file: acceptance/json-feed/test_json-feed.py}
+  AC-json-feed-008:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_draft_scheduled_and_deleted_are_not_listed, file: acceptance/json-feed/test_json-feed.py}
+      - {line: 2, kind: positive, test: test_draft_scheduled_and_deleted_are_not_listed, file: acceptance/json-feed/test_json-feed.py}
+  AC-json-feed-009:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_due_article_is_listed, file: acceptance/json-feed/test_json-feed.py}
+  AC-json-feed-010:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_last_twenty_articles, file: acceptance/json-feed/test_json-feed.py}
+      - {line: 2, kind: negative, test: test_last_twenty_articles, file: acceptance/json-feed/test_json-feed.py}
+      - {line: 3, kind: positive, test: test_last_twenty_articles, file: acceptance/json-feed/test_json-feed.py}
+  AC-json-feed-011:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_item_fields, file: acceptance/json-feed/test_json-feed.py}
+      - {line: 2, kind: positive, test: test_item_fields, file: acceptance/json-feed/test_json-feed.py}
+      - {line: 3, kind: positive, test: test_item_fields, file: acceptance/json-feed/test_json-feed.py}
+      - {line: 4, kind: positive, test: test_item_fields, file: acceptance/json-feed/test_json-feed.py}
+      - {line: 5, kind: positive, test: test_item_fields, file: acceptance/json-feed/test_json-feed.py}
+      - {line: 6, kind: positive, test: test_item_fields, file: acceptance/json-feed/test_json-feed.py}
+  AC-json-feed-012:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_id_survives_title_change, file: acceptance/json-feed/test_json-feed.py}
+      - {line: 2, kind: positive, test: test_id_survives_title_change, file: acceptance/json-feed/test_json-feed.py}
+  AC-json-feed-013:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_html_and_special_characters, file: acceptance/json-feed/test_json-feed.py}
+      - {line: 2, kind: positive, test: test_html_and_special_characters, file: acceptance/json-feed/test_json-feed.py}
+      - {line: 3, kind: negative, test: test_html_and_special_characters, file: acceptance/json-feed/test_json-feed.py}
