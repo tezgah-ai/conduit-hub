@@ -563,6 +563,33 @@ def test_export_highlights(api, record_property):
     assert ayse_sentence not in _text(exported)  # AC-data-export-031/2
 
 
+# Okuma geçmişini dışa aktarma
+
+
+def test_export_reading_history(api, record_property):
+    record_property("wi", "AC-data-export-033")
+    _, author_token = _register(api, "yazar")
+    _, ali_token = _register(api, "ali")
+    _, other_token = _register(api, "okur")
+    a, b, c = [_create_article(api, author_token, title=_unique(name)) for name in ("A", "B", "C")]
+    for reader_token, article in ((ali_token, a), (ali_token, b), (other_token, c)):
+        status, body = api.post(f"/api/articles/{article['slug']}/reads", token=reader_token)
+        assert status == 204, f"ön koşul: okuma kaydedilemedi ({status}, {body})"
+    status, body = api.get("/api/user/history", token=ali_token)
+    assert status == 200, f"ön koşul: okuma geçmişi okunamadı ({status}, {body})"
+    read_at = {entry["article"]["slug"]: _instant(entry["readAt"]) for entry in body["history"]}
+    status, body = api.put("/api/user/history", {"enabled": False}, token=ali_token)
+    assert status == 200, f"ön koşul: geçmiş tutma kapatılamadı ({status}, {body})"
+    exported = _export(api, ali_token)
+    items = [
+        (sorted(item), item.get("slug"), item.get("title"), _instant(item.get("readAt")))
+        for item in exported.get("readingHistory") or []
+    ]
+    keys = ["readAt", "slug", "title"]
+    assert items == [(keys, x["slug"], x["title"], read_at[x["slug"]]) for x in (b, a)]  # AC-data-export-033/1
+    assert exported.get("keepReadingHistory") is False  # AC-data-export-033/2
+
+
 # Anketleri ve oyları dışa aktarma
 
 

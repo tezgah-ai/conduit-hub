@@ -35,8 +35,10 @@
 - **GIVEN** gövdede `[![kedi](r.png)](https://b.com)` yazılıdır ve imleç `https://b.com` adresinin içindedir
 - **WHEN** yazar `Link` butonuna basar
 - **THEN** gövde `![kedi](r.png)` olur
+- **AND** seçili metin `![kedi](r.png)` olur
 
 #### Scenario: AC-editor-063 Resimli linkin resmindeyken resim kalır
 - **GIVEN** gövdede `[![kedi](r.png)](https://b.com)` yazılıdır ve imleç `kedi` kelimesinin içindedir
 - **WHEN** yazar `Link` butonuna basar
 - **THEN** gövde `![kedi](r.png)` olur
+- **AND** seçili metin `![kedi](r.png)` olur

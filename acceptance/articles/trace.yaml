@@ -442,3 +442,13 @@ scenarios:
     level: api
     then:
       - {line: 1, kind: positive, test: test_version_restore_brings_back_suffixed_slug, file: acceptance/articles/test_articles.py}
+  AC-articles-083:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_each_article_has_its_own_id, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_each_article_has_its_own_id, file: acceptance/articles/test_articles.py}
+  AC-articles-084:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_id_survives_publishing_and_title_change, file: acceptance/articles/test_articles.py}
+      - {line: 2, kind: positive, test: test_id_survives_publishing_and_title_change, file: acceptance/articles/test_articles.py}
