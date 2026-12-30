@@ -52,7 +52,7 @@ Bölüm linki düğmesine basılınca panoya makalenin tam adresi, `#` ve başl�
 - **AND** `Link Kopyalandı` yazısı görünmez
 
 ### Requirement: Bölüm adresi başlığa götürür
-`#` parçası bir `##` başlığının bölüm adıyla eşleşen makale adresi açılınca web uygulaması o başlığı görünüme getirmelidir (SHALL). Üstündeki içerik sonradan yüklense de başlık görünümde kalmalıdır (MUST). Eski `slug` yönlendirmesi parçayı korumalıdır (MUST). Eşleşmeyen parça sayfayı en üstte, hatasız bırakmalıdır (MUST).
+`#` parçası bir `##` başlığının bölüm adıyla eşleşen makale adresi açılınca web uygulaması o başlığı görünüme getirmelidir (SHALL). Üstündeki içerik sonradan yüklense de okuyan kaydırana kadar başlık görünümde kalmalıdır (MUST). Okuyan kaydırma çubuğuyla da kaydırsa sayfa onu geri çekmemelidir (MUST NOT). Eski `slug` yönlendirmesi parçayı korumalıdır (MUST). Eşleşmeyen parça sayfayı en üstte, hatasız bırakmalıdır (MUST).
 
 #### Scenario: AC-section-links-007 Adresi açan başlığa gider
 - **GIVEN** iki `##` başlığı olan ve her başlığın altında ekrandan uzun metin bulunan yayımlanmış bir makale vardır
@@ -81,3 +81,14 @@ Bölüm linki düğmesine basılınca panoya makalenin tam adresi, `#` ve başl�
 - **WHEN** ziyaretçi makaleyi `#yok` ve bozuk kodlanmış `#%E0%A4%A` parçalarıyla ayrı ayrı açar
 - **THEN** makalenin başlığı görünür
 - **AND** sayfanın `scrollY` değeri `0` olur
+
+#### Scenario: AC-section-links-012 Yukarı kaydıran okuyan geri çekilmez
+- **GIVEN** ilk `##` başlığının üstünde geç yüklenen uzun bir resim, altında ekrandan uzun metin olan bir makalenin bölüm adresi açılmış ve başlık görünüme gelmiştir
+- **WHEN** ziyaretçi resim yüklenmeden önce yalnızca kaydırma çubuğuyla sayfanın en üstüne gider ve resim yüklendikten sonra 1 saniye bekler
+- **THEN** sayfanın `scrollY` değeri `0` olur
+
+#### Scenario: AC-section-links-013 Aşağı kaydıran okuyan geri çekilmez
+- **GIVEN** ilk `##` başlığının üstünde geç yüklenen uzun bir resim, altında ekrandan uzun metin olan bir makalenin bölüm adresi açılmış ve başlık görünüme gelmiştir
+- **WHEN** ziyaretçi resim yüklenmeden önce yalnızca kaydırma çubuğuyla metnin son paragrafına gider ve resim yüklendikten sonra 1 saniye bekler
+- **THEN** son paragraf görünüm alanının içindedir
+- **AND** ilk başlık görünüm alanının dışındadır

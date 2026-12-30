@@ -40,13 +40,14 @@ Yok
 
 ### Mevcut durum
 
-- Yedi bildirim türü vardır ve tercihleri User cevabında yedi alanla döner: `conduit-api:src/conduit/models/user.py:7`, `conduit-api:src/conduit/api/users.py:24`.
+- Yedi bildirim türünün tercihi vardır ve User cevabında yedi alanla döner: `conduit-api:src/conduit/models/user.py:7`, `conduit-api:src/conduit/api/users.py:24`.
 - Ayarlar sayfası yedi onay kutusu gösterir: `conduit-web:src/NotificationSettings.tsx:7`.
 - Bildirim cevabı `type`, `actor`, `article` alanlarını ve yalnızca bazı türlerde ek bir nesneyi taşır: `conduit-api:src/conduit/api/notifications.py:18`.
 - Silinmiş makalenin bildirimi gösterilmez ve sayılmaz: `conduit-api:src/conduit/repositories/notifications.py:120`.
 - Engelleme iki kullanıcı arasındaki takipleri kaldırır ve engel sürerken yeniden takip edilemez: AC-blocking-008, AC-blocking-009.
 - Takipçi adları bugün yalnızca veri dışa aktarmada döner: `conduit-api:src/conduit/repositories/exports.py:238`.
-- Makale sayfasının işlem çubuğunda öneri butonu yoktur: `conduit-web:src/ArticlePage.tsx:306`.
+- Makale sayfasının işlem çubuğunda öneri butonu yoktur: `conduit-web:src/ArticlePage.tsx:331`.
+- Yeni liste ve yazım hatası formlarında öğeler arasında en az 8 px boşluk istenir: AC-form-fields-007, AC-form-fields-009, AC-form-fields-010.
 - Bildirim sayfası her tür için sabit bir cümle kurar: `conduit-web:src/NotificationsPage.tsx:15`.
 
 ### Değişecekler ve eklenecekler

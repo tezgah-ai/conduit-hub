@@ -1,0 +1,11 @@
+schema: factory/intent@1
+work_item: WI-01MB3DW6Q1V3E2KP9MW0X5JT71
+issue: 610
+change_id: keep-draft-copy-after-publish
+repos: [conduit-api, conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
+depends_on: []

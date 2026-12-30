@@ -10,7 +10,7 @@
 
 ## conduit-web
 
-- [ ] 2.1 `İşlemler` çubuğuna `Öner` butonunu ve alıcı, not, `Gönder` içeren paneli ekle; öteki çubuk butonları ve panelleriyle aynı biçim ve açılıp kapanma davranışını kullan
+- [ ] 2.1 `İşlemler` çubuğuna `Öner` butonunu ve alıcı, not, `Gönder` içeren paneli ekle; öteki çubuk butonları ve panelleriyle aynı biçim ve açılıp kapanma davranışını kullan; alıcı kutusu, not, `Gönder` ve onay ya da hata metni arasında en az 8 px boşluk bırak, not kutusunun yazısı 16 px olsun
 - [ ] 2.2 `select[name="recipient"]` boş `Takipçi seçin` seçeneğiyle açılsın; seçim yapılmadan `Gönder` etkin olmasın; önerilmiş kişiler `(önerildi)` ekiyle seçilemez olsun
 - [ ] 2.3 Hata kodlarının Türkçe mesajlarını ekle; hata olursa not korunsun
 - [ ] 2.4 Bildirimler sayfasına öneri cümlesini ve notu ekle

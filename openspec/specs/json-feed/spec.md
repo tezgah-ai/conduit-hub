@@ -17,7 +17,7 @@ Sistem, `/api/json-feed/authors/<username>` adresinde yazarın, `/api/json-feed/
 - **AND** gövdedeki `version` değeri `https://jsonfeed.org/version/1.1` olur
 - **AND** `items` başlıkları yalnızca o yazarın iki yazısıdır, yeni yayımlanan önce
 - **AND** `title` aynı yazarın RSS `channel` `title` değerine eşittir
-- **AND** `description` aynı yazarın RSS `channel` `description` değerine eşittir
+- **AND** `description` aynı yazarın RSS `channel` `description` değerinin HTML entity'leri çözülmüş haline eşittir
 - **AND** `home_page_url` web adresinin `/profile/<username>` sayfasıdır
 - **AND** `feed_url` web adresinin `/api/json-feed/authors/<username>` adresidir
 
@@ -27,7 +27,7 @@ Sistem, `/api/json-feed/authors/<username>` adresinde yazarın, `/api/json-feed/
 - **THEN** cevap 200 döner
 - **AND** `items` başlıkları yalnızca etiketi taşıyan iki yazıdır, yeni yayımlanan önce
 - **AND** `title` aynı etiketin RSS `channel` `title` değerine eşittir
-- **AND** `description` aynı etiketin RSS `channel` `description` değerine eşittir
+- **AND** `description` aynı etiketin RSS `channel` `description` değerinin HTML entity'leri çözülmüş haline eşittir
 - **AND** `home_page_url` web adresinin `/tag/<etiket>` sayfasıdır
 - **AND** `feed_url` web adresinin `/api/json-feed/tags/<etiket>` adresidir
 
@@ -62,6 +62,12 @@ Sistem, `/api/json-feed/authors/<username>` adresinde yazarın, `/api/json-feed/
 - **THEN** cevap 200 döner
 - **AND** yazı `items` listesindedir
 
+#### Scenario: AC-json-feed-014 HTML içeren kullanıcı adı ve etiket
+- **GIVEN** kullanıcı adında `<b>ada</b> &` bulunan bir yazar ve `<b>gezi</b> &amp; not` etiketli yayımlanmış yazısı
+- **WHEN** yazarın ve etiketin JSON Feed adresleri istenir
+- **THEN** yazar adresindeki `description` tam olarak `<username> adlı yazarın son yazıları` olur
+- **AND** etiket adresindeki `description` tam olarak `<b>gezi</b> &amp; not etiketli son yazılar` olur
+
 ### Requirement: JSON Feed listesindeki yazılar
 JSON Feed adresleri, aynı yazarın ya da etiketin RSS adresiyle aynı yazıları aynı sırayla listelemelidir (SHALL): yalnızca yayımlanmış ve silinmemiş yazılar, yeniden eskiye, en çok 20 tane. Yazarın oturumuyla istense de liste değişmez.
 
@@ -84,7 +90,7 @@ JSON Feed adresleri, aynı yazarın ya da etiketin RSS adresiyle aynı yazılar�
 - **AND** öğelerin `id` sırası RSS `guid` sırasıyla aynıdır
 
 ### Requirement: JSON Feed öğesinin içeriği
-Her JSON Feed öğesi RSS öğesindeki bilgileri taşımalıdır (SHALL): değişmeyen kimlik `id`, sayfanın tam adresi `url`, başlık `title`, yayın zamanı `date_published`, açıklama `content_text` ve yazarın kullanıcı adı `authors`. Metinler düz metin olarak, yazıldığı gibi verilir.
+Her JSON Feed öğesi RSS öğesindeki bilgileri taşımalıdır (SHALL): değişmeyen kimlik `id`, sayfanın tam adresi `url`, başlık `title`, yayın zamanı `date_published`, açıklama `content_text` ve yazarın kullanıcı adı `authors`. Metinler düz metin olarak, yazıldığı gibi verilir. İçerik uyarısı olan yazıda `content_text` `İçerik uyarısı: <uyarı> — <açıklama>` olmalıdır (MUST).
 
 #### Scenario: AC-json-feed-011 Öğenin alanları
 - **GIVEN** yayımlanmış bir yazı
@@ -108,3 +114,8 @@ Her JSON Feed öğesi RSS öğesindeki bilgileri taşımalıdır (SHALL): deği�
 - **THEN** `title` metni `A & B <c>` olur
 - **AND** `content_text` metni açıklamanın aynısıdır
 - **AND** öğede `content_html` alanı yoktur
+
+#### Scenario: AC-json-feed-015 Uyarılı yazının metni
+- **GIVEN** uyarısı `<b>yas</b>`, açıklaması `Bir veda` olan yayımlanmış bir yazı
+- **WHEN** yazarın JSON Feed adresi istenir
+- **THEN** öğenin `content_text` değeri `İçerik uyarısı: <b>yas</b> — Bir veda` olur

@@ -1,0 +1,13 @@
+schema: factory/intent@1
+work_item: WI-01MB3DW8650H5VSG91EHBB8F19
+issue: 608
+change_id: fix-rss-channel-description
+repos: [conduit-api]
+constraints: []
+criteria: []
+behavior_changes:
+  - {scenario: AC-json-feed-001, kind: modified}
+  - {scenario: AC-json-feed-002, kind: modified}
+nondeterministic: []
+open_questions: []
+depends_on: []

@@ -1,0 +1,121 @@
+schema: factory/trace@1
+scenarios:
+  AC-content-warnings-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_create_article_with_warning, file: acceptance/content-warnings/test_content_warnings.py}
+      - {line: 2, kind: positive, test: test_create_article_with_warning, file: acceptance/content-warnings/test_content_warnings.py}
+  AC-content-warnings-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_missing_and_blank_warning_are_null, file: acceptance/content-warnings/test_content_warnings.py}
+  AC-content-warnings-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_omitted_field_keeps_warning, file: acceptance/content-warnings/test_content_warnings.py}
+      - {line: 2, kind: positive, test: test_omitted_field_keeps_warning, file: acceptance/content-warnings/test_content_warnings.py}
+  AC-content-warnings-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_null_and_empty_remove_warning, file: acceptance/content-warnings/test_content_warnings.py}
+      - {line: 2, kind: positive, test: test_null_and_empty_remove_warning, file: acceptance/content-warnings/test_content_warnings.py}
+  AC-content-warnings-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_warning_length_limit, file: acceptance/content-warnings/test_content_warnings.py}
+      - {line: 2, kind: positive, test: test_warning_length_limit, file: acceptance/content-warnings/test_content_warnings.py}
+  AC-content-warnings-006:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_non_string_warning_is_invalid, file: acceptance/content-warnings/test_content_warnings.py}
+      - {line: 2, kind: positive, test: test_non_string_warning_is_invalid, file: acceptance/content-warnings/test_content_warnings.py}
+  AC-content-warnings-007:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_list_response_carries_warning, file: acceptance/content-warnings/test_content_warnings.py}
+      - {line: 2, kind: positive, test: test_list_response_carries_warning, file: acceptance/content-warnings/test_content_warnings.py}
+  AC-content-warnings-008:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_cards_show_warning_label, file: acceptance/content-warnings/test_content_warnings.py}
+      - {line: 2, kind: negative, test: test_cards_show_warning_label, file: acceptance/content-warnings/test_content_warnings.py}
+  AC-content-warnings-009:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_next_article_shows_warning_label, file: acceptance/content-warnings/test_content_warnings.py}
+  AC-content-warnings-010:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_visitor_sees_gate_first, file: acceptance/content-warnings/test_content_warnings.py}
+      - {line: 2, kind: negative, test: test_visitor_sees_gate_first, file: acceptance/content-warnings/test_content_warnings.py}
+  AC-content-warnings-011:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_read_anyway_opens_article, file: acceptance/content-warnings/test_content_warnings.py}
+      - {line: 2, kind: positive, test: test_read_anyway_opens_article, file: acceptance/content-warnings/test_content_warnings.py}
+      - {line: 3, kind: negative, test: test_read_anyway_opens_article, file: acceptance/content-warnings/test_content_warnings.py}
+  AC-content-warnings-012:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_unconfirmed_visit_is_not_counted, file: acceptance/content-warnings/test_content_warnings.py}
+  AC-content-warnings-013:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_article_without_warning_opens_directly, file: acceptance/content-warnings/test_content_warnings.py}
+      - {line: 2, kind: negative, test: test_article_without_warning_opens_directly, file: acceptance/content-warnings/test_content_warnings.py}
+  AC-content-warnings-014:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_reload_does_not_ask_again, file: acceptance/content-warnings/test_content_warnings.py}
+      - {line: 2, kind: negative, test: test_reload_does_not_ask_again, file: acceptance/content-warnings/test_content_warnings.py}
+  AC-content-warnings-015:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_title_change_does_not_ask_again, file: acceptance/content-warnings/test_content_warnings.py}
+  AC-content-warnings-016:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_changed_warning_asks_again, file: acceptance/content-warnings/test_content_warnings.py}
+  AC-content-warnings-017:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_confirmation_is_per_article, file: acceptance/content-warnings/test_content_warnings.py}
+  AC-content-warnings-018:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_author_is_not_asked, file: acceptance/content-warnings/test_content_warnings.py}
+      - {line: 2, kind: positive, test: test_author_is_not_asked, file: acceptance/content-warnings/test_content_warnings.py}
+      - {line: 3, kind: negative, test: test_author_is_not_asked, file: acceptance/content-warnings/test_content_warnings.py}
+  AC-content-warnings-019:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_shared_draft_shows_gate, file: acceptance/content-warnings/test_content_warnings.py}
+      - {line: 2, kind: positive, test: test_shared_draft_shows_gate, file: acceptance/content-warnings/test_content_warnings.py}
+  AC-content-warnings-020:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_add_warning_in_editor, file: acceptance/content-warnings/test_content_warnings.py}
+  AC-content-warnings-021:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_remove_warning_in_editor, file: acceptance/content-warnings/test_content_warnings.py}
+  AC-content-warnings-022:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_long_warning_is_rejected_in_editor, file: acceptance/content-warnings/test_content_warnings.py}
+      - {line: 2, kind: positive, test: test_long_warning_is_rejected_in_editor, file: acceptance/content-warnings/test_content_warnings.py}
+  AC-content-warnings-023:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_history_waits_for_confirmation, file: acceptance/content-warnings/test_content_warnings.py}
+      - {line: 2, kind: positive, test: test_history_waits_for_confirmation, file: acceptance/content-warnings/test_content_warnings.py}
+  AC-content-warnings-024:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_history_response_carries_warning, file: acceptance/content-warnings/test_content_warnings.py}
+      - {line: 2, kind: positive, test: test_history_response_carries_warning, file: acceptance/content-warnings/test_content_warnings.py}
+  AC-content-warnings-025:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_history_page_shows_warning_label, file: acceptance/content-warnings/test_content_warnings.py}
+      - {line: 2, kind: negative, test: test_history_page_shows_warning_label, file: acceptance/content-warnings/test_content_warnings.py}

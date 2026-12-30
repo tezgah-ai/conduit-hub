@@ -149,6 +149,17 @@ Web uygulaması, oturumlu kullanıcıya yayımlanmış makalenin `İşlemler` ç
 - **THEN** `select[name="recipient"]`, `textarea[name="note"]` ve `Gönder` görünüm alanının içindedir
 - **AND** sayfa yana kaymaz
 
+### Requirement: Öneri panelinde öğeler yapışık durmaz
+Web uygulaması `Öner` panelinde alıcı kutusu, not kutusu ve `Gönder` düğmesi arasında en az 8 px dikey boşluk bırakmalıdır (SHALL). `Gönder` düğmesi ile onay metni ya da hata listesi arasında da en az 8 px boşluk olmalıdır (MUST).
+
+#### Scenario: AC-article-recommendations-021 Paneldeki boşluklar
+- **GIVEN** takipçisi olan kullanıcı 1280x720 ve 360x740 px görünümlerde `Öner` panelini açıp alıcıyı seçmiştir
+- **WHEN** önce 281 karakterlik, sonra kısa bir notla `Gönder` butonuna basar
+- **THEN** `select[name="recipient"]` alanının alt kenarı ile `textarea[name="note"]` alanının üst kenarı arasında en az 8 px vardır
+- **AND** `textarea[name="note"]` alanının alt kenarı ile `Gönder` butonunun üst kenarı arasında en az 8 px vardır
+- **AND** ilk gönderimde `Gönder` butonu ile `.error-messages` listesi arasında en az 8 px dikey boşluk vardır
+- **AND** ikinci gönderimde `Gönder` butonu ile `Öneri gönderildi` metni arasında en az 8 px dikey boşluk vardır
+
 ### Requirement: Öneri hataları
 Web uygulaması, reddedilen öneride panelde `.error-messages` listesinde Türkçe mesajı göstermeli ve yazılan notu korumalıdır (SHALL): `Bu yazıyı bu kişiye zaten önerdiniz`, `Günde en fazla on öneri gönderebilirsiniz`, `Bu kişi takipçiniz değil`, `Metin en fazla 280 karakter olabilir`.
 

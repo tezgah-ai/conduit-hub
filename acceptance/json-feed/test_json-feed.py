@@ -3,6 +3,7 @@
 Kullanıcılar, makaleler ve etiketler her testte benzersiz üretilir; testler birbirinin verisine dayanmaz.
 `api` fixture'ı header döndürmediği için JSON Feed ve RSS cevapları aynı adresten ham olarak okunur.
 """
+import html
 import json
 import time
 import urllib.error
@@ -25,12 +26,13 @@ def _unique(prefix):
     return f"{prefix}-{uuid.uuid4().hex[:10]}"
 
 
-def _register(api):
+def _register(api, username=None):
     """Yeni bir kullanıcı kaydeder -> (username, token)."""
-    username = _unique("jake")
-    user = {"username": username, "email": f"{username}@jake.jake", "password": PASSWORD}
+    username = username or _unique("jake")
+    user = {"username": username, "email": f"{_unique('jake')}@jake.jake", "password": PASSWORD}
     status, body = api.post("/api/users", {"user": user})
     assert status == 201, f"ön koşul: kayıt başarısız ({status}, {body})"
+    assert body["user"]["username"] == username, f"ön koşul: kullanıcı adı değişti ({body})"
     return username, body["user"]["token"]
 
 
@@ -142,7 +144,7 @@ def test_author_feed(api, record_property):
     assert _titles(feed) == [second["title"], first["title"]]  # AC-json-feed-001/4
     channel = _rss_channel(api, "authors", author)
     assert feed.get("title") == channel.findtext("title")  # AC-json-feed-001/5
-    assert feed.get("description") == channel.findtext("description")  # AC-json-feed-001/6
+    assert feed.get("description") == html.unescape(channel.findtext("description") or "")  # AC-json-feed-001/6
     assert feed.get("home_page_url") == _web_url(api, f"/profile/{author}")  # AC-json-feed-001/7
     assert feed.get("feed_url") == _web_url(api, f"/api/json-feed/authors/{author}")  # AC-json-feed-001/8
 
@@ -163,7 +165,7 @@ def test_tag_feed(api, record_property):
     assert _titles(feed) == [second["title"], first["title"]]  # AC-json-feed-002/2
     channel = _rss_channel(api, "tags", tag)
     assert feed.get("title") == channel.findtext("title")  # AC-json-feed-002/3
-    assert feed.get("description") == channel.findtext("description")  # AC-json-feed-002/4
+    assert feed.get("description") == html.unescape(channel.findtext("description") or "")  # AC-json-feed-002/4
     assert feed.get("home_page_url") == _web_url(api, f"/tag/{tag}")  # AC-json-feed-002/5
     assert feed.get("feed_url") == _web_url(api, f"/api/json-feed/tags/{tag}")  # AC-json-feed-002/6
 
@@ -326,3 +328,30 @@ def test_html_and_special_characters(api, record_property):
     assert item.get("title") == title  # AC-json-feed-013/1
     assert item.get("content_text") == description  # AC-json-feed-013/2
     assert "content_html" not in item  # AC-json-feed-013/3
+
+
+def test_content_text_starts_with_warning(api, record_property):
+    record_property("wi", "AC-json-feed-015")
+    author, token = _register(api)
+    _create_article(api, token, description="Bir veda", contentWarning="<b>yas</b>")
+
+    item = _only_item(_feed(api, _author_path(author)))
+
+    assert item.get("content_text") == "İçerik uyarısı: <b>yas</b> — Bir veda"  # AC-json-feed-015/1
+
+
+# JSON Feed metinleri
+
+
+def test_descriptions_with_html_stay_plain_text(api, record_property):
+    record_property("wi", "AC-json-feed-014")
+    tag = "<b>gezi</b> &amp; not"
+    author, token = _register(api, username=_unique("<b>ada</b> &"))
+    article = _create_article(api, token, tagList=[tag])
+    assert article["tagList"] == [tag], f"ön koşul: etiket değişti ({article['tagList']})"
+
+    by_author = _feed(api, _author_path(author))
+    by_tag = _feed(api, _tag_path(tag))
+
+    assert by_author.get("description") == f"{author} adlı yazarın son yazıları"  # AC-json-feed-014/1
+    assert by_tag.get("description") == f"{tag} etiketli son yazılar"  # AC-json-feed-014/2

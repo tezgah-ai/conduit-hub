@@ -77,3 +77,26 @@ scenarios:
       - {line: 1, kind: positive, test: test_forbidden_control_character, file: acceptance/rss/test_rss.py}
       - {line: 2, kind: positive, test: test_forbidden_control_character, file: acceptance/rss/test_rss.py}
       - {line: 3, kind: positive, test: test_forbidden_control_character, file: acceptance/rss/test_rss.py}
+  AC-rss-014:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_channel_texts_with_html_username, file: acceptance/rss/test_rss.py}
+      - {line: 2, kind: negative, test: test_channel_texts_with_html_username, file: acceptance/rss/test_rss.py}
+      - {line: 3, kind: positive, test: test_channel_texts_with_html_username, file: acceptance/rss/test_rss.py}
+      - {line: 4, kind: positive, test: test_channel_texts_with_html_username, file: acceptance/rss/test_rss.py}
+  AC-rss-015:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_channel_texts_with_html_and_entity_tag, file: acceptance/rss/test_rss.py}
+      - {line: 2, kind: negative, test: test_channel_texts_with_html_and_entity_tag, file: acceptance/rss/test_rss.py}
+      - {line: 3, kind: positive, test: test_channel_texts_with_html_and_entity_tag, file: acceptance/rss/test_rss.py}
+      - {line: 4, kind: positive, test: test_channel_texts_with_html_and_entity_tag, file: acceptance/rss/test_rss.py}
+  AC-rss-017:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_description_starts_with_warning, file: acceptance/rss/test_rss.py}
+      - {line: 2, kind: positive, test: test_description_starts_with_warning, file: acceptance/rss/test_rss.py}
+  AC-rss-016:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_channel_description_keeps_quotes, file: acceptance/rss/test_rss.py}
