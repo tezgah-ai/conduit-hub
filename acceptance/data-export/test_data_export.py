@@ -404,6 +404,21 @@ def test_export_notification_preferences(api, record_property):
     assert [preferences.get(kind) for kind in others] == [True] * 7  # AC-data-export-021/2
 
 
+# Okuma hedefini dışa aktarma
+
+
+def test_export_weekly_reading_goal(api, record_property):
+    record_property("wi", "AC-data-export-036")
+    _, ali_token = _register(api, "ali")
+    _, ayse_token = _register(api, "ayse")
+    status, body = api.put("/api/user/reading-goal", {"goal": 5}, token=ali_token)
+    assert status == 200, f"ön koşul: okuma hedefi kaydedilemedi ({status}, {body})"
+    ali = _export(api, ali_token)
+    ayse = _export(api, ayse_token)
+    assert ali.get("weeklyReadingGoal") == 5  # AC-data-export-036/1
+    assert ayse.get("weeklyReadingGoal", "alan yok") is None  # AC-data-export-036/2
+
+
 # Gönderilen yazı önerilerini dışa aktarma
 
 
