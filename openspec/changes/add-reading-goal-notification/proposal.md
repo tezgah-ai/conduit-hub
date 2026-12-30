@@ -36,21 +36,25 @@ Yok
 1. `conduit-api`: bildirimin oluşması, tercih ve dışa aktarma.
 2. `conduit-web`: bildirim metni ve ayar kutusu.
 
-İkisi de #643 bittikten sonra yapılır.
+Bu işin beklediği haftalık okuma hedefi (#643) tamamlandı ve üründedir.
 
 ### Mevcut durum
 
-- Açılıp kapatılabilen sekiz bildirim türü vardır, her birinin kullanıcı üzerinde bir sütunu bulunur: `conduit-api:src/conduit/models/user.py:21`
+- Açılıp kapatılabilen sekiz bildirim türü vardır, her birinin kullanıcı üzerinde bir sütunu bulunur: `conduit-api:src/conduit/models/user.py:26`
 - Her bildirimin bir `actor` kullanıcısı olmak zorundadır, `article_id` boş olabilir: `conduit-api:src/conduit/models/notification.py:50`
 - Giriş yapmış ve yazar olmayan kullanıcının okuması, geçmişi açıksa okuma geçmişine yazılır: `conduit-api:src/conduit/services/reads.py:19`
 - Haftalık özet haftayı Türkiye saatiyle Pazartesi başlatır: `conduit-api:src/conduit/services/reading_summary.py:20`
 - Web bildirim satırı `actor` adını ve türe göre bir cümleyi gösterir: `conduit-web:src/NotificationsPage.tsx:15`
 - Ayar kutuları sabit bir tür ve etiket listesinden çizilir: `conduit-web:src/NotificationSettings.tsx:7`
-- Haftalık okuma hedefi henüz üründe yoktur; #643'ün spec'i yazılmamıştır `[tahmin]`
+- Hedef kullanıcıda saklanır; haftanın sayısı okuma özetinin içinde bulunulan haftaya ait yazı sayısıdır: `conduit-api:src/conduit/services/reading_goal.py:21`
+- Aynı yazıyı yeniden okumak yeni kayıt açmaz, okunma zamanını günceller: `conduit-api:src/conduit/repositories/reading_history.py:18`
+- Hedefe ulaşıldığı yalnızca `/reading-summary` sayfasında `Hedefe ulaştınız.` metniyle görünür: `openspec/specs/reading-goal/spec.md`
+- Bugün hedefe ulaştıran bir `POST /api/articles/<slug>/reads` isteği bildirim oluşturmaz: `conduit-api:src/conduit/services/reads.py:19`
 
 ### Değişecekler ve eklenecekler
 
 - Yeni bildirim türü `goal`: `actor` okuyucunun kendisi, `article` `null`.
+- Hedefe ulaştıran okuma isteğinden sonra `GET /api/notifications` cevabı değişir: bugün yeni öğe yoktur, bu işten sonra bir `goal` öğesi vardır ve okunmamış sayısı bir artar.
 - `notificationPreferences` nesnesine ve veri dışa aktarmasına `goal` alanı eklenir; `GET /api/user` ve `GET /api/user/export` cevapları bu yüzden değişir.
 - Hangi haftada bildirim gönderildiği, bildirimden ve hedeften ayrı saklanır.
 - `/notifications` sayfasında yeni metin, `/settings` sayfasında yeni onay kutusu.

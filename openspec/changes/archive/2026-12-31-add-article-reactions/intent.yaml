@@ -1,0 +1,11 @@
+schema: factory/intent@1
+work_item: WI-01MB4GWTMV2VZ0SGCMPXR90ZTY
+issue: 642
+change_id: add-article-reactions
+repos: [conduit-api, conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
+depends_on: []

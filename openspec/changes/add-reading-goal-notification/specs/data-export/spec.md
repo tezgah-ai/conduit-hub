@@ -1,7 +1,7 @@
 ## MODIFIED Requirements
 
 ### Requirement: Dışa aktarmada bildirim tercihleri
-`GET /api/user/export` cevabı, kullanıcının bildirim tercihlerini en üst düzeydeki `notificationPreferences` nesnesinde dokuz boolean alanla içermelidir (SHALL).
+`GET /api/user/export` cevabı, kullanıcının bildirim tercihlerini en üst düzeydeki `notificationPreferences` nesnesinde, `goal` dahil dokuz boolean alanla içermelidir (SHALL).
 
 #### Scenario: AC-data-export-021 Tercihler dışa aktarılır
 - **GIVEN** kullanıcı yalnızca `favorite` türünü kapatmıştır
