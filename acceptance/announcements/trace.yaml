@@ -1,0 +1,129 @@
+schema: factory/trace@1
+scenarios:
+  AC-announcements-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_publish_announcement, file: acceptance/announcements/test_announcements.py}
+      - {line: 2, kind: positive, test: test_publish_announcement, file: acceptance/announcements/test_announcements.py}
+      - {line: 3, kind: positive, test: test_publish_announcement, file: acceptance/announcements/test_announcements.py}
+      - {line: 4, kind: positive, test: test_publish_announcement, file: acceptance/announcements/test_announcements.py}
+  AC-announcements-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_blank_and_wrong_type_body, file: acceptance/announcements/test_announcements.py}
+      - {line: 2, kind: positive, test: test_blank_and_wrong_type_body, file: acceptance/announcements/test_announcements.py}
+      - {line: 3, kind: positive, test: test_blank_and_wrong_type_body, file: acceptance/announcements/test_announcements.py}
+      - {line: 4, kind: negative, test: test_blank_and_wrong_type_body, file: acceptance/announcements/test_announcements.py}
+  AC-announcements-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_body_length_limit, file: acceptance/announcements/test_announcements.py}
+      - {line: 2, kind: positive, test: test_body_length_limit, file: acceptance/announcements/test_announcements.py}
+  AC-announcements-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_second_announcement_same_day, file: acceptance/announcements/test_announcements.py}
+      - {line: 2, kind: positive, test: test_second_announcement_same_day, file: acceptance/announcements/test_announcements.py}
+      - {line: 3, kind: positive, test: test_second_announcement_same_day, file: acceptance/announcements/test_announcements.py}
+      - {line: 4, kind: positive, test: test_second_announcement_same_day, file: acceptance/announcements/test_announcements.py}
+  AC-announcements-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_delete_does_not_restore_daily_right, file: acceptance/announcements/test_announcements.py}
+      - {line: 2, kind: positive, test: test_delete_does_not_restore_daily_right, file: acceptance/announcements/test_announcements.py}
+  AC-announcements-006:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_concurrent_publish, file: acceptance/announcements/test_announcements.py}
+      - {line: 2, kind: positive, test: test_concurrent_publish, file: acceptance/announcements/test_announcements.py}
+  AC-announcements-007:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_follower_is_notified, file: acceptance/announcements/test_announcements.py}
+      - {line: 2, kind: positive, test: test_follower_is_notified, file: acceptance/announcements/test_announcements.py}
+      - {line: 3, kind: positive, test: test_follower_is_notified, file: acceptance/announcements/test_announcements.py}
+      - {line: 4, kind: positive, test: test_follower_is_notified, file: acceptance/announcements/test_announcements.py}
+      - {line: 5, kind: positive, test: test_follower_is_notified, file: acceptance/announcements/test_announcements.py}
+      - {line: 6, kind: negative, test: test_follower_is_notified, file: acceptance/announcements/test_announcements.py}
+  AC-announcements-008:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_disabled_type_is_not_notified, file: acceptance/announcements/test_announcements.py}
+      - {line: 2, kind: positive, test: test_disabled_type_is_not_notified, file: acceptance/announcements/test_announcements.py}
+  AC-announcements-009:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_latest_is_public, file: acceptance/announcements/test_announcements.py}
+      - {line: 2, kind: positive, test: test_latest_is_public, file: acceptance/announcements/test_announcements.py}
+      - {line: 3, kind: negative, test: test_latest_is_public, file: acceptance/announcements/test_announcements.py}
+  AC-announcements-010:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_latest_of_unknown_user, file: acceptance/announcements/test_announcements.py}
+      - {line: 2, kind: positive, test: test_latest_of_unknown_user, file: acceptance/announcements/test_announcements.py}
+  AC-announcements-011:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_deleted_announcement_disappears, file: acceptance/announcements/test_announcements.py}
+      - {line: 2, kind: positive, test: test_deleted_announcement_disappears, file: acceptance/announcements/test_announcements.py}
+      - {line: 3, kind: negative, test: test_deleted_announcement_disappears, file: acceptance/announcements/test_announcements.py}
+      - {line: 4, kind: negative, test: test_deleted_announcement_disappears, file: acceptance/announcements/test_announcements.py}
+  AC-announcements-012:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_cannot_delete_others_announcement, file: acceptance/announcements/test_announcements.py}
+      - {line: 2, kind: positive, test: test_cannot_delete_others_announcement, file: acceptance/announcements/test_announcements.py}
+      - {line: 3, kind: positive, test: test_cannot_delete_others_announcement, file: acceptance/announcements/test_announcements.py}
+  AC-announcements-013:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_write_and_delete_require_token, file: acceptance/announcements/test_announcements.py}
+      - {line: 2, kind: positive, test: test_write_and_delete_require_token, file: acceptance/announcements/test_announcements.py}
+  AC-announcements-014:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_blocked_user_does_not_see_announcement, file: acceptance/announcements/test_announcements.py}
+      - {line: 2, kind: negative, test: test_blocked_user_does_not_see_announcement, file: acceptance/announcements/test_announcements.py}
+      - {line: 3, kind: negative, test: test_blocked_user_does_not_see_announcement, file: acceptance/announcements/test_announcements.py}
+  AC-announcements-015:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_unblock_restores_announcement, file: acceptance/announcements/test_announcements.py}
+      - {line: 2, kind: positive, test: test_unblock_restores_announcement, file: acceptance/announcements/test_announcements.py}
+  AC-announcements-016:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_account_deletion_removes_announcement, file: acceptance/announcements/test_announcements.py}
+      - {line: 2, kind: negative, test: test_account_deletion_removes_announcement, file: acceptance/announcements/test_announcements.py}
+  AC-announcements-017:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_publish_from_profile, file: acceptance/announcements/test_announcements.py}
+      - {line: 2, kind: positive, test: test_publish_from_profile, file: acceptance/announcements/test_announcements.py}
+      - {line: 3, kind: positive, test: test_publish_from_profile, file: acceptance/announcements/test_announcements.py}
+  AC-announcements-018:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_delete_from_profile, file: acceptance/announcements/test_announcements.py}
+      - {line: 2, kind: negative, test: test_delete_from_profile, file: acceptance/announcements/test_announcements.py}
+  AC-announcements-019:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_limit_and_length_messages, file: acceptance/announcements/test_announcements.py}
+      - {line: 2, kind: positive, test: test_limit_and_length_messages, file: acceptance/announcements/test_announcements.py}
+      - {line: 3, kind: positive, test: test_limit_and_length_messages, file: acceptance/announcements/test_announcements.py}
+  AC-announcements-020:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_visitor_sees_announcement, file: acceptance/announcements/test_announcements.py}
+      - {line: 2, kind: negative, test: test_visitor_sees_announcement, file: acceptance/announcements/test_announcements.py}
+      - {line: 3, kind: negative, test: test_visitor_sees_announcement, file: acceptance/announcements/test_announcements.py}
+  AC-announcements-021:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_long_text_on_narrow_screen, file: acceptance/announcements/test_announcements.py}
+  AC-announcements-022:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_notification_item_links_to_profile, file: acceptance/announcements/test_announcements.py}
+      - {line: 2, kind: positive, test: test_notification_item_links_to_profile, file: acceptance/announcements/test_announcements.py}

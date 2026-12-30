@@ -400,8 +400,32 @@ def test_export_notification_preferences(api, record_property):
     assert status == 200, f"ön koşul: bildirim tercihi kaydedilemedi ({status}, {body})"
     preferences = _export(api, token).get("notificationPreferences") or {}
     assert preferences.get("favorite") is False  # AC-data-export-021/1
-    others = ("follow", "comment", "reply", "mention", "article")
-    assert [preferences.get(kind) for kind in others] == [True] * 5  # AC-data-export-021/2
+    others = ("follow", "comment", "reply", "mention", "article", "announcement")
+    assert [preferences.get(kind) for kind in others] == [True] * 6  # AC-data-export-021/2
+
+
+# Duyuruları dışa aktarma
+
+
+def _publish_announcement(api, token, text):
+    status, body = api.post("/api/announcements", {"announcement": {"body": text}}, token=token)
+    assert status == 201, f"ön koşul: duyuru yayımlanamadı ({status}, {body})"
+    return body["announcement"]
+
+
+def test_export_announcements(api, record_property):
+    record_property("wi", "AC-data-export-032")
+    _, ali_token = _register(api, "ali")
+    ayse, ayse_token = _register(api, "ayse")
+    _follow(api, ali_token, ayse["username"])
+    ali_text, ayse_text = _unique("ali-duyurusu"), _unique("ayse-duyurusu")
+    published = _publish_announcement(api, ali_token, ali_text)
+    _publish_announcement(api, ayse_token, ayse_text)
+    exported = _export(api, ali_token)
+    fields = ("body", "createdAt")
+    items = [(sorted(item), _values(item, fields)) for item in exported.get("announcements") or []]
+    assert items == [(sorted(fields), _values(published, fields))]  # AC-data-export-032/1
+    assert ayse_text not in _text(exported)  # AC-data-export-032/2
 
 
 # Seri adını dışa aktarma
