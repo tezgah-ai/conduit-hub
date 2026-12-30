@@ -1,0 +1,12 @@
+schema: factory/intent@1
+work_item: WI-01MB3SMHJXQPY2END62MEQPW12
+issue: 618
+change_id: add-weekly-reading-summary
+repos: [conduit-api, conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
+depends_on:
+  - {issue: 605, reason: "Haftalık özet, okuma geçmişi işinin tutacağı zamanlı okuma kayıtlarından hesaplanır; o iş olmadan hangi yazının ne zaman okunduğu bilinmez.", by: human}
