@@ -1,0 +1,11 @@
+schema: factory/intent@1
+work_item: WI-01MB3DTZ7Y5V913EC10DB19KY0
+issue: 604
+change_id: add-content-warnings
+repos: [conduit-api, conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
+depends_on: []
