@@ -1,0 +1,57 @@
+schema: factory/trace@1
+scenarios:
+  AC-author-top-articles-001:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_three_most_favorited_in_order, file: acceptance/author-top-articles/test_author_top_articles.py}
+      - {line: 2, kind: positive, test: test_three_most_favorited_in_order, file: acceptance/author-top-articles/test_author_top_articles.py}
+      - {line: 3, kind: positive, test: test_three_most_favorited_in_order, file: acceptance/author-top-articles/test_author_top_articles.py}
+      - {line: 4, kind: positive, test: test_three_most_favorited_in_order, file: acceptance/author-top-articles/test_author_top_articles.py}
+      - {line: 5, kind: positive, test: test_three_most_favorited_in_order, file: acceptance/author-top-articles/test_author_top_articles.py}
+  AC-author-top-articles-002:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_without_favorites_newest_first, file: acceptance/author-top-articles/test_author_top_articles.py}
+  AC-author-top-articles-003:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_two_articles_have_no_area, file: acceptance/author-top-articles/test_author_top_articles.py}
+      - {line: 2, kind: negative, test: test_two_articles_have_no_area, file: acceptance/author-top-articles/test_author_top_articles.py}
+  AC-author-top-articles-004:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_draft_and_deleted_do_not_complete_three, file: acceptance/author-top-articles/test_author_top_articles.py}
+      - {line: 2, kind: negative, test: test_draft_and_deleted_do_not_complete_three, file: acceptance/author-top-articles/test_author_top_articles.py}
+  AC-author-top-articles-005:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_deleted_article_is_not_listed, file: acceptance/author-top-articles/test_author_top_articles.py}
+  AC-author-top-articles-006:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_title_opens_article, file: acceptance/author-top-articles/test_author_top_articles.py}
+  AC-author-top-articles-007:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_hidden_with_year_and_on_favorites_tab, file: acceptance/author-top-articles/test_author_top_articles.py}
+      - {line: 2, kind: negative, test: test_hidden_with_year_and_on_favorites_tab, file: acceptance/author-top-articles/test_author_top_articles.py}
+  AC-author-top-articles-008:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_hidden_on_second_page, file: acceptance/author-top-articles/test_author_top_articles.py}
+      - {line: 2, kind: negative, test: test_hidden_on_second_page, file: acceptance/author-top-articles/test_author_top_articles.py}
+  AC-author-top-articles-009:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_top_request_fails, file: acceptance/author-top-articles/test_author_top_articles.py}
+      - {line: 2, kind: negative, test: test_top_request_fails, file: acceptance/author-top-articles/test_author_top_articles.py}
+  AC-author-top-articles-010:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_warned_article_has_label, file: acceptance/author-top-articles/test_author_top_articles.py}
+      - {line: 2, kind: positive, test: test_warned_article_has_label, file: acceptance/author-top-articles/test_author_top_articles.py}
+  AC-author-top-articles-011:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_long_title_on_phone, file: acceptance/author-top-articles/test_author_top_articles.py}
+      - {line: 2, kind: negative, test: test_long_title_on_phone, file: acceptance/author-top-articles/test_author_top_articles.py}
