@@ -69,6 +69,29 @@ _UNDESCRIBED_KEYS_JS = """
 """
 
 
+# Öğenin metninin kaç ayrı satıra yayıldığı.
+_TEXT_LINES_JS = """
+el => {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const rects = [...range.getClientRects()].filter(r => r.width > 0.5 && r.height > 0.5);
+    return new Set(rects.map(r => Math.round(r.top))).size;
+}
+"""
+
+# Tuş çerçevesinin parçalarından biri açıklama metninin üstüne biniyor mu (yarım pikselden fazla kesişme).
+_OVERLAPS_TEXT_JS = """
+(key, description) => {
+    const range = document.createRange();
+    range.selectNodeContents(description);
+    const texts = [...range.getClientRects()];
+    return [...key.getClientRects()].some(a => texts.some(b =>
+        Math.min(a.right, b.right) - Math.max(a.left, b.left) > 0.5
+        && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 0.5));
+}
+"""
+
+
 def _unique(prefix):
     return f"{prefix}-{uuid.uuid4().hex[:10]}"
 
@@ -329,6 +352,25 @@ def test_other_shortcuts_ignored_while_list_is_open(page, api, base_url, record_
     expect(_shortcuts(page)).to_be_hidden()
     page.wait_for_timeout(500)
     assert not _focus_in_card(page)  # AC-keyboard-shortcuts-014/3
+
+
+def test_enter_key_name_is_not_split(page, record_property):
+    record_property("wi", "AC-keyboard-shortcuts-019")
+    lines, pieces, overlaps = {}, {}, {}
+    for width, height in ((1280, 720), (360, 740)):
+        page.set_viewport_size({"width": width, "height": height})
+        _open_home(page)
+        _open_shortcuts(page)
+        key = _shortcuts(page).get_by_text("Enter", exact=True)
+        description = _shortcuts(page).get_by_text("Seçili yazıyı aç", exact=True)
+        expect(key).to_be_visible()
+        expect(description).to_be_visible()
+        lines[width] = key.evaluate(_TEXT_LINES_JS)
+        pieces[width] = key.evaluate("el => el.getClientRects().length")
+        overlaps[width] = key.evaluate(_OVERLAPS_TEXT_JS, description.element_handle())
+    assert lines == {1280: 1, 360: 1}  # AC-keyboard-shortcuts-019/1
+    assert pieces == {1280: 1, 360: 1}  # AC-keyboard-shortcuts-019/2
+    assert overlaps == {1280: False, 360: False}  # AC-keyboard-shortcuts-019/3
 
 
 # Yazı yazarken kısayollar çalışmaz

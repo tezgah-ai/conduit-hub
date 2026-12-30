@@ -1377,3 +1377,29 @@ def test_version_restore_brings_back_suffixed_slug(api, record_property):
     status, body = api.post(f"{versions_path}/{body['versions'][0]['id']}/restore", token=token)
     assert status == 200, f"ön koşul: sürüme dönülemedi ({status}, {body})"
     assert body["article"]["slug"] == b["slug"]  # AC-articles-082/1
+
+
+# Makalenin değişmeyen kimliği
+
+
+def test_each_article_has_its_own_id(api, record_property):
+    record_property("wi", "AC-articles-083")
+    _, token = _register(api)
+    created = [_create_article(api, token), _create_article(api, token)]
+    ids = [_get_article(api, article["slug"]).get("id") for article in created]
+    assert all(type(value) is int for value in ids) and ids == [article.get("id") for article in created], ids  # AC-articles-083/1
+    assert ids[0] != ids[1]  # AC-articles-083/2
+
+
+def test_id_survives_publishing_and_title_change(api, record_property):
+    record_property("wi", "AC-articles-084")
+    _, token, draft = _author_with_article(api, draft=True)
+    assert draft.get("draft") is True, f"ön koşul: makale taslak olarak oluşmadı ({draft})"
+    # Yayım anının oluşturma anından ayırt edilebilmesi için.
+    time.sleep(1.1)
+    fields = {"title": _unique("Yeni Ejderha"), "draft": False}
+    status, body = api.put(_path(draft["slug"]), {"article": fields}, token=token)
+    assert status == 200, f"ön koşul: taslak yayımlanamadı ({status}, {body})"
+    published = body["article"]
+    assert type(published.get("id")) is int and published["id"] == draft.get("id"), (draft, published)  # AC-articles-084/1
+    assert published["createdAt"] != draft["createdAt"] and published["slug"] != draft["slug"], (draft, published)  # AC-articles-084/2

@@ -4,7 +4,9 @@ Kullanıcılar ve makaleler her testte benzersiz üretilir; testler birbirinin v
 """
 import itertools
 import re
+import time
 import uuid
+from datetime import datetime, timedelta, timezone
 
 from playwright.sync_api import expect
 
@@ -1131,3 +1133,123 @@ def test_preview_and_stored_copy_see_button_change(page, api, record_property):
     page.reload()
     _restore_button(page).click()
     expect(_field(page, "body")).to_have_value("**kedi**")  # AC-editor-055/2
+
+
+# Yayımlanan yazının saklanan kopyası
+
+
+# Zamanlanmış yazıyı yayın zamanından önce düzenleyebilmek için tanınan süre.
+SOON_SECONDS = 15
+
+
+def _create_unpublished(api, token, **extra):
+    """Taslak ya da (`publishAt` verilirse) zamanlanmış yazı oluşturur."""
+    fields = {"title": f"Makale {uuid.uuid4().hex[:10]}", "description": DESCRIPTION, "body": "Kayıtlı gövde", **extra}
+    status, body = api.post("/api/articles", {"article": fields}, token=token)
+    assert status == 201 and body["article"].get("draft") is True, f"ön koşul: taslak oluşturulamadı ({status}, {body})"
+    return body["article"]
+
+
+def _publish_with_api(api, token, slug):
+    status, body = api.put(f"/api/articles/{slug}", {"article": {"draft": False}}, token=token)
+    assert status == 200 and body["article"].get("draft") is False, f"ön koşul: yayımlanamadı ({status}, {body})"
+
+
+def _open_edit_page(page, token, article):
+    _open_with_token(page, token, f"/editor/{article['slug']}")
+    expect(_field(page, "body")).to_have_value(article["body"])
+
+
+def _open_published_with_notice(page, api):
+    """Taslağın gövdesini değiştirip kapatır, yayımlar ve editörü yeniden açar -> (sekme, makale)."""
+    token = _register(api)
+    article = _create_unpublished(api, token, draft=True)
+    _open_edit_page(page, token, article)
+    _field(page, "body").fill(NEW_BODY)
+    _wait_for_save(page)
+    context = page.context
+    page.close()
+    _publish_with_api(api, token, article["slug"])
+    reopened = context.new_page()
+    reopened.goto(f"/editor/{article['slug']}")
+    return reopened, article
+
+
+def test_manually_published_draft_text_comes_back(page, api, record_property):
+    record_property("wi", "AC-editor-056")
+    reopened, article = _open_published_with_notice(page, api)
+    expect(_notice(reopened)).to_be_visible()  # AC-editor-056/1
+    expect(_field(reopened, "body")).to_have_value(article["body"])  # AC-editor-056/2
+    _restore_button(reopened).click()
+    expect(_field(reopened, "body")).to_have_value(NEW_BODY)  # AC-editor-056/3
+
+
+def test_text_of_due_scheduled_article_comes_back(page, api, record_property):
+    record_property("wi", "AC-editor-057")
+    token = _register(api)
+    due = datetime.now(timezone.utc).replace(microsecond=0) + timedelta(seconds=SOON_SECONDS)
+    article = _create_unpublished(api, token, publishAt=due.strftime("%Y-%m-%dT%H:%M:%SZ"))
+    _open_edit_page(page, token, article)
+    _field(page, "title").fill(OTHER_TITLE)
+    _field(page, "body").fill(NEW_BODY)
+    _wait_for_save(page)
+    assert datetime.now(timezone.utc) < due, "ön koşul: yazı yayın zamanından önce düzenlenmeli"
+    context = page.context
+    page.close()
+    time.sleep(max((due - datetime.now(timezone.utc)).total_seconds(), 0) + 2)
+    status, body = api.get(f"/api/articles/{article['slug']}")
+    assert status == 200 and body["article"].get("draft") is False, f"ön koşul: yazı yayımlanmadı ({status}, {body})"
+    reopened = context.new_page()
+    reopened.goto(f"/editor/{article['slug']}")
+    _restore_button(reopened).click()
+    expect(_field(reopened, "title")).to_have_value(OTHER_TITLE)
+    expect(_field(reopened, "body")).to_have_value(NEW_BODY)  # AC-editor-057/1
+    expect(_field(reopened, "publishAt")).to_be_hidden()
+    expect(reopened.get_by_role("button", name="Taslak Kaydet")).to_be_hidden()  # AC-editor-057/2
+
+
+def test_restored_text_is_saved_to_published_article(page, api, record_property):
+    record_property("wi", "AC-editor-058")
+    reopened, article = _open_published_with_notice(page, api)
+    _restore_button(reopened).click()
+    expect(_field(reopened, "body")).to_have_value(NEW_BODY)
+    _publish_button(reopened).click()
+    expect(reopened).to_have_url(re.compile(r"/article/[^/]+$"))
+    expect(reopened.locator(".article-content").get_by_text(NEW_BODY)).to_be_visible()  # AC-editor-058/1
+    reopened.goto(f"/editor/{article['slug']}")
+    _wait_for_open_editor(reopened)
+    expect(_notice(reopened)).to_have_count(0)  # AC-editor-058/2
+
+
+def test_discard_keeps_published_text(page, api, record_property):
+    record_property("wi", "AC-editor-059")
+    reopened, article = _open_published_with_notice(page, api)
+    expect(_notice(reopened)).to_be_visible()
+    _discard_button(reopened).click()
+    expect(_notice(reopened)).to_have_count(0)
+    expect(_field(reopened, "body")).to_have_value(article["body"])
+    expect(_field(reopened, "body")).to_be_editable()  # AC-editor-059/1
+    reopened.reload()
+    _wait_for_open_editor(reopened)
+    expect(_notice(reopened)).to_have_count(0)  # AC-editor-059/2
+
+
+def test_publish_time_difference_alone_shows_no_notice(page, api, record_property):
+    record_property("wi", "AC-editor-060")
+    token = _register(api)
+    article = _create_unpublished(api, token, publishAt="2099-01-15T12:30:00Z")
+    path = f"/editor/{article['slug']}"
+    _open_edit_page(page, token, article)
+    _field(page, "publishAt").fill("2099-02-20T10:00")
+    _wait_for_save(page)
+    _assert_copy_is_stored(page, path)
+    context = page.context
+    page.close()
+    _publish_with_api(api, token, article["slug"])
+    reopened = context.new_page()
+    reopened.goto(path)
+    expect(_field(reopened, "body")).to_have_value(article["body"])
+    # Geç çizilen bir uyarıya süre tanır.
+    reopened.wait_for_timeout(500)
+    expect(_notice(reopened)).to_have_count(0)  # AC-editor-060/1
+    expect(_field(reopened, "body")).to_be_editable()  # AC-editor-060/2

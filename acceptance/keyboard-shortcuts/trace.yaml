@@ -190,3 +190,18 @@ scenarios:
         kind: negative
         test: test_shortcuts_ignored_while_delete_dialog_is_open
         file: acceptance/keyboard-shortcuts/test_keyboard_shortcuts.py
+  AC-keyboard-shortcuts-019:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_enter_key_name_is_not_split
+        file: acceptance/keyboard-shortcuts/test_keyboard_shortcuts.py
+      - line: 2
+        kind: positive
+        test: test_enter_key_name_is_not_split
+        file: acceptance/keyboard-shortcuts/test_keyboard_shortcuts.py
+      - line: 3
+        kind: negative
+        test: test_enter_key_name_is_not_split
+        file: acceptance/keyboard-shortcuts/test_keyboard_shortcuts.py
