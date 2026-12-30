@@ -41,8 +41,11 @@ Yok
 
 ### Mevcut durum
 
-- Bugünkü okuma kaydında zaman alanı yoktur, haftaya ayrılamaz: `conduit-api:src/conduit/models/read.py:18`
-- Zamanlı okuma geçmişi ve `/history` sayfası bugün üründe yoktur; #605 işi getirecektir [tahmin]
+- Okuma geçmişi her kullanıcı ve yazı için tek kayıt ve son okunma zamanını (`read_at`) tutar; yeniden okuma bu zamanı günceller: `conduit-api:src/conduit/models/reading_history.py:13`, AC-reading-history-002
+- Geçmişe yalnızca oturumlu kullanıcının, geçmiş tutma açıkken, başkasının yazısını okuması yazılır: `conduit-api:src/conduit/services/reads.py:19`, AC-reading-history-003, AC-reading-history-010
+- Geçmiş listesi silinmiş yazıları dışarıda bırakır: `conduit-api:src/conduit/repositories/reading_history.py:35`
+- `/history` sayfası vardır; kodu sayfa açılırken indirilir ve oturumsuz ziyaretçi `/login` sayfasına yönlendirilir: `conduit-web:src/App.tsx:27`, `conduit-web:src/App.tsx:281`
+- Özet endpoint'i ve özet sayfası yoktur: `conduit-api:src/conduit/api/reading_history.py:15`, `conduit-web:src/paths.ts:7`
 - Takvim hesabı Türkiye saatine (sabit UTC+3) göre yapılır: `conduit-api:src/conduit/repositories/articles.py:22`, AC-profile-years-001
 - Web tarihleri `tr-TR` biçiminde yazar: `conduit-web:src/format.ts:2`
 
