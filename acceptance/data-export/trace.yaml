@@ -185,6 +185,11 @@ scenarios:
       - {line: 1, kind: positive, test: test_export_recommendations, file: acceptance/data-export/test_data_export.py}
       - {line: 2, kind: positive, test: test_export_recommendations, file: acceptance/data-export/test_data_export.py}
       - {line: 3, kind: positive, test: test_export_recommendations, file: acceptance/data-export/test_data_export.py}
+  AC-data-export-036:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_export_weekly_reading_goal, file: acceptance/data-export/test_data_export.py}
+      - {line: 2, kind: positive, test: test_export_weekly_reading_goal, file: acceptance/data-export/test_data_export.py}
   AC-data-export-028:
     level: api
     then:

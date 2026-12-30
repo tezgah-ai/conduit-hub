@@ -1,0 +1,70 @@
+schema: factory/trace@1
+scenarios:
+  AC-tag-authors-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_authors_are_ordered_by_article_count, file: acceptance/tag-authors/test_tag-authors.py}
+      - {line: 2, kind: positive, test: test_authors_are_ordered_by_article_count, file: acceptance/tag-authors/test_tag-authors.py}
+      - {line: 3, kind: positive, test: test_authors_are_ordered_by_article_count, file: acceptance/tag-authors/test_tag-authors.py}
+      - {line: 4, kind: positive, test: test_authors_are_ordered_by_article_count, file: acceptance/tag-authors/test_tag-authors.py}
+  AC-tag-authors-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_at_most_five_authors_ties_alphabetical, file: acceptance/tag-authors/test_tag-authors.py}
+      - {line: 2, kind: positive, test: test_at_most_five_authors_ties_alphabetical, file: acceptance/tag-authors/test_tag-authors.py}
+  AC-tag-authors-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_draft_scheduled_and_deleted_articles_are_not_counted, file: acceptance/tag-authors/test_tag-authors.py}
+      - {line: 2, kind: positive, test: test_draft_scheduled_and_deleted_articles_are_not_counted, file: acceptance/tag-authors/test_tag-authors.py}
+  AC-tag-authors-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_unmatched_tags_return_empty_list, file: acceptance/tag-authors/test_tag-authors.py}
+      - {line: 2, kind: positive, test: test_unmatched_tags_return_empty_list, file: acceptance/tag-authors/test_tag-authors.py}
+  AC-tag-authors-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_tag_with_slash, file: acceptance/tag-authors/test_tag-authors.py}
+      - {line: 2, kind: positive, test: test_tag_with_slash, file: acceptance/tag-authors/test_tag-authors.py}
+  AC-tag-authors-006:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_blocked_author_is_replaced_by_next, file: acceptance/tag-authors/test_tag-authors.py}
+      - {line: 2, kind: positive, test: test_blocked_author_is_replaced_by_next, file: acceptance/tag-authors/test_tag-authors.py}
+  AC-tag-authors-007:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_block_does_not_change_other_lists, file: acceptance/tag-authors/test_tag-authors.py}
+      - {line: 2, kind: positive, test: test_block_does_not_change_other_lists, file: acceptance/tag-authors/test_tag-authors.py}
+  AC-tag-authors-008:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_tag_page_shows_authors, file: acceptance/tag-authors/test_tag-authors.py}
+      - {line: 2, kind: positive, test: test_tag_page_shows_authors, file: acceptance/tag-authors/test_tag-authors.py}
+      - {line: 3, kind: positive, test: test_tag_page_shows_authors, file: acceptance/tag-authors/test_tag-authors.py}
+  AC-tag-authors-009:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_clicking_author_opens_profile, file: acceptance/tag-authors/test_tag-authors.py}
+      - {line: 2, kind: positive, test: test_clicking_author_opens_profile, file: acceptance/tag-authors/test_tag-authors.py}
+  AC-tag-authors-010:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_blocked_author_is_not_shown_on_page, file: acceptance/tag-authors/test_tag-authors.py}
+      - {line: 2, kind: negative, test: test_blocked_author_is_not_shown_on_page, file: acceptance/tag-authors/test_tag-authors.py}
+  AC-tag-authors-011:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_no_section_without_authors_or_on_home, file: acceptance/tag-authors/test_tag-authors.py}
+      - {line: 2, kind: negative, test: test_no_section_without_authors_or_on_home, file: acceptance/tag-authors/test_tag-authors.py}
+  AC-tag-authors-012:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_failed_author_list_hides_section, file: acceptance/tag-authors/test_tag-authors.py}
+      - {line: 2, kind: negative, test: test_failed_author_list_hides_section, file: acceptance/tag-authors/test_tag-authors.py}
+  AC-tag-authors-013:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_long_username_does_not_overflow, file: acceptance/tag-authors/test_tag-authors.py}
+      - {line: 2, kind: positive, test: test_long_username_does_not_overflow, file: acceptance/tag-authors/test_tag-authors.py}
