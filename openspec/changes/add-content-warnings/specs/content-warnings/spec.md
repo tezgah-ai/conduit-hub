@@ -89,6 +89,27 @@ Web uygulaması, uyarılı yazıyı yazarı olmayan birine açarken önce yalnı
 - **THEN** yazının gövdesi görünür
 - **AND** sayfada `.content-warning-gate` ve `.content-warning-note` bulunmaz
 
+### Requirement: Okuma geçmişinde uyarılı yazı
+Web uygulaması, `Yine de oku` denmeden uyarılı yazıyı okuma geçmişine yazdırmamalıdır (MUST NOT). `GET /api/user/history` her kaydın `article.contentWarning` alanında uyarı metnini ya da `null` vermelidir (SHALL). `/history` sayfası uyarılı yazının satırında `İçerik uyarısı: <uyarı>` yazan `.content-warning-label` öğesini göstermelidir (MUST).
+
+#### Scenario: AC-content-warnings-023 Onaylanmadan geçmişe yazılmaz
+- **GIVEN** okuma geçmişi açık, giriş yapmış yeni bir okuyucu başkasının uyarılı yazısının sayfasını açmıştır
+- **WHEN** butona basmadan birkaç saniye bekleyip `GET /api/user/history` çağırır, sonra `Yine de oku` butonuna basıp yeniden çağırır
+- **THEN** ilk cevapta `historyCount` `0` olur
+- **AND** ikinci cevapta `history` alanında yalnızca bu yazı bulunur
+
+#### Scenario: AC-content-warnings-024 Geçmiş cevabında uyarı
+- **GIVEN** yeni bir kullanıcı biri uyarılı, biri uyarısız iki yazı için `POST /api/articles/:slug/reads` çağırmıştır
+- **WHEN** `GET /api/user/history` çağırır
+- **THEN** uyarılı kaydın `article.contentWarning` değeri uyarı metnidir
+- **AND** öteki kaydın `article.contentWarning` değeri `null` olur
+
+#### Scenario: AC-content-warnings-025 Geçmiş sayfasında etiket
+- **GIVEN** okuyucunun geçmişinde biri uyarılı, biri uyarısız iki yazı vardır
+- **WHEN** `/history` adresini açar
+- **THEN** uyarılı yazının satırında `İçerik uyarısı: <uyarı>` görünür
+- **AND** uyarısız yazının satırında `.content-warning-label` bulunmaz
+
 ### Requirement: Aynı yazıda bir daha sorulmaz
 Web uygulaması, `Yine de oku` denen yazıyı aynı tarayıcıda yeniden açınca uyarı ekranını göstermemelidir (SHALL). Başlığın değişmesi yeniden sordurmamalı; uyarı metni değişirse yeniden sorulmalıdır (MUST).
 
