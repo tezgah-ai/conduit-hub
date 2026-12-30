@@ -644,6 +644,21 @@ def test_export_reading_history(api, record_property):
     assert exported.get("keepReadingHistory") is False  # AC-data-export-033/2
 
 
+# Profil adreslerini dışa aktarma
+
+
+def test_export_profile_links(api, record_property):
+    record_property("wi", "AC-data-export-038")
+    _, ali_token = _register(api, "ali")
+    _, veli_token = _register(api, "veli")
+    links = [{"name": name, "url": f"https://ornek.test/{_unique('adres')}"} for name in ("Blog", "Kod")]
+    status, body = api.put("/api/user", {"user": {"links": links}}, token=ali_token)
+    assert status == 200, f"ön koşul: profil adresleri kaydedilemedi ({status}, {body})"
+    ali, veli = _export(api, ali_token), _export(api, veli_token)
+    assert ali.get("links") == links  # AC-data-export-038/1
+    assert veli.get("links", "alan yok") == []  # AC-data-export-038/2
+
+
 # Anketleri ve oyları dışa aktarma
 
 
