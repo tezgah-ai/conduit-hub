@@ -90,7 +90,7 @@ JSON Feed adresleri, aynı yazarın ya da etiketin RSS adresiyle aynı yazılar�
 - **AND** öğelerin `id` sırası RSS `guid` sırasıyla aynıdır
 
 ### Requirement: JSON Feed öğesinin içeriği
-Her JSON Feed öğesi RSS öğesindeki bilgileri taşımalıdır (SHALL): değişmeyen kimlik `id`, sayfanın tam adresi `url`, başlık `title`, yayın zamanı `date_published`, açıklama `content_text` ve yazarın kullanıcı adı `authors`. Metinler düz metin olarak, yazıldığı gibi verilir.
+Her JSON Feed öğesi RSS öğesindeki bilgileri taşımalıdır (SHALL): değişmeyen kimlik `id`, sayfanın tam adresi `url`, başlık `title`, yayın zamanı `date_published`, açıklama `content_text` ve yazarın kullanıcı adı `authors`. Metinler düz metin olarak, yazıldığı gibi verilir. İçerik uyarısı olan yazıda `content_text` `İçerik uyarısı: <uyarı> — <açıklama>` olmalıdır (MUST).
 
 #### Scenario: AC-json-feed-011 Öğenin alanları
 - **GIVEN** yayımlanmış bir yazı
@@ -114,3 +114,8 @@ Her JSON Feed öğesi RSS öğesindeki bilgileri taşımalıdır (SHALL): deği�
 - **THEN** `title` metni `A & B <c>` olur
 - **AND** `content_text` metni açıklamanın aynısıdır
 - **AND** öğede `content_html` alanı yoktur
+
+#### Scenario: AC-json-feed-015 Uyarılı yazının metni
+- **GIVEN** uyarısı `<b>yas</b>`, açıklaması `Bir veda` olan yayımlanmış bir yazı
+- **WHEN** yazarın JSON Feed adresi istenir
+- **THEN** öğenin `content_text` değeri `İçerik uyarısı: <b>yas</b> — Bir veda` olur
