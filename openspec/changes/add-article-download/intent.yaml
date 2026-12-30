@@ -1,0 +1,11 @@
+schema: factory/intent@1
+work_item: WI-01MB4GXMS9FJ11WAKDBQ2K31RR
+issue: 646
+change_id: add-article-download
+repos: [conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
+depends_on: []
