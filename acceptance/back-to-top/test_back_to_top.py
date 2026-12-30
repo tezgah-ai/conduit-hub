@@ -130,7 +130,8 @@ def _settled_scroll(page):
 
 
 def _has_focus(locator):
-    return locator.count() == 1 and locator.evaluate("el => el === document.activeElement")
+    """Beklemeyen tek okuma: öğe o anda yoksa (örnek: kaydırma yüzünden gizlenen düğme) `False` döner."""
+    return locator.evaluate_all("elements => elements.length === 1 && elements[0] === document.activeElement")
 
 
 def _tab_to_button(page):
