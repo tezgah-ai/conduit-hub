@@ -31,7 +31,7 @@ deploy:
   environments: [preview, test]
 budgets:
   work_item_usd: 25
-  project_usd: 700
+  project_usd: 800
 paths:
   human: []
 protected_rules: []
