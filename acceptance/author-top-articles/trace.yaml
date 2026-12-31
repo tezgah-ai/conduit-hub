@@ -55,3 +55,17 @@ scenarios:
     then:
       - {line: 1, kind: positive, test: test_long_title_on_phone, file: acceptance/author-top-articles/test_author_top_articles.py}
       - {line: 2, kind: negative, test: test_long_title_on_phone, file: acceptance/author-top-articles/test_author_top_articles.py}
+  AC-author-top-articles-012:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_single_line_below_area, file: acceptance/author-top-articles/test_author_top_articles.py}
+      - {line: 2, kind: positive, test: test_single_line_below_area, file: acceptance/author-top-articles/test_author_top_articles.py}
+  AC-author-top-articles-013:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_space_below_warned_item_in_the_middle, file: acceptance/author-top-articles/test_author_top_articles.py}
+      - {line: 2, kind: positive, test: test_space_below_warned_item_in_the_middle, file: acceptance/author-top-articles/test_author_top_articles.py}
+  AC-author-top-articles-014:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_space_below_warned_last_item, file: acceptance/author-top-articles/test_author_top_articles.py}

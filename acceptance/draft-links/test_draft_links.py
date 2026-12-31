@@ -264,6 +264,20 @@ def test_link_shows_current_version(api, record_property):
     assert article["body"] == text  # AC-draft-links-006/2
 
 
+# Paylaşılan taslakta yazı kimliği
+
+
+def test_article_id_is_stable_across_publishing(api, record_property):
+    record_property("wi", "AC-draft-links-030")
+    _, token, draft, link_token = _author_with_link(api)
+    assert isinstance(draft.get("id"), int), f"ön koşul: oluşturma cevabında `id` yok ({draft})"
+    before = _shared(api, link_token)
+    _update(api, token, draft["slug"], {"draft": False})
+    after = _shared(api, link_token)
+    assert before.get("id") == draft["id"]  # AC-draft-links-030/1
+    assert after.get("id") == draft["id"]  # AC-draft-links-030/2
+
+
 # Paylaşım linkini iptal etme
 
 

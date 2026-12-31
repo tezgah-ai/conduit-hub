@@ -8,6 +8,7 @@ import uuid
 from datetime import datetime, timedelta, timezone
 from urllib.parse import parse_qs, urlsplit
 
+import pytest
 from playwright.sync_api import expect
 
 PASSWORD = "jakejake"
@@ -15,6 +16,10 @@ TURKEY = timezone(timedelta(hours=3))
 ACTIVE = re.compile(r"(^|\s)active(\s|$)")
 HEADING = "En Sevilen Yazıları"
 PHONE_WIDTH = 360
+DESKTOP_WIDTH = 1280
+ITEM_GAP = 8
+# `bounding_box` kesirli piksel döndürebilir.
+PIXEL_TOLERANCE = 0.5
 # Alanın yanlışlıkla çizilmesine yetecek bekleme: sayfa içi geçişte `networkidle` yeniden beklenemez.
 WAIT_MS = 3000
 
@@ -286,3 +291,84 @@ def test_long_title_on_phone(page, api, record_property):
     page.wait_for_load_state("networkidle")
     overflow = page.evaluate("() => document.documentElement.scrollWidth - document.documentElement.clientWidth")
     assert overflow <= 0  # AC-author-top-articles-011/2
+
+
+# Ayırıcı çizgi ve boşluklar
+
+
+def _border(locator, side):
+    """Öğenin `side` (`Top` | `Bottom`) kenar çizgisi -> {"width": px, "visible": bool}."""
+    return locator.evaluate(
+        """(element, side) => {
+            const style = getComputedStyle(element);
+            const width = parseFloat(style[`border${side}Width`]);
+            const lineStyle = style[`border${side}Style`];
+            const color = style[`border${side}Color`];
+            const transparent = color === 'transparent' || /^rgba\\(.*,\\s*0\\)$|\\/\\s*0\\)$/.test(color);
+            return {width, visible: width > 0 && !['none', 'hidden'].includes(lineStyle) && !transparent};
+        }""",
+        side,
+    )
+
+
+def _open_profile_with_area(page, username, articles):
+    """Profili açar; alan ve kartlar yerleşene kadar bekler. `articles` eskiden yeniye sıralıdır."""
+    page.goto(f"/profile/{username}")
+    # Favorisiz yazılar alanda yeniden eskiye sıralanır.
+    expect(_top_links(page)).to_have_text(_titles(articles[::-1]))
+    expect(_cards(page)).to_have_count(len(articles))
+    page.wait_for_load_state("networkidle")
+
+
+def _space_between(upper, lower):
+    """Üstteki öğenin alt kenarı ile alttaki öğenin üst kenarı arasındaki dikey mesafe."""
+    upper_box = upper.bounding_box()
+    lower_box = lower.bounding_box()
+    return lower_box["y"] - (upper_box["y"] + upper_box["height"])
+
+
+def test_single_line_below_area(page, api, record_property):
+    record_property("wi", "AC-author-top-articles-012")
+    username, token = _register(api)
+    _create_articles(api, token, 3)
+    area_lines, card_lines = {}, {}
+    for width in (DESKTOP_WIDTH, PHONE_WIDTH):
+        page.set_viewport_size({"width": width, "height": 800})
+        page.goto(f"/profile/{username}")
+        expect(_top(page)).to_be_visible()
+        expect(_cards(page)).to_have_count(3)
+        page.wait_for_load_state("networkidle")
+        area_lines[width] = _border(_top(page), "Bottom")["visible"]
+        card_lines[width] = _border(_cards(page).first, "Top")
+    assert area_lines == {DESKTOP_WIDTH: False, PHONE_WIDTH: False}  # AC-author-top-articles-012/1
+    one_pixel = {"width": 1, "visible": True}
+    assert card_lines == {DESKTOP_WIDTH: one_pixel, PHONE_WIDTH: one_pixel}  # AC-author-top-articles-012/2
+
+
+def test_space_below_warned_item_in_the_middle(page, api, record_property):
+    record_property("wi", "AC-author-top-articles-013")
+    username, token = _register(api)
+    oldest = _create_article(api, token)
+    warned = _create_article(api, token, contentWarning=_unique("uyari"))
+    newest = _create_article(api, token)
+    _open_profile_with_area(page, username, [oldest, warned, newest])
+    expect(_item(page, warned).locator(".content-warning-label")).to_be_visible()
+    first, second, third = (_item(page, article) for article in (newest, warned, oldest))
+    gap = pytest.approx(ITEM_GAP, abs=PIXEL_TOLERANCE)
+    assert _space_between(first, second) == gap  # AC-author-top-articles-013/1
+    assert _space_between(second, third) == gap  # AC-author-top-articles-013/2
+
+
+def test_space_below_warned_last_item(page, api, record_property):
+    record_property("wi", "AC-author-top-articles-014")
+    distances = []
+    for warning in (_unique("uyari"), None):
+        username, token = _register(api)
+        # En eski yazı alanın son öğesidir.
+        last = _create_article(api, token, **({"contentWarning": warning} if warning else {}))
+        articles = [last, *_create_articles(api, token, 2)]
+        _open_profile_with_area(page, username, articles)
+        expect(_item(page, last).locator(".content-warning-label")).to_have_count(1 if warning else 0)
+        distances.append(_space_between(_item(page, last), _cards(page).first))
+    warned_distance, plain_distance = distances
+    assert warned_distance == pytest.approx(plain_distance, abs=PIXEL_TOLERANCE)  # AC-author-top-articles-014/1
