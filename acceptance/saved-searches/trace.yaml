@@ -1,0 +1,116 @@
+schema: factory/trace@1
+scenarios:
+  AC-saved-searches-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_save_search_with_filters, file: acceptance/saved-searches/test_saved_searches.py}
+      - {line: 2, kind: positive, test: test_save_search_with_filters, file: acceptance/saved-searches/test_saved_searches.py}
+      - {line: 3, kind: positive, test: test_save_search_with_filters, file: acceptance/saved-searches/test_saved_searches.py}
+      - {line: 4, kind: positive, test: test_save_search_with_filters, file: acceptance/saved-searches/test_saved_searches.py}
+      - {line: 5, kind: positive, test: test_save_search_with_filters, file: acceptance/saved-searches/test_saved_searches.py}
+  AC-saved-searches-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_searches_are_in_creation_order, file: acceptance/saved-searches/test_saved_searches.py}
+      - {line: 2, kind: positive, test: test_searches_are_in_creation_order, file: acceptance/saved-searches/test_saved_searches.py}
+      - {line: 3, kind: positive, test: test_searches_are_in_creation_order, file: acceptance/saved-searches/test_saved_searches.py}
+  AC-saved-searches-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_invalid_fields, file: acceptance/saved-searches/test_saved_searches.py}
+      - {line: 2, kind: positive, test: test_invalid_fields, file: acceptance/saved-searches/test_saved_searches.py}
+      - {line: 3, kind: negative, test: test_invalid_fields, file: acceptance/saved-searches/test_saved_searches.py}
+  AC-saved-searches-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_duplicate_name, file: acceptance/saved-searches/test_saved_searches.py}
+      - {line: 2, kind: positive, test: test_duplicate_name, file: acceptance/saved-searches/test_saved_searches.py}
+      - {line: 3, kind: positive, test: test_duplicate_name, file: acceptance/saved-searches/test_saved_searches.py}
+  AC-saved-searches-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_at_most_ten_searches, file: acceptance/saved-searches/test_saved_searches.py}
+      - {line: 2, kind: positive, test: test_at_most_ten_searches, file: acceptance/saved-searches/test_saved_searches.py}
+      - {line: 3, kind: positive, test: test_at_most_ten_searches, file: acceptance/saved-searches/test_saved_searches.py}
+      - {line: 4, kind: positive, test: test_at_most_ten_searches, file: acceptance/saved-searches/test_saved_searches.py}
+  AC-saved-searches-006:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_rename_changes_only_name, file: acceptance/saved-searches/test_saved_searches.py}
+      - {line: 2, kind: positive, test: test_rename_changes_only_name, file: acceptance/saved-searches/test_saved_searches.py}
+      - {line: 3, kind: positive, test: test_rename_changes_only_name, file: acceptance/saved-searches/test_saved_searches.py}
+  AC-saved-searches-007:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_rename_to_taken_or_blank_name, file: acceptance/saved-searches/test_saved_searches.py}
+      - {line: 2, kind: positive, test: test_rename_to_taken_or_blank_name, file: acceptance/saved-searches/test_saved_searches.py}
+      - {line: 3, kind: positive, test: test_rename_to_taken_or_blank_name, file: acceptance/saved-searches/test_saved_searches.py}
+  AC-saved-searches-008:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_delete_search, file: acceptance/saved-searches/test_saved_searches.py}
+      - {line: 2, kind: positive, test: test_delete_search, file: acceptance/saved-searches/test_saved_searches.py}
+      - {line: 3, kind: positive, test: test_delete_search, file: acceptance/saved-searches/test_saved_searches.py}
+  AC-saved-searches-009:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_other_users_search, file: acceptance/saved-searches/test_saved_searches.py}
+      - {line: 2, kind: positive, test: test_other_users_search, file: acceptance/saved-searches/test_saved_searches.py}
+      - {line: 3, kind: negative, test: test_other_users_search, file: acceptance/saved-searches/test_saved_searches.py}
+      - {line: 4, kind: positive, test: test_other_users_search, file: acceptance/saved-searches/test_saved_searches.py}
+  AC-saved-searches-010:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_requests_without_token, file: acceptance/saved-searches/test_saved_searches.py}
+      - {line: 2, kind: positive, test: test_requests_without_token, file: acceptance/saved-searches/test_saved_searches.py}
+  AC-saved-searches-011:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_export_contains_own_searches, file: acceptance/saved-searches/test_saved_searches.py}
+      - {line: 2, kind: negative, test: test_export_contains_own_searches, file: acceptance/saved-searches/test_saved_searches.py}
+  AC-saved-searches-012:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_save_visible_search, file: acceptance/saved-searches/test_saved_searches.py}
+      - {line: 2, kind: negative, test: test_save_visible_search, file: acceptance/saved-searches/test_saved_searches.py}
+      - {line: 3, kind: positive, test: test_save_visible_search, file: acceptance/saved-searches/test_saved_searches.py}
+  AC-saved-searches-013:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_save_button_only_for_signed_in_search, file: acceptance/saved-searches/test_saved_searches.py}
+      - {line: 2, kind: negative, test: test_save_button_only_for_signed_in_search, file: acceptance/saved-searches/test_saved_searches.py}
+  AC-saved-searches-014:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_save_errors, file: acceptance/saved-searches/test_saved_searches.py}
+      - {line: 2, kind: positive, test: test_save_errors, file: acceptance/saved-searches/test_saved_searches.py}
+      - {line: 3, kind: positive, test: test_save_errors, file: acceptance/saved-searches/test_saved_searches.py}
+      - {line: 4, kind: positive, test: test_save_errors, file: acceptance/saved-searches/test_saved_searches.py}
+  AC-saved-searches-015:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_open_saved_search, file: acceptance/saved-searches/test_saved_searches.py}
+      - {line: 2, kind: positive, test: test_open_saved_search, file: acceptance/saved-searches/test_saved_searches.py}
+      - {line: 3, kind: positive, test: test_open_saved_search, file: acceptance/saved-searches/test_saved_searches.py}
+      - {line: 4, kind: positive, test: test_open_saved_search, file: acceptance/saved-searches/test_saved_searches.py}
+  AC-saved-searches-016:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_rename_from_home_page, file: acceptance/saved-searches/test_saved_searches.py}
+      - {line: 2, kind: positive, test: test_rename_from_home_page, file: acceptance/saved-searches/test_saved_searches.py}
+      - {line: 3, kind: negative, test: test_rename_from_home_page, file: acceptance/saved-searches/test_saved_searches.py}
+  AC-saved-searches-017:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_delete_from_home_page, file: acceptance/saved-searches/test_saved_searches.py}
+      - {line: 2, kind: negative, test: test_delete_from_home_page, file: acceptance/saved-searches/test_saved_searches.py}
+  AC-saved-searches-018:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_failed_delete, file: acceptance/saved-searches/test_saved_searches.py}
+      - {line: 2, kind: positive, test: test_failed_delete, file: acceptance/saved-searches/test_saved_searches.py}
+  AC-saved-searches-019:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_long_names_fit_on_phone, file: acceptance/saved-searches/test_saved_searches.py}
+      - {line: 2, kind: positive, test: test_long_names_fit_on_phone, file: acceptance/saved-searches/test_saved_searches.py}
