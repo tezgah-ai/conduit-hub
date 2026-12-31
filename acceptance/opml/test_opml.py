@@ -58,6 +58,12 @@ def _unfollow(api, token, username):
     assert body["profile"]["following"] is False, f"ön koşul: takip sürüyor ({body})"
 
 
+def _mute(api, token, username):
+    status, body = api.post(f"/api/profiles/{quote(username, safe='')}/mute", token=token)
+    assert status == 200, f"ön koşul: yazar sessize alınamadı ({status}, {body})"
+    assert body["profile"]["muted"] is True, f"ön koşul: sessize alma kaydedilmedi ({body})"
+
+
 # OPML yardımcıları
 
 
@@ -193,6 +199,20 @@ def test_missing_and_invalid_token(api, record_property):
     assert [missing_status, invalid_status] == [401, 401]  # AC-opml-005/1
     assert missing_body == TOKEN_MISSING  # AC-opml-005/2
     assert invalid_body == TOKEN_INVALID  # AC-opml-005/3
+
+
+def test_muted_followed_author_stays_listed(api, record_property):
+    record_property("wi", "AC-opml-009")
+    author, _author_token = _register(api)
+    _reader, token = _register(api)
+    _follow(api, token, author)
+    _mute(api, token, author)
+
+    status, _headers, raw = _fetch(api.base_url + OPML_PATH, token=token)
+
+    assert status == 200  # AC-opml-009/1
+    root = _parse(raw)
+    assert _is_opml(root) and _feed_url(api, author) in [o.get("xmlUrl") for o in root.findall("body/outline")]  # AC-opml-009/2
 
 
 # Ayarlar sayfasından OPML indirme

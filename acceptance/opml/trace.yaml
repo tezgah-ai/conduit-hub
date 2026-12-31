@@ -48,3 +48,8 @@ scenarios:
       - {line: 1, kind: positive, test: test_download_failure, file: acceptance/opml/test_opml.py}
       - {line: 2, kind: negative, test: test_download_failure, file: acceptance/opml/test_opml.py}
       - {line: 3, kind: positive, test: test_download_failure, file: acceptance/opml/test_opml.py}
+  AC-opml-009:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_muted_followed_author_stays_listed, file: acceptance/opml/test_opml.py}
+      - {line: 2, kind: positive, test: test_muted_followed_author_stays_listed, file: acceptance/opml/test_opml.py}
