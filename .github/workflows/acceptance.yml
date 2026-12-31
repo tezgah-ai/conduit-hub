@@ -51,7 +51,7 @@ jobs:
           tekrar() { for i in 1 2 3; do timeout 60 "$@" && return 0; echo "::warning::kurulum yinelendi ($i): $*"; done; return 1; }
           tekrar python -m pip install -q --disable-pip-version-check -r requirements-dev.txt
           tekrar python -m playwright install --only-shell chromium
-      - uses: tezgah-ai/factory-policy/.github/actions/ci@82a4766878d926ba94dea42e220db99bc852e787  # factory-policy main
+      - uses: tezgah-ai/factory-policy/.github/actions/ci@9dd608859b14c59e299047532f12a0f2d7317068  # factory-policy main
         env:
           # Kod yazılmadan önceki koşuda (`red-`) yeni testler zaman aşımına kadar bekler; yalnızca orada her parça ayrıca paralel koşar.
           # Öteki koşularda her parça sıralıdır (factory.yaml, `parallel`): liste testleri aynı veritabanında aynı anda koşunca birbirini bozar.
@@ -68,7 +68,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: tezgah-ai/factory-policy/.github/actions/merge-reports@82a4766878d926ba94dea42e220db99bc852e787  # factory-policy main
+      - uses: tezgah-ai/factory-policy/.github/actions/merge-reports@9dd608859b14c59e299047532f12a0f2d7317068  # factory-policy main
         with:
           count: ${{ startsWith(inputs.run_key, 'red-') && 1 || 4 }}
       - run: test "${{ needs.part.result }}" = success
