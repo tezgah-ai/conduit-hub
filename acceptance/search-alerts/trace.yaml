@@ -1,0 +1,100 @@
+schema: factory/trace@1
+scenarios:
+  AC-search-alerts-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_notify_is_off_by_default, file: acceptance/search-alerts/test_search_alerts.py}
+  AC-search-alerts-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_enable_single_search, file: acceptance/search-alerts/test_search_alerts.py}
+      - {line: 2, kind: positive, test: test_enable_single_search, file: acceptance/search-alerts/test_search_alerts.py}
+      - {line: 3, kind: negative, test: test_enable_single_search, file: acceptance/search-alerts/test_search_alerts.py}
+      - {line: 4, kind: positive, test: test_enable_single_search, file: acceptance/search-alerts/test_search_alerts.py}
+  AC-search-alerts-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_non_boolean_notify_is_rejected, file: acceptance/search-alerts/test_search_alerts.py}
+      - {line: 2, kind: positive, test: test_non_boolean_notify_is_rejected, file: acceptance/search-alerts/test_search_alerts.py}
+      - {line: 3, kind: negative, test: test_non_boolean_notify_is_rejected, file: acceptance/search-alerts/test_search_alerts.py}
+  AC-search-alerts-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_other_user_and_anonymous_cannot_enable, file: acceptance/search-alerts/test_search_alerts.py}
+      - {line: 2, kind: positive, test: test_other_user_and_anonymous_cannot_enable, file: acceptance/search-alerts/test_search_alerts.py}
+      - {line: 3, kind: negative, test: test_other_user_and_anonymous_cannot_enable, file: acceptance/search-alerts/test_search_alerts.py}
+  AC-search-alerts-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_matching_article_notifies, file: acceptance/search-alerts/test_search_alerts.py}
+      - {line: 2, kind: positive, test: test_matching_article_notifies, file: acceptance/search-alerts/test_search_alerts.py}
+      - {line: 3, kind: positive, test: test_matching_article_notifies, file: acceptance/search-alerts/test_search_alerts.py}
+      - {line: 4, kind: positive, test: test_matching_article_notifies, file: acceptance/search-alerts/test_search_alerts.py}
+  AC-search-alerts-006:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_non_matching_article_and_disabled_search, file: acceptance/search-alerts/test_search_alerts.py}
+  AC-search-alerts-007:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_publishing_draft_notifies, file: acceptance/search-alerts/test_search_alerts.py}
+      - {line: 2, kind: positive, test: test_publishing_draft_notifies, file: acceptance/search-alerts/test_search_alerts.py}
+  AC-search-alerts-008:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_due_scheduled_article_notifies, file: acceptance/search-alerts/test_search_alerts.py}
+      - {line: 2, kind: positive, test: test_due_scheduled_article_notifies, file: acceptance/search-alerts/test_search_alerts.py}
+  AC-search-alerts-009:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_period_and_sort_do_not_filter_notification, file: acceptance/search-alerts/test_search_alerts.py}
+  AC-search-alerts-010:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_two_matching_searches_notify_once, file: acceptance/search-alerts/test_search_alerts.py}
+  AC-search-alerts-011:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_followed_author_gives_only_article_notification, file: acceptance/search-alerts/test_search_alerts.py}
+      - {line: 2, kind: positive, test: test_followed_author_gives_only_article_notification, file: acceptance/search-alerts/test_search_alerts.py}
+  AC-search-alerts-012:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_disabled_article_type_gives_search_notification, file: acceptance/search-alerts/test_search_alerts.py}
+      - {line: 2, kind: positive, test: test_disabled_article_type_gives_search_notification, file: acceptance/search-alerts/test_search_alerts.py}
+  AC-search-alerts-013:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_updating_article_does_not_notify_again, file: acceptance/search-alerts/test_search_alerts.py}
+      - {line: 2, kind: negative, test: test_updating_article_does_not_notify_again, file: acceptance/search-alerts/test_search_alerts.py}
+  AC-search-alerts-014:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_own_article_does_not_notify, file: acceptance/search-alerts/test_search_alerts.py}
+  AC-search-alerts-015:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_block_in_either_direction_prevents_notification, file: acceptance/search-alerts/test_search_alerts.py}
+      - {line: 2, kind: negative, test: test_block_in_either_direction_prevents_notification, file: acceptance/search-alerts/test_search_alerts.py}
+  AC-search-alerts-016:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_earlier_articles_are_not_notified, file: acceptance/search-alerts/test_search_alerts.py}
+  AC-search-alerts-017:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_disabled_and_deleted_searches_stop_notifying, file: acceptance/search-alerts/test_search_alerts.py}
+  AC-search-alerts-018:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_enable_with_checkbox, file: acceptance/search-alerts/test_search_alerts.py}
+  AC-search-alerts-019:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_failed_save_reverts_checkbox, file: acceptance/search-alerts/test_search_alerts.py}
+      - {line: 2, kind: positive, test: test_failed_save_reverts_checkbox, file: acceptance/search-alerts/test_search_alerts.py}
+  AC-search-alerts-020:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_search_notification_links_to_article, file: acceptance/search-alerts/test_search_alerts.py}
+      - {line: 2, kind: positive, test: test_search_notification_links_to_article, file: acceptance/search-alerts/test_search_alerts.py}
