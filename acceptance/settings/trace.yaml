@@ -199,3 +199,27 @@ scenarios:
       - {line: 1, kind: positive, test: test_page_heading_is_left_and_bold, file: acceptance/settings/test_settings.py}
       - {line: 2, kind: positive, test: test_page_heading_is_left_and_bold, file: acceptance/settings/test_settings.py}
       - {line: 3, kind: positive, test: test_page_heading_is_left_and_bold, file: acceptance/settings/test_settings.py}
+  AC-settings-037:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_rejected_save_shows_error_on_phone, file: acceptance/settings/test_settings.py}
+      - {line: 2, kind: positive, test: test_rejected_save_shows_error_on_phone, file: acceptance/settings/test_settings.py}
+  AC-settings-038:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_rejected_save_shows_error_on_wide_screen, file: acceptance/settings/test_settings.py}
+      - {line: 2, kind: positive, test: test_rejected_save_shows_error_on_wide_screen, file: acceptance/settings/test_settings.py}
+      - {line: 3, kind: positive, test: test_rejected_save_shows_error_on_wide_screen, file: acceptance/settings/test_settings.py}
+  AC-settings-039:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_same_save_error_is_shown_again, file: acceptance/settings/test_settings.py}
+  AC-settings-040:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_server_error_on_save_is_shown, file: acceptance/settings/test_settings.py}
+      - {line: 2, kind: positive, test: test_server_error_on_save_is_shown, file: acceptance/settings/test_settings.py}
+  AC-settings-041:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_successful_save_does_not_scroll, file: acceptance/settings/test_settings.py}

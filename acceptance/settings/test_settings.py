@@ -579,3 +579,126 @@ def test_page_heading_is_left_and_bold(page, api, record_property):
     assert max(offsets.values()) <= 1, offsets  # AC-settings-036/1
     assert weights == {WIDE["width"]: "800", NARROW["width"]: "800"}  # AC-settings-036/2
     assert sizes == expected_sizes  # AC-settings-036/3
+
+
+# Ayar kaydı hatası görünür
+
+
+def _settled_scroll(page):
+    """Kaydırma bitince `scrollY`: art arda 5 okuma aynı kalana kadar en çok 10 sn bekler."""
+    position, same = page.evaluate("() => window.scrollY"), 0
+    for _ in range(100):
+        page.wait_for_timeout(100)
+        current = page.evaluate("() => window.scrollY")
+        same = same + 1 if current == position else 0
+        position = current
+        if same == 5:
+            break
+    return position
+
+
+def _open_loaded_settings(page, token, user, viewport):
+    """Verilen pencere boyutunda `/settings` sayfasını açar ve bütün bölümlerin yüklenmesini bekler."""
+    page.set_viewport_size(viewport)
+    _open_settings(page, token, user)
+    page.wait_for_load_state("networkidle")
+
+
+def _scroll_to_save_button(page):
+    """Sayfayı `Ayarları Kaydet` butonuna kadar kaydırır; buton pencerenin üstüne yakın durur."""
+    button = _button(page, "Ayarları Kaydet")
+    button.evaluate("el => window.scrollBy({top: el.getBoundingClientRect().top - 150, behavior: 'instant'})")
+    expect(button).to_be_in_viewport(ratio=0.99)
+    # Ön koşul: formun başı, yani hata listesinin yeri ekranda değildir.
+    expect(page.locator('input[name="image"]')).not_to_be_in_viewport()
+
+
+def _error_list(page, message):
+    return page.locator(".error-messages", has_text=message)
+
+
+def test_rejected_save_shows_error_on_phone(page, api, record_property):
+    record_property("wi", "AC-settings-037")
+    user, token = _register(api)
+    links = [{"name": f"Adres {i}", "url": f"https://example.com/{i}"} for i in range(1, 6)]
+    status, body = _update(api, token, {"links": links})
+    assert status == 200, f"ön koşul: adresler kaydedilemedi ({status}, {body})"
+    _open_loaded_settings(page, token, user, NARROW)
+    urls = page.get_by_label("Web adresi", exact=True)
+    expect(urls).to_have_count(5)
+    urls.nth(4).fill("example.com")
+    _scroll_to_save_button(page)
+    _save(page)
+    expect(_error_list(page, "Web adresi geçersiz")).to_be_in_viewport(ratio=0.99)  # AC-settings-037/1
+    expect(urls.nth(4)).to_have_value("example.com")  # AC-settings-037/2
+
+
+def test_rejected_save_shows_error_on_wide_screen(page, api, record_property):
+    record_property("wi", "AC-settings-038")
+    other, _ = _register(api)
+    user, token = _register(api)
+    links = [{"name": f"Adres {i}", "url": f"https://example.com/{i}"} for i in range(1, 6)]
+    status, body = _update(api, token, {"links": links})
+    assert status == 200, f"ön koşul: adresler kaydedilemedi ({status}, {body})"
+    _open_loaded_settings(page, token, user, WIDE)
+    expect(page.get_by_label("Web adresi", exact=True)).to_have_count(5)
+    page.fill('input[name="username"]', other["username"])
+    page.fill('textarea[name="bio"]', "I like to skateboard")
+    _scroll_to_save_button(page)
+    _save(page)
+    error = _error_list(page, "Kullanıcı adı zaten kullanılıyor")
+    expect(error).to_be_in_viewport(ratio=0.99)  # AC-settings-038/1
+    expect(page.locator('input[name="username"]')).to_have_value(other["username"])  # AC-settings-038/2
+    expect(page.locator('textarea[name="bio"]')).to_have_value("I like to skateboard")  # AC-settings-038/3
+
+
+def test_same_save_error_is_shown_again(page, api, record_property):
+    record_property("wi", "AC-settings-039")
+    other, _ = _register(api)
+    user, token = _register(api)
+    _open_loaded_settings(page, token, user, NARROW)
+    page.fill('input[name="username"]', other["username"])
+    _scroll_to_save_button(page)
+    _save(page)
+    error = _error_list(page, "Kullanıcı adı zaten kullanılıyor")
+    expect(error).to_be_visible()
+    # İlk hatanın başlattığı kaydırma bitmeden yeniden kaydırılmaz.
+    _settled_scroll(page)
+    _scroll_to_save_button(page)
+    expect(error).not_to_be_in_viewport()
+    _save(page)
+    expect(error).to_be_in_viewport(ratio=0.99)  # AC-settings-039/1
+
+
+def test_server_error_on_save_is_shown(page, api, record_property):
+    record_property("wi", "AC-settings-040")
+    user, token = _register(api)
+    _open_loaded_settings(page, token, user, NARROW)
+    page.route(
+        "**/api/user",
+        lambda route: route.fulfill(status=500, body="error") if route.request.method == "PUT" else route.fallback(),
+    )
+    page.fill('textarea[name="bio"]', "I like to skateboard")
+    _scroll_to_save_button(page)
+    _save(page)
+    expect(_error_list(page, "İstek tamamlanamadı")).to_be_in_viewport(ratio=0.99)  # AC-settings-040/1
+    expect(page.locator('textarea[name="bio"]')).to_have_value("I like to skateboard")  # AC-settings-040/2
+
+
+def test_successful_save_does_not_scroll(page, api, record_property):
+    record_property("wi", "AC-settings-041")
+    user, token = _register(api)
+    _open_loaded_settings(page, token, user, NARROW)
+    page.fill('textarea[name="bio"]', "I like to skateboard")
+    _scroll_to_save_button(page)
+    expect(page.locator(".error-messages:visible")).to_have_count(0)
+    before = _settled_scroll(page)
+    assert before > 0, "ön koşul: sayfa butona kadar kaydırılamadı"
+    with page.expect_response(lambda r: r.url.endswith("/api/user") and r.request.method == "PUT") as info:
+        _button(page, "Ayarları Kaydet").click()
+    assert info.value.status == 200, f"ön koşul: kayıt başarısız ({info.value.status})"
+    info.value.finished()
+    # Başarılı kaydın görünür bir işareti yoktur; cevabın ekrana yansıması için beklenir.
+    page.wait_for_load_state("networkidle")
+    page.wait_for_timeout(1000)
+    assert _settled_scroll(page) == before  # AC-settings-041/1
