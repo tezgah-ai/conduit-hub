@@ -1,0 +1,146 @@
+schema: factory/trace@1
+scenarios:
+  AC-article-listen-001:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_button_is_above_body_and_reading_does_not_autostart
+        file: acceptance/article-listen/test_article_listen.py
+      - line: 2
+        kind: negative
+        test: test_button_is_above_body_and_reading_does_not_autostart
+        file: acceptance/article-listen/test_article_listen.py
+  AC-article-listen-002:
+    level: ui
+    then:
+      - line: 1
+        kind: negative
+        test: test_no_button_without_speech_synthesis
+        file: acceptance/article-listen/test_article_listen.py
+      - line: 2
+        kind: positive
+        test: test_no_button_without_speech_synthesis
+        file: acceptance/article-listen/test_article_listen.py
+  AC-article-listen-003:
+    level: ui
+    then:
+      - line: 1
+        kind: negative
+        test: test_no_button_on_warning_gate
+        file: acceptance/article-listen/test_article_listen.py
+      - line: 2
+        kind: positive
+        test: test_no_button_on_warning_gate
+        file: acceptance/article-listen/test_article_listen.py
+  AC-article-listen-004:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_title_and_body_are_read_in_order
+        file: acceptance/article-listen/test_article_listen.py
+      - line: 2
+        kind: positive
+        test: test_title_and_body_are_read_in_order
+        file: acceptance/article-listen/test_article_listen.py
+      - line: 3
+        kind: positive
+        test: test_title_and_body_are_read_in_order
+        file: acceptance/article-listen/test_article_listen.py
+  AC-article-listen-005:
+    level: ui
+    then:
+      - line: 1
+        kind: negative
+        test: test_code_and_addresses_are_not_read
+        file: acceptance/article-listen/test_article_listen.py
+      - line: 2
+        kind: negative
+        test: test_code_and_addresses_are_not_read
+        file: acceptance/article-listen/test_article_listen.py
+      - line: 3
+        kind: positive
+        test: test_code_and_addresses_are_not_read
+        file: acceptance/article-listen/test_article_listen.py
+  AC-article-listen-006:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_long_article_is_read_to_the_end_in_short_pieces
+        file: acceptance/article-listen/test_article_listen.py
+      - line: 2
+        kind: negative
+        test: test_long_article_is_read_to_the_end_in_short_pieces
+        file: acceptance/article-listen/test_article_listen.py
+      - line: 3
+        kind: positive
+        test: test_long_article_is_read_to_the_end_in_short_pieces
+        file: acceptance/article-listen/test_article_listen.py
+  AC-article-listen-007:
+    level: ui
+    then:
+      - line: 1
+        kind: negative
+        test: test_pause_silences_reading
+        file: acceptance/article-listen/test_article_listen.py
+      - line: 2
+        kind: positive
+        test: test_pause_silences_reading
+        file: acceptance/article-listen/test_article_listen.py
+  AC-article-listen-008:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_resume_continues_from_start_of_interrupted_sentence
+        file: acceptance/article-listen/test_article_listen.py
+      - line: 2
+        kind: negative
+        test: test_resume_continues_from_start_of_interrupted_sentence
+        file: acceptance/article-listen/test_article_listen.py
+      - line: 3
+        kind: positive
+        test: test_resume_continues_from_start_of_interrupted_sentence
+        file: acceptance/article-listen/test_article_listen.py
+  AC-article-listen-009:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_stop_then_listen_starts_from_title
+        file: acceptance/article-listen/test_article_listen.py
+      - line: 2
+        kind: positive
+        test: test_stop_then_listen_starts_from_title
+        file: acceptance/article-listen/test_article_listen.py
+  AC-article-listen-010:
+    level: ui
+    then:
+      - line: 1
+        kind: negative
+        test: test_in_app_navigation_cancels_reading
+        file: acceptance/article-listen/test_article_listen.py
+  AC-article-listen-011:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_reload_cancels_reading
+        file: acceptance/article-listen/test_article_listen.py
+      - line: 2
+        kind: positive
+        test: test_reload_cancels_reading
+        file: acceptance/article-listen/test_article_listen.py
+  AC-article-listen-012:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_speech_error_shows_message
+        file: acceptance/article-listen/test_article_listen.py
+      - line: 2
+        kind: positive
+        test: test_speech_error_shows_message
+        file: acceptance/article-listen/test_article_listen.py
