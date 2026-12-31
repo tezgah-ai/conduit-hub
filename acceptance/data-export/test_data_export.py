@@ -536,6 +536,27 @@ def test_export_muted_authors(api, record_property):
     assert author_a.get("mutedAuthors", "alan yok") == []  # AC-data-export-039/2
 
 
+# Yazar gruplarını dışa aktarma
+
+
+def test_export_follow_groups(api, record_property):
+    record_property("wi", "AC-data-export-040")
+    _, ali_token = _register(api, "ali")
+    veli, veli_token = _register(api, "veli")
+    _follow(api, ali_token, veli["username"])
+    group_ids = []
+    for name in ("Yemek", "Yazılım"):
+        status, body = api.post("/api/user/groups", {"group": {"name": name}}, token=ali_token)
+        assert status == 201, f"ön koşul: grup açılamadı ({status}, {body})"
+        group_ids.append(body["group"]["id"])
+    status, body = api.post(f"/api/user/groups/{group_ids[0]}/authors/{veli['username']}", token=ali_token)
+    assert status == 200, f"ön koşul: yazar gruba eklenemedi ({status}, {body})"
+    ali, author = _export(api, ali_token), _export(api, veli_token)
+    expected = [{"name": "Yemek", "authors": [veli["username"]]}, {"name": "Yazılım", "authors": []}]
+    assert ali.get("followGroups") == expected  # AC-data-export-040/1
+    assert author.get("followGroups", "alan yok") == []  # AC-data-export-040/2
+
+
 # Yazım önerilerini dışa aktarma
 
 
