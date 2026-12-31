@@ -1,0 +1,11 @@
+schema: factory/intent@1
+work_item: WI-01MB69XJ587TKAYG52HTRCJSBF
+issue: 750
+change_id: add-author-questions
+repos: [conduit-api, conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
+depends_on: []
