@@ -5,7 +5,8 @@ change_id: add-group-article-alerts
 repos: [conduit-api, conduit-web]
 constraints: []
 criteria: []
-behavior_changes: []
+behavior_changes:
+  - {scenario: AC-data-export-040, kind: modified}
 nondeterministic: []
 open_questions: []
 depends_on:

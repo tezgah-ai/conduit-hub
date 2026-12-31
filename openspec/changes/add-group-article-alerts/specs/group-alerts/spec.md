@@ -5,7 +5,7 @@ Kullanıcının seçtiği takip gruplarındaki yazarların yeni yayımlanan yaz�
 ## ADDED Requirements
 
 ### Requirement: Grup başına bildirim ayarı
-Sistem her takip grubunda, başta `false` olan bir `notify` değeri saklamalı ve grubu döndüren cevaplarda vermelidir (SHALL). Grubun sahibi `PUT <grup adresi>/notify` isteğiyle `{"notify": <bool>}` göndererek yalnızca o grubun değerini değiştirebilmelidir (MUST). İstek 200 ile grubun `notify` değerini de taşıyan grup cevabını döndürmeli ve tekrarlanabilir olmalıdır (MUST).
+Sistem her takip grubunda, başta `false` olan bir `notify` değeri saklamalı ve grubu döndüren cevaplarda vermelidir (SHALL). Grubun sahibi `PUT /api/user/groups/:id/notify` isteğiyle `{"notify": <bool>}` göndererek yalnızca o grubun değerini değiştirebilmelidir (MUST). İstek 200 ile grubun `notify` değerini de taşıyan grup cevabını döndürmeli ve tekrarlanabilir olmalıdır (MUST).
 
 #### Scenario: AC-group-alerts-001 Ayar başta kapalıdır
 - **GIVEN** `ali` yeni bir takip grubu oluşturmuştur
@@ -33,6 +33,7 @@ Grup bildirim isteği token yoksa ya da geçersizse 401 almalıdır (SHALL). Ba�
 - **GIVEN** `ali` kullanıcısının bildirimi kapalı bir grubu vardır
 - **WHEN** `ayse` bu grup için `{"notify": true}` gönderir, sonra aynı istek token olmadan gönderilir
 - **THEN** `ayse` kullanıcısının isteği HTTP status 404 alır
+- **AND** `ayse` kullanıcısının aldığı gövde `{"errors": {"group": ["not found"]}}` olur
 - **AND** tokensız istek HTTP status 401 alır
 - **AND** `ali` kullanıcısının grubunda `notify` alanı `false` kalır
 
@@ -56,6 +57,12 @@ Sistem, bir yazı ilk kez yayımlandığında, yazarı takip eden ve onu `notify
 - **GIVEN** `ali` `article` türünü kapatmış, `veli` yazarını bildirimi açık bir grubuna koymuş, sonra takibi bırakmıştır
 - **WHEN** `veli` bir yazı yayımlar ve `ali` `GET /api/notifications` çağırır
 - **THEN** `notificationsCount` alanı `0` olur
+
+#### Scenario: AC-group-alerts-018 Sessize alınan yazar açık grupta
+- **GIVEN** `ali` `article` türünü kapatmış, `veli` yazarını bildirimi açık bir grubuna koymuş ve `veli` kullanıcısını sessize almıştır
+- **WHEN** `veli` bir yazı yayımlar ve `ali` `GET /api/notifications` çağırır
+- **THEN** `notificationsCount` alanı `1` olur
+- **AND** `notifications[0].type` alanı `group` olur
 
 ### Requirement: Grup bildiriminde yazı başına tek bildirim
 Sistem, bir yazı için bir kullanıcıya en çok bir `group` bildirimi oluşturmalıdır (SHALL). Kullanıcıya o yazının `article` ya da `search` bildirimi oluşuyorsa `group` bildirimi oluşmamalı, yazının güncellenmesi yeni `group` bildirimi oluşturmamalıdır (MUST NOT).
@@ -103,15 +110,15 @@ Grup bildirimi, yayın anındaki grup ayarı ve üyeliğe göre oluşmalıdır (
 - **AND** `notifications[0].type` alanı `group` olur
 
 ### Requirement: Web'de grup bildirimi kutusu
-Web uygulaması, grupların yönetildiği yerde her grup için `Yeni yazı bildirimi: <grup adı>` erişilebilir adlı, kayıtlı değeri gösteren bir onay kutusu sunmalıdır (SHALL). Değişiklik ayrı düğmeye basmadan kaydedilmeli, kayıt başarısızsa kutu eski değerine dönüp `İstek tamamlanamadı` görünmelidir (MUST).
+Web uygulaması, `/groups/:id` grup sayfasında `Yeni yazı bildirimi: <grup adı>` erişilebilir adlı, kayıtlı değeri gösteren bir onay kutusu sunmalıdır (SHALL). Değişiklik ayrı düğmeye basmadan kaydedilmeli, kayıt başarısızsa kutu eski değerine dönüp `İstek tamamlanamadı` görünmelidir (MUST).
 
 #### Scenario: AC-group-alerts-015 Kutuyu açma
-- **GIVEN** oturumlu kullanıcının bildirimi kapalı bir grubu vardır ve grupların yönetildiği yerdedir
+- **GIVEN** oturumlu kullanıcı bildirimi kapalı grubunun `/groups/:id` sayfasındadır
 - **WHEN** işaretsiz görünen `Yeni yazı bildirimi: <grup adı>` kutusunu işaretler ve sayfayı yeniler
 - **THEN** kutu işaretli görünür
 
 #### Scenario: AC-group-alerts-016 Kayıt başarısız
-- **GIVEN** grup bildirim isteği 500 döner ve bildirimi kapalı bir grubu olan kullanıcı grupların yönetildiği yerdedir
+- **GIVEN** grup bildirim isteği 500 döner ve kullanıcı bildirimi kapalı grubunun `/groups/:id` sayfasındadır
 - **WHEN** `Yeni yazı bildirimi: <grup adı>` kutusunu işaretler
 - **THEN** kutu işaretsiz görünür
 - **AND** `İstek tamamlanamadı` metni görünür

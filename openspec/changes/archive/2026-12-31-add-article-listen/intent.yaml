@@ -1,0 +1,11 @@
+schema: factory/intent@1
+work_item: WI-01MB69Z0J70C2X3F6497V1WNT7
+issue: 752
+change_id: add-article-listen
+repos: [conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
+depends_on: []

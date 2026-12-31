@@ -1,0 +1,164 @@
+schema: factory/trace@1
+scenarios:
+  AC-follow-groups-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_create_groups_in_order, file: acceptance/follow-groups/test_follow_groups.py}
+      - {line: 2, kind: positive, test: test_create_groups_in_order, file: acceptance/follow-groups/test_follow_groups.py}
+      - {line: 3, kind: positive, test: test_create_groups_in_order, file: acceptance/follow-groups/test_follow_groups.py}
+      - {line: 4, kind: positive, test: test_create_groups_in_order, file: acceptance/follow-groups/test_follow_groups.py}
+  AC-follow-groups-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_invalid_group_names, file: acceptance/follow-groups/test_follow_groups.py}
+      - {line: 2, kind: positive, test: test_invalid_group_names, file: acceptance/follow-groups/test_follow_groups.py}
+      - {line: 3, kind: negative, test: test_invalid_group_names, file: acceptance/follow-groups/test_follow_groups.py}
+  AC-follow-groups-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_duplicate_group_name, file: acceptance/follow-groups/test_follow_groups.py}
+      - {line: 2, kind: positive, test: test_duplicate_group_name, file: acceptance/follow-groups/test_follow_groups.py}
+      - {line: 3, kind: positive, test: test_duplicate_group_name, file: acceptance/follow-groups/test_follow_groups.py}
+  AC-follow-groups-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_eleventh_group_is_rejected, file: acceptance/follow-groups/test_follow_groups.py}
+      - {line: 2, kind: positive, test: test_eleventh_group_is_rejected, file: acceptance/follow-groups/test_follow_groups.py}
+      - {line: 3, kind: positive, test: test_eleventh_group_is_rejected, file: acceptance/follow-groups/test_follow_groups.py}
+  AC-follow-groups-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_rename_group, file: acceptance/follow-groups/test_follow_groups.py}
+      - {line: 2, kind: positive, test: test_rename_group, file: acceptance/follow-groups/test_follow_groups.py}
+      - {line: 3, kind: positive, test: test_rename_group, file: acceptance/follow-groups/test_follow_groups.py}
+  AC-follow-groups-006:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_delete_group, file: acceptance/follow-groups/test_follow_groups.py}
+      - {line: 2, kind: positive, test: test_delete_group, file: acceptance/follow-groups/test_follow_groups.py}
+      - {line: 3, kind: positive, test: test_delete_group, file: acceptance/follow-groups/test_follow_groups.py}
+      - {line: 4, kind: positive, test: test_delete_group, file: acceptance/follow-groups/test_follow_groups.py}
+  AC-follow-groups-007:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_author_in_two_groups, file: acceptance/follow-groups/test_follow_groups.py}
+      - {line: 2, kind: positive, test: test_author_in_two_groups, file: acceptance/follow-groups/test_follow_groups.py}
+  AC-follow-groups-008:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_remove_author_from_group, file: acceptance/follow-groups/test_follow_groups.py}
+      - {line: 2, kind: positive, test: test_remove_author_from_group, file: acceptance/follow-groups/test_follow_groups.py}
+      - {line: 3, kind: positive, test: test_remove_author_from_group, file: acceptance/follow-groups/test_follow_groups.py}
+  AC-follow-groups-009:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_users_that_cannot_be_added, file: acceptance/follow-groups/test_follow_groups.py}
+      - {line: 2, kind: positive, test: test_users_that_cannot_be_added, file: acceptance/follow-groups/test_follow_groups.py}
+      - {line: 3, kind: negative, test: test_users_that_cannot_be_added, file: acceptance/follow-groups/test_follow_groups.py}
+  AC-follow-groups-010:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_unfollow_and_follow_again, file: acceptance/follow-groups/test_follow_groups.py}
+  AC-follow-groups-011:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_block_and_account_deletion_remove_members, file: acceptance/follow-groups/test_follow_groups.py}
+  AC-follow-groups-012:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_group_articles_only_from_members, file: acceptance/follow-groups/test_follow_groups.py}
+      - {line: 2, kind: positive, test: test_group_articles_only_from_members, file: acceptance/follow-groups/test_follow_groups.py}
+      - {line: 3, kind: positive, test: test_group_articles_only_from_members, file: acceptance/follow-groups/test_follow_groups.py}
+      - {line: 4, kind: negative, test: test_group_articles_only_from_members, file: acceptance/follow-groups/test_follow_groups.py}
+  AC-follow-groups-013:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_empty_group_and_invalid_limit, file: acceptance/follow-groups/test_follow_groups.py}
+      - {line: 2, kind: positive, test: test_empty_group_and_invalid_limit, file: acceptance/follow-groups/test_follow_groups.py}
+  AC-follow-groups-014:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_group_articles_hide_muted_author_and_tag, file: acceptance/follow-groups/test_follow_groups.py}
+      - {line: 2, kind: positive, test: test_group_articles_hide_muted_author_and_tag, file: acceptance/follow-groups/test_follow_groups.py}
+      - {line: 3, kind: positive, test: test_group_articles_hide_muted_author_and_tag, file: acceptance/follow-groups/test_follow_groups.py}
+  AC-follow-groups-015:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_other_users_group, file: acceptance/follow-groups/test_follow_groups.py}
+      - {line: 2, kind: negative, test: test_other_users_group, file: acceptance/follow-groups/test_follow_groups.py}
+      - {line: 3, kind: positive, test: test_other_users_group, file: acceptance/follow-groups/test_follow_groups.py}
+  AC-follow-groups-016:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_requests_without_token_and_invalid_ids, file: acceptance/follow-groups/test_follow_groups.py}
+      - {line: 2, kind: positive, test: test_requests_without_token_and_invalid_ids, file: acceptance/follow-groups/test_follow_groups.py}
+  AC-follow-groups-017:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_add_and_remove_from_profile_panel, file: acceptance/follow-groups/test_follow_groups.py}
+      - {line: 2, kind: negative, test: test_add_and_remove_from_profile_panel, file: acceptance/follow-groups/test_follow_groups.py}
+  AC-follow-groups-018:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_create_group_from_profile_panel, file: acceptance/follow-groups/test_follow_groups.py}
+      - {line: 2, kind: positive, test: test_create_group_from_profile_panel, file: acceptance/follow-groups/test_follow_groups.py}
+  AC-follow-groups-019:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_add_to_group_button_depends_on_follow, file: acceptance/follow-groups/test_follow_groups.py}
+      - {line: 2, kind: positive, test: test_add_to_group_button_depends_on_follow, file: acceptance/follow-groups/test_follow_groups.py}
+      - {line: 3, kind: negative, test: test_add_to_group_button_depends_on_follow, file: acceptance/follow-groups/test_follow_groups.py}
+  AC-follow-groups-020:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_profile_panel_errors, file: acceptance/follow-groups/test_follow_groups.py}
+      - {line: 2, kind: negative, test: test_profile_panel_errors, file: acceptance/follow-groups/test_follow_groups.py}
+      - {line: 3, kind: positive, test: test_profile_panel_errors, file: acceptance/follow-groups/test_follow_groups.py}
+  AC-follow-groups-021:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_my_groups_link_on_your_feed, file: acceptance/follow-groups/test_follow_groups.py}
+      - {line: 2, kind: positive, test: test_my_groups_link_on_your_feed, file: acceptance/follow-groups/test_follow_groups.py}
+  AC-follow-groups-022:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_create_group_on_my_groups_page_and_limit, file: acceptance/follow-groups/test_follow_groups.py}
+      - {line: 2, kind: positive, test: test_create_group_on_my_groups_page_and_limit, file: acceptance/follow-groups/test_follow_groups.py}
+      - {line: 3, kind: negative, test: test_create_group_on_my_groups_page_and_limit, file: acceptance/follow-groups/test_follow_groups.py}
+  AC-follow-groups-023:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_visitor_is_redirected_to_login, file: acceptance/follow-groups/test_follow_groups.py}
+  AC-follow-groups-024:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_group_page_shows_only_members, file: acceptance/follow-groups/test_follow_groups.py}
+      - {line: 2, kind: positive, test: test_group_page_shows_only_members, file: acceptance/follow-groups/test_follow_groups.py}
+      - {line: 3, kind: positive, test: test_group_page_shows_only_members, file: acceptance/follow-groups/test_follow_groups.py}
+  AC-follow-groups-025:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_remove_member_on_group_page, file: acceptance/follow-groups/test_follow_groups.py}
+      - {line: 2, kind: negative, test: test_remove_member_on_group_page, file: acceptance/follow-groups/test_follow_groups.py}
+  AC-follow-groups-026:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_rename_and_delete_on_group_page, file: acceptance/follow-groups/test_follow_groups.py}
+      - {line: 2, kind: positive, test: test_rename_and_delete_on_group_page, file: acceptance/follow-groups/test_follow_groups.py}
+      - {line: 3, kind: positive, test: test_rename_and_delete_on_group_page, file: acceptance/follow-groups/test_follow_groups.py}
+      - {line: 4, kind: negative, test: test_rename_and_delete_on_group_page, file: acceptance/follow-groups/test_follow_groups.py}
+  AC-follow-groups-027:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_group_without_articles_and_second_page, file: acceptance/follow-groups/test_follow_groups.py}
+      - {line: 2, kind: positive, test: test_group_without_articles_and_second_page, file: acceptance/follow-groups/test_follow_groups.py}
+  AC-follow-groups-028:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_other_users_group_page, file: acceptance/follow-groups/test_follow_groups.py}
+      - {line: 2, kind: negative, test: test_other_users_group_page, file: acceptance/follow-groups/test_follow_groups.py}
+  AC-follow-groups-029:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_panel_and_group_page_on_phone, file: acceptance/follow-groups/test_follow_groups.py}
+      - {line: 2, kind: negative, test: test_panel_and_group_page_on_phone, file: acceptance/follow-groups/test_follow_groups.py}
