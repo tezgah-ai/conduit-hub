@@ -311,3 +311,42 @@ scenarios:
     then:
       - {line: 1, kind: negative, test: test_publish_time_difference_alone_shows_no_notice, file: acceptance/editor/test_editor.py}
       - {line: 2, kind: positive, test: test_publish_time_difference_alone_shows_no_notice, file: acceptance/editor/test_editor.py}
+  AC-editor-064:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_italic_keeps_multiplication_sign, file: acceptance/editor/test_editor.py}
+      - {line: 2, kind: positive, test: test_italic_keeps_multiplication_sign, file: acceptance/editor/test_editor.py}
+      - {line: 3, kind: positive, test: test_italic_keeps_multiplication_sign, file: acceptance/editor/test_editor.py}
+  AC-editor-065:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_second_italic_press_keeps_multiplication_sign, file: acceptance/editor/test_editor.py}
+      - {line: 2, kind: positive, test: test_second_italic_press_keeps_multiplication_sign, file: acceptance/editor/test_editor.py}
+  AC-editor-066:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_italic_keeps_escaped_asterisks, file: acceptance/editor/test_editor.py}
+      - {line: 2, kind: positive, test: test_italic_keeps_escaped_asterisks, file: acceptance/editor/test_editor.py}
+  AC-editor-067:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_italic_merges_marks_and_keeps_plain_asterisk, file: acceptance/editor/test_editor.py}
+  AC-editor-068:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_bold_keeps_spaced_double_asterisk, file: acceptance/editor/test_editor.py}
+      - {line: 2, kind: positive, test: test_bold_keeps_spaced_double_asterisk, file: acceptance/editor/test_editor.py}
+  AC-editor-069:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_italic_keeps_unpaired_adjacent_asterisk, file: acceptance/editor/test_editor.py}
+      - {line: 2, kind: positive, test: test_italic_keeps_unpaired_adjacent_asterisk, file: acceptance/editor/test_editor.py}
+  AC-editor-070:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_italic_leaves_edge_asterisk_outside, file: acceptance/editor/test_editor.py}
+      - {line: 2, kind: positive, test: test_italic_leaves_edge_asterisk_outside, file: acceptance/editor/test_editor.py}
+  AC-editor-071:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_italic_keeps_asterisks_in_inline_code, file: acceptance/editor/test_editor.py}
