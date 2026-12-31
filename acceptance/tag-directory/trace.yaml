@@ -1,0 +1,52 @@
+schema: factory/trace@1
+scenarios:
+  AC-tag-directory-001:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_tags_are_listed_with_article_counts, file: acceptance/tag-directory/test_tag-directory.py}
+      - {line: 2, kind: positive, test: test_tags_are_listed_with_article_counts, file: acceptance/tag-directory/test_tag-directory.py}
+      - {line: 3, kind: positive, test: test_tags_are_listed_with_article_counts, file: acceptance/tag-directory/test_tag-directory.py}
+  AC-tag-directory-002:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_tags_without_published_articles_are_not_listed, file: acceptance/tag-directory/test_tag-directory.py}
+      - {line: 2, kind: negative, test: test_tags_without_published_articles_are_not_listed, file: acceptance/tag-directory/test_tag-directory.py}
+  AC-tag-directory-003:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_turkish_letters_are_sorted_in_place, file: acceptance/tag-directory/test_tag-directory.py}
+  AC-tag-directory-004:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_order_ignores_case_and_count, file: acceptance/tag-directory/test_tag-directory.py}
+  AC-tag-directory-005:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_typing_filters_the_list, file: acceptance/tag-directory/test_tag-directory.py}
+      - {line: 2, kind: negative, test: test_typing_filters_the_list, file: acceptance/tag-directory/test_tag-directory.py}
+  AC-tag-directory-006:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_filter_matches_turkish_capitals, file: acceptance/tag-directory/test_tag-directory.py}
+      - {line: 2, kind: positive, test: test_filter_matches_turkish_capitals, file: acceptance/tag-directory/test_tag-directory.py}
+      - {line: 3, kind: positive, test: test_filter_matches_turkish_capitals, file: acceptance/tag-directory/test_tag-directory.py}
+  AC-tag-directory-007:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_no_match_message_and_clearing_the_box, file: acceptance/tag-directory/test_tag-directory.py}
+      - {line: 2, kind: positive, test: test_no_match_message_and_clearing_the_box, file: acceptance/tag-directory/test_tag-directory.py}
+  AC-tag-directory-008:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_special_character_tag_opens_its_page, file: acceptance/tag-directory/test_tag-directory.py}
+      - {line: 2, kind: positive, test: test_special_character_tag_opens_its_page, file: acceptance/tag-directory/test_tag-directory.py}
+  AC-tag-directory-009:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_sidebar_link_opens_the_directory, file: acceptance/tag-directory/test_tag-directory.py}
+      - {line: 2, kind: positive, test: test_sidebar_link_opens_the_directory, file: acceptance/tag-directory/test_tag-directory.py}
+  AC-tag-directory-010:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_long_tag_fits_phone_width, file: acceptance/tag-directory/test_tag-directory.py}
+      - {line: 2, kind: positive, test: test_long_tag_fits_phone_width, file: acceptance/tag-directory/test_tag-directory.py}
