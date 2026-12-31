@@ -1,7 +1,8 @@
 """discussed-articles capability acceptance test'leri (black-box).
 
 Kullanıcılar, yazılar, etiketler ve uyarı metinleri her testte benzersiz üretilir. Listede başka testlerin yazıları
-da durabilir; bu yüzden her test listedeki en büyük `commentsCount` değerini okur ve kendi yazılarını onun üstüne kurar.
+da durabilir; bu yüzden testler listedeki en büyük `commentsCount` değerini okuyup kendi yazılarını onun üstüne kurar ya da
+öteki yazarları sessize alan bir okurun listesine bakar.
 """
 import re
 import uuid
@@ -85,6 +86,25 @@ def _discussed(api, token=None):
 
 def _slugs(articles):
     return [article["slug"] for article in articles]
+
+
+def _discussed_only_by(api, author):
+    """Yeni bir okurun, `author` dışındaki bütün yazarları sessize aldıktan sonra gördüğü liste.
+
+    Başka testlerin yazıları beş yerlik listeyi dolduramaz.
+    """
+    _, token = _register(api, "okur")
+    muted = set()
+    while True:
+        listed = _discussed(api, token)
+        others = {article["author"]["username"] for article in listed} - {author}
+        if not others:
+            return listed
+        assert others.isdisjoint(muted), f"ön koşul: sessize alınan yazar listede duruyor ({others & muted})"
+        for username in others:
+            status, body = api.post(f"/api/profiles/{username}/mute", token=token)
+            assert status == 200, f"ön koşul: yazar sessize alınamadı ({status}, {body})"
+        muted |= others
 
 
 def _max_count(api):
@@ -203,15 +223,19 @@ def test_deleted_and_hidden_comments_are_not_counted(api, record_property):
 
 def test_article_without_countable_comment_is_not_listed(api, record_property):
     record_property("wi", "AC-discussed-articles-004")
-    _, author_token = _register(api, "yazar")
+    author, author_token = _register(api, "yazar")
     _, commenter_token = _register(api, "okur")
+    # Kontrol yazısı ötekilerden eskidir ve tek yorumu sayılır: silinen ya da gizlenen yorum yanlışlıkla sayılsa
+    # o yazılar eşit sayıda yeni yazı olarak kontrol yazısının önüne girer.
+    control = _discussed_article(api, author_token, commenter_token, 1)
     deleted = _create_article(api, author_token)
     hidden = _create_article(api, author_token)
     comment = _comment(api, commenter_token, deleted["slug"])
     _delete_comment(api, commenter_token, deleted["slug"], comment["id"])
     comment = _comment(api, commenter_token, hidden["slug"])
     _hide_comment(api, author_token, hidden["slug"], comment["id"])
-    listed = _discussed(api)
+    listed = _discussed_only_by(api, author)
+    assert control["slug"] in _slugs(listed), "ön koşul: kontrol yazısı listede yok"
     assert {deleted["slug"], hidden["slug"]}.isdisjoint(_slugs(listed))  # AC-discussed-articles-004/1
     assert [item for item in listed if item["commentsCount"] < 1] == []  # AC-discussed-articles-004/2
 
