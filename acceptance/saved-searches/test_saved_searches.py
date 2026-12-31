@@ -307,8 +307,8 @@ def test_export_contains_own_searches(api, record_property):
     assert [status for status, _ in responses] == [200, 200], f"dışa aktarma başarısız ({responses})"
     ali, veli = (body for _, body in responses)
     assert ali.get("savedSearches") == [  # AC-saved-searches-011/1
-        {"name": "B", "q": "golang", "period": "week", "sort": "favorites"},
-        {"name": "A", "q": "rust", "period": None, "sort": None},
+        {"name": "B", "q": "golang", "period": "week", "sort": "favorites", "notify": False},
+        {"name": "A", "q": "rust", "period": None, "sort": None, "notify": False},
     ]
     assert veli.get("savedSearches") == []  # AC-saved-searches-011/2
 
