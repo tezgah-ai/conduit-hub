@@ -63,11 +63,11 @@ def _open_article(page, slug, width=1280, height=720, fragment=""):
     _wait_for_article(page)
 
 
-def _open_long_article_as_reader(page, api):
-    """Yazar olmayan oturumlu kullanıcı uzun makaleyi 360x740 px görünümde açar."""
+def _open_long_article_as_reader(page, api, width=360, height=740):
+    """Yazar olmayan oturumlu kullanıcı uzun makaleyi verilen görünümde (varsayılan 360x740 px) açar."""
     slug = _create_article(api, LONG_BODY)
     username, token = _register(api)
-    page.set_viewport_size({"width": 360, "height": 740})
+    page.set_viewport_size({"width": width, "height": height})
     page.goto("/")
     page.evaluate("token => localStorage.setItem('jwtToken', token)", token)
     page.goto(f"/article/{slug}")
@@ -348,3 +348,214 @@ def test_page_end_is_not_covered(page, api, record_property):
     expect(_toolbar(page)).to_be_visible()
     footer = page.locator("footer").last.bounding_box()
     assert footer["y"] + footer["height"] <= _toolbar(page).bounding_box()["y"] + 1  # AC-back-to-top-012/1
+
+
+# Tek satırlık alt çubuk
+
+
+def _settled(page, read):
+    """Yerleşim oturunca `read()` sonucu: art arda 5 okuma aynı kalana kadar en çok 10 sn bekler."""
+    value, same = read(), 0
+    for _ in range(100):
+        page.wait_for_timeout(100)
+        current = read()
+        same = same + 1 if current == value else 0
+        value = current
+        if same == 5:
+            break
+    return value
+
+
+def _row_count(page):
+    """Çubuktaki satır sayısı; gizli `Başa dön` de yer kapladığı için sayılır."""
+    boxes = _toolbar(page).locator("button, .btn").evaluate_all(
+        """elements => elements
+            .filter(e => e.getClientRects().length > 0)
+            .map(e => e.getBoundingClientRect())
+            .map(r => [r.top, r.bottom])"""
+    )
+    rows, bottom = 0, None
+    for top, end in sorted(boxes):
+        if bottom is None or top >= bottom - 0.5:
+            rows, bottom = rows + 1, end
+        else:
+            bottom = max(bottom, end)
+    return rows
+
+
+def _settled_row_count(page):
+    expect(_toolbar(page)).to_be_visible()
+    return _settled(page, lambda: _row_count(page))
+
+
+def _on_one_row(buttons):
+    """Bütün butonlar dikeyde ortak bir şeridi paylaşır."""
+    return max(b["y"] for b in buttons) < min(b["y"] + b["height"] for b in buttons)
+
+
+def _horizontal_gaps(buttons):
+    """Soldan sağa yan yana butonların arasındaki boşluklar."""
+    ordered = sorted(buttons, key=lambda button: button["x"])
+    return [second["x"] - first["x"] - first["width"] for first, second in zip(ordered, ordered[1:])]
+
+
+def _edge_distances(page, buttons):
+    """(ilk butonun çubuğun sol kenarına, `Başa dön` düğmesinin sağ kenara uzaklığı)."""
+    bar = _toolbar(page).bounding_box()
+    box = _button(page).bounding_box()
+    left = min(button["x"] for button in buttons) - bar["x"]
+    return left, bar["x"] + bar["width"] - box["x"] - box["width"]
+
+
+def _other_boxes(page):
+    return {
+        button["label"]: [button[key] for key in ("x", "y", "width", "height")]
+        for button in _toolbar_buttons(page)
+        if NAME not in button["label"]
+    }
+
+
+def _gap_at_page_end(page):
+    """Sayfanın en sonunda `footer` alt kenarı ile çubuğun üst kenarı arasındaki boşluk (px)."""
+    _scroll_to_page_end(page)
+    page.wait_for_timeout(500)
+    # Yerleşim sayfanın boyunu değiştirmiş olabilir; en sona yeniden kaydırılır.
+    _scroll_to_page_end(page)
+    expect(_toolbar(page)).to_be_visible()
+
+    def read():
+        footer = page.locator("footer").last.bounding_box()
+        return _toolbar(page).bounding_box()["y"] - footer["y"] - footer["height"]
+
+    return _settled(page, read)
+
+
+def test_reader_buttons_spread_on_tablet(page, api, record_property):
+    record_property("wi", "AC-back-to-top-013")
+    _open_long_article_as_reader(page, api, width=834, height=1112)
+    before = _settled(page, lambda: _other_boxes(page))
+    _scroll_down_until_button(page)
+    buttons = _settled(page, lambda: _toolbar_buttons(page))
+    assert len(buttons) >= 3, f"ön koşul: çubukta en az üç buton olmalı ({buttons})"
+    assert _on_one_row(buttons), f"butonlar: {buttons}"  # AC-back-to-top-013/1
+    gaps = _horizontal_gaps(buttons)
+    assert max(gaps) - min(gaps) <= 1, f"boşluklar: {gaps}"  # AC-back-to-top-013/2
+    left, right = _edge_distances(page, buttons)
+    assert abs(left - right) <= 1, f"sol: {left}, sağ: {right}"  # AC-back-to-top-013/3
+    box = _button(page).bounding_box()
+    further = [b for b in buttons if NAME not in b["label"] and b["x"] + b["width"] > box["x"] + 0.5]
+    assert further == []  # AC-back-to-top-013/4
+    after = _other_boxes(page)
+    moved = [
+        (label, before.get(label), after.get(label))
+        for label in before.keys() | after.keys()
+        if label not in before
+        or label not in after
+        or any(abs(a - b) > 0.5 for a, b in zip(before[label], after[label]))
+    ]
+    assert moved == []  # AC-back-to-top-013/5
+
+
+def test_visitor_buttons_spread_on_tablet(page, api, record_property):
+    record_property("wi", "AC-back-to-top-014")
+    _open_article(page, _create_article(api, LONG_BODY), width=768, height=1024)
+    _scroll_down_until_button(page)
+    buttons = _settled(page, lambda: _toolbar_buttons(page))
+    assert len(buttons) >= 3, f"ön koşul: çubukta en az üç buton olmalı ({buttons})"
+    assert _on_one_row(buttons), f"butonlar: {buttons}"  # AC-back-to-top-014/1
+    gaps = _horizontal_gaps(buttons)
+    assert max(gaps) - min(gaps) <= 1, f"boşluklar: {gaps}"  # AC-back-to-top-014/2
+    left, right = _edge_distances(page, buttons)
+    assert abs(left - right) <= 1, f"sol: {left}, sağ: {right}"  # AC-back-to-top-014/3
+
+
+def test_button_stays_at_the_right_end_on_two_rows(page, api, record_property):
+    record_property("wi", "AC-back-to-top-015")
+    _open_long_article_as_reader(page, api)
+    assert _settled_row_count(page) == 2, "ön koşul: çubuk iki satır olmalı"
+    _scroll_down_until_button(page)
+    buttons = _settled(page, lambda: _toolbar_buttons(page))
+    _, right = _edge_distances(page, buttons)
+    assert -0.5 <= right <= 16.5, f"sağ kenara uzaklık: {right}"  # AC-back-to-top-015/1
+
+
+def test_buttons_spread_after_screen_gets_wider(page, api, record_property):
+    record_property("wi", "AC-back-to-top-016")
+    _open_long_article_as_reader(page, api)
+    assert _settled_row_count(page) == 2, "ön koşul: çubuk iki satır olmalı"
+    page.set_viewport_size({"width": 834, "height": 1112})
+    _scroll_down_until_button(page)
+    buttons = _settled(page, lambda: _toolbar_buttons(page))
+    assert _on_one_row(buttons), f"butonlar: {buttons}"  # AC-back-to-top-016/1
+    left, right = _edge_distances(page, buttons)
+    assert abs(left - right) <= 1, f"sol: {left}, sağ: {right}"  # AC-back-to-top-016/2
+    gap = _gap_at_page_end(page)
+    assert -1 <= gap <= 2.5, f"footer ile çubuk arası: {gap}"  # AC-back-to-top-016/3
+
+
+# Tek satırlık alt çubuğun üstünde fazla boşluk kalmaz
+
+# Tarayıcının panoya yazmaya izin vermediği durum: iki kopyalama yolu da reddedilir.
+_DENY_CLIPBOARD_JS = """
+(() => {
+    const deny = () => Promise.reject(new DOMException('Write permission denied.', 'NotAllowedError'));
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: deny, write: deny } });
+    document.execCommand = () => false;
+})();
+"""
+
+# `Link Kopyalandı` bildirimi: butonların dışındaki görünür yazı. Butonun kendi metni de aynıdır.
+_NOTICE_JS = """
+elements => elements
+    .filter(e => !e.closest('button, .btn') && getComputedStyle(e).visibility !== 'hidden')
+    .map(e => e.getBoundingClientRect())
+    .filter(r => r.width > 2 && r.height > 2)
+    .map(r => ({ y: r.y, height: r.height }))
+"""
+
+
+def test_page_end_touches_the_single_row_bar(page, api, record_property):
+    record_property("wi", "AC-back-to-top-017")
+    _open_long_article_as_reader(page, api, width=834, height=1112)
+    assert _settled_row_count(page) == 1, "ön koşul: çubuk tek satır olmalı"
+    gap = _gap_at_page_end(page)
+    assert gap >= -1, f"footer ile çubuk arası: {gap}"  # AC-back-to-top-017/1
+    assert gap <= 2.5, f"footer ile çubuk arası: {gap}"  # AC-back-to-top-017/2
+
+
+def test_copy_notice_is_just_above_the_bar(page, api, record_property):
+    record_property("wi", "AC-back-to-top-018")
+    _open_article(page, _create_article(api, LONG_BODY), width=768, height=1024)
+    assert _settled_row_count(page) == 1, "ön koşul: çubuk tek satır olmalı"
+    page.context.grant_permissions(["clipboard-read", "clipboard-write"])
+    _toolbar(page).get_by_role("button", name="Linki Kopyala").click()
+
+    def read():
+        return page.get_by_text("Link Kopyalandı").evaluate_all(_NOTICE_JS)
+
+    for _ in range(50):
+        if read():
+            break
+        page.wait_for_timeout(100)
+    notices = _settled(page, read)
+    assert len(notices) == 1, f"ön koşul: tek bir `Link Kopyalandı` bildirimi görünmeli ({notices})"
+    bottom = notices[0]["y"] + notices[0]["height"]
+    top = _toolbar(page).bounding_box()["y"]
+    assert bottom <= top + 0.5, f"bildirim altı: {bottom}, çubuk üstü: {top}"  # AC-back-to-top-018/1
+    assert top - bottom <= 32.5, f"boşluk: {top - bottom}"  # AC-back-to-top-018/2
+
+
+def test_section_link_field_is_just_above_the_bar(page, api, record_property):
+    record_property("wi", "AC-back-to-top-019")
+    slug = _create_article(api, f"## Kurulum\n\n{LONG_BODY}")
+    page.add_init_script(_DENY_CLIPBOARD_JS)
+    _open_article(page, slug, width=768, height=1024)
+    assert _settled_row_count(page) == 1, "ön koşul: çubuk tek satır olmalı"
+    page.get_by_role("button", name="Kurulum bölümünün linkini kopyala", exact=True).click()
+    field = page.get_by_role("textbox", name="Bölüm linki", exact=True)
+    expect(field).to_be_visible()
+    box = _settled(page, field.bounding_box)
+    bottom = box["y"] + box["height"]
+    top = _toolbar(page).bounding_box()["y"]
+    assert bottom <= top + 0.5, f"alanın altı: {bottom}, çubuk üstü: {top}"  # AC-back-to-top-019/1
+    assert top - bottom <= 32.5, f"boşluk: {top - bottom}"  # AC-back-to-top-019/2
