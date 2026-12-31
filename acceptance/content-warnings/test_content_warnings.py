@@ -133,6 +133,17 @@ def _accept(page, article):
     expect(_body_text(page, article)).to_be_visible()
 
 
+def _accept_shared_draft(page, api, token, draft):
+    """Taslağa paylaşım linki oluşturur, `/draft/<token>` adresinde uyarıyı onaylar -> link token'ı."""
+    status, body = api.post(f"/api/articles/{draft['slug']}/share-link", token=token)
+    assert status == 200, f"ön koşul: paylaşım linki oluşturulamadı ({status}, {body})"
+    link_token = body["shareLink"]["token"]
+    page.goto(f"/draft/{link_token}")
+    _read_button(page).click()
+    expect(page.get_by_text(draft["body"])).to_be_visible()
+    return link_token
+
+
 def _card(page, article):
     return page.locator(".article-preview").filter(has_text=article["title"])
 
@@ -420,6 +431,34 @@ def test_confirmation_is_per_article(page, api, record_property):
     _accept(page, first)
     page.goto(f"/article/{second['slug']}")
     expect(_gate(page)).to_be_visible()  # AC-content-warnings-017/1
+
+
+def test_draft_confirmation_survives_publishing(page, api, base_url, record_property):
+    record_property("wi", "AC-content-warnings-026")
+    _, author_token = _register(api, "yazar")
+    draft, warning = _create_warned(api, author_token, draft=True)
+    link_token = _accept_shared_draft(page, api, author_token, draft)
+    published = _update(api, author_token, draft["slug"], {"title": _unique("Yeni"), "draft": False})
+    assert published["slug"] != draft["slug"], f"ön koşul: `slug` değişmedi ({published['slug']})"
+    _require_warning(published, warning)
+    article_path = f"/article/{published['slug']}"
+    for path in (article_path, f"/draft/{link_token}"):
+        page.goto(path)
+        # Yayımlanmış yazının paylaşım linki makale adresine yönlenir.
+        expect(page).to_have_url(_url(base_url, article_path))
+        expect(_body_text(page, draft)).to_be_visible()  # AC-content-warnings-026/1
+        expect(_gate(page)).to_have_count(0)  # AC-content-warnings-026/2
+
+
+def test_warning_changed_at_publishing_asks_again(page, api, record_property):
+    record_property("wi", "AC-content-warnings-027")
+    _, author_token = _register(api, "yazar")
+    draft, _warning = _create_warned(api, author_token, draft=True)
+    _accept_shared_draft(page, api, author_token, draft)
+    changed = _unique("degisen-uyari")
+    published = _update(api, author_token, draft["slug"], {"contentWarning": changed, "draft": False})
+    page.goto(f"/article/{published['slug']}")
+    expect(_gate(page).get_by_text(changed)).to_be_visible()  # AC-content-warnings-027/1
 
 
 # Yazara kendi yazısında sorulmaz
