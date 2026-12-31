@@ -1,0 +1,134 @@
+schema: factory/trace@1
+scenarios:
+  AC-code-copy-001:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_every_code_block_has_button_in_corner
+        file: acceptance/code-copy/test_code_copy.py
+      - line: 2
+        kind: positive
+        test: test_every_code_block_has_button_in_corner
+        file: acceptance/code-copy/test_code_copy.py
+  AC-code-copy-002:
+    level: ui
+    then:
+      - line: 1
+        kind: negative
+        test: test_no_button_for_inline_code_or_empty_block
+        file: acceptance/code-copy/test_code_copy.py
+  AC-code-copy-003:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_author_copies_from_own_draft
+        file: acceptance/code-copy/test_code_copy.py
+  AC-code-copy-004:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_multiline_code_is_copied_verbatim
+        file: acceptance/code-copy/test_code_copy.py
+      - line: 2
+        kind: negative
+        test: test_multiline_code_is_copied_verbatim
+        file: acceptance/code-copy/test_code_copy.py
+  AC-code-copy-005:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_pressed_button_shows_copied
+        file: acceptance/code-copy/test_code_copy.py
+      - line: 2
+        kind: positive
+        test: test_pressed_button_shows_copied
+        file: acceptance/code-copy/test_code_copy.py
+      - line: 3
+        kind: positive
+        test: test_pressed_button_shows_copied
+        file: acceptance/code-copy/test_code_copy.py
+  AC-code-copy-006:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_button_text_is_readable_in_both_themes
+        file: acceptance/code-copy/test_code_copy.py
+  AC-code-copy-007:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_code_is_selected_when_clipboard_rejects
+        file: acceptance/code-copy/test_code_copy.py
+      - line: 2
+        kind: positive
+        test: test_code_is_selected_when_clipboard_rejects
+        file: acceptance/code-copy/test_code_copy.py
+      - line: 3
+        kind: negative
+        test: test_code_is_selected_when_clipboard_rejects
+        file: acceptance/code-copy/test_code_copy.py
+  AC-code-copy-008:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_enter_and_space_copy
+        file: acceptance/code-copy/test_code_copy.py
+      - line: 2
+        kind: positive
+        test: test_enter_and_space_copy
+        file: acceptance/code-copy/test_code_copy.py
+      - line: 3
+        kind: positive
+        test: test_enter_and_space_copy
+        file: acceptance/code-copy/test_code_copy.py
+  AC-code-copy-009:
+    level: ui
+    then:
+      - line: 1
+        kind: negative
+        test: test_button_does_not_cover_code_on_phone
+        file: acceptance/code-copy/test_code_copy.py
+      - line: 2
+        kind: positive
+        test: test_button_does_not_cover_code_on_phone
+        file: acceptance/code-copy/test_code_copy.py
+      - line: 3
+        kind: negative
+        test: test_button_does_not_cover_code_on_phone
+        file: acceptance/code-copy/test_code_copy.py
+  AC-code-copy-010:
+    level: ui
+    then:
+      - line: 1
+        kind: negative
+        test: test_button_stays_when_code_scrolls
+        file: acceptance/code-copy/test_code_copy.py
+  AC-code-copy-011:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_saved_sentence_has_code_without_button_text
+        file: acceptance/code-copy/test_code_copy.py
+      - line: 2
+        kind: negative
+        test: test_saved_sentence_has_code_without_button_text
+        file: acceptance/code-copy/test_code_copy.py
+  AC-code-copy-012:
+    level: ui
+    then:
+      - line: 1
+        kind: negative
+        test: test_button_is_not_printed
+        file: acceptance/code-copy/test_code_copy.py
+      - line: 2
+        kind: positive
+        test: test_button_is_not_printed
+        file: acceptance/code-copy/test_code_copy.py
