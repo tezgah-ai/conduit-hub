@@ -4,7 +4,7 @@ Kullanıcının seçtiği kayıtlı aramalara uyan yeni yayımlanan yazılardan 
 ## ADDED Requirements
 
 ### Requirement: Kayıtlı arama başına bildirim ayarı
-Sistem her kayıtlı aramada `notify` boolean alanını saklamalıdır (SHALL). Alan yeni ve mevcut aramalarda `false` olmalı, arama güncelleme isteğiyle yalnızca o arama için değişmelidir (MUST).
+Sistem her kayıtlı aramada `notify` boolean alanını saklamalı ve `savedSearch` cevaplarında döndürmelidir (SHALL). Alan yeni ve mevcut aramalarda `false` olmalıdır (MUST). `PUT /api/user/saved-searches/:id/notification` isteği `savedSearch.notify` değerini yalnızca o aramaya yazmalı ve 200 ile `savedSearch` döndürmelidir (MUST).
 
 #### Scenario: AC-search-alerts-001 Başta kapalı
 - **GIVEN** yeni bir kullanıcı vardır
@@ -13,30 +13,31 @@ Sistem her kayıtlı aramada `notify` boolean alanını saklamalıdır (SHALL). 
 
 #### Scenario: AC-search-alerts-002 Tek aramada açma
 - **GIVEN** kullanıcının `A` ve `B` adlı iki kayıtlı araması vardır
-- **WHEN** `A` aramasının `notify` değerini `true` yapar, sonra `A` aramasının adını değiştirir
-- **THEN** kayıtlı aramalar okununca `A` aramasının `notify` alanı `true` olur
+- **WHEN** `A` araması için `{"savedSearch": {"notify": true}}` gövdesiyle `PUT /api/user/saved-searches/:id/notification` isteğini gönderir, sonra `A` aramasının adını değiştirir
+- **THEN** ilk istek HTTP status 200 ve `savedSearch.notify` alanında `true` döner
+- **AND** kayıtlı aramalar okununca `A` aramasının `notify` alanı `true` olur
 - **AND** `B` aramasının `notify` alanı `false` kalır
 - **AND** `GET /api/user/export` cevabında `A` aramasının `notify` alanı `true` olur
 
 ### Requirement: Geçersiz ya da yetkisiz bildirim ayarı
-Sistem, boolean olmayan `notify` değerine 422 ve `{"errors": {"notify": ["is invalid"]}}` döndürmeli, aramayı değiştirmemelidir (SHALL). Oturumsuz istek 401 almalı, başkasının aramasına gönderilen istek olmayan aramayla aynı cevabı alıp hiçbir şeyi değiştirmemelidir (MUST).
+Bildirim ayarı isteği token yoksa ya da geçersizse 401 almalıdır (SHALL). Başkasının araması olmayan arama gibi 404 almalı ve değişmemelidir (MUST). `savedSearch.notify` boolean değilse ya da yoksa sistem 422 ve `{"errors": {"notify": ["is invalid"]}}` döndürmeli, aramayı değiştirmemelidir (MUST).
 
 #### Scenario: AC-search-alerts-003 Boolean olmayan değer
 - **GIVEN** kullanıcının bildirimi kapalı bir kayıtlı araması vardır
-- **WHEN** `notify` değerini `"true"` metni olarak gönderir
-- **THEN** HTTP status 422 döner
-- **AND** gövde `{"errors": {"notify": ["is invalid"]}}` olur
+- **WHEN** bildirim ayarı isteğini sırayla `{"savedSearch": {"notify": "true"}}` ve `{"savedSearch": {}}` gövdeleriyle gönderir
+- **THEN** iki cevapta da HTTP status 422 döner
+- **AND** iki gövde de `{"errors": {"notify": ["is invalid"]}}` olur
 - **AND** aramanın `notify` alanı `false` kalır
 
 #### Scenario: AC-search-alerts-004 Başkası ya da oturumsuz istemci
 - **GIVEN** `ali` kullanıcısının bildirimi kapalı bir kayıtlı araması vardır
 - **WHEN** başka bir kullanıcı ve oturumsuz bir istemci bu aramanın `notify` değerini `true` yapmak ister
-- **THEN** başka kullanıcının aldığı status, olmayan bir kayıtlı aramaya gönderdiği isteğin status'ü ile aynıdır
+- **THEN** başka kullanıcı HTTP status 404 ve `{"errors": {"savedSearch": ["not found"]}}` alır
 - **AND** oturumsuz istek HTTP status 401 alır
 - **AND** `ali` kullanıcısının aramasında `notify` alanı `false` kalır
 
 ### Requirement: Uyan yeni yazının bildirimi
-Sistem, bir yazı ilk kez yayımlandığında, bildirimi açık bir kayıtlı aramanın metnine ve süzgeçlerine uyuyorsa arama sahibine `search` türünde, `actor` alanı yazarı ve `article` alanı yazıyı gösteren bir bildirim oluşturmalıdır (SHALL). Eşleşme yazı aramasının kurallarıyla yapılmalıdır (MUST).
+Sistem, bir yazı ilk kez yayımlandığında, bildirimi açık bir kayıtlı aramanın `q` metnine uyuyorsa arama sahibine `search` türünde, `actor` alanı yazarı ve `article` alanı yazıyı gösteren bir bildirim oluşturmalıdır (SHALL). Eşleşme yazı aramasının kurallarıyla yapılmalıdır (MUST). Aramanın `period` ve `sort` seçimleri yeni yazıyı elememelidir (MUST NOT).
 
 #### Scenario: AC-search-alerts-005 Uyan yazı bildirilir
 - **GIVEN** `ali` benzersiz `u` metnini arayan kayıtlı aramasının bildirimini açmıştır ve yazarı takip etmemektedir
@@ -64,7 +65,7 @@ Sistem, bir yazı ilk kez yayımlandığında, bildirimi açık bir kayıtlı ar
 - **AND** `notifications[0].createdAt` alanı seçilen yayın zamanıdır
 
 #### Scenario: AC-search-alerts-009 Tarih ve sıralama seçimi bildirimi engellemez
-- **GIVEN** `ali` `u` metnini `Son bir hafta` ve `En çok beğenilen` seçimleriyle kaydetmiş ve bildirimini açmıştır
+- **GIVEN** `ali` `u` metnini `period` `week` ve `sort` `favorites` değerleriyle kaydetmiş ve bildirimini açmıştır
 - **WHEN** başka bir yazar `u` geçen, hiç favorilenmemiş bir yazı yayımlar
 - **THEN** `ali` kullanıcısının `GET /api/notifications` cevabında `notificationsCount` alanı `1` olur
 
@@ -122,16 +123,16 @@ Sistem, `notify` açılmadan önce yayımlanmış yazıları bildirmemelidir (MU
 - **THEN** `ali` kullanıcısının `GET /api/notifications` cevabında `notificationsCount` alanı `1` olur
 
 ### Requirement: Web'de kayıtlı arama bildirimi kutusu
-Web uygulaması, her kayıtlı aramanın yanında `Yeni yazı bildirimi` erişilebilir adlı, kayıtlı değeri gösteren bir onay kutusu sunmalıdır (SHALL). Değişiklik ayrı butona basmadan kaydedilmeli, kayıt başarısızsa kutu eski değerine dönüp `İstek tamamlanamadı` görünmelidir (MUST).
+Web uygulaması, `.saved-searches` bölümünde `Düzenle` düğmesine basılınca her aramanın yanında `Yeni yazı bildirimi` erişilebilir adlı, kayıtlı değeri gösteren bir onay kutusu sunmalıdır (SHALL). Değişiklik ayrı düğmeye basmadan kaydedilmeli, kayıt başarısızsa kutu eski değerine dönüp `İstek tamamlanamadı` görünmelidir (MUST).
 
 #### Scenario: AC-search-alerts-018 Kutuyla açma
-- **GIVEN** oturumlu kullanıcının bildirimi kapalı bir kayıtlı araması vardır ve kayıtlı aramalarını görmektedir
-- **WHEN** `Yeni yazı bildirimi` kutusunu işaretler ve sayfayı yeniler
+- **GIVEN** bildirimi kapalı tek kayıtlı araması olan oturumlu kullanıcı `/` sayfasındadır
+- **WHEN** `Düzenle` düğmesine basar, `Yeni yazı bildirimi` kutusunu işaretler, sayfayı yeniler ve yeniden `Düzenle` düğmesine basar
 - **THEN** kutu işaretli görünür
 
 #### Scenario: AC-search-alerts-019 Kayıt başarısız
-- **GIVEN** kayıtlı aramayı güncelleyen istek 500 döner
-- **WHEN** kullanıcı `Yeni yazı bildirimi` kutusunu işaretler
+- **GIVEN** bildirim ayarı isteği 500 döner ve bildirimi kapalı tek araması olan kullanıcı `/` sayfasında `Düzenle` düğmesine basmıştır
+- **WHEN** `Yeni yazı bildirimi` kutusunu işaretler
 - **THEN** kutu yeniden işaretsiz görünür
 - **AND** sayfada `İstek tamamlanamadı` metni görünür
 

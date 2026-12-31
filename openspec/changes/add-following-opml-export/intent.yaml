@@ -1,0 +1,11 @@
+schema: factory/intent@1
+work_item: WI-01MB5BRFFPQEHYYA04702HKG7Y
+issue: 711
+change_id: add-following-opml-export
+repos: [conduit-api, conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
+depends_on: []

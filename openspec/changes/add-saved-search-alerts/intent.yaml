@@ -5,8 +5,9 @@ change_id: add-saved-search-alerts
 repos: [conduit-api, conduit-web]
 constraints: []
 criteria: []
-behavior_changes: []
+behavior_changes:
+  - {scenario: AC-saved-searches-011, kind: modified}
 nondeterministic: []
 open_questions: []
 depends_on:
-  - {issue: 707, reason: "Kayıtlı arama henüz yok; o iş olmadan bildirimi açılıp kapatılacak bir arama bulunmaz.", by: human}
+  - {issue: 707, reason: "Issue bu işin aramayı kaydetme işinden sonra yapılmasını istiyor; bildirim o işin kayıtlı aramalarına bağlanır.", by: human}

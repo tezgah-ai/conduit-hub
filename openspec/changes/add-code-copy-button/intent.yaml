@@ -1,0 +1,11 @@
+schema: factory/intent@1
+work_item: WI-01MB5BRDYNN96BXMN6EZ6FNZK7
+issue: 713
+change_id: add-code-copy-button
+repos: [conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
+depends_on: []
