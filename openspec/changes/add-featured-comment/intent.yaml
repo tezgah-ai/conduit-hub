@@ -1,0 +1,11 @@
+schema: factory/intent@1
+work_item: WI-01MB5BQ2BR0TQDN2DMR3AVBN5Z
+issue: 709
+change_id: add-featured-comment
+repos: [conduit-api, conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
+depends_on: []
