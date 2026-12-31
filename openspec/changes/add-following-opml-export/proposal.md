@@ -43,6 +43,7 @@ Yok
 - OPML üreten bir adres yok (`conduit-api:src/conduit/api/users.py:53` yanında yalnızca `/user/export` var).
 - Ayarlar sayfasının `Verileriniz` bölümünde yalnızca `Verilerimi İndir` butonu var (`conduit-web:src/SettingsPage.tsx:226`).
 - Web, `/api` altındaki istekleri API'ye iletiyor; bu yüzden RSS adresleri web adresinden açılıyor (`conduit-web:vite.config.ts:6`).
+- Yazar sessize alınabiliyor; sessize alma takibi değiştirmiyor, yalnızca ana sayfa listelerini ve kişisel akışı etkiliyor (AC-author-muting-006, AC-author-muting-009). OPML'de sessize alınan yazar da yer alır.
 
 ### Değişecekler ve eklenecekler
 

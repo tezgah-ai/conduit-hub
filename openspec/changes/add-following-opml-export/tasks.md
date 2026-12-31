@@ -4,6 +4,7 @@
 - [ ] 1.2 Oturum isteyen `GET /api/user/following/opml` endpoint'ini ekle; OPML 2.0 belgesini `text/x-opml; charset=utf-8` olarak döndür (`head/title`: `Conduit: takip ettiklerim`)
 - [ ] 1.3 `xmlUrl` ve `htmlUrl` adreslerini RSS'teki web adresi ve URL kodlamasıyla kur; XML'de yasak karakterleri RSS'teki gibi temizle
 - [ ] 1.4 Unit test'leri yaz: içerik ve sıra, boş liste, özel karakterli username, 401, hesabı silinen yazarın listede olmaması, engellenen yazarın listede olmaması
+- [ ] 1.5 Sessize alınan ama takibi süren yazarın OPML'de kaldığını unit test'le doğrula; sorguya sessize alma süzgeci ekleme
 
 ## conduit-web
 
