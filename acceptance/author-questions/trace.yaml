@@ -1,0 +1,184 @@
+schema: factory/trace@1
+scenarios:
+  AC-author-questions-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_send_question, file: acceptance/author-questions/test_author_questions.py}
+      - {line: 2, kind: positive, test: test_send_question, file: acceptance/author-questions/test_author_questions.py}
+      - {line: 3, kind: positive, test: test_send_question, file: acceptance/author-questions/test_author_questions.py}
+      - {line: 4, kind: positive, test: test_send_question, file: acceptance/author-questions/test_author_questions.py}
+  AC-author-questions-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_pending_question_is_visible_only_to_author, file: acceptance/author-questions/test_author_questions.py}
+      - {line: 2, kind: negative, test: test_pending_question_is_visible_only_to_author, file: acceptance/author-questions/test_author_questions.py}
+      - {line: 3, kind: negative, test: test_pending_question_is_visible_only_to_author, file: acceptance/author-questions/test_author_questions.py}
+  AC-author-questions-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_invalid_question_body, file: acceptance/author-questions/test_author_questions.py}
+      - {line: 2, kind: positive, test: test_invalid_question_body, file: acceptance/author-questions/test_author_questions.py}
+      - {line: 3, kind: positive, test: test_invalid_question_body, file: acceptance/author-questions/test_author_questions.py}
+      - {line: 4, kind: positive, test: test_invalid_question_body, file: acceptance/author-questions/test_author_questions.py}
+      - {line: 5, kind: positive, test: test_invalid_question_body, file: acceptance/author-questions/test_author_questions.py}
+  AC-author-questions-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_unknown_author_and_self_question, file: acceptance/author-questions/test_author_questions.py}
+      - {line: 2, kind: positive, test: test_unknown_author_and_self_question, file: acceptance/author-questions/test_author_questions.py}
+  AC-author-questions-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_second_question_waits_for_answer, file: acceptance/author-questions/test_author_questions.py}
+      - {line: 2, kind: positive, test: test_second_question_waits_for_answer, file: acceptance/author-questions/test_author_questions.py}
+  AC-author-questions-006:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_answer_is_public, file: acceptance/author-questions/test_author_questions.py}
+      - {line: 2, kind: positive, test: test_answer_is_public, file: acceptance/author-questions/test_author_questions.py}
+      - {line: 3, kind: positive, test: test_answer_is_public, file: acceptance/author-questions/test_author_questions.py}
+      - {line: 4, kind: negative, test: test_answer_is_public, file: acceptance/author-questions/test_author_questions.py}
+  AC-author-questions-007:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_list_order_and_pagination, file: acceptance/author-questions/test_author_questions.py}
+      - {line: 2, kind: positive, test: test_list_order_and_pagination, file: acceptance/author-questions/test_author_questions.py}
+  AC-author-questions-008:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_questions_of_unknown_user, file: acceptance/author-questions/test_author_questions.py}
+      - {line: 2, kind: positive, test: test_questions_of_unknown_user, file: acceptance/author-questions/test_author_questions.py}
+  AC-author-questions-009:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_invalid_answer, file: acceptance/author-questions/test_author_questions.py}
+      - {line: 2, kind: positive, test: test_invalid_answer, file: acceptance/author-questions/test_author_questions.py}
+      - {line: 3, kind: positive, test: test_invalid_answer, file: acceptance/author-questions/test_author_questions.py}
+  AC-author-questions-010:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_second_answer_is_rejected, file: acceptance/author-questions/test_author_questions.py}
+      - {line: 2, kind: positive, test: test_second_answer_is_rejected, file: acceptance/author-questions/test_author_questions.py}
+      - {line: 3, kind: positive, test: test_second_answer_is_rejected, file: acceptance/author-questions/test_author_questions.py}
+  AC-author-questions-011:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_delete_pending_question, file: acceptance/author-questions/test_author_questions.py}
+      - {line: 2, kind: positive, test: test_delete_pending_question, file: acceptance/author-questions/test_author_questions.py}
+      - {line: 3, kind: negative, test: test_delete_pending_question, file: acceptance/author-questions/test_author_questions.py}
+      - {line: 4, kind: negative, test: test_delete_pending_question, file: acceptance/author-questions/test_author_questions.py}
+  AC-author-questions-012:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_delete_answered_question, file: acceptance/author-questions/test_author_questions.py}
+      - {line: 2, kind: negative, test: test_delete_answered_question, file: acceptance/author-questions/test_author_questions.py}
+      - {line: 3, kind: negative, test: test_delete_answered_question, file: acceptance/author-questions/test_author_questions.py}
+  AC-author-questions-013:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_requests_without_token, file: acceptance/author-questions/test_author_questions.py}
+      - {line: 2, kind: positive, test: test_requests_without_token, file: acceptance/author-questions/test_author_questions.py}
+  AC-author-questions-014:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_others_cannot_answer_or_delete, file: acceptance/author-questions/test_author_questions.py}
+      - {line: 2, kind: positive, test: test_others_cannot_answer_or_delete, file: acceptance/author-questions/test_author_questions.py}
+  AC-author-questions-015:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_closed_questions_are_rejected, file: acceptance/author-questions/test_author_questions.py}
+      - {line: 2, kind: positive, test: test_closed_questions_are_rejected, file: acceptance/author-questions/test_author_questions.py}
+      - {line: 3, kind: positive, test: test_closed_questions_are_rejected, file: acceptance/author-questions/test_author_questions.py}
+  AC-author-questions-016:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_invalid_preference_value, file: acceptance/author-questions/test_author_questions.py}
+      - {line: 2, kind: positive, test: test_invalid_preference_value, file: acceptance/author-questions/test_author_questions.py}
+      - {line: 3, kind: positive, test: test_invalid_preference_value, file: acceptance/author-questions/test_author_questions.py}
+  AC-author-questions-017:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_blocked_user_cannot_ask, file: acceptance/author-questions/test_author_questions.py}
+      - {line: 2, kind: negative, test: test_blocked_user_cannot_ask, file: acceptance/author-questions/test_author_questions.py}
+  AC-author-questions-018:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_blocker_cannot_ask, file: acceptance/author-questions/test_author_questions.py}
+      - {line: 2, kind: positive, test: test_blocker_cannot_ask, file: acceptance/author-questions/test_author_questions.py}
+  AC-author-questions-019:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_author_is_notified_of_question, file: acceptance/author-questions/test_author_questions.py}
+      - {line: 2, kind: positive, test: test_author_is_notified_of_question, file: acceptance/author-questions/test_author_questions.py}
+      - {line: 3, kind: positive, test: test_author_is_notified_of_question, file: acceptance/author-questions/test_author_questions.py}
+  AC-author-questions-020:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_asker_is_notified_of_answer, file: acceptance/author-questions/test_author_questions.py}
+      - {line: 2, kind: positive, test: test_asker_is_notified_of_answer, file: acceptance/author-questions/test_author_questions.py}
+      - {line: 3, kind: positive, test: test_asker_is_notified_of_answer, file: acceptance/author-questions/test_author_questions.py}
+  AC-author-questions-021:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_asker_account_deletion_removes_questions, file: acceptance/author-questions/test_author_questions.py}
+      - {line: 2, kind: negative, test: test_asker_account_deletion_removes_questions, file: acceptance/author-questions/test_author_questions.py}
+      - {line: 3, kind: negative, test: test_asker_account_deletion_removes_questions, file: acceptance/author-questions/test_author_questions.py}
+  AC-author-questions-022:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_questions_are_exported, file: acceptance/author-questions/test_author_questions.py}
+      - {line: 2, kind: positive, test: test_questions_are_exported, file: acceptance/author-questions/test_author_questions.py}
+  AC-author-questions-023:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_ask_from_profile, file: acceptance/author-questions/test_author_questions.py}
+      - {line: 2, kind: negative, test: test_ask_from_profile, file: acceptance/author-questions/test_author_questions.py}
+      - {line: 3, kind: positive, test: test_ask_from_profile, file: acceptance/author-questions/test_author_questions.py}
+  AC-author-questions-024:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_ask_button_is_hidden, file: acceptance/author-questions/test_author_questions.py}
+  AC-author-questions-025:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_already_pending_message, file: acceptance/author-questions/test_author_questions.py}
+      - {line: 2, kind: positive, test: test_already_pending_message, file: acceptance/author-questions/test_author_questions.py}
+  AC-author-questions-026:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_answer_from_profile, file: acceptance/author-questions/test_author_questions.py}
+      - {line: 2, kind: positive, test: test_answer_from_profile, file: acceptance/author-questions/test_author_questions.py}
+  AC-author-questions-027:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_delete_pending_from_profile, file: acceptance/author-questions/test_author_questions.py}
+      - {line: 2, kind: negative, test: test_delete_pending_from_profile, file: acceptance/author-questions/test_author_questions.py}
+  AC-author-questions-028:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_visitor_sees_answer, file: acceptance/author-questions/test_author_questions.py}
+      - {line: 2, kind: negative, test: test_visitor_sees_answer, file: acceptance/author-questions/test_author_questions.py}
+      - {line: 3, kind: negative, test: test_visitor_sees_answer, file: acceptance/author-questions/test_author_questions.py}
+  AC-author-questions-029:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_show_more_answers, file: acceptance/author-questions/test_author_questions.py}
+      - {line: 2, kind: positive, test: test_show_more_answers, file: acceptance/author-questions/test_author_questions.py}
+      - {line: 3, kind: negative, test: test_show_more_answers, file: acceptance/author-questions/test_author_questions.py}
+  AC-author-questions-030:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_long_texts_on_narrow_screen, file: acceptance/author-questions/test_author_questions.py}
+  AC-author-questions-031:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_close_questions_from_settings, file: acceptance/author-questions/test_author_questions.py}
+      - {line: 2, kind: positive, test: test_close_questions_from_settings, file: acceptance/author-questions/test_author_questions.py}
+  AC-author-questions-032:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_question_notification_links_to_own_profile, file: acceptance/author-questions/test_author_questions.py}
+  AC-author-questions-033:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_answer_notification_links_to_author_profile, file: acceptance/author-questions/test_author_questions.py}
