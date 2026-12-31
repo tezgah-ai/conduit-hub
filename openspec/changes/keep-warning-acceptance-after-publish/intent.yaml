@@ -1,0 +1,11 @@
+schema: factory/intent@1
+work_item: WI-01MB4R02PWZEHYDKM25N8JNW4D
+issue: 682
+change_id: keep-warning-acceptance-after-publish
+repos: [conduit-api, conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
+depends_on: []
