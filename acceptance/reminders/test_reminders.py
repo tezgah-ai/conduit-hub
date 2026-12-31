@@ -370,6 +370,9 @@ def test_tomorrow_and_next_week(page, api, record_property):
     today = _today()
     _click_and_wait(page, _button(page, TOMORROW_BUTTON), "PUT", article["slug"])
     first = _remind_at(api, token, article["slug"])
+    # İlk basışın onay metni kalmasın: ikinci basış yeni açılmış panelde yapılır.
+    page.reload()
+    _open_panel(page)
     _click_and_wait(page, _button(page, NEXT_WEEK_BUTTON), "PUT", article["slug"])
     assert first == _nine_o_clock(today + timedelta(days=1))  # AC-reminders-013/1
     assert _remind_at(api, token, article["slug"]) == _nine_o_clock(today + timedelta(days=7))  # AC-reminders-013/2
@@ -392,16 +395,17 @@ def test_chosen_day(page, api, record_property):
 
 
 @istanbul
-def test_missing_or_invalid_day(page, api, record_property):
+@pytest.mark.parametrize("chosen", ["blank", "today"])
+def test_missing_or_invalid_day(page, api, record_property, chosen):
     record_property("wi", "AC-reminders-015")
+    # Her değer yeni açılmış panelde sınanır; öncekinden kalan uyarı sonucu etkilemez.
     token, article = _reader_on_article(page, api)
     _open_panel(page)
-    for value in ("", _today().isoformat()):
-        _date_input(page).fill(value)
-        _button(page, SET_BUTTON).click()
-        expect(page.get_by_text(PICK_DAY_TEXT)).to_be_visible()  # AC-reminders-015/2
-        page.wait_for_timeout(1000)  # yanlışlıkla gönderilen bir istek de işlensin
-        assert _remind_at(api, token, article["slug"]) is None  # AC-reminders-015/1
+    _date_input(page).fill("" if chosen == "blank" else _today().isoformat())
+    _button(page, SET_BUTTON).click()
+    expect(page.get_by_text(PICK_DAY_TEXT)).to_be_visible()  # AC-reminders-015/2
+    page.wait_for_timeout(1000)  # yanlışlıkla gönderilen bir istek de işlensin
+    assert _remind_at(api, token, article["slug"]) is None  # AC-reminders-015/1
 
 
 def test_delete_from_panel(page, api, record_property):
