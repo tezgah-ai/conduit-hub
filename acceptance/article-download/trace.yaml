@@ -1,0 +1,63 @@
+schema: factory/trace@1
+scenarios:
+  AC-article-download-001:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_visitor_downloads_article
+        file: acceptance/article-download/test_article_download.py
+      - line: 2
+        kind: positive
+        test: test_visitor_downloads_article
+        file: acceptance/article-download/test_article_download.py
+  AC-article-download-002:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_author_downloads_own_draft
+        file: acceptance/article-download/test_article_download.py
+      - line: 2
+        kind: positive
+        test: test_author_downloads_own_draft
+        file: acceptance/article-download/test_article_download.py
+  AC-article-download-003:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_others_cannot_download_draft
+        file: acceptance/article-download/test_article_download.py
+      - line: 2
+        kind: negative
+        test: test_others_cannot_download_draft
+        file: acceptance/article-download/test_article_download.py
+  AC-article-download-004:
+    level: ui
+    then:
+      - line: 1
+        kind: negative
+        test: test_button_is_not_printed
+        file: acceptance/article-download/test_article_download.py
+  AC-article-download-005:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_file_has_title_author_date_and_body
+        file: acceptance/article-download/test_article_download.py
+  AC-article-download-006:
+    level: ui
+    then:
+      - line: 1
+        kind: negative
+        test: test_no_button_before_warning_is_accepted
+        file: acceptance/article-download/test_article_download.py
+  AC-article-download-007:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_warning_is_written_to_file
+        file: acceptance/article-download/test_article_download.py
