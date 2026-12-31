@@ -1,0 +1,60 @@
+schema: factory/trace@1
+scenarios:
+  AC-external-links-001:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_body_link_opens_in_new_tab, file: acceptance/external-links/test_external-links.py}
+      - {line: 2, kind: positive, test: test_body_link_opens_in_new_tab, file: acceptance/external-links/test_external-links.py}
+  AC-external-links-002:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_source_link_opens_in_new_tab, file: acceptance/external-links/test_external-links.py}
+      - {line: 2, kind: positive, test: test_source_link_opens_in_new_tab, file: acceptance/external-links/test_external-links.py}
+  AC-external-links-003:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_addresses_resembling_site_are_external, file: acceptance/external-links/test_external-links.py}
+      - {line: 2, kind: positive, test: test_addresses_resembling_site_are_external, file: acceptance/external-links/test_external-links.py}
+  AC-external-links-004:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_mark_and_accessible_name, file: acceptance/external-links/test_external-links.py}
+      - {line: 2, kind: positive, test: test_mark_and_accessible_name, file: acceptance/external-links/test_external-links.py}
+      - {line: 3, kind: positive, test: test_mark_and_accessible_name, file: acceptance/external-links/test_external-links.py}
+  AC-external-links-005:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_source_link_mark, file: acceptance/external-links/test_external-links.py}
+      - {line: 2, kind: positive, test: test_source_link_mark, file: acceptance/external-links/test_external-links.py}
+      - {line: 3, kind: positive, test: test_source_link_mark, file: acceptance/external-links/test_external-links.py}
+  AC-external-links-006:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_image_link_mark, file: acceptance/external-links/test_external-links.py}
+      - {line: 2, kind: positive, test: test_image_link_mark, file: acceptance/external-links/test_external-links.py}
+  AC-external-links-007:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_site_link_opens_in_same_tab, file: acceptance/external-links/test_external-links.py}
+  AC-external-links-008:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_site_links_have_no_mark, file: acceptance/external-links/test_external-links.py}
+      - {line: 2, kind: negative, test: test_site_links_have_no_mark, file: acceptance/external-links/test_external-links.py}
+      - {line: 3, kind: negative, test: test_site_links_have_no_mark, file: acceptance/external-links/test_external-links.py}
+  AC-external-links-009:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_shared_draft_link, file: acceptance/external-links/test_external-links.py}
+      - {line: 2, kind: positive, test: test_shared_draft_link, file: acceptance/external-links/test_external-links.py}
+  AC-external-links-010:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_preview_marks_only_external_link, file: acceptance/external-links/test_external-links.py}
+      - {line: 2, kind: negative, test: test_preview_marks_only_external_link, file: acceptance/external-links/test_external-links.py}
+      - {line: 3, kind: positive, test: test_preview_marks_only_external_link, file: acceptance/external-links/test_external-links.py}
+  AC-external-links-011:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_mark_is_not_printed, file: acceptance/external-links/test_external-links.py}
+      - {line: 2, kind: positive, test: test_mark_is_not_printed, file: acceptance/external-links/test_external-links.py}
