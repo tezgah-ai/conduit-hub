@@ -1,0 +1,137 @@
+schema: factory/trace@1
+scenarios:
+  AC-random-article-001:
+    level: api
+    then:
+      - line: 1
+        kind: positive
+        test: test_visitor_gets_an_article
+        file: acceptance/random-article/test_random_article.py
+      - line: 2
+        kind: positive
+        test: test_visitor_gets_an_article
+        file: acceptance/random-article/test_random_article.py
+      - line: 3
+        kind: negative
+        test: test_visitor_gets_an_article
+        file: acceptance/random-article/test_random_article.py
+  AC-random-article-002:
+    level: api
+    then:
+      - line: 1
+        kind: positive
+        test: test_selection_varies
+        file: acceptance/random-article/test_random_article.py
+      - line: 2
+        kind: positive
+        test: test_selection_varies
+        file: acceptance/random-article/test_random_article.py
+  AC-random-article-003:
+    level: api
+    then:
+      - line: 1
+        kind: positive
+        test: test_only_unread_article_comes
+        file: acceptance/random-article/test_random_article.py
+  AC-random-article-004:
+    level: api
+    then:
+      - line: 1
+        kind: positive
+        test: test_own_article_does_not_come
+        file: acceptance/random-article/test_random_article.py
+  AC-random-article-005:
+    level: api
+    then:
+      - line: 1
+        kind: positive
+        test: test_deleting_history_does_not_bring_article_back
+        file: acceptance/random-article/test_random_article.py
+      - line: 2
+        kind: positive
+        test: test_deleting_history_does_not_bring_article_back
+        file: acceptance/random-article/test_random_article.py
+  AC-random-article-006:
+    level: api
+    then:
+      - line: 1
+        kind: positive
+        test: test_blocked_author_article_does_not_come
+        file: acceptance/random-article/test_random_article.py
+  AC-random-article-007:
+    level: api
+    then:
+      - line: 1
+        kind: positive
+        test: test_muted_tag_article_does_not_come
+        file: acceptance/random-article/test_random_article.py
+  AC-random-article-013:
+    level: api
+    then:
+      - line: 1
+        kind: positive
+        test: test_muted_author_article_does_not_come
+        file: acceptance/random-article/test_random_article.py
+  AC-random-article-008:
+    level: api
+    then:
+      - line: 1
+        kind: positive
+        test: test_no_article_left
+        file: acceptance/random-article/test_random_article.py
+      - line: 2
+        kind: positive
+        test: test_no_article_left
+        file: acceptance/random-article/test_random_article.py
+  AC-random-article-009:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_visitor_opens_article_with_button
+        file: acceptance/random-article/test_random_article.py
+      - line: 2
+        kind: positive
+        test: test_visitor_opens_article_with_button
+        file: acceptance/random-article/test_random_article.py
+  AC-random-article-010:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_where_button_is_shown
+        file: acceptance/random-article/test_random_article.py
+      - line: 2
+        kind: negative
+        test: test_where_button_is_shown
+        file: acceptance/random-article/test_random_article.py
+  AC-random-article-011:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_no_article_left_after_reading
+        file: acceptance/random-article/test_random_article.py
+      - line: 2
+        kind: positive
+        test: test_no_article_left_after_reading
+        file: acceptance/random-article/test_random_article.py
+      - line: 3
+        kind: positive
+        test: test_no_article_left_after_reading
+        file: acceptance/random-article/test_random_article.py
+  AC-random-article-012:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_request_fails
+        file: acceptance/random-article/test_random_article.py
+      - line: 2
+        kind: positive
+        test: test_request_fails
+        file: acceptance/random-article/test_random_article.py
+      - line: 3
+        kind: positive
+        test: test_request_fails
+        file: acceptance/random-article/test_random_article.py
