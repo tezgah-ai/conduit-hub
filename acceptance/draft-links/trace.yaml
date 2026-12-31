@@ -141,3 +141,8 @@ scenarios:
     level: ui
     then:
       - {line: 1, kind: negative, test: test_published_article_has_no_share_link, file: acceptance/draft-links/test_draft_links.py}
+  AC-draft-links-030:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_article_id_is_stable_across_publishing, file: acceptance/draft-links/test_draft_links.py}
+      - {line: 2, kind: positive, test: test_article_id_is_stable_across_publishing, file: acceptance/draft-links/test_draft_links.py}

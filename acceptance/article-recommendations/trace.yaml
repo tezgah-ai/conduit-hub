@@ -115,3 +115,13 @@ scenarios:
       - {line: 2, kind: positive, test: test_panel_spacing, file: acceptance/article-recommendations/test_article_recommendations.py}
       - {line: 3, kind: positive, test: test_panel_spacing, file: acceptance/article-recommendations/test_article_recommendations.py}
       - {line: 4, kind: positive, test: test_panel_spacing, file: acceptance/article-recommendations/test_article_recommendations.py}
+  AC-article-recommendations-022:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_purging_article_does_not_reopen_limit, file: acceptance/article-recommendations/test_article_recommendations.py}
+      - {line: 2, kind: positive, test: test_purging_article_does_not_reopen_limit, file: acceptance/article-recommendations/test_article_recommendations.py}
+  AC-article-recommendations-023:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_recipient_deleting_account_does_not_reopen_limit, file: acceptance/article-recommendations/test_article_recommendations.py}
+      - {line: 2, kind: positive, test: test_recipient_deleting_account_does_not_reopen_limit, file: acceptance/article-recommendations/test_article_recommendations.py}
