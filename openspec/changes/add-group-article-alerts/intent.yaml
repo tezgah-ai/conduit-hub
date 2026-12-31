@@ -1,0 +1,12 @@
+schema: factory/intent@1
+work_item: WI-01MB69ZWX7BZFZTVTTRMKK0443
+issue: 756
+change_id: add-group-article-alerts
+repos: [conduit-api, conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
+depends_on:
+  - {issue: 749, reason: "Bildirim ayarı takip grupları üzerinde açılıp kapatılır; gruplama işi olmadan ayarın bağlanacağı grup yoktur.", by: human}
