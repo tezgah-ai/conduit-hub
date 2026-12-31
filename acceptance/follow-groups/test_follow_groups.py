@@ -519,8 +519,8 @@ def test_create_group_on_my_groups_page_and_limit(page, api, record_property):
     _click_and_wait(page, _create_button(page), GROUPS_URL, "POST")
     link = _group_link(page, "Yemek")
     expect(link).to_be_visible()
-    # Sayı linkin içinde ya da yanında olabilir: linkten yukarı doğru `yazar` içeren ilk öğe.
-    row = link.locator("xpath=ancestor-or-self::*[contains(., 'yazar')][1]")
+    # Sayı linkin içinde ya da yanında olabilir: başka grup linki içermeyen en dış ata (yalnızca `Yemek` satırı).
+    row = link.locator("xpath=ancestor-or-self::*[count(descendant-or-self::a[starts-with(@href, '/groups/')])=1][last()]")
     expect(row).to_contain_text(re.compile(r"(?<!\d)0 yazar"), use_inner_text=True)  # AC-follow-groups-022/1
     _new_name_field(page).fill("Spor")
     _click_and_wait(page, _create_button(page), GROUPS_URL, "POST")
