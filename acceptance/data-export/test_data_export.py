@@ -9,7 +9,7 @@ import threading
 import time
 import uuid
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from playwright.sync_api import expect
@@ -727,6 +727,45 @@ def test_export_reactions(api, record_property):
     assert len(items) == 1  # AC-data-export-037/1
     assert items[0].get("type") == "moved"  # AC-data-export-037/2
     assert items[0].get("article") == _ref(article)  # AC-data-export-037/3
+
+
+# Hatırlatmaları dışa aktarma
+
+
+def _remind(api, token, slug, moment):
+    payload = {"reminder": {"remindAt": moment.isoformat()}}
+    status, body = api.put(f"/api/articles/{slug}/reminder", payload, token=token)
+    assert status == 200, f"ön koşul: hatırlatma kurulamadı ({status}, {body})"
+
+
+def test_export_reminders(api, record_property):
+    record_property("wi", "AC-data-export-041")
+    _, author_token = _register(api, "yazar")
+    _, ali_token = _register(api, "ali")
+    _, ayse_token = _register(api, "ayse")
+    article = _create_article(api, author_token)
+    other = _create_article(api, author_token)
+    moment = datetime.now(timezone.utc).replace(microsecond=0) + timedelta(days=1)
+    _remind(api, ali_token, article["slug"], moment)
+    _remind(api, ayse_token, other["slug"], moment)
+    items = _export(api, ali_token).get("reminders") or []
+    assert len(items) == 1  # AC-data-export-041/1
+    assert _instant(items[0].get("remindAt")) == moment  # AC-data-export-041/2
+    assert items[0].get("article") == _ref(article)  # AC-data-export-041/3
+
+
+def test_export_due_reminder_as_notification(api, record_property):
+    record_property("wi", "AC-data-export-042")
+    _, author_token = _register(api, "yazar")
+    _, token = _register(api)
+    article = _create_article(api, author_token)
+    moment = datetime.now(timezone.utc).replace(microsecond=0) + timedelta(seconds=8)
+    _remind(api, token, article["slug"], moment)
+    time.sleep(max(0, (moment - datetime.now(timezone.utc)).total_seconds() + 2))
+    exported = _export(api, token)
+    types = [item.get("type") for item in exported["notifications"]]
+    assert types.count("reminder") == 1  # AC-data-export-042/1
+    assert exported.get("reminders") == []  # AC-data-export-042/2
 
 
 # Dışa aktarma yalnızca sahibine aittir
