@@ -119,3 +119,12 @@ scenarios:
     then:
       - {line: 1, kind: positive, test: test_history_page_shows_warning_label, file: acceptance/content-warnings/test_content_warnings.py}
       - {line: 2, kind: negative, test: test_history_page_shows_warning_label, file: acceptance/content-warnings/test_content_warnings.py}
+  AC-content-warnings-026:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_draft_confirmation_survives_publishing, file: acceptance/content-warnings/test_content_warnings.py}
+      - {line: 2, kind: negative, test: test_draft_confirmation_survives_publishing, file: acceptance/content-warnings/test_content_warnings.py}
+  AC-content-warnings-027:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_warning_changed_at_publishing_asks_again, file: acceptance/content-warnings/test_content_warnings.py}
