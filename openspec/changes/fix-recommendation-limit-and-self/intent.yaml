@@ -1,0 +1,11 @@
+schema: factory/intent@1
+work_item: WI-01MB4R01WJRZ1VBVKP6P72A6FH
+issue: 683
+change_id: fix-recommendation-limit-and-self
+repos: [conduit-api]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
+depends_on: []
