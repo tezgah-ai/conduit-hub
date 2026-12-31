@@ -124,3 +124,96 @@ scenarios:
         kind: positive
         test: test_page_end_is_not_covered
         file: acceptance/back-to-top/test_back_to_top.py
+  AC-back-to-top-013:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_reader_buttons_spread_on_tablet
+        file: acceptance/back-to-top/test_back_to_top.py
+      - line: 2
+        kind: positive
+        test: test_reader_buttons_spread_on_tablet
+        file: acceptance/back-to-top/test_back_to_top.py
+      - line: 3
+        kind: positive
+        test: test_reader_buttons_spread_on_tablet
+        file: acceptance/back-to-top/test_back_to_top.py
+      - line: 4
+        kind: negative
+        test: test_reader_buttons_spread_on_tablet
+        file: acceptance/back-to-top/test_back_to_top.py
+      - line: 5
+        kind: positive
+        test: test_reader_buttons_spread_on_tablet
+        file: acceptance/back-to-top/test_back_to_top.py
+  AC-back-to-top-014:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_visitor_buttons_spread_on_tablet
+        file: acceptance/back-to-top/test_back_to_top.py
+      - line: 2
+        kind: positive
+        test: test_visitor_buttons_spread_on_tablet
+        file: acceptance/back-to-top/test_back_to_top.py
+      - line: 3
+        kind: positive
+        test: test_visitor_buttons_spread_on_tablet
+        file: acceptance/back-to-top/test_back_to_top.py
+  AC-back-to-top-015:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_button_stays_at_the_right_end_on_two_rows
+        file: acceptance/back-to-top/test_back_to_top.py
+  AC-back-to-top-016:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_buttons_spread_after_screen_gets_wider
+        file: acceptance/back-to-top/test_back_to_top.py
+      - line: 2
+        kind: positive
+        test: test_buttons_spread_after_screen_gets_wider
+        file: acceptance/back-to-top/test_back_to_top.py
+      - line: 3
+        kind: positive
+        test: test_buttons_spread_after_screen_gets_wider
+        file: acceptance/back-to-top/test_back_to_top.py
+  AC-back-to-top-017:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_page_end_touches_the_single_row_bar
+        file: acceptance/back-to-top/test_back_to_top.py
+      - line: 2
+        kind: positive
+        test: test_page_end_touches_the_single_row_bar
+        file: acceptance/back-to-top/test_back_to_top.py
+  AC-back-to-top-018:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_copy_notice_is_just_above_the_bar
+        file: acceptance/back-to-top/test_back_to_top.py
+      - line: 2
+        kind: positive
+        test: test_copy_notice_is_just_above_the_bar
+        file: acceptance/back-to-top/test_back_to_top.py
+  AC-back-to-top-019:
+    level: ui
+    then:
+      - line: 1
+        kind: positive
+        test: test_section_link_field_is_just_above_the_bar
+        file: acceptance/back-to-top/test_back_to_top.py
+      - line: 2
+        kind: positive
+        test: test_section_link_field_is_just_above_the_bar
+        file: acceptance/back-to-top/test_back_to_top.py
