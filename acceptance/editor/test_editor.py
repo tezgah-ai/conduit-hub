@@ -974,6 +974,89 @@ def test_bold_marks_each_paragraph(page, api, record_property):
     expect(_field(page, "body")).to_have_value(text)  # AC-editor-041/2
 
 
+# Yazarın düz yıldızları
+
+
+def _open_editor_with_all_selected(page, api, text):
+    _open_editor_with_body(page, api, text)
+    _select(page, 0, len(text))
+
+
+def test_italic_keeps_multiplication_sign(page, api, record_property):
+    record_property("wi", "AC-editor-064")
+    _open_editor_with_all_selected(page, api, "5 * 3")
+    _press(page, "Eğik")
+    expect(_field(page, "body")).to_have_value("*5 * 3*")  # AC-editor-064/1
+    assert _selected_after(page, "5 * 3") == "5 * 3"  # AC-editor-064/2
+    _open_preview(page)
+    emphasis = page.locator(".editor-preview .article-content em")
+    expect(emphasis).to_be_visible()
+    expect(emphasis).to_have_text("5 * 3")  # AC-editor-064/3
+
+
+def test_second_italic_press_keeps_multiplication_sign(page, api, record_property):
+    record_property("wi", "AC-editor-065")
+    _open_editor_with_all_selected(page, api, "5 * 3")
+    _press(page, "Eğik")
+    expect(_field(page, "body")).to_have_value("*5 * 3*")
+    _press(page, "Eğik")
+    expect(_field(page, "body")).to_have_value("5 * 3")  # AC-editor-065/1
+    assert _selected_after(page, "5 * 3") == "5 * 3"  # AC-editor-065/2
+
+
+def test_italic_keeps_escaped_asterisks(page, api, record_property):
+    record_property("wi", "AC-editor-066")
+    text = r"\*yıldız\*"
+    _open_editor_with_all_selected(page, api, text)
+    _press(page, "Eğik")
+    expect(_field(page, "body")).to_have_value(r"*\*yıldız\**")  # AC-editor-066/1
+    _press(page, "Eğik")
+    expect(_field(page, "body")).to_have_value(text)  # AC-editor-066/2
+
+
+def test_italic_merges_marks_and_keeps_plain_asterisk(page, api, record_property):
+    record_property("wi", "AC-editor-067")
+    _open_editor_with_all_selected(page, api, "*kedi* ve 5 * 3")
+    _press(page, "Eğik")
+    expect(_field(page, "body")).to_have_value("*kedi ve 5 * 3*")  # AC-editor-067/1
+
+
+def test_bold_keeps_spaced_double_asterisk(page, api, record_property):
+    record_property("wi", "AC-editor-068")
+    text = "2 ** 3"
+    _open_editor_with_all_selected(page, api, text)
+    _press(page, "Kalın")
+    expect(_field(page, "body")).to_have_value("**2 ** 3**")  # AC-editor-068/1
+    _press(page, "Kalın")
+    expect(_field(page, "body")).to_have_value(text)  # AC-editor-068/2
+
+
+def test_italic_keeps_unpaired_adjacent_asterisk(page, api, record_property):
+    record_property("wi", "AC-editor-069")
+    text = "5*3"
+    _open_editor_with_all_selected(page, api, text)
+    _press(page, "Eğik")
+    expect(_field(page, "body")).to_have_value("*5*3*")  # AC-editor-069/1
+    _press(page, "Eğik")
+    expect(_field(page, "body")).to_have_value(text)  # AC-editor-069/2
+
+
+def test_italic_leaves_edge_asterisk_outside(page, api, record_property):
+    record_property("wi", "AC-editor-070")
+    _open_editor_with_body(page, api, "5 * 3")
+    _select_text(page, "5 *")
+    _press(page, "Eğik")
+    expect(_field(page, "body")).to_have_value("*5* * 3")  # AC-editor-070/1
+    assert _selected_after(page, "5") == "5"  # AC-editor-070/2
+
+
+def test_italic_keeps_asterisks_in_inline_code(page, api, record_property):
+    record_property("wi", "AC-editor-071")
+    _open_editor_with_all_selected(page, api, "`a*b*c` notu")
+    _press(page, "Eğik")
+    expect(_field(page, "body")).to_have_value("*`a*b*c` notu*")  # AC-editor-071/1
+
+
 # Seçim yokken kalın ve eğik
 
 
