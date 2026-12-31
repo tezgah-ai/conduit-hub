@@ -65,6 +65,43 @@ pre => {
 }
 """
 
+# `root` içinde yazısı tam olarak `text` olan bir metin düğümü ekranda gerçekten çiziliyor mu.
+# Yalnızca ekran okuyucuya ayrılmış (1 px'e kırpılmış, `clip`li, saydam) yazı çizilmiş sayılmaz.
+_TEXT_DRAWN_JS = """
+(root, text) => {
+    const hides = element => {
+        const style = getComputedStyle(element);
+        const box = element.getBoundingClientRect();
+        const clipsContent = style.display !== 'contents' && style.overflow !== 'visible';
+        return (clipsContent && (box.width <= 1 || box.height <= 1))
+            || style.clip !== 'auto' || style.clipPath !== 'none' || Number(style.opacity) === 0;
+    };
+    const drawn = node => {
+        const holder = node.parentElement;
+        if (getComputedStyle(holder).visibility !== 'visible') return false;
+        for (let item = holder; item; item = item.parentElement) {
+            if (hides(item)) return false;
+        }
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        const rects = Array.from(range.getClientRects()).filter(r => r.width > 1 && r.height > 1);
+        // Yazı, `root` bir düğmeyse düğmenin, değilse kendisini taşıyan öğenin kutusunda kalmalı.
+        const box = (root.matches('button') ? root : holder).getBoundingClientRect();
+        const slack = 2;  // satır yüksekliği yazı yüksekliğinden küçük olabilir
+        return rects.length > 0 && rects.every(r =>
+            r.left >= box.left - slack && r.right <= box.right + slack
+            && r.top >= box.top - slack && r.bottom <= box.bottom + slack
+            && r.right > 0 && r.left < document.documentElement.clientWidth
+            && r.bottom + window.scrollY > 0);
+    };
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        if (node.textContent.trim() === text && drawn(node)) return true;
+    }
+    return false;
+}
+"""
+
 # Panoya yazmayı reddeden tarayıcı.
 _REJECT_CLIPBOARD_JS = """
 (() => {
@@ -144,6 +181,11 @@ def _buttons(page):
     return page.locator(".article-content button").filter(has_text=BUTTON_TEXTS)
 
 
+def _is_drawn(page, root, text):
+    """`root` içinde `text` yazısı ekranda çizilene kadar en çok 5 sn bekler."""
+    return _eventually(page, lambda: root.evaluate(_TEXT_DRAWN_JS, text), bool)
+
+
 def _prepare_clipboard(page):
     """Panoya izin verir ve işaret metni yazar."""
     page.context.grant_permissions(["clipboard-read", "clipboard-write"])
@@ -207,7 +249,9 @@ def test_every_code_block_has_button_in_corner(page, api, record_property):
     _open_article(page, api, TWO_BLOCKS)
     content = page.locator(".article-content")
     buttons = content.get_by_role("button", name="Kopyala", exact=True).filter(has_text=COPY_TEXT)
-    expect(buttons).to_have_count(2)  # AC-code-copy-001/1
+    expect(buttons).to_have_count(2)
+    drawn = [_is_drawn(page, buttons.nth(index), "Kopyala") for index in range(2)]
+    assert drawn == [True, True]  # AC-code-copy-001/1
     blocks = content.locator("pre")
     expect(blocks).to_have_count(2)
     corners = [
@@ -273,10 +317,12 @@ def test_pressed_button_shows_copied(page, api, record_property):
     first, second = _buttons(page).nth(0), _buttons(page).nth(1)
     _prepare_clipboard(page)
     first.click()
-    expect(first).to_have_text("Kopyalandı")  # AC-code-copy-005/1
-    expect(first).to_be_visible()
-    expect(second).to_have_text("Kopyala")  # AC-code-copy-005/2
-    expect(first).to_have_text("Kopyala", timeout=5000)  # AC-code-copy-005/3
+    expect(first).to_have_text("Kopyalandı")
+    assert _is_drawn(page, first, "Kopyalandı")  # AC-code-copy-005/1
+    expect(second).to_have_text("Kopyala")
+    assert _is_drawn(page, second, "Kopyala")  # AC-code-copy-005/2
+    expect(first).to_have_text("Kopyala", timeout=5000)
+    assert _is_drawn(page, first, "Kopyala")  # AC-code-copy-005/3
 
 
 def test_button_text_is_readable_in_both_themes(page, api, record_property):
@@ -306,8 +352,7 @@ def test_code_is_selected_when_clipboard_rejects(page, api, record_property):
     button = _buttons(page)
     expect(button).to_be_visible()
     button.click()
-    failed = page.get_by_text("Kopyalanamadı", exact=True).locator("visible=true")
-    expect(failed.first).to_be_visible()  # AC-code-copy-007/1
+    assert _is_drawn(page, page.locator("body"), "Kopyalanamadı")  # AC-code-copy-007/1
     selected = _eventually(
         page,
         lambda: re.sub(r"\n$", "", page.evaluate("() => window.getSelection().toString()")),
