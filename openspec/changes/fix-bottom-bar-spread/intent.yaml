@@ -1,0 +1,11 @@
+schema: factory/intent@1
+work_item: WI-01MB4R05B6KN3JZXT21QNKZRG6
+issue: 679
+change_id: fix-bottom-bar-spread
+repos: [conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
+depends_on: []
