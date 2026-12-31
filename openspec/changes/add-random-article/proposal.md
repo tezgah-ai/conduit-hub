@@ -7,7 +7,7 @@ Okuyucu bir şey okumak istiyor ama ne okuyacağını seçemiyor. Tek tıkla, da
 ## Ne değişiyor
 
 - Ana sayfaya `Şansıma` düğmesi eklenir; basınca rastgele seçilen bir yazının sayfası açılır.
-- Giriş yapmış okuyucuya kendi yazısı, okuduğu yazı, engellediği kişilerin yazısı ve susturduğu etiketleri taşıyan yazı çıkmaz.
+- Giriş yapmış okuyucuya kendi yazısı, okuduğu yazı, engellediği kişilerin yazısı, sessize aldığı yazarların yazısı ve susturduğu etiketleri taşıyan yazı çıkmaz.
 - Açacak yazı kalmadıysa `Açacak yazı kalmadı.` mesajı görünür.
 - API'ye `GET /api/random-article` eklenir.
 
@@ -45,7 +45,8 @@ Yok
 - Sıradaki yazı seçimi taslakları, silinmiş yazıları ve okuyucunun kendi yazılarını ayıklar: `conduit-api:src/conduit/repositories/articles.py:206`
 - Giriş yapmış kullanıcının başkasının yazısındaki okuması, geçmiş ayarından bağımsız olarak okuyucu kaydına yazılır; okuma geçmişi yalnızca ayar açıkken yazılır: `conduit-api:src/conduit/services/reads.py:23`
 - Okuma geçmişinden silmek okuyucu kaydını etkilemez: `AC-reading-history-009`
-- Kişisel akış engellenen yazarları ve susturulan etiketleri ayıklar: `conduit-api:src/conduit/repositories/articles.py:172`
+- Kişisel akış engellenen yazarları, susturulan etiketleri ve sessize alınan yazarları ayıklar: `conduit-api:src/conduit/repositories/articles.py:163`
+- Sessize alınan yazarların yazıları ana sayfa listelerinde çıkmaz: `AC-author-muting-011`
 - Geçersiz token, oturum istemeyen okumalarda ziyaretçi sayılır: `conduit-api:src/conduit/services/users.py:111`
 - Ana sayfa ve etiket sayfası aynı bileşendir; arama kutusu yalnızca ana sayfada çizilir: `conduit-web:src/HomePage.tsx:488`
 
