@@ -312,13 +312,12 @@ def test_picks_without_notification(api, record_property):
     own_comment = _create_comment(api, author_token, slug, "yazarın yorumu")
     status, body = api.post(f"/api/profiles/{scene['author']}/block", token=veli_token)
     assert status == 200, f"ön koşul: yazar engellenemedi ({status}, {body})"
-    statuses = [
-        api.post(_pick_path(slug, comment["id"]), token=author_token)[0]
-        for comment in (own_comment, veli_comment)
-    ]
-    assert statuses == [200, 200]  # AC-featured-comment-014/1
+    own_status, _body = api.post(_pick_path(slug, own_comment["id"]), token=author_token)
+    # Seçim değişince eski bildirim silinir: yazarın bildirimleri `veli` yorumu seçilmeden önce okunur.
     author_types = [n["type"] for n in _notifications(api, author_token)["notifications"]]
     assert "pick" not in author_types  # AC-featured-comment-014/2
+    veli_status, _body = api.post(_pick_path(slug, veli_comment["id"]), token=author_token)
+    assert [own_status, veli_status] == [200, 200]  # AC-featured-comment-014/1
     veli_types = [n["type"] for n in _notifications(api, veli_token)["notifications"]]
     assert "pick" not in veli_types  # AC-featured-comment-014/3
 
