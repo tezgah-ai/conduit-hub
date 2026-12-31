@@ -108,7 +108,12 @@ def _open_as(page, username, token, path):
     page.goto("/")
     page.evaluate("token => localStorage.setItem('jwtToken', token)", token)
     page.goto(path)
-    expect(page.locator(".navbar")).to_contain_text(username)
+    _wait_for_session(page, username)
+
+
+def _wait_for_session(page, username):
+    # 900 px altında linkte username yerine `Profil` yazar; adres her genişlikte aynıdır.
+    expect(page.locator(f'.navbar a[href="/profile/{username}"]')).to_have_count(1)
 
 
 def _button(page):
@@ -267,7 +272,7 @@ def test_where_button_is_shown(page, api, record_property):
     assert inside == {"/": True, "/?feed=following": True, "/?feed=popular": True}  # AC-random-article-010/1
 
     page.goto(f"/tag/{tag}")
-    expect(page.locator(".navbar")).to_contain_text(username)
+    _wait_for_session(page, username)
     expect(page.get_by_text(article["title"]).first).to_be_visible()
     page.wait_for_load_state("networkidle")
     hidden_too = page.get_by_role("button", name=BUTTON, exact=True, include_hidden=True)
