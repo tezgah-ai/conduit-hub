@@ -4,6 +4,7 @@
 - [ ] 1.2 Sorgudan önce zamanı gelen yazıları yayımla; yazarı aynı ifadede oku (`find_next` gibi), böylece araya giren silme sunucu hatası üretmesin
 - [ ] 1.3 `GET /api/random-article` endpoint'ini ekle: oturum istemez, geçersiz token yok sayılır, cevap `{"article": <liste öğesi>}` ya da `{"article": null}`
 - [ ] 1.4 Unit test'leri yaz: aday kuralları, okuma geçmişi kapalıyken okunan yazı, zamanlanmış yazı, boş sonuç
+- [ ] 1.5 Rastgele yazı seçiminde token sahibinin sessize aldığı yazarları da dışarıda bırak (listelerdeki `_by_muted_author` koşuluyla) ve unit test'ini ekle
 
 ## conduit-web
 
