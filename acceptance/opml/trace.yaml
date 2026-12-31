@@ -1,0 +1,55 @@
+schema: factory/trace@1
+scenarios:
+  AC-opml-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_followed_authors_are_listed, file: acceptance/opml/test_opml.py}
+      - {line: 2, kind: positive, test: test_followed_authors_are_listed, file: acceptance/opml/test_opml.py}
+      - {line: 3, kind: positive, test: test_followed_authors_are_listed, file: acceptance/opml/test_opml.py}
+      - {line: 4, kind: positive, test: test_followed_authors_are_listed, file: acceptance/opml/test_opml.py}
+      - {line: 5, kind: positive, test: test_followed_authors_are_listed, file: acceptance/opml/test_opml.py}
+      - {line: 6, kind: positive, test: test_followed_authors_are_listed, file: acceptance/opml/test_opml.py}
+      - {line: 7, kind: positive, test: test_followed_authors_are_listed, file: acceptance/opml/test_opml.py}
+  AC-opml-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_username_with_special_characters, file: acceptance/opml/test_opml.py}
+      - {line: 2, kind: positive, test: test_username_with_special_characters, file: acceptance/opml/test_opml.py}
+      - {line: 3, kind: positive, test: test_username_with_special_characters, file: acceptance/opml/test_opml.py}
+  AC-opml-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_only_current_and_own_follows_are_listed, file: acceptance/opml/test_opml.py}
+  AC-opml-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_no_followed_authors, file: acceptance/opml/test_opml.py}
+      - {line: 2, kind: negative, test: test_no_followed_authors, file: acceptance/opml/test_opml.py}
+  AC-opml-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_missing_and_invalid_token, file: acceptance/opml/test_opml.py}
+      - {line: 2, kind: positive, test: test_missing_and_invalid_token, file: acceptance/opml/test_opml.py}
+      - {line: 3, kind: positive, test: test_missing_and_invalid_token, file: acceptance/opml/test_opml.py}
+  AC-opml-006:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_download_from_settings, file: acceptance/opml/test_opml.py}
+      - {line: 2, kind: positive, test: test_download_from_settings, file: acceptance/opml/test_opml.py}
+      - {line: 3, kind: positive, test: test_download_from_settings, file: acceptance/opml/test_opml.py}
+  AC-opml-007:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_no_download_without_followed_authors, file: acceptance/opml/test_opml.py}
+      - {line: 2, kind: negative, test: test_no_download_without_followed_authors, file: acceptance/opml/test_opml.py}
+  AC-opml-008:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_download_failure, file: acceptance/opml/test_opml.py}
+      - {line: 2, kind: negative, test: test_download_failure, file: acceptance/opml/test_opml.py}
+      - {line: 3, kind: positive, test: test_download_failure, file: acceptance/opml/test_opml.py}
+  AC-opml-009:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_muted_followed_author_stays_listed, file: acceptance/opml/test_opml.py}
+      - {line: 2, kind: positive, test: test_muted_followed_author_stays_listed, file: acceptance/opml/test_opml.py}

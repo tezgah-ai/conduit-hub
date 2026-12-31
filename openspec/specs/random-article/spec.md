@@ -1,8 +1,10 @@
+# random-article Specification
+
 ## Purpose
 
 Okuyucunun ne okuyacağını seçmeden, ana sayfadaki bir düğmeyle rastgele bir yazı açmasını tanımlar.
 
-## ADDED Requirements
+## Requirements
 
 ### Requirement: Rastgele yazı alma
 Sistem, `GET /api/random-article` isteğine 200 ile, yayımlanmış ve silinmemiş yazılar arasından rastgele birini `article` alanında liste öğesi biçiminde (`body` olmadan) döndürmelidir (SHALL). Aday yoksa `article` `null` olmalıdır (MUST). Oturum istenmemeli; geçersiz token'lı istek ziyaretçi sayılmalıdır (MUST).
@@ -41,7 +43,7 @@ Geçerli token'lı `GET /api/random-article` isteğinde sistem, token sahibinin 
 - **AND** gövde `{"article": null}` olur
 
 ### Requirement: Engellenen ve susturulan yazılar çıkmaz
-Geçerli token'lı `GET /api/random-article` isteğinde sistem, token sahibinin engellediği kullanıcıların yazılarını ve susturduğu etiketlerden birini taşıyan yazıları döndürmemelidir (MUST NOT).
+Geçerli token'lı `GET /api/random-article` isteğinde sistem, token sahibinin engellediği ya da sessize aldığı kullanıcıların yazılarını ve susturduğu etiketlerden birini taşıyan yazıları döndürmemelidir (MUST NOT).
 
 #### Scenario: AC-random-article-006 Engellenen yazarın yazısı gelmez
 - **GIVEN** yeni bir kullanıcı yayımlanmış bütün yazıları okumuş ve `B` yazarını engellemiştir
@@ -52,6 +54,12 @@ Geçerli token'lı `GET /api/random-article` isteğinde sistem, token sahibinin 
 #### Scenario: AC-random-article-007 Susturulan etiketli yazı gelmez
 - **GIVEN** yeni bir kullanıcı yayımlanmış bütün yazıları okumuş ve `t` etiketini susturmuştur
 - **AND** sonra başka bir yazar `t` etiketli bir yazı ve etiketsiz `X` yazısını yayımlamıştır
+- **WHEN** kullanıcı `GET /api/random-article` isteğini 10 kez gönderir
+- **THEN** her cevaptaki `article.slug` `X` olur
+
+#### Scenario: AC-random-article-013 Sessize alınan yazarın yazısı gelmez
+- **GIVEN** yeni bir kullanıcı yayımlanmış bütün yazıları okumuş ve `S` yazarını sessize almıştır
+- **AND** sonra `S` bir yazı, başka bir yazar `X` yazısını yayımlamıştır
 - **WHEN** kullanıcı `GET /api/random-article` isteğini 10 kez gönderir
 - **THEN** her cevaptaki `article.slug` `X` olur
 

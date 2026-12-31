@@ -1,0 +1,99 @@
+schema: factory/trace@1
+scenarios:
+  AC-my-comments-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_comments_and_replies_are_listed_newest_first, file: acceptance/my-comments/test_my_comments.py}
+      - {line: 2, kind: positive, test: test_comments_and_replies_are_listed_newest_first, file: acceptance/my-comments/test_my_comments.py}
+      - {line: 3, kind: positive, test: test_comments_and_replies_are_listed_newest_first, file: acceptance/my-comments/test_my_comments.py}
+      - {line: 4, kind: positive, test: test_comments_and_replies_are_listed_newest_first, file: acceptance/my-comments/test_my_comments.py}
+      - {line: 5, kind: positive, test: test_comments_and_replies_are_listed_newest_first, file: acceptance/my-comments/test_my_comments.py}
+      - {line: 6, kind: positive, test: test_comments_and_replies_are_listed_newest_first, file: acceptance/my-comments/test_my_comments.py}
+  AC-my-comments-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_editing_does_not_change_order, file: acceptance/my-comments/test_my_comments.py}
+      - {line: 2, kind: positive, test: test_editing_does_not_change_order, file: acceptance/my-comments/test_my_comments.py}
+  AC-my-comments-003:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_deleted_comments_are_not_listed, file: acceptance/my-comments/test_my_comments.py}
+  AC-my-comments-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_hidden_comment_stays_in_owners_list, file: acceptance/my-comments/test_my_comments.py}
+      - {line: 2, kind: positive, test: test_hidden_comment_stays_in_owners_list, file: acceptance/my-comments/test_my_comments.py}
+  AC-my-comments-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_list_is_paginated, file: acceptance/my-comments/test_my_comments.py}
+      - {line: 2, kind: positive, test: test_list_is_paginated, file: acceptance/my-comments/test_my_comments.py}
+  AC-my-comments-006:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_invalid_limit_and_offset, file: acceptance/my-comments/test_my_comments.py}
+      - {line: 2, kind: positive, test: test_invalid_limit_and_offset, file: acceptance/my-comments/test_my_comments.py}
+  AC-my-comments-007:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_author_and_others_do_not_see_comment, file: acceptance/my-comments/test_my_comments.py}
+  AC-my-comments-008:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_list_requires_token, file: acceptance/my-comments/test_my_comments.py}
+      - {line: 2, kind: positive, test: test_list_requires_token, file: acceptance/my-comments/test_my_comments.py}
+  AC-my-comments-009:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_comment_of_deleted_article_is_hidden_until_restore, file: acceptance/my-comments/test_my_comments.py}
+      - {line: 2, kind: positive, test: test_comment_of_deleted_article_is_hidden_until_restore, file: acceptance/my-comments/test_my_comments.py}
+  AC-my-comments-010:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_reading_list_links_to_comments, file: acceptance/my-comments/test_my_comments.py}
+      - {line: 2, kind: positive, test: test_reading_list_links_to_comments, file: acceptance/my-comments/test_my_comments.py}
+      - {line: 3, kind: positive, test: test_reading_list_links_to_comments, file: acceptance/my-comments/test_my_comments.py}
+  AC-my-comments-011:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_hidden_comment_is_marked, file: acceptance/my-comments/test_my_comments.py}
+      - {line: 2, kind: negative, test: test_hidden_comment_is_marked, file: acceptance/my-comments/test_my_comments.py}
+  AC-my-comments-012:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_long_multiline_comment_fits_phone, file: acceptance/my-comments/test_my_comments.py}
+      - {line: 2, kind: negative, test: test_long_multiline_comment_fits_phone, file: acceptance/my-comments/test_my_comments.py}
+  AC-my-comments-013:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_empty_comments_page, file: acceptance/my-comments/test_my_comments.py}
+  AC-my-comments-014:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_visitor_is_sent_to_login, file: acceptance/my-comments/test_my_comments.py}
+  AC-my-comments-015:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_second_page, file: acceptance/my-comments/test_my_comments.py}
+      - {line: 2, kind: positive, test: test_second_page, file: acceptance/my-comments/test_my_comments.py}
+  AC-my-comments-016:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_go_link_scrolls_to_comment, file: acceptance/my-comments/test_my_comments.py}
+      - {line: 2, kind: positive, test: test_go_link_scrolls_to_comment, file: acceptance/my-comments/test_my_comments.py}
+      - {line: 3, kind: positive, test: test_go_link_scrolls_to_comment, file: acceptance/my-comments/test_my_comments.py}
+  AC-my-comments-017:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_title_link_scrolls_to_reply, file: acceptance/my-comments/test_my_comments.py}
+      - {line: 2, kind: positive, test: test_title_link_scrolls_to_reply, file: acceptance/my-comments/test_my_comments.py}
+  AC-my-comments-018:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_warned_article_scrolls_after_read_button, file: acceptance/my-comments/test_my_comments.py}
+  AC-my-comments-019:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_address_of_deleted_comment_opens_article, file: acceptance/my-comments/test_my_comments.py}
+      - {line: 2, kind: negative, test: test_address_of_deleted_comment_opens_article, file: acceptance/my-comments/test_my_comments.py}
+      - {line: 3, kind: negative, test: test_address_of_deleted_comment_opens_article, file: acceptance/my-comments/test_my_comments.py}
