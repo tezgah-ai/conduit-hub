@@ -1,0 +1,12 @@
+schema: factory/intent@1
+work_item: WI-01MB5BSC9JEXDXSJ77ANEZ6XV2
+issue: 714
+change_id: add-saved-search-alerts
+repos: [conduit-api, conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
+depends_on:
+  - {issue: 707, reason: "Kayıtlı arama henüz yok; o iş olmadan bildirimi açılıp kapatılacak bir arama bulunmaz.", by: human}
