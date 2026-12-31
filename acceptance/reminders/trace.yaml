@@ -1,0 +1,113 @@
+schema: factory/trace@1
+scenarios:
+  AC-reminders-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_set_reminder, file: acceptance/reminders/test_reminders.py}
+      - {line: 2, kind: positive, test: test_set_reminder, file: acceptance/reminders/test_reminders.py}
+      - {line: 3, kind: positive, test: test_set_reminder, file: acceptance/reminders/test_reminders.py}
+      - {line: 4, kind: positive, test: test_set_reminder, file: acceptance/reminders/test_reminders.py}
+  AC-reminders-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_new_reminder_replaces_old, file: acceptance/reminders/test_reminders.py}
+      - {line: 2, kind: positive, test: test_new_reminder_replaces_old, file: acceptance/reminders/test_reminders.py}
+  AC-reminders-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_invalid_moment_is_rejected, file: acceptance/reminders/test_reminders.py}
+      - {line: 2, kind: positive, test: test_invalid_moment_is_rejected, file: acceptance/reminders/test_reminders.py}
+  AC-reminders-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_missing_remind_at, file: acceptance/reminders/test_reminders.py}
+      - {line: 2, kind: positive, test: test_missing_remind_at, file: acceptance/reminders/test_reminders.py}
+  AC-reminders-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_unavailable_article, file: acceptance/reminders/test_reminders.py}
+  AC-reminders-006:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_requests_without_token, file: acceptance/reminders/test_reminders.py}
+  AC-reminders-007:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_list_order_ownership_and_paging, file: acceptance/reminders/test_reminders.py}
+      - {line: 2, kind: positive, test: test_list_order_ownership_and_paging, file: acceptance/reminders/test_reminders.py}
+  AC-reminders-008:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_delete_reminder, file: acceptance/reminders/test_reminders.py}
+      - {line: 2, kind: positive, test: test_delete_reminder, file: acceptance/reminders/test_reminders.py}
+      - {line: 3, kind: positive, test: test_delete_reminder, file: acceptance/reminders/test_reminders.py}
+  AC-reminders-009:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_due_reminder_is_notified, file: acceptance/reminders/test_reminders.py}
+      - {line: 2, kind: positive, test: test_due_reminder_is_notified, file: acceptance/reminders/test_reminders.py}
+      - {line: 3, kind: positive, test: test_due_reminder_is_notified, file: acceptance/reminders/test_reminders.py}
+      - {line: 4, kind: positive, test: test_due_reminder_is_notified, file: acceptance/reminders/test_reminders.py}
+      - {line: 5, kind: positive, test: test_due_reminder_is_notified, file: acceptance/reminders/test_reminders.py}
+  AC-reminders-010:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_deleted_or_postponed_reminder_is_not_notified, file: acceptance/reminders/test_reminders.py}
+  AC-reminders-011:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_due_while_article_is_deleted, file: acceptance/reminders/test_reminders.py}
+      - {line: 2, kind: negative, test: test_due_while_article_is_deleted, file: acceptance/reminders/test_reminders.py}
+  AC-reminders-012:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_restored_before_due, file: acceptance/reminders/test_reminders.py}
+      - {line: 2, kind: positive, test: test_restored_before_due, file: acceptance/reminders/test_reminders.py}
+  AC-reminders-013:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_tomorrow_and_next_week, file: acceptance/reminders/test_reminders.py}
+      - {line: 2, kind: positive, test: test_tomorrow_and_next_week, file: acceptance/reminders/test_reminders.py}
+      - {line: 3, kind: positive, test: test_tomorrow_and_next_week, file: acceptance/reminders/test_reminders.py}
+  AC-reminders-014:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_chosen_day, file: acceptance/reminders/test_reminders.py}
+      - {line: 2, kind: positive, test: test_chosen_day, file: acceptance/reminders/test_reminders.py}
+      - {line: 3, kind: positive, test: test_chosen_day, file: acceptance/reminders/test_reminders.py}
+  AC-reminders-015:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_missing_or_invalid_day, file: acceptance/reminders/test_reminders.py}
+      - {line: 2, kind: positive, test: test_missing_or_invalid_day, file: acceptance/reminders/test_reminders.py}
+  AC-reminders-016:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_delete_from_panel, file: acceptance/reminders/test_reminders.py}
+      - {line: 2, kind: positive, test: test_delete_from_panel, file: acceptance/reminders/test_reminders.py}
+  AC-reminders-017:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_failed_request, file: acceptance/reminders/test_reminders.py}
+      - {line: 2, kind: negative, test: test_failed_request, file: acceptance/reminders/test_reminders.py}
+  AC-reminders-018:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_visitor_and_phone_screen, file: acceptance/reminders/test_reminders.py}
+      - {line: 2, kind: positive, test: test_visitor_and_phone_screen, file: acceptance/reminders/test_reminders.py}
+  AC-reminders-019:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_list_and_delete_on_reminders_page, file: acceptance/reminders/test_reminders.py}
+      - {line: 2, kind: positive, test: test_list_and_delete_on_reminders_page, file: acceptance/reminders/test_reminders.py}
+      - {line: 3, kind: positive, test: test_list_and_delete_on_reminders_page, file: acceptance/reminders/test_reminders.py}
+  AC-reminders-020:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_empty_page_and_visitor, file: acceptance/reminders/test_reminders.py}
+      - {line: 2, kind: positive, test: test_empty_page_and_visitor, file: acceptance/reminders/test_reminders.py}
+  AC-reminders-021:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_notification_leads_to_article, file: acceptance/reminders/test_reminders.py}
+      - {line: 2, kind: positive, test: test_notification_leads_to_article, file: acceptance/reminders/test_reminders.py}

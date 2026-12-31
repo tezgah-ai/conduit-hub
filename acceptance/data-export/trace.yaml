@@ -212,3 +212,14 @@ scenarios:
     then:
       - {line: 1, kind: positive, test: test_export_muted_authors, file: acceptance/data-export/test_data_export.py}
       - {line: 2, kind: positive, test: test_export_muted_authors, file: acceptance/data-export/test_data_export.py}
+  AC-data-export-041:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_export_reminders, file: acceptance/data-export/test_data_export.py}
+      - {line: 2, kind: positive, test: test_export_reminders, file: acceptance/data-export/test_data_export.py}
+      - {line: 3, kind: positive, test: test_export_reminders, file: acceptance/data-export/test_data_export.py}
+  AC-data-export-042:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_export_due_reminder_as_notification, file: acceptance/data-export/test_data_export.py}
+      - {line: 2, kind: positive, test: test_export_due_reminder_as_notification, file: acceptance/data-export/test_data_export.py}
