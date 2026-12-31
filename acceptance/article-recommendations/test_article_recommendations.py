@@ -254,6 +254,39 @@ def test_daily_limit(api, record_property):
     assert eleventh == (422, DAILY_LIMIT)  # AC-article-recommendations-007/2
 
 
+def test_purging_article_does_not_reopen_limit(api, record_property):
+    record_property("wi", "AC-article-recommendations-022")
+    scene = _scene(api)
+    token, veli = scene["ali_token"], scene["veli"]
+    slugs = [scene["slug"], *(_create_article(api, token)["slug"] for _ in range(9))]
+    for slug in slugs:
+        _sent(api, token, slug, veli)
+    status, body = api.delete(f"/api/articles/{slugs[0]}", token=token)
+    assert status == 204, f"ön koşul: makale silinemedi ({status}, {body})"
+    status, body = api.delete(f"/api/user/deleted-articles/{slugs[0]}", token=token)
+    assert status == 204, f"ön koşul: makale kalıcı silinemedi ({status}, {body})"
+    other = _create_article(api, token)["slug"]
+    status, body = _send(api, token, other, veli)
+    assert status == 422  # AC-article-recommendations-022/1
+    assert body == DAILY_LIMIT  # AC-article-recommendations-022/2
+
+
+def test_recipient_deleting_account_does_not_reopen_limit(api, record_property):
+    record_property("wi", "AC-article-recommendations-023")
+    scene = _scene(api)
+    token = scene["ali_token"]
+    ayse, ayse_token = _register(api, "ayse")
+    _follow(api, ayse_token, scene["ali"])
+    slugs = [scene["slug"], *(_create_article(api, token)["slug"] for _ in range(9))]
+    for slug in slugs:
+        _sent(api, token, slug, scene["veli"])
+    status, body = api.call("DELETE", "/api/user", {"user": {"password": PASSWORD}}, scene["veli_token"])
+    assert status == 204, f"ön koşul: alıcının hesabı silinemedi ({status}, {body})"
+    status, body = _send(api, token, slugs[0], ayse)
+    assert status == 422  # AC-article-recommendations-023/1
+    assert body == DAILY_LIMIT  # AC-article-recommendations-023/2
+
+
 # Öneri alanlarının doğrulanması
 
 
