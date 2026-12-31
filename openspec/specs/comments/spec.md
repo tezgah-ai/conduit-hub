@@ -573,7 +573,7 @@ Web uygulaması, yorum metninde link, kalın ve eğik dışındaki Markdown yaz�
 - **AND** yorum kartının metin alanında `a`, `strong` ve `em` öğeleri bulunmaz
 
 ### Requirement: En çok beğenilen yorumun üstte gösterilmesi
-Web uygulaması, makale sayfası açılırken beğenisi olan, gizli olmayan üst düzey yorumlardan en çok beğenileni cevaplarıyla birlikte en üstte göstermelidir (SHALL). Eşitlikte en yeni yorum seçilmelidir (MUST). Sayfa açıkken beğeni değişse de yorumlar yer değiştirmemelidir (MUST NOT).
+Web uygulaması, makale sayfası açılırken beğenisi olan, gizli olmayan üst düzey yorumlardan en çok beğenileni cevaplarıyla birlikte en üstte, yazarın seçtiği yorum varsa onun hemen altında göstermelidir (SHALL). En çok beğenilen seçili yorumsa başka yorum öne alınmaz. Eşitlikte en yeni yorum seçilmelidir (MUST). Sayfa açıkken beğeni değişse de yorumlar yer değiştirmemelidir (MUST NOT).
 
 #### Scenario: AC-comments-063 En çok beğenilen yorum üsttedir
 - **GIVEN** bir makaleye sırayla `eski`, `orta` ve `yeni` yorumları yazılmış, `eski` yorumunu iki, `orta` yorumunu bir kullanıcı beğenmiştir
