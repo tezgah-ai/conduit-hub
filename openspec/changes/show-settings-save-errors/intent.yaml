@@ -1,0 +1,11 @@
+schema: factory/intent@1
+work_item: WI-01MB4R062YMRQMNSGSMMW4K3EQ
+issue: 678
+change_id: show-settings-save-errors
+repos: [conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
+depends_on: []
