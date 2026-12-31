@@ -1,0 +1,11 @@
+schema: factory/intent@1
+work_item: WI-01MB69YY3Q81F0YPZ6MZXWZGTK
+issue: 755
+change_id: add-tag-directory
+repos: [conduit-web]
+constraints: []
+criteria: []
+behavior_changes: []
+nondeterministic: []
+open_questions: []
+depends_on: []
