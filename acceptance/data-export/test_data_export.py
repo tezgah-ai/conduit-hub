@@ -520,6 +520,22 @@ def test_export_muted_tags(api, record_property):
     assert _export(api, token).get("mutedTags") == [a, b]  # AC-data-export-026/1
 
 
+# Sessize alınan yazarları dışa aktarma
+
+
+def test_export_muted_authors(api, record_property):
+    record_property("wi", "AC-data-export-039")
+    _, ali_token = _register(api, "ali")
+    a, a_token = _register(api, "a")
+    b, _ = _register(api, "b")
+    for author in (b, a):
+        status, body = api.post(f"/api/profiles/{author['username']}/mute", token=ali_token)
+        assert status == 200, f"ön koşul: yazar sessize alınamadı ({status}, {body})"
+    ali, author_a = _export(api, ali_token), _export(api, a_token)
+    assert ali.get("mutedAuthors") == [a["username"], b["username"]]  # AC-data-export-039/1
+    assert author_a.get("mutedAuthors", "alan yok") == []  # AC-data-export-039/2
+
+
 # Yazım önerilerini dışa aktarma
 
 

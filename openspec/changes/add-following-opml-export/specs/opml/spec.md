@@ -5,7 +5,7 @@ Kullanıcının Conduit'te takip ettiği yazarları kendi RSS okuyucusuna tek do
 ## ADDED Requirements
 
 ### Requirement: Takip listesinin OPML çıktısı
-`GET /api/user/following/opml`, oturumdaki kullanıcının takip ettiği her yazar için bir `outline` taşıyan OPML 2.0 belgesi döndürmelidir (SHALL). `outline` öğeleri username sırasındadır ve `type="rss"`, `text`, `xmlUrl` (yazarın tam RSS adresi), `htmlUrl` (yazarın tam profil adresi) taşır. Yazısı olmayan yazar da listelenir.
+`GET /api/user/following/opml`, oturumdaki kullanıcının takip ettiği her yazar için bir `outline` taşıyan OPML 2.0 belgesi döndürmelidir (SHALL). `outline` öğeleri username sırasındadır ve `type="rss"`, `text`, `xmlUrl` (yazarın tam RSS adresi), `htmlUrl` (yazarın tam profil adresi) taşır. Yazısı olmayan yazar ve sessize alınmış ama takibi süren yazar da listelenir.
 
 #### Scenario: AC-opml-001 Takip edilen yazarlar dosyada
 - **GIVEN** kullanıcı, biri yayımlanmış yazısı olan `opml-a-<ek>`, öteki hiç yazısı olmayan `opml-b-<ek>` adlı iki yazarı takip etmektedir
@@ -42,6 +42,12 @@ Kullanıcının Conduit'te takip ettiği yazarları kendi RSS okuyucusuna tek do
 - **THEN** iki cevapta da HTTP status 401 döner
 - **AND** ilk gövde `{"errors": {"token": ["is missing"]}}` olur
 - **AND** ikinci gövde `{"errors": {"token": ["is invalid"]}}` olur
+
+#### Scenario: AC-opml-009 Sessize alınan yazar dosyada kalır
+- **GIVEN** kullanıcı bir yazarı takip etmekte ve o yazarı sessize almıştır
+- **WHEN** token'ıyla `GET /api/user/following/opml` istenir
+- **THEN** cevap 200 döner
+- **AND** `body` içinde o yazarın RSS adresini taşıyan `outline` öğesi vardır
 
 ### Requirement: Ayarlar sayfasından OPML indirme
 `/settings` sayfasının `Verileriniz` bölümündeki `Takip Listesini İndir (OPML)` butonu, OPML çıktısını `conduit-takip-ettiklerim.opml` adlı dosya olarak indirmelidir (SHALL). Takip edilen yazar yoksa ya da istek başarısızsa dosya inmemeli, bölümde durumu anlatan bir mesaj görünmelidir (MUST).

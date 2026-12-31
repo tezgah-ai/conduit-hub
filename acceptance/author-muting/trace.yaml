@@ -1,0 +1,109 @@
+schema: factory/trace@1
+scenarios:
+  AC-author-muting-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_mute_author, file: acceptance/author-muting/test_author_muting.py}
+      - {line: 2, kind: positive, test: test_mute_author, file: acceptance/author-muting/test_author_muting.py}
+      - {line: 3, kind: positive, test: test_mute_author, file: acceptance/author-muting/test_author_muting.py}
+      - {line: 4, kind: positive, test: test_mute_author, file: acceptance/author-muting/test_author_muting.py}
+  AC-author-muting-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_unmute_author, file: acceptance/author-muting/test_author_muting.py}
+      - {line: 2, kind: positive, test: test_unmute_author, file: acceptance/author-muting/test_author_muting.py}
+      - {line: 3, kind: positive, test: test_unmute_author, file: acceptance/author-muting/test_author_muting.py}
+      - {line: 4, kind: positive, test: test_unmute_author, file: acceptance/author-muting/test_author_muting.py}
+  AC-author-muting-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_repeated_and_self_mute_requests, file: acceptance/author-muting/test_author_muting.py}
+      - {line: 2, kind: positive, test: test_repeated_and_self_mute_requests, file: acceptance/author-muting/test_author_muting.py}
+      - {line: 3, kind: positive, test: test_repeated_and_self_mute_requests, file: acceptance/author-muting/test_author_muting.py}
+  AC-author-muting-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_mute_requests_without_token, file: acceptance/author-muting/test_author_muting.py}
+      - {line: 2, kind: positive, test: test_mute_requests_without_token, file: acceptance/author-muting/test_author_muting.py}
+  AC-author-muting-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_mute_unknown_user, file: acceptance/author-muting/test_author_muting.py}
+      - {line: 2, kind: positive, test: test_mute_unknown_user, file: acceptance/author-muting/test_author_muting.py}
+  AC-author-muting-006:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_muted_author_cannot_see_it, file: acceptance/author-muting/test_author_muting.py}
+      - {line: 2, kind: positive, test: test_muted_author_cannot_see_it, file: acceptance/author-muting/test_author_muting.py}
+      - {line: 3, kind: positive, test: test_muted_author_cannot_see_it, file: acceptance/author-muting/test_author_muting.py}
+      - {line: 4, kind: negative, test: test_muted_author_cannot_see_it, file: acceptance/author-muting/test_author_muting.py}
+  AC-author-muting-007:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_hide_muted_removes_author_from_list, file: acceptance/author-muting/test_author_muting.py}
+      - {line: 2, kind: positive, test: test_hide_muted_removes_author_from_list, file: acceptance/author-muting/test_author_muting.py}
+  AC-author-muting-008:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_feed_hides_muted_author, file: acceptance/author-muting/test_author_muting.py}
+      - {line: 2, kind: negative, test: test_feed_hides_muted_author, file: acceptance/author-muting/test_author_muting.py}
+  AC-author-muting-009:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_slug_and_unfiltered_list_still_show_muted_author, file: acceptance/author-muting/test_author_muting.py}
+      - {line: 2, kind: positive, test: test_slug_and_unfiltered_list_still_show_muted_author, file: acceptance/author-muting/test_author_muting.py}
+  AC-author-muting-010:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_deleted_account_leaves_muted_list, file: acceptance/author-muting/test_author_muting.py}
+      - {line: 2, kind: negative, test: test_deleted_account_leaves_muted_list, file: acceptance/author-muting/test_author_muting.py}
+  AC-author-muting-011:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_home_and_your_feed_hide_muted_author, file: acceptance/author-muting/test_author_muting.py}
+      - {line: 2, kind: negative, test: test_home_and_your_feed_hide_muted_author, file: acceptance/author-muting/test_author_muting.py}
+  AC-author-muting-012:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_search_and_article_page_show_muted_author, file: acceptance/author-muting/test_author_muting.py}
+      - {line: 2, kind: positive, test: test_search_and_article_page_show_muted_author, file: acceptance/author-muting/test_author_muting.py}
+  AC-author-muting-013:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_mute_from_profile, file: acceptance/author-muting/test_author_muting.py}
+      - {line: 2, kind: positive, test: test_mute_from_profile, file: acceptance/author-muting/test_author_muting.py}
+      - {line: 3, kind: positive, test: test_mute_from_profile, file: acceptance/author-muting/test_author_muting.py}
+      - {line: 4, kind: positive, test: test_mute_from_profile, file: acceptance/author-muting/test_author_muting.py}
+  AC-author-muting-014:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_unmute_from_profile, file: acceptance/author-muting/test_author_muting.py}
+  AC-author-muting-015:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_mute_button_is_hidden_on_own_profile_and_for_visitor, file: acceptance/author-muting/test_author_muting.py}
+  AC-author-muting-016:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_mute_request_fails, file: acceptance/author-muting/test_author_muting.py}
+      - {line: 2, kind: positive, test: test_mute_request_fails, file: acceptance/author-muting/test_author_muting.py}
+  AC-author-muting-017:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_unmute_from_settings, file: acceptance/author-muting/test_author_muting.py}
+      - {line: 2, kind: positive, test: test_unmute_from_settings, file: acceptance/author-muting/test_author_muting.py}
+  AC-author-muting-018:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_muted_list_request_fails, file: acceptance/author-muting/test_author_muting.py}
+      - {line: 2, kind: negative, test: test_muted_list_request_fails, file: acceptance/author-muting/test_author_muting.py}
+  AC-author-muting-019:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_unmute_request_fails, file: acceptance/author-muting/test_author_muting.py}
+      - {line: 2, kind: positive, test: test_unmute_request_fails, file: acceptance/author-muting/test_author_muting.py}
+  AC-author-muting-020:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_long_muted_username_on_phone, file: acceptance/author-muting/test_author_muting.py}
+      - {line: 2, kind: negative, test: test_long_muted_username_on_phone, file: acceptance/author-muting/test_author_muting.py}
