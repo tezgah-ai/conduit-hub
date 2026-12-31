@@ -215,6 +215,19 @@ def test_muted_tag_article_does_not_come(api, record_property):
     assert slugs == [x["slug"]] * 10  # AC-random-article-007/1
 
 
+def test_muted_author_article_does_not_come(api, record_property):
+    record_property("wi", "AC-random-article-013")
+    _, token = _reader_of_everything(api)
+    muted, muted_token = _register(api, "sessiz")
+    status, body = api.post(f"/api/profiles/{muted}/mute", token=token)
+    assert status == 200, f"ön koşul: yazar sessize alınamadı ({status}, {body})"
+    _create_article(api, muted_token, "S")
+    _, author_token = _register(api, "yazar")
+    x = _create_article(api, author_token, "X")
+    slugs = [_random_slug(api, token) for _number in range(10)]
+    assert slugs == [x["slug"]] * 10  # AC-random-article-013/1
+
+
 def test_no_article_left(api, record_property):
     record_property("wi", "AC-random-article-008")
     _, token = _reader_of_everything(api)

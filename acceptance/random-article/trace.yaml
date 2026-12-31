@@ -65,6 +65,13 @@ scenarios:
         kind: positive
         test: test_muted_tag_article_does_not_come
         file: acceptance/random-article/test_random_article.py
+  AC-random-article-013:
+    level: api
+    then:
+      - line: 1
+        kind: positive
+        test: test_muted_author_article_does_not_come
+        file: acceptance/random-article/test_random_article.py
   AC-random-article-008:
     level: api
     then:
