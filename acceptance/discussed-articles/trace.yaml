@@ -1,0 +1,69 @@
+schema: factory/trace@1
+scenarios:
+  AC-discussed-articles-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_five_most_commented_articles_in_order, file: acceptance/discussed-articles/test_discussed_articles.py}
+      - {line: 2, kind: positive, test: test_five_most_commented_articles_in_order, file: acceptance/discussed-articles/test_discussed_articles.py}
+      - {line: 3, kind: positive, test: test_five_most_commented_articles_in_order, file: acceptance/discussed-articles/test_discussed_articles.py}
+      - {line: 4, kind: negative, test: test_five_most_commented_articles_in_order, file: acceptance/discussed-articles/test_discussed_articles.py}
+  AC-discussed-articles-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_newer_article_comes_first_on_tie, file: acceptance/discussed-articles/test_discussed_articles.py}
+  AC-discussed-articles-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_deleted_and_hidden_comments_are_not_counted, file: acceptance/discussed-articles/test_discussed_articles.py}
+  AC-discussed-articles-004:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_article_without_countable_comment_is_not_listed, file: acceptance/discussed-articles/test_discussed_articles.py}
+      - {line: 2, kind: positive, test: test_article_without_countable_comment_is_not_listed, file: acceptance/discussed-articles/test_discussed_articles.py}
+  AC-discussed-articles-005:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_deleted_article_is_not_listed, file: acceptance/discussed-articles/test_discussed_articles.py}
+  AC-discussed-articles-006:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_blocked_author_article_is_not_listed, file: acceptance/discussed-articles/test_discussed_articles.py}
+      - {line: 2, kind: positive, test: test_blocked_author_article_is_not_listed, file: acceptance/discussed-articles/test_discussed_articles.py}
+  AC-discussed-articles-007:
+    level: api
+    then:
+      - {line: 1, kind: negative, test: test_muted_author_and_muted_tag_are_not_listed, file: acceptance/discussed-articles/test_discussed_articles.py}
+  AC-discussed-articles-008:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_home_shows_heading_titles_and_comment_counts, file: acceptance/discussed-articles/test_discussed_articles.py}
+      - {line: 2, kind: positive, test: test_home_shows_heading_titles_and_comment_counts, file: acceptance/discussed-articles/test_discussed_articles.py}
+      - {line: 3, kind: positive, test: test_home_shows_heading_titles_and_comment_counts, file: acceptance/discussed-articles/test_discussed_articles.py}
+  AC-discussed-articles-009:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_title_link_opens_article, file: acceptance/discussed-articles/test_discussed_articles.py}
+  AC-discussed-articles-010:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_where_section_is_shown, file: acceptance/discussed-articles/test_discussed_articles.py}
+      - {line: 2, kind: negative, test: test_where_section_is_shown, file: acceptance/discussed-articles/test_discussed_articles.py}
+  AC-discussed-articles-011:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_blocked_author_is_not_shown_in_section, file: acceptance/discussed-articles/test_discussed_articles.py}
+  AC-discussed-articles-012:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_empty_list_hides_section, file: acceptance/discussed-articles/test_discussed_articles.py}
+      - {line: 2, kind: positive, test: test_empty_list_hides_section, file: acceptance/discussed-articles/test_discussed_articles.py}
+  AC-discussed-articles-013:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_failed_request_hides_section, file: acceptance/discussed-articles/test_discussed_articles.py}
+      - {line: 2, kind: positive, test: test_failed_request_hides_section, file: acceptance/discussed-articles/test_discussed_articles.py}
+  AC-discussed-articles-014:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_warned_long_title_on_phone, file: acceptance/discussed-articles/test_discussed_articles.py}
+      - {line: 2, kind: negative, test: test_warned_long_title_on_phone, file: acceptance/discussed-articles/test_discussed_articles.py}
