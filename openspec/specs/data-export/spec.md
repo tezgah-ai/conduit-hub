@@ -183,13 +183,13 @@ Sistem, `GET /api/user/export` cevabında kullanıcının takip ettiği etiketle
 - **THEN** `followedTags` alanı `["a-<benzersiz>", "b-<benzersiz>"]` olur
 
 ### Requirement: Dışa aktarmada bildirim tercihleri
-`GET /api/user/export` cevabı, kullanıcının bildirim tercihlerini en üst düzeydeki `notificationPreferences` nesnesinde sekiz boolean alanla içermelidir (SHALL).
+`GET /api/user/export` cevabı, kullanıcının bildirim tercihlerini en üst düzeydeki `notificationPreferences` nesnesinde, `goal` dahil dokuz boolean alanla içermelidir (SHALL).
 
 #### Scenario: AC-data-export-021 Tercihler dışa aktarılır
 - **GIVEN** kullanıcı yalnızca `favorite` türünü kapatmıştır
 - **WHEN** kullanıcı `GET /api/user/export` çağırır
 - **THEN** `notificationPreferences.favorite` alanı `false` olur
-- **AND** `follow`, `comment`, `reply`, `mention`, `article`, `announcement` ve `recommendation` alanları `true` olur
+- **AND** `follow`, `comment`, `reply`, `mention`, `article`, `announcement`, `recommendation` ve `goal` alanları `true` olur
 
 ### Requirement: Okuma listelerini dışa aktarma
 `GET /api/user/export` cevabı, `lists` alanında kullanıcının listelerini ilk açılan başta `{name, articles}` öğeleri olarak içermelidir (SHALL). `articles`, silinmemiş yazıların `{slug, title}` öğelerini son eklenen başta taşımalıdır (MUST). Başkalarının listeleri bulunmamalıdır (MUST NOT).
