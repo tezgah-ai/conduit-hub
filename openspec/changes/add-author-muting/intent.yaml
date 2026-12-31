@@ -1,0 +1,12 @@
+schema: factory/intent@1
+work_item: WI-01MB5BQ36PX740R59GP532CEWQ
+issue: 708
+change_id: add-author-muting
+repos: [conduit-api, conduit-web]
+constraints: []
+criteria: []
+behavior_changes:
+  - {scenario: AC-settings-031, kind: modified}
+nondeterministic: []
+open_questions: []
+depends_on: []
