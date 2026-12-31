@@ -1,0 +1,111 @@
+schema: factory/trace@1
+scenarios:
+  AC-featured-comment-001:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_author_picks_comment, file: acceptance/featured-comment/test_featured_comment.py}
+      - {line: 2, kind: positive, test: test_author_picks_comment, file: acceptance/featured-comment/test_featured_comment.py}
+      - {line: 3, kind: positive, test: test_author_picks_comment, file: acceptance/featured-comment/test_featured_comment.py}
+  AC-featured-comment-002:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_picking_another_comment_moves_pick, file: acceptance/featured-comment/test_featured_comment.py}
+      - {line: 2, kind: positive, test: test_picking_another_comment_moves_pick, file: acceptance/featured-comment/test_featured_comment.py}
+  AC-featured-comment-003:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_author_removes_pick, file: acceptance/featured-comment/test_featured_comment.py}
+      - {line: 2, kind: positive, test: test_author_removes_pick, file: acceptance/featured-comment/test_featured_comment.py}
+      - {line: 3, kind: negative, test: test_author_removes_pick, file: acceptance/featured-comment/test_featured_comment.py}
+  AC-featured-comment-004:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_repeated_pick_and_unpick_of_unpicked_comment, file: acceptance/featured-comment/test_featured_comment.py}
+      - {line: 2, kind: positive, test: test_repeated_pick_and_unpick_of_unpicked_comment, file: acceptance/featured-comment/test_featured_comment.py}
+  AC-featured-comment-005:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_pick_and_unpick_without_token, file: acceptance/featured-comment/test_featured_comment.py}
+      - {line: 2, kind: positive, test: test_pick_and_unpick_without_token, file: acceptance/featured-comment/test_featured_comment.py}
+      - {line: 3, kind: positive, test: test_pick_and_unpick_without_token, file: acceptance/featured-comment/test_featured_comment.py}
+  AC-featured-comment-006:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_only_article_author_can_pick, file: acceptance/featured-comment/test_featured_comment.py}
+      - {line: 2, kind: positive, test: test_only_article_author_can_pick, file: acceptance/featured-comment/test_featured_comment.py}
+      - {line: 3, kind: positive, test: test_only_article_author_can_pick, file: acceptance/featured-comment/test_featured_comment.py}
+  AC-featured-comment-007:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_pick_on_missing_article_and_comment, file: acceptance/featured-comment/test_featured_comment.py}
+      - {line: 2, kind: positive, test: test_pick_on_missing_article_and_comment, file: acceptance/featured-comment/test_featured_comment.py}
+      - {line: 3, kind: positive, test: test_pick_on_missing_article_and_comment, file: acceptance/featured-comment/test_featured_comment.py}
+  AC-featured-comment-008:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_reply_and_hidden_comment_cannot_be_picked, file: acceptance/featured-comment/test_featured_comment.py}
+      - {line: 2, kind: positive, test: test_reply_and_hidden_comment_cannot_be_picked, file: acceptance/featured-comment/test_featured_comment.py}
+      - {line: 3, kind: positive, test: test_reply_and_hidden_comment_cannot_be_picked, file: acceptance/featured-comment/test_featured_comment.py}
+      - {line: 4, kind: positive, test: test_reply_and_hidden_comment_cannot_be_picked, file: acceptance/featured-comment/test_featured_comment.py}
+  AC-featured-comment-009:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_deleting_picked_comment_removes_pick, file: acceptance/featured-comment/test_featured_comment.py}
+      - {line: 2, kind: negative, test: test_deleting_picked_comment_removes_pick, file: acceptance/featured-comment/test_featured_comment.py}
+  AC-featured-comment-010:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_hiding_removes_pick_and_unhiding_does_not_restore, file: acceptance/featured-comment/test_featured_comment.py}
+      - {line: 2, kind: positive, test: test_hiding_removes_pick_and_unhiding_does_not_restore, file: acceptance/featured-comment/test_featured_comment.py}
+  AC-featured-comment-011:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_editing_picked_comment_keeps_pick, file: acceptance/featured-comment/test_featured_comment.py}
+      - {line: 2, kind: positive, test: test_editing_picked_comment_keeps_pick, file: acceptance/featured-comment/test_featured_comment.py}
+  AC-featured-comment-012:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_comment_owner_is_notified_once, file: acceptance/featured-comment/test_featured_comment.py}
+      - {line: 2, kind: positive, test: test_comment_owner_is_notified_once, file: acceptance/featured-comment/test_featured_comment.py}
+      - {line: 3, kind: positive, test: test_comment_owner_is_notified_once, file: acceptance/featured-comment/test_featured_comment.py}
+      - {line: 4, kind: positive, test: test_comment_owner_is_notified_once, file: acceptance/featured-comment/test_featured_comment.py}
+  AC-featured-comment-013:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_notification_follows_pick, file: acceptance/featured-comment/test_featured_comment.py}
+      - {line: 2, kind: negative, test: test_notification_follows_pick, file: acceptance/featured-comment/test_featured_comment.py}
+  AC-featured-comment-014:
+    level: api
+    then:
+      - {line: 1, kind: positive, test: test_picks_without_notification, file: acceptance/featured-comment/test_featured_comment.py}
+      - {line: 2, kind: negative, test: test_picks_without_notification, file: acceptance/featured-comment/test_featured_comment.py}
+      - {line: 3, kind: negative, test: test_picks_without_notification, file: acceptance/featured-comment/test_featured_comment.py}
+  AC-featured-comment-015:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_visitor_sees_picked_comment_first, file: acceptance/featured-comment/test_featured_comment.py}
+      - {line: 2, kind: positive, test: test_visitor_sees_picked_comment_first, file: acceptance/featured-comment/test_featured_comment.py}
+  AC-featured-comment-016:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_author_picks_and_changes_pick_from_page, file: acceptance/featured-comment/test_featured_comment.py}
+      - {line: 2, kind: positive, test: test_author_picks_and_changes_pick_from_page, file: acceptance/featured-comment/test_featured_comment.py}
+  AC-featured-comment-017:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_author_removes_pick_from_page, file: acceptance/featured-comment/test_featured_comment.py}
+      - {line: 2, kind: negative, test: test_author_removes_pick_from_page, file: acceptance/featured-comment/test_featured_comment.py}
+  AC-featured-comment-018:
+    level: ui
+    then:
+      - {line: 1, kind: negative, test: test_pick_buttons_are_not_shown, file: acceptance/featured-comment/test_featured_comment.py}
+      - {line: 2, kind: negative, test: test_pick_buttons_are_not_shown, file: acceptance/featured-comment/test_featured_comment.py}
+  AC-featured-comment-019:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_picking_deleted_comment_shows_error, file: acceptance/featured-comment/test_featured_comment.py}
+  AC-featured-comment-020:
+    level: ui
+    then:
+      - {line: 1, kind: positive, test: test_pick_notification_links_to_article, file: acceptance/featured-comment/test_featured_comment.py}
+      - {line: 2, kind: positive, test: test_pick_notification_links_to_article, file: acceptance/featured-comment/test_featured_comment.py}
