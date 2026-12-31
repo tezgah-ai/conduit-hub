@@ -446,7 +446,12 @@ def test_visitor_and_phone_screen(page, api, record_property):
     expect(page.locator(".article-content").get_by_text(article["body"])).to_be_visible()
     page.wait_for_load_state("networkidle")
     expect(_button(page, OPEN_BUTTON)).to_have_count(0)  # AC-reminders-018/1
-    _open_as(page, username, token, f"/article/{article['slug']}")
+    # `_open_as` burada kullanılmaz: 900 px'ten dar ekranda menüde username yerine `Profil` yazar.
+    # Oturumun yüklendiği profil linkinin adresinden anlaşılır; makale sayfasında alt menü gizli olduğu
+    # için görünürlük değil varlık beklenir.
+    page.evaluate("token => localStorage.setItem('jwtToken', token)", token)
+    page.reload()
+    expect(page.locator(f'.navbar a[href="/profile/{username}"]')).to_have_count(1)
     _open_panel(page)
     controls = (
         _button(page, TOMORROW_BUTTON),
